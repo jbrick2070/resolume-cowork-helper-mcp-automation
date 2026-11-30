@@ -18,13 +18,18 @@
 #   posY   per-cell Position Y override (px from centre, +Y down)
 #   posX   clip TRANSFORM Position X (the VU column trick), default None
 #   cap    per-cell size cap override
+#   band   per-cell height budget in px around posY (default: the row's band)
+#   maxw   per-cell width budget in px (default: the frame less a 3% margin);
+#          a cell that sets it is held to it in the fallback font as well
 #   fft    'row' (deck/layer table, default) | 'none' | 'strobe'
 #
 # Glyph note: traces and paper use Unicode block elements (U+2580-259F),
-# blocks-and-bars (U+2581-2587) and box drawing (U+2500-257F). These are
-# first-time glyphs for the rig font, exactly like Lexicon II's French accents.
-# If they render as boxes, flip ASCII_FALLBACK = True in build_telemetry.py
-# and rebuild - every glyph has a plain-ASCII stand-in.
+# blocks-and-bars (U+2581-2587) and box drawing (U+2500-257F). Avenue's default
+# Arial lacks nine of them (rig test, 2026-11-27), so build_telemetry.py sets
+# the Text Block font to Cascadia Mono, which has all 24. The build refuses any
+# non-ASCII glyph outside that checked set. On a machine without the font,
+# ASCII_FALLBACK = True in build_telemetry.py swaps every glyph for a
+# plain-ASCII stand-in.
 
 DECKS = ['THE EKG', 'THE RICHTER', 'THE VU', 'THE POLYGRAPH', 'THE GEIGER']
 
@@ -69,6 +74,11 @@ def CAL(color, outline):
 GRID_H = '┼───┼───┼───┼───┼───┼───┼───┼'
 GRID_V = '│   │   │   │   │   │   │   │'
 RULE   = '─────────────────────────────'
+
+# The three-line TEST CARD is taller than a caption: at the Text Block's
+# smallest Size (0.5) it needs 250 px, so it brings its own band at the top of
+# the frame (-515..-265 with glow, ink from -505).
+TEST_CARD = dict(posY=-390.0, band=250.0)
 
 def bars(n, label):
     """A VU column: n stacked bar segments over a caption."""
@@ -123,7 +133,7 @@ GRID['THE EKG'] = {
     T('TELEMETRY UNIT 5 — LIVE', label='SLATE', fft='none'),
     T('SIGNAL LOST', label='SIGNAL LOST', fft='none'),
     L(['▛▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▜', '▌ TEST CARD · CH 05 ▐', '▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟'],
-      'TEST CARD', fft='none'),
+      'TEST CARD', fft='none', **TEST_CARD),
  ],
 }
 
@@ -167,7 +177,7 @@ GRID['THE RICHTER'] = {
     T('SEISMO STATION 12 — LIVE', label='SLATE', fft='none'),
     T('SIGNAL LOST', label='SIGNAL LOST', fft='none'),
     L(['▛▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▜', '▌ TEST CARD · CH 12 ▐', '▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟'],
-      'TEST CARD', fft='none'),
+      'TEST CARD', fft='none', **TEST_CARD),
  ],
 }
 
@@ -175,7 +185,19 @@ GRID['THE RICHTER'] = {
 # The analyzer deck. TRACE = BASS column (transform X -520), NEEDLE = MID
 # column (X 0), STAMP = HIGH column (X +520); each row's opacity rides its own
 # band, so the three columns ARE the spectrum. Columns 1-5 raise the meter.
-VU_Y = -40.0
+#
+# The three columns share one tall band under the READOUT caption (whose band
+# ends at y -355): centre +80, 850 px, so -345..+505. All fifteen meter cells
+# take the same cap, band and width budget, so BASS, MID and HIGH are always
+# drawn at one size and every bar segment is the same from -20 dB to RED; a
+# louder column is simply more segments. VU_CAP is what the tallest column (9
+# bars and a label) can be inside the band. VU_W keeps a column narrower than
+# the 520 px spacing in either font.
+VU_Y = 80.0
+VU_BAND = 850.0
+VU_CAP = 0.54
+VU_W = 440.0
+VU = dict(posY=VU_Y, band=VU_BAND, cap=VU_CAP, maxw=VU_W)
 GRID['THE VU'] = {
  'PAPER': [
     L(['-20 ── -10 ── -7 ── -3 ── 0 ── +3', GRID_H, GRID_V, GRID_H, GRID_V],
@@ -190,33 +212,33 @@ GRID['THE VU'] = {
     SNOW(),
  ],
  'TRACE': [
-    L(bars(2, 'BASS'), 'BASS 2', posX=-520.0, posY=VU_Y, cap=1.0),
-    L(bars(3, 'BASS'), 'BASS 3', posX=-520.0, posY=VU_Y, cap=1.0),
-    L(bars(5, 'BASS'), 'BASS 5', posX=-520.0, posY=VU_Y, cap=1.0),
-    L(bars(7, 'BASS'), 'BASS 7', posX=-520.0, posY=VU_Y, cap=0.85),
-    L(bars(9, 'BASS'), 'BASS 9', posX=-520.0, posY=VU_Y, cap=0.75),
+    L(bars(2, 'BASS'), 'BASS 2', posX=-520.0, **VU),
+    L(bars(3, 'BASS'), 'BASS 3', posX=-520.0, **VU),
+    L(bars(5, 'BASS'), 'BASS 5', posX=-520.0, **VU),
+    L(bars(7, 'BASS'), 'BASS 7', posX=-520.0, **VU),
+    L(bars(9, 'BASS'), 'BASS 9', posX=-520.0, **VU),
     L(['────────────  CAL  ────────────'], 'FLAT CAL', fft='none'),
     L(['▲▲▲▲▲▲▲  OFF SCALE  ▲▲▲▲▲▲▲'], 'OFF SCALE'),
     L(['████████  PINNED  ████████'], 'PINNED'),
  ],
  'NEEDLE': [
-    L(bars(2, 'MID'), 'MID 2', posX=0.0, posY=VU_Y, cap=1.0),
-    L(bars(3, 'MID'), 'MID 3', posX=0.0, posY=VU_Y, cap=1.0),
-    L(bars(5, 'MID'), 'MID 5', posX=0.0, posY=VU_Y, cap=1.0),
-    L(bars(7, 'MID'), 'MID 7', posX=0.0, posY=VU_Y, cap=0.85),
-    L(bars(9, 'MID'), 'MID 9', posX=0.0, posY=VU_Y, cap=0.75),
+    L(bars(2, 'MID'), 'MID 2', posX=0.0, **VU),
+    L(bars(3, 'MID'), 'MID 3', posX=0.0, **VU),
+    L(bars(5, 'MID'), 'MID 5', posX=0.0, **VU),
+    L(bars(7, 'MID'), 'MID 7', posX=0.0, **VU),
+    L(bars(9, 'MID'), 'MID 9', posX=0.0, **VU),
     T('0 VU = +4 dBu', label='0 VU', fft='none'),
     T('PEAK HOLD: ON', label='PEAK HOLD'),
     CAL((0xFF, 0xB0, 0x20, 0xFF), (0x66, 0x40, 0x00, 0xFF)),
  ],
  'STAMP': [
-    L(bars(2, 'HIGH'), 'HIGH 2', posX=520.0, posY=VU_Y, cap=1.0),
-    L(bars(3, 'HIGH'), 'HIGH 3', posX=520.0, posY=VU_Y, cap=1.0),
-    L(bars(5, 'HIGH'), 'HIGH 5', posX=520.0, posY=VU_Y, cap=1.0),
-    L(bars(7, 'HIGH'), 'HIGH 7', posX=520.0, posY=VU_Y, cap=0.85),
-    L(bars(9, 'HIGH'), 'HIGH 9', posX=520.0, posY=VU_Y, cap=0.75),
-    T('LIMITER: OFF', label='LIMITER', posY=330.0),
-    T('+3 dB AND CLIMBING', label='+3 dB', posY=330.0),
+    L(bars(2, 'HIGH'), 'HIGH 2', posX=520.0, **VU),
+    L(bars(3, 'HIGH'), 'HIGH 3', posX=520.0, **VU),
+    L(bars(5, 'HIGH'), 'HIGH 5', posX=520.0, **VU),
+    L(bars(7, 'HIGH'), 'HIGH 7', posX=520.0, **VU),
+    L(bars(9, 'HIGH'), 'HIGH 9', posX=520.0, **VU),
+    T('LIMITER: OFF', label='LIMITER'),
+    T('+3 dB AND CLIMBING', label='+3 dB'),
     PILOT((0xFF, 0xB0, 0x20, 0xFF), (0x20, 0x08, 0x00, 0xFF)),
  ],
  'READOUT': [
@@ -225,7 +247,7 @@ GRID['THE VU'] = {
     T('MASTER CONTROL — ON AIR', label='SLATE', fft='none'),
     T('SIGNAL LOST', label='SIGNAL LOST', fft='none'),
     L(['▛▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▜', '▌ TEST CARD · CH 00 ▐', '▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟'],
-      'TEST CARD', fft='none'),
+      'TEST CARD', fft='none', **TEST_CARD),
  ],
 }
 
@@ -272,7 +294,7 @@ GRID['THE POLYGRAPH'] = {
     T('EXAM ROOM B — RECORDING', label='SLATE', fft='none'),
     T('SIGNAL LOST', label='SIGNAL LOST', fft='none'),
     L(['▛▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▜', '▌ TEST CARD · RM B ▐', '▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟'],
-      'TEST CARD', fft='none'),
+      'TEST CARD', fft='none', **TEST_CARD),
  ],
 }
 
@@ -318,6 +340,6 @@ GRID['THE GEIGER'] = {
     T('RAD LAB 7 — MONITORING', label='SLATE', fft='none'),
     T('SIGNAL LOST', label='SIGNAL LOST', fft='none'),
     L(['▛▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▜', '▌ TEST CARD · LAB 7 ▐', '▙▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▟'],
-      'TEST CARD', fft='none'),
+      'TEST CARD', fft='none', **TEST_CARD),
  ],
 }

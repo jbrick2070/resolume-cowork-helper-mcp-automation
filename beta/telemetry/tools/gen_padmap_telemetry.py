@@ -19,7 +19,8 @@ grid, kinds, pres = {}, {}, {}
 for i, ln in enumerate(io.open(MANIFEST, encoding='utf-8')):
     if i == 0 or not ln.strip():
         continue
-    deck, li, row, ci, kind, label, size, posy, nl, presence = ln.rstrip('\n').split('\t')
+    # the manifest also carries each cell's ink box after these ten columns
+    deck, li, row, ci, kind, label, size, posy, nl, presence = ln.rstrip('\n').split('\t')[:10]
     grid.setdefault(deck, {r: [''] * 8 for r in ORDER})[row][int(ci) - 1] = label
     kinds.setdefault(deck, {})[(row, int(ci) - 1)] = kind
     pres.setdefault(deck, {})[(row, int(ci) - 1)] = presence
@@ -101,21 +102,23 @@ P.append(
 '<li><b>▸</b> ▲ ▼ + Nudge — paper feed (▲ next column, ▼ previous)</li>\n'
 '<li><b>▸</b> Faders 6–8 — TONE / BARS / SNOW trims</li>\n'
 '<li><b>▸</b> Play / Stop — open the show (column 1) / stop</li>\n'
+'<li><b>▸</b> Stop All Clips — the eject on this APC40 mkII: its top row is Play, Record, Session, with no Stop button</li>\n'
 '<li><b>▸</b> Tempo knob — FFT INPUT GAIN (relative)</li>\n'
 '<li><b>▸</b> Cue Level — TIME, the paper speed (relative)</li>\n'
 '<li><b>▸</b> Record / Footswitch — BLACKOUT (toggle / while held)</li>\n'
 '</ul></div>\n'
 '<div><h3>AUDIO — WHAT MEASURES WHAT</h3><ul>\n'
-'<li><b>~</b> EKG trace — narrowed bass, +9 dB, 150 ms snap</li>\n'
+'<li><b>~</b> EKG trace — narrowed bass, +6 dB, 150 ms snap</li>\n'
 '<li><b>~</b> Richter trace — bass swell, 1200 ms fall</li>\n'
 '<li><b>~</b> VU columns — bass / mids / highs, one band each</li>\n'
 '<li><b>~</b> Polygraph needles — the mids (the voice)</li>\n'
 '<li><b>~</b> Geiger stamps — highs, +9 dB, 100 ms clicks</li>\n'
-'<li><b>~</b> PILOT strobes — one per deck, bass-gated, floor 0</li>\n'
+'<li><b>~</b> PILOT lamps — one small strobe per deck, bass-gated, floor 0</li>\n'
+'<li><b>~</b> Gains tilt with the music: bass beds 0 dB, bass +3, mids +6, highs +9</li>\n'
 '<li><b>▸</b> External FFT — set Avenue\'s audio input device</li>\n'
 '</ul></div></div>\n'
 '<div class="note">Five fictional instruments, all pointed at the same room: whatever the music does, the machines '
-'report it. 185 pads are native Text Block rasters (block-element typography); per deck one SNOW (Static), one '
+'report it. 185 pads are native Text Block rasters (block-element typography; drawn cells in Cascadia Mono, words in Arial Bold); per deck one SNOW (Static), one '
 'PILOT (Stroboscope) and one CAL DIAL (Shaper). Preset <b>APC 40 MK II - Telemetry v1</b> — select it for input '
 '<i>and</i> output so the pads light. Mirrored buttons (marked in _control_map.tsv) are deliberate: the same cue '
 'under a second finger.</div>\n')

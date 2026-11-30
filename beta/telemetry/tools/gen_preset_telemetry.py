@@ -268,11 +268,18 @@ rec('metronome', 'NOTE', 90, 1, 'tempo resync',
 rec('play', 'NOTE', 91, 1, 'OPEN THE SHOW: connect column 1 [mirror of track select 1]',
     sc_trigger('/composition/columns/1/connect', note_key(91, 1),
                '0.007874015748031496', '1.0'))
-rec('stop', 'NOTE', 92, 1, 'STOP: disconnect all [mirror of stop all clips]',
+# STOP (note 92) keeps its operator-standard mapping, but this APC40 mkII has
+# no button that sends it: the top transport row is PLAY, RECORD, SESSION (rig
+# hands-on, 2026-11-29). On this unit STOP ALL CLIPS (note 81) is the eject.
+rec('stop', 'NOTE', 92, 1, 'STOP: disconnect all [mirror of stop all clips; '
+    'no such button on this unit, use stop all clips]',
     sc_trigger('/composition/disconnectall', note_key(92, 1)))
+# RECORD lamp: 0 off / 127 on, as in every other kit preset that puts the
+# blackout here. It was 3 / 13 (the pair the Clip Stop row uses), and nothing
+# in the repo says why; the lamp itself has not been watched on the hardware.
 rec('record', 'NOTE', 93, 1, 'BLACKOUT toggle (SCREEN DARK)',
-    sc_bool('/composition/bypassed', note_key(93, 1), '0.023622047244094488',
-            '0.10236220472440945', allowed='1', node='RangedParam[bool]'))
+    sc_bool('/composition/bypassed', note_key(93, 1), '0',
+            '1', allowed='1', node='RangedParam[bool]'))
 rec('session rec', 'NOTE', 102, 1, 'connect DATA CARD (L3 C6) [mirror]',
     pad_connect(3, 6, note_key(102, 1), 8, 9))
 rec('tap tempo', 'NOTE', 99, 1, 'tempo tap',
@@ -476,6 +483,8 @@ STANDARD = [
     ('MASTER fader',                'CC',   14, 'composition/master',                     False),
     ('CROSSFADER',                  'CC',   15, 'crossfader/phase',                       False),
 ]
+rec_lamp = dict(re.findall(r'first="(\w+)" second="([^"]*)"', bound('NOTE', 93)[0]))
+assert rec_lamp == {'Off': '0', 'On': '1'}, 'RECORD lamp must send 0 / 127: %r' % rec_lamp
 for label, kind, num, tail, relative in STANDARD:
     blocks = bound(kind, num)
     assert len(blocks) == 1, 'operator standard: %s is bound %d times' % (label, len(blocks))
