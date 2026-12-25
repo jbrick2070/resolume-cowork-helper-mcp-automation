@@ -2,14 +2,14 @@
 // params: Steps=0.5 Flights=0.4 Climb=0.5 Guests=0.6 Tilt=0.5 Tone=0.0 Cue=0.0 Speed=0.3
 // memory: off
 // Staircases zigzag up through the house and guests climb between the parties. Drive makes the landings longer.
-// Dark for the last minute, back in the fifth minute of the year. Idea: Astra.
+// Dark for the last minute, back in the fourth minute of the year. Idea: Astra.
 uniform float Steps, Flights, Climb, Guests, Tilt, Tone;
 out vec4 fragColor;
 
 void main()
 {
 	vec2 p = ( uv - 0.5 ) * vec2( Size.x / Size.y, 1.0 );
-	float mine = Left > 0.0 ? smoothstep( 61.0, 65.0, Left ) : smoothstep( 240.0, 300.0, -Left );
+	float mine = Left > 0.0 ? smoothstep( 61.0, 65.0, Left ) : smoothstep( 205.0, 260.0, -Left );
 	vec3 lamp = mix( vec3( 1.0, 0.56, 0.36 ), vec3( 0.55, 1.0, 0.86 ), Tone ), hem = mix( vec3( 1.0, 0.28, 0.40 ), vec3( 0.62, 0.42, 1.0 ), Tone );
 	p = rot( ( Tilt - 0.5 ) * 1.2 ) * p;
 	float high = 1.0 / mix( 1.6, 4.6, Flights ), n = floor( mix( 5.0, 15.0, Steps ) + 0.5 ), wide = 0.80;

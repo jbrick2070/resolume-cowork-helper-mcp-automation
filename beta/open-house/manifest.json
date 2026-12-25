@@ -10,13 +10,16 @@
   "notes": [
    "## The count",
    "",
-   "From sixty seconds before midnight every BED clip, in every deck, becomes the same building: exactly as many lit windows as seconds, one shutter per second, a large number between them. At zero the last light goes out, a second later all sixty swing open, and HAPPY NEW YEAR and the year stand in the sky. After four minutes the scene you had comes back. The other layers leave by themselves at sixty and return. Nothing has to be pressed.",
+   "From sixty seconds before midnight every BED clip, in every deck, becomes the same building: exactly as many lit windows as seconds, one shutter per second, a large number between them. At zero the last light goes out, a second later all sixty swing open, and HAPPY NEW YEAR and the year stand in the sky. In the fourth minute of the year the scene you had comes back. Nothing has to be pressed.",
    "",
-   "* It follows **this computer's clock**. Check that against the DJ or the television before the show.",
-   "* If they differ, use deck 3: press **column 8 (Count 60 now)** sixty seconds before their midnight, or **column 7 (Count 10 now)** on their ten.",
-   "* To rehearse, press column 8 at any time. Launch another column to end it; column 8 then starts at sixty again. Pressing 8 while it counts changes nothing.",
+   "Street, stairs, shutters, aerials, rockets and paper leave by themselves at sixty. Rockets and paper are back two seconds into the year, the others in the fourth minute. The guests only step down to the lower edge. The clock hands over at sixty seconds and stays away until noon. Captions, tint, grain and the wire at the top stay.",
+   "",
+   "* It follows **this computer's clock**. Before the show, set that clock by the DJ's or the television's: then every scene is right and no cue is needed.",
+   "* If they still differ, use deck 3: press **Scene Launch 5 (Count 60 now)** sixty seconds before their midnight, or **Scene Launch 4 (Count 10 now)** on their ten. Then stay on that scene until this computer has passed midnight too: every other scene still follows the computer.",
+   "* In deck 3 use the Scene Launch buttons, not UP and DOWN: passing scene 4 or 5 starts its count. Scene Launch 1 goes back to the computer's clock.",
+   "* To rehearse, press Scene Launch 5 of deck 3 at any time. Scene Launch 1 ends it, and 5 then starts at sixty again.",
    "* In the last minute keep BED up and VOID, ECHO and the rack effects down. The crossfader is out of action here, so it cannot take the count away.",
-   "* The year is read from the clock. Only two TEXT clips name it: deck 3 column 8 (26 > 27) and deck 4 column 8 (HELLO 27)."
+   "* The year is read from the clock. Only two TEXT clips name it: deck 3 column 5 (26 > 27) and deck 4 column 8 (HELLO 27)."
   ],
   "full_centre": "free",
   "layer_blends": {
@@ -150,7 +153,7 @@
      "ALL TOGETHER"
     ],
     "moments": [
-     "Alternate columns 1 and 5 for two staircases that lean apart.",
+     "Alternate columns 2 and 5 for two staircases that lean apart.",
      "Drop BED and leave the stairs on black."
     ]
    },
@@ -163,11 +166,11 @@
      "Shops",
      "Duplex",
      "Terrace",
-     "Courtyard",
-     "Towers",
-     "Hotel",
      "Count 10 now",
-     "Count 60 now"
+     "Count 60 now",
+     "Hotel",
+     "Courtyard",
+     "Towers"
     ],
     "palette": [
      {
@@ -197,24 +200,24 @@
      }
     ],
     "text_corpus": [
-     "ALMOST THERE",
+     "UNDER ONE ROOF",
      "FIND YOUR PEOPLE",
-     "TEN MINUTES",
-     "GLASSES UP",
-     "ALMOST THERE",
-     "ALL TOGETHER",
+     "STAY CLOSE",
      "LOOK UP",
-     "26 > 27"
+     "26 > 27",
+     "ALL TOGETHER",
+     "GLASSES UP",
+     "HERE WE ARE"
     ],
     "moments": [
-     "Launch column 1 at 23:55 and take your hands off. Sixty seconds before midnight the building counts by itself.",
-     "If the DJ's clock is off, use column 8 exactly sixty seconds before their midnight, or column 7 on ten."
+     "Launch scene 1 at 23:55 and take your hands off. Sixty seconds before midnight the building counts by itself.",
+     "If the DJ's clock is off, press Scene Launch 5 exactly sixty seconds before their midnight, or Scene Launch 4 on ten. Then stay on that scene until this computer has passed midnight too, and use Scene Launch, not UP or DOWN."
     ]
    },
    {
     "name": "Open House",
     "slug": "open-house",
-    "theme": "00:00 to 00:05 and as long as it lasts.",
+    "theme": "After midnight, for as long as it lasts.",
     "world": "Every shutter open, gold paper in the air, everybody's arms up.",
     "columns": [
      "Shops",
@@ -264,14 +267,15 @@
      "HELLO 27"
     ],
     "moments": [
-     "Every column here is a full celebration. Change on phrases.",
+     "For the first three and a half minutes all eight scenes show the midnight building, each with its own guests, rockets and words.",
+     "Then the eight golden houses open up. Change on phrases.",
      "Solo FIGURE and LIGHT for a crowd under rockets on black."
     ]
    },
    {
     "name": "Rooftops",
     "slug": "rooftops",
-    "theme": "00:05 until the lights come on.",
+    "theme": "Later, until the lights come on.",
     "world": "Mint aerials and violet rooflines drift past. The last guests watch the sky get lighter.",
     "columns": [
      "Shops",
@@ -521,7 +525,7 @@
       "label": "ZOOM",
       "effect": "Infinite Zoom",
       "params": {
-       "Zoom": 0.05,
+       "Zoom": 0.01,
        "Range": 3.0,
        "Num Slices": 10.0,
        "Alpha": 0.5
@@ -722,7 +726,7 @@
   "clips": 320,
   "comp_effects": 34,
   "fft_nodes": 204,
-  "bytes": 1622514
+  "bytes": 1688948
  },
  "crossfader": {
   "BED": "",
@@ -1163,7 +1167,7 @@
    "Say Welcome",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -1176,7 +1180,7 @@
    "Say Come On In",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -1189,7 +1193,7 @@
    "Say Up All Night",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -1202,7 +1206,7 @@
    "Say Look Up",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -1215,7 +1219,7 @@
    "Say One Last Night",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -1228,7 +1232,7 @@
    "Say Under One Roof",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -1241,7 +1245,7 @@
    "Say Just Arrived",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -1254,7 +1258,7 @@
    "Say Up All Night",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -1995,7 +1999,7 @@
    "Say Upstairs",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2008,7 +2012,7 @@
    "Say Feel The Room",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2021,7 +2025,7 @@
    "Say Find Your Peop",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2034,7 +2038,7 @@
    "Say All Together",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2047,7 +2051,7 @@
    "Say Higher Now",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2060,7 +2064,7 @@
    "Say Every Room Is ",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2073,7 +2077,7 @@
    "Say Up All Night",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2086,7 +2090,7 @@
    "Say All Together",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2446,12 +2450,12 @@
    1,
    "BED",
    4,
-   "Courtyard",
-   "Courtyard 3",
+   "Count 10 now",
+   "Station 3",
    "Block",
    "Drive>low",
    "",
-   "Lying on your back in the courtyard, looking up."
+   "Three great arches of the night station. Midnight comes 10 seconds after you press it."
   ],
   [
    2,
@@ -2459,12 +2463,12 @@
    1,
    "BED",
    5,
-   "Towers",
-   "Towers 3",
+   "Count 60 now",
+   "Skyline 3",
    "Block",
    "Drive>low",
    "",
-   "Towers from the pavement, leaning away."
+   "The city three rows deep, sliding past. Midnight comes 60 seconds after you press it."
   ],
   [
    2,
@@ -2485,12 +2489,12 @@
    1,
    "BED",
    7,
-   "Count 10 now",
-   "Station 3",
+   "Courtyard",
+   "Courtyard 3",
    "Block",
    "Drive>low",
    "",
-   "Three great arches of the night station. Midnight comes 10 seconds after you press it."
+   "Lying on your back in the courtyard, looking up."
   ],
   [
    2,
@@ -2498,12 +2502,12 @@
    1,
    "BED",
    8,
-   "Count 60 now",
-   "Skyline 3",
+   "Towers",
+   "Towers 3",
    "Block",
    "Drive>low",
    "",
-   "The city three rows deep, sliding past. Midnight comes 60 seconds after you press it."
+   "Towers from the pavement, leaning away."
   ],
   [
    2,
@@ -2550,12 +2554,12 @@
    2,
    "BODY",
    4,
-   "Courtyard",
-   "Shutters Courtyard",
-   "Shutters",
-   "Drive>mid",
+   "Count 10 now",
+   "Traffic Station",
+   "Traffic",
+   "Drive>low",
    "",
-   "The party behind louvres. The mids tilt the slats."
+   "Headlights come, tail lights go. The bass stretches their reflections in the wet road."
   ],
   [
    2,
@@ -2563,8 +2567,8 @@
    2,
    "BODY",
    5,
-   "Towers",
-   "Traffic Towers",
+   "Count 60 now",
+   "Traffic Skyline",
    "Traffic",
    "Drive>low",
    "",
@@ -2589,12 +2593,12 @@
    2,
    "BODY",
    7,
-   "Count 10 now",
-   "Traffic Station",
-   "Traffic",
-   "Drive>low",
+   "Courtyard",
+   "Shutters Courtyard",
+   "Shutters",
+   "Drive>mid",
    "",
-   "Headlights come, tail lights go. The bass stretches their reflections in the wet road."
+   "The party behind louvres. The mids tilt the slats."
   ],
   [
    2,
@@ -2602,8 +2606,8 @@
    2,
    "BODY",
    8,
-   "Count 60 now",
-   "Traffic Skyline",
+   "Towers",
+   "Traffic Towers",
    "Traffic",
    "Drive>low",
    "",
@@ -2654,12 +2658,12 @@
    3,
    "FIGURE",
    4,
-   "Courtyard",
-   "Clock Courtyard",
-   "Count",
+   "Count 10 now",
+   "Guests Station",
+   "Guests",
    "Drive>low",
    "",
-   "The time left until midnight, large and still. It hands over to the building at 60 seconds."
+   "The people in the room, the bass in their knees. Their arms go up with the last ten seconds."
   ],
   [
    2,
@@ -2667,12 +2671,12 @@
    3,
    "FIGURE",
    5,
-   "Towers",
-   "Clock Towers",
-   "Count",
+   "Count 60 now",
+   "Guests Skyline",
+   "Guests",
    "Drive>low",
    "",
-   "The time left until midnight, large and still. It hands over to the building at 60 seconds."
+   "The people in the room, the bass in their knees. Their arms go up with the last ten seconds."
   ],
   [
    2,
@@ -2693,12 +2697,12 @@
    3,
    "FIGURE",
    7,
-   "Count 10 now",
-   "Guests Station",
-   "Guests",
+   "Courtyard",
+   "Clock Courtyard",
+   "Count",
    "Drive>low",
    "",
-   "The people in the room, the bass in their knees. Their arms go up with the last ten seconds."
+   "The time left until midnight, large and still. It hands over to the building at 60 seconds."
   ],
   [
    2,
@@ -2706,12 +2710,12 @@
    3,
    "FIGURE",
    8,
-   "Count 60 now",
-   "Guests Skyline",
-   "Guests",
+   "Towers",
+   "Clock Towers",
+   "Count",
    "Drive>low",
    "",
-   "The people in the room, the bass in their knees. Their arms go up with the last ten seconds."
+   "The time left until midnight, large and still. It hands over to the building at 60 seconds."
   ],
   [
    2,
@@ -2758,8 +2762,8 @@
    4,
    "LIGHT",
    4,
-   "Courtyard",
-   "Paper Courtyard",
+   "Count 10 now",
+   "Rockets Station",
    "Party",
    "Drive>high",
    "",
@@ -2771,8 +2775,8 @@
    4,
    "LIGHT",
    5,
-   "Towers",
-   "Paper Towers",
+   "Count 60 now",
+   "Rockets Skyline",
    "Party",
    "Drive>high",
    "",
@@ -2797,8 +2801,8 @@
    4,
    "LIGHT",
    7,
-   "Count 10 now",
-   "Rockets Station",
+   "Courtyard",
+   "Paper Courtyard",
    "Party",
    "Drive>high",
    "",
@@ -2810,8 +2814,8 @@
    4,
    "LIGHT",
    8,
-   "Count 60 now",
-   "Rockets Skyline",
+   "Towers",
+   "Paper Towers",
    "Party",
    "Drive>high",
    "",
@@ -2824,10 +2828,10 @@
    "TEXT",
    1,
    "Shops",
-   "Say Almost There",
+   "Say Under One Roof",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2840,7 +2844,7 @@
    "Say Find Your Peop",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2850,10 +2854,10 @@
    "TEXT",
    3,
    "Terrace",
-   "Say Ten Minutes",
+   "Say Stay Close",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2862,11 +2866,11 @@
    5,
    "TEXT",
    4,
-   "Courtyard",
-   "Say Glasses Up",
+   "Count 10 now",
+   "Say Look Up",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2875,11 +2879,11 @@
    5,
    "TEXT",
    5,
-   "Towers",
-   "Say Almost There",
+   "Count 60 now",
+   "Say 26 > 27",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2892,7 +2896,7 @@
    "Say All Together",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2901,11 +2905,11 @@
    5,
    "TEXT",
    7,
-   "Count 10 now",
-   "Say Look Up",
+   "Courtyard",
+   "Say Glasses Up",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2914,11 +2918,11 @@
    5,
    "TEXT",
    8,
-   "Count 60 now",
-   "Say 26 > 27",
+   "Towers",
+   "Say Here We Are",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -2966,8 +2970,8 @@
    6,
    "AURA",
    4,
-   "Courtyard",
-   "Air Courtyard",
+   "Count 10 now",
+   "Air Station",
    "Gradient",
    "",
    "",
@@ -2979,8 +2983,8 @@
    6,
    "AURA",
    5,
-   "Towers",
-   "Air Towers",
+   "Count 60 now",
+   "Air Skyline",
    "Gradient",
    "",
    "",
@@ -3005,8 +3009,8 @@
    6,
    "AURA",
    7,
-   "Count 10 now",
-   "Air Station",
+   "Courtyard",
+   "Air Courtyard",
    "Gradient",
    "",
    "",
@@ -3018,8 +3022,8 @@
    6,
    "AURA",
    8,
-   "Count 60 now",
-   "Air Skyline",
+   "Towers",
+   "Air Towers",
    "Gradient",
    "",
    "",
@@ -3070,8 +3074,8 @@
    7,
    "GRAIN",
    4,
-   "Courtyard",
-   "Grain Courtyard",
+   "Count 10 now",
+   "Grain Station",
    "Static",
    "",
    "",
@@ -3083,8 +3087,8 @@
    7,
    "GRAIN",
    5,
-   "Towers",
-   "Grain Towers",
+   "Count 60 now",
+   "Grain Skyline",
    "Static",
    "",
    "",
@@ -3109,8 +3113,8 @@
    7,
    "GRAIN",
    7,
-   "Count 10 now",
-   "Grain Station",
+   "Courtyard",
+   "Grain Courtyard",
    "Static",
    "",
    "",
@@ -3122,8 +3126,8 @@
    7,
    "GRAIN",
    8,
-   "Count 60 now",
-   "Grain Skyline",
+   "Towers",
+   "Grain Towers",
    "Static",
    "",
    "",
@@ -3174,8 +3178,8 @@
    8,
    "SCOPE",
    4,
-   "Courtyard",
-   "Wire Courtyard",
+   "Count 10 now",
+   "Wire Station",
    "Sine Wave",
    "Amplitude>mid",
    "Transform",
@@ -3187,8 +3191,8 @@
    8,
    "SCOPE",
    5,
-   "Towers",
-   "Wire Towers",
+   "Count 60 now",
+   "Wire Skyline",
    "Sine Wave",
    "Amplitude>mid",
    "Transform",
@@ -3213,8 +3217,8 @@
    8,
    "SCOPE",
    7,
-   "Count 10 now",
-   "Wire Station",
+   "Courtyard",
+   "Wire Courtyard",
    "Sine Wave",
    "Amplitude>mid",
    "Transform",
@@ -3226,8 +3230,8 @@
    8,
    "SCOPE",
    8,
-   "Count 60 now",
-   "Wire Skyline",
+   "Towers",
+   "Wire Towers",
    "Sine Wave",
    "Amplitude>mid",
    "Transform",
@@ -3659,7 +3663,7 @@
    "Say Happy New Year",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -3672,7 +3676,7 @@
    "Say All Together",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -3685,7 +3689,7 @@
    "Say We Made It",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -3698,7 +3702,7 @@
    "Say Open House",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -3711,7 +3715,7 @@
    "Say Glasses Up",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -3724,7 +3728,7 @@
    "Say Hug Somebody",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -3737,7 +3741,7 @@
    "Say Under One Roof",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -3750,7 +3754,7 @@
    "Say Hello 27",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -4491,7 +4495,7 @@
    "Say Up On The Roof",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -4504,7 +4508,7 @@
    "Say One More",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -4517,7 +4521,7 @@
    "Say First Light",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -4530,7 +4534,7 @@
    "Say Look Up",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -4543,7 +4547,7 @@
    "Say Who Is Still U",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -4556,7 +4560,7 @@
    "Say All Night",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -4569,7 +4573,7 @@
    "Say Under One Roof",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [
@@ -4582,7 +4586,7 @@
    "Say First Light",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow",
    "A still line at the foot of the picture, clear of the number."
   ],
   [

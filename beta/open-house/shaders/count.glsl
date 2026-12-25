@@ -3,7 +3,8 @@
 // memory: off
 // The clock, drawn. Before the last hour H:MM:SS, then MM:SS, from 60 seconds two digits, from 10 one digit that fills the
 // frame. Every second pushes the last number outward as a ring. At zero the number opens; two seconds later the new year
-// stands there, read from the PC's clock. With Hand Over it leaves at 61 seconds, for a picture that counts by itself. Alpha is real: put it on an Alpha layer and it stays readable over anything.
+// stands there, read from the PC's clock. With Hand Over it leaves at 61 seconds and stays away until noon, for a picture that
+// counts by itself. Alpha is real: put it on an Alpha layer and it stays readable over anything.
 uniform float Scale, Weight, Ring, Glow, Tone, HandOver;
 out vec4 fragColor;
 
@@ -18,7 +19,7 @@ const float PAIR = 2.0 * 0.78 + 0.44;             // from one pair of digits to 
 float clock( vec2 p, int s )
 {
 	int h = s / 3600, m = s / 60 % 60;
-	int wide = h > 99 ? 3 : h > 9 ? 2 : 1;
+	int wide = h > 999 ? 4 : h > 99 ? 3 : h > 9 ? 2 : 1;
 	float narrower = 0.39 * float( 2 - wide );
 	p.x -= h > 0 ? PAIR - narrower : 0.5 * PAIR;      // the seconds end up on the right
 	float d = min( number( p, s % 60, 2 ), min( colon( p + vec2( 0.5 * PAIR, 0 ) ), number( p + vec2( PAIR, 0 ), m, 2 ) ) );
@@ -30,10 +31,10 @@ float clock( vec2 p, int s )
 void main()
 {
 	vec2 p = ( uv - 0.5 ) * vec2( Size.x / Size.y, 1.0 );
-	int n = int( ceil( Left ) );                  // at exactly 10 seconds the picture says 10
+	int n = Seconds;                              // at exactly 10 seconds the picture says 10
 	float f = float( n ) - Left;                  // seconds since this number arrived
 	bool last = n <= 10 && n > 0;
-	float high = ( n > 60 ? ( n >= 360000 ? 0.2 : n >= 3600 ? 0.24 : 0.34 ) : last ? 0.74 : 0.5 ) * mix( 0.6, 1.4, Scale );
+	float high = ( n > 60 ? ( n >= 3600000 ? 0.18 : n >= 360000 ? 0.2 : n >= 3600 ? 0.24 : 0.34 ) : last ? 0.74 : 0.5 ) * mix( 0.6, 1.4, Scale );
 	float w = mix( 0.045, 0.125, Weight );
 	vec3 warm = mix( vec3( 1.0, 0.72, 0.22 ), vec3( 0.25, 0.85, 1.0 ), Tone );       // Tone 0 = gold, 1 = ice
 	vec3 face = mix( vec3( 1.0, 0.97, 0.9 ), vec3( 0.93, 0.99, 1.0 ), Tone );
@@ -71,7 +72,11 @@ void main()
 		}
 	}
 	if( HandOver > 0.5 )
-		body *= Left > 0.0 ? smoothstep( 61.0, 63.0, Left ) : 0.0;
+	{
+		float mine = Left > 0.0 ? smoothstep( 61.0, 63.0, Left ) : 0.0;
+		body *= mine;
+		echo *= mine;                                                              // or old numbers would lie over the building's
+	}
 	float px = 1.5 / ( Size.y * high );
 	float ink = smoothstep( px, -px, d ) * body;
 	float rim = smoothstep( 0.03, 0.0, abs( d + 0.012 ) - 0.006 ) * body;

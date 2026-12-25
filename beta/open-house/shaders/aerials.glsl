@@ -2,14 +2,14 @@
 // params: Height=0.45 Density=0.5 Bend=0.5 Birds=0.5 Roofs=0.5 Tone=0.0 Cue=0.0 Speed=0.3
 // memory: off
 // Roof ridges with chimneys and television aerials, black against whatever is behind. Drive flexes their tips.
-// Alpha is real: put it on an Alpha layer. Gone for the last minute, back in the fifth minute of the year. Idea: Astra.
+// Alpha is real: put it on an Alpha layer. Gone for the last minute, back in the fourth minute of the year. Idea: Astra.
 uniform float Height, Density, Bend, Birds, Roofs, Tone;
 out vec4 fragColor;
 
 void main()
 {
 	vec2 p = ( uv - 0.5 ) * vec2( Size.x / Size.y, 1.0 );
-	float mine = Left > 0.0 ? smoothstep( 61.0, 65.0, Left ) : smoothstep( 240.0, 300.0, -Left );
+	float mine = Left > 0.0 ? smoothstep( 61.0, 65.0, Left ) : smoothstep( 205.0, 260.0, -Left );
 	vec3 rim = mix( vec3( 0.50, 1.0, 0.84 ), vec3( 1.0, 0.74, 0.36 ), Tone );
 	float d = 1e3;
 	for( int layer = 0; layer < 2; ++layer )

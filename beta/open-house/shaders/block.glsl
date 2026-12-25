@@ -193,18 +193,19 @@ vec3 midnight( vec2 p )
 		}
 	}
 	vec3 cream = vec3( 1.0, 0.96, 0.86 );
+	vec2 up = p - vec2( 0, 0.04 );                                                             // the captions stand below the number
 	if( n > 0 )
 	{
 		bool last = n <= 10;
-		float high = n > 9 ? 0.44 : 0.7, wave = 0.72 * f + 0.1;
-		c += k.lamp * ( last ? 0.16 : 0.07 ) * smoothstep( 0.05, 0.0, abs( length( p ) - wave ) ) * ( 1.0 - f ) * ( 1.0 - f );   // Neon's one slow ripple a second
-		ink( c, number( p / high, min( n, 60 ), n > 9 ? 2 : 1 ), last ? 0.115 : 0.09, high, cream, k.lamp, smoothstep( 61.0, 60.0, Left ) );
+		float high = n > 9 ? 0.44 : 0.62, wave = 0.72 * f + 0.1;
+		c += k.lamp * ( last ? 0.16 : 0.07 ) * smoothstep( 0.05, 0.0, abs( length( up ) - wave ) ) * ( 1.0 - f ) * ( 1.0 - f );   // Neon's one slow ripple a second
+		ink( c, number( up / high, min( n, 60 ), n > 9 ? 2 : 1 ), last ? 0.115 : 0.09, high, cream, k.lamp, smoothstep( 61.0, 60.0, Left ) );
 	}
 	else
 	{
 		// Zero: a hollow gold ring for one second, then it opens like the windows.
-		float grow = smoothstep( 1.0, 2.0, since ), high = 0.7 * ( 1.0 + 3.0 * grow );
-		float d = abs( glyph( p / high, 48 ) - 0.05 ) - 0.035;
+		float grow = smoothstep( 1.0, 2.0, since ), high = 0.62 * ( 1.0 + 3.0 * grow );
+		float d = abs( glyph( up / high, 48 ) - 0.05 ) - 0.035;
 		c = mix( c, k.lamp, smoothstep( px / high, -px / high, d ) * ( 1.0 - grow ) );
 		c += k.lamp * vec3( 1.0, 0.85, 0.6 ) * 0.38 * smoothstep( 1.0, 1.8, since ) * exp( -0.16 * max( since - 1.8, 0.0 ) ) * exp( -1.3 * dot( p, p ) );   // the warm breath out
 		if( since > 1.0 && since < 240.0 )
@@ -240,7 +241,7 @@ void main()
 {
 	vec2 p = ( uv - 0.5 ) * vec2( Size.x / Size.y, 1.0 );
 	px = 0.75 / Size.y;
-	float count = smoothstep( 65.0, 61.0, Left ) * ( 1.0 - smoothstep( 240.0, 300.0, -Left ) );
+	float count = smoothstep( 65.0, 61.0, Left ) * ( 1.0 - smoothstep( 205.0, 260.0, -Left ) );                 // back while the greeting fades
 	vec3 c = vec3( 0 );
 	if( count < 1.0 )
 		c = place( p, int( clamp( Place, 0.0, 1.0 ) * 7.0 + 0.5 ), look( Tone ) );

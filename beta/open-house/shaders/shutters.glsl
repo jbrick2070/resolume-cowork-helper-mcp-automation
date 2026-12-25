@@ -2,14 +2,14 @@
 // params: Slats=0.4 Panels=0.3 Open=0.4 Slant=0.5 Sweep=0.6 Tone=0.5 Cue=0.0 Speed=0.3
 // memory: off
 // Louvred shutters with the party behind them. Drive tilts the slats, and now and then a car sends its light across.
-// Dark for the last minute, back in the fifth minute of the year. Idea: Astra.
+// Dark for the last minute, back in the fourth minute of the year. Idea: Astra.
 uniform float Slats, Panels, Open, Slant, Sweep, Tone;
 out vec4 fragColor;
 
 void main()
 {
 	vec2 p = ( uv - 0.5 ) * vec2( Size.x / Size.y, 1.0 );
-	float mine = Left > 0.0 ? smoothstep( 61.0, 65.0, Left ) : smoothstep( 240.0, 300.0, -Left );
+	float mine = Left > 0.0 ? smoothstep( 61.0, 65.0, Left ) : smoothstep( 205.0, 260.0, -Left );
 	vec3 warm = mix( vec3( 1.0, 0.45, 0.30 ), vec3( 1.0, 0.72, 0.28 ), min( Tone * 2.0, 1.0 ) );
 	warm = mix( warm, vec3( 0.50, 1.0, 0.82 ), max( Tone * 2.0 - 1.0, 0.0 ) );
 	vec3 cool = mix( vec3( 0.95, 0.30, 0.55 ), vec3( 0.35, 0.55, 1.0 ), Tone );

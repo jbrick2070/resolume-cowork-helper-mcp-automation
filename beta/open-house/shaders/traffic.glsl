@@ -2,14 +2,14 @@
 // params: Horizon=0.45 Lanes=0.5 Wet=0.7 Bend=0.5 Tone=0.0 Cue=0.0 Speed=0.4
 // memory: off
 // Headlights come towards you down a wet street, tail lights leave. Drive stretches the reflections in the asphalt.
-// It clears the street for the last minute and comes back in the fifth minute of the year. Idea: Astra.
+// It clears the street for the last minute and comes back in the fourth minute of the year. Idea: Astra.
 uniform float Horizon, Lanes, Wet, Bend, Tone;
 out vec4 fragColor;
 
 void main()
 {
 	vec2 p = ( uv - 0.5 ) * vec2( Size.x / Size.y, 1.0 );
-	float mine = Left > 0.0 ? smoothstep( 61.0, 65.0, Left ) : smoothstep( 240.0, 300.0, -Left );
+	float mine = Left > 0.0 ? smoothstep( 61.0, 65.0, Left ) : smoothstep( 205.0, 260.0, -Left );
 	float h = mix( -0.3, 0.3, Horizon ), lanes = floor( mix( 2.0, 7.0, Lanes ) + 0.5 );
 	vec3 come = mix( vec3( 1.0, 0.90, 0.68 ), vec3( 0.72, 1.0, 0.92 ), Tone ), go = mix( vec3( 1.0, 0.33, 0.16 ), vec3( 0.75, 0.38, 1.0 ), Tone );
 	vec3 c = vec3( 0 );

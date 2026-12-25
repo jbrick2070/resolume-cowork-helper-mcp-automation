@@ -50,11 +50,11 @@
 
 | control | physical | path | note |
 |---|---|---|---|
-| SCENE 1 | SCENE LAUNCH 1 n82 | `/composition/columns/1/connect` | fires every layer's clip in column 1 |
-| SCENE 2 | SCENE LAUNCH 2 n83 | `/composition/columns/2/connect` | fires every layer's clip in column 2 |
-| SCENE 3 | SCENE LAUNCH 3 n84 | `/composition/columns/3/connect` | fires every layer's clip in column 3 |
-| SCENE 4 | SCENE LAUNCH 4 n85 | `/composition/columns/4/connect` | fires every layer's clip in column 4 |
-| SCENE 5 | SCENE LAUNCH 5 n86 | `/composition/columns/5/connect` | fires every layer's clip in column 5 |
+| SCENE 1 | SCENE LAUNCH 1 n82 | `/composition/columns/1/connect` | fires column 1 on every layer but SCOPE |
+| SCENE 2 | SCENE LAUNCH 2 n83 | `/composition/columns/2/connect` | fires column 2 on every layer but SCOPE |
+| SCENE 3 | SCENE LAUNCH 3 n84 | `/composition/columns/3/connect` | fires column 3 on every layer but SCOPE |
+| SCENE 4 | SCENE LAUNCH 4 n85 | `/composition/columns/4/connect` | fires column 4 on every layer but SCOPE |
+| SCENE 5 | SCENE LAUNCH 5 n86 | `/composition/columns/5/connect` | fires column 5 on every layer but SCOPE |
 | NEXT SCENE | UP n94 | `/composition/connectnextcolumn` |  |
 | PREVIOUS SCENE | DOWN n95 | `/composition/connectprevcolumn` |  |
 
@@ -318,11 +318,11 @@
 
 | control | physical | path | note |
 |---|---|---|---|
-| CLEAR THE GRID (BED) | STOP n92 | `/composition/layers/1/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (BODY) | STOP n92 | `/composition/layers/2/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (FIGURE) | STOP n92 | `/composition/layers/3/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (LIGHT) | STOP n92 | `/composition/layers/4/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (TEXT) | STOP n92 | `/composition/layers/5/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
+| CLEAR THE GRID (BED) | STOP n92 | `/composition/layers/1/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (BODY) | STOP n92 | `/composition/layers/2/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (FIGURE) | STOP n92 | `/composition/layers/3/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (LIGHT) | STOP n92 | `/composition/layers/4/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (TEXT) | STOP n92 | `/composition/layers/5/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
 
 ## Safety - stop all
 
@@ -391,7 +391,7 @@
 | control | physical | path | note |
 |---|---|---|---|
 | Master fader | MASTER fader CC14 | `/composition/master` |  |
-| CROSSFADE environment <-> figures | CROSSFADER CC15 | `/composition/crossfader/phase` | left: BED BODY AURA only. right: FIGURE LIGHT TEXT only. centre: everything |
+| CROSSFADER | CROSSFADER CC15 | `/composition/crossfader/phase` | does nothing in this pack: no layer is on a side |
 
 ## Banks and macros
 
@@ -438,4 +438,4 @@
 
 | control | physical | path | note |
 |---|---|---|---|
-| FFT GAIN (global input gain) | TEMPO knob CC13 | `/audiodevicemanager/params/fftinputgain` | turn up when the picture is too calm, down when it slams; the same knob on every composition |
+| FFT GAIN (global input gain) | TEMPO knob CC13 | `/audiodevicemanager/params/fftinputgain` | turn up when the picture is too calm, down when it slams; the same knob in every pack |
