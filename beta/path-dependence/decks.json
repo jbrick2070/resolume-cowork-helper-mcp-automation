@@ -1,0 +1,9027 @@
+[
+ {
+  "name": "Field",
+  "clips": [
+   {
+    "layer": 1,
+    "column": 1,
+    "name": "Magma",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.8
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Smooth random numbers, looked up at places other smooth random numbers chose."
+   },
+   {
+    "layer": 2,
+    "column": 1,
+    "name": "Cells Line 1",
+    "source": "Path Cells",
+    "params": {
+     "Fill": 0.0,
+     "Edge": 0.04,
+     "Scale": 0.3,
+     "Jitter": 1.0,
+     "Rings": 0.0,
+     "Palette": 0.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Cell), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 1,
+    "name": "Lens Circle",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0,
+     "Scale": 0.1
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.8
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Circle",
+       "Feather": 2.0,
+       "Scale": 62.0,
+       "Position X": 0.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 62.0,
+        "ceiling": 77.5
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Magma again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 1,
+    "name": "Centre Glow",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#e8893abe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Radial"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 1,
+    "name": "f(p + f(p + f(p)))",
+    "source": "Text Block",
+    "params": {
+     "Text": "f(p + f(p + f(p)))",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 1,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.45,
+     "Low": "#a3381aff",
+     "Mid": "#e8893aff",
+     "High": "#f6e3c2ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 1,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 1,
+    "name": "Scope 3",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 3,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6e3c2ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 2,
+    "name": "Slate Bed",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.5,
+     "Warp": 0.8,
+     "Light": 0.8,
+     "Palette": 0.4
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Smooth random numbers, looked up at places other smooth random numbers chose."
+   },
+   {
+    "layer": 2,
+    "column": 2,
+    "name": "Cells Line 2",
+    "source": "Path Cells",
+    "params": {
+     "Fill": 0.0,
+     "Edge": 0.04,
+     "Scale": 0.6,
+     "Jitter": 0.5,
+     "Rings": 0.0,
+     "Palette": 0.4,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Cell), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 2,
+    "name": "Rings 3",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 3,
+     "Size": 1.2,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f3efe2ff",
+     "Color 2": "#8db7e8ff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 1.2,
+      "ceiling": 1.5
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 2,
+    "name": "Floor Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#8db7e8be",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Vertical"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 2,
+    "name": "NOISE THAT ASKS NO",
+    "source": "Text Block",
+    "params": {
+     "Text": "NOISE THAT ASKS NOISE\nWHERE TO LOOK",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 2,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 10.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#8db7e8ff",
+     "Color 2": "#f3efe2ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 2,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 2,
+    "name": "Scope 5",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 5,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f3efe2ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 3,
+    "name": "Marbled Paper",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0,
+     "Scale": 0.2,
+     "Warp": 1.0,
+     "Detail": 0.3,
+     "Light": 0.1,
+     "Palette": 0.2,
+     "Contrast": 0.7
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Smooth random numbers, looked up at places other smooth random numbers chose."
+   },
+   {
+    "layer": 2,
+    "column": 3,
+    "name": "Cells Line 3",
+    "source": "Path Cells",
+    "params": {
+     "Fill": 0.0,
+     "Edge": 0.04,
+     "Scale": 0.2,
+     "Jitter": 1.0,
+     "Rings": 0.5,
+     "Palette": 0.2,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Cell), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 3,
+    "name": "Lens Square",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0,
+     "Scale": 0.1,
+     "Warp": 1.0,
+     "Detail": 0.3,
+     "Light": 0.1,
+     "Palette": 0.2,
+     "Contrast": 0.7
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Square",
+       "Feather": 2.0,
+       "Scale": 48.0,
+       "Position X": 0.42
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 48.0,
+        "ceiling": 60.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Marbled Paper again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 3,
+    "name": "Beam",
+    "source": "Lines",
+    "params": {
+     "Fuzzyness": 1.0,
+     "Amount": 1,
+     "Width": 0.25,
+     "Rotation": 35.0,
+     "Position": 0.5,
+     "Color": "#eb8f86ff"
+    },
+    "fft": {
+     "Width": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 450,
+      "floor": 0.25,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 3,
+    "name": "OCTAVE ON OCTAVE",
+    "source": "Text Block",
+    "params": {
+     "Text": "OCTAVE ON OCTAVE\nEACH ONE QUIETER",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 3,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.4,
+     "Low": "#b3304aff",
+     "Mid": "#eb8f86ff",
+     "High": "#f7e6dcff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 3,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 3,
+    "name": "Scope 8",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 8,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f7e6dcff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 4,
+    "name": "Lichen",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0,
+     "Form": 1.0,
+     "Scale": 0.55,
+     "Detail": 0.8,
+     "Light": 0.6,
+     "Palette": 0.8
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Smooth random numbers, looked up at places other smooth random numbers chose."
+   },
+   {
+    "layer": 2,
+    "column": 4,
+    "name": "Cells Line 4",
+    "source": "Path Cells",
+    "params": {
+     "Fill": 0.0,
+     "Edge": 0.04,
+     "Scale": 0.4,
+     "Jitter": 0.0,
+     "Rings": 0.0,
+     "Palette": 0.8,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Cell), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 4,
+    "name": "Lens Hexagon",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0,
+     "Form": 1.0,
+     "Scale": 0.1,
+     "Detail": 0.8,
+     "Light": 0.6,
+     "Palette": 0.8
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Hexagon",
+       "Feather": 2.0,
+       "Scale": 60.0,
+       "Position X": 0.36
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 60.0,
+        "ceiling": 75.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Lichen again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 4,
+    "name": "Side Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#e0d34abe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Horizontal"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 4,
+    "name": "a smooth random nu",
+    "source": "Text Block",
+    "params": {
+     "Text": "a smooth random number\nat every point",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 4,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 14.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#e0d34aff",
+     "Color 2": "#f8f4d4ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 4,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 4,
+    "name": "Scope 4",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 4,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f8f4d4ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 5,
+    "name": "Quicksilver",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0,
+     "Warp": 0.9,
+     "Detail": 0.1,
+     "Light": 1.0,
+     "Palette": 1.0,
+     "Contrast": 0.3
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.8
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Smooth random numbers, looked up at places other smooth random numbers chose."
+   },
+   {
+    "layer": 2,
+    "column": 5,
+    "name": "Cells Line 5",
+    "source": "Path Cells",
+    "params": {
+     "Fill": 0.0,
+     "Edge": 0.04,
+     "Scale": 0.45,
+     "Jitter": 1.0,
+     "Rings": 0.0,
+     "Palette": 1.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Cell), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 5,
+    "name": "Rings 1",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 1,
+     "Size": 0.9,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f4f2ecff",
+     "Color 2": "#b9bcbbff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.9,
+      "ceiling": 1.2
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 5,
+    "name": "Centre Glow",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#b9bcbbbe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Radial"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 5,
+    "name": "height -> slope",
+    "source": "Text Block",
+    "params": {
+     "Text": "height -> slope\n-> light",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 5,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.5,
+     "Low": "#6d7174ff",
+     "Mid": "#b9bcbbff",
+     "High": "#f4f2ecff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 5,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 5,
+    "name": "Scope 6",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 6,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f4f2ecff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 6,
+    "name": "Wind Sort",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0,
+     "Palette": 0.2
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Sort",
+      "params": {
+       "Drive": 0.0,
+       "Floor": 0.3,
+       "Refresh": 0.2
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 1.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Smooth random numbers, looked up at places other smooth random numbers chose."
+   },
+   {
+    "layer": 2,
+    "column": 6,
+    "name": "Cells Line 6",
+    "source": "Path Cells",
+    "params": {
+     "Fill": 0.0,
+     "Edge": 0.04,
+     "Scale": 0.15,
+     "Jitter": 0.3,
+     "Rings": 0.8,
+     "Palette": 0.2,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Cell), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 6,
+    "name": "Lens Circle",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0,
+     "Palette": 0.2,
+     "Scale": 0.1
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Circle",
+       "Feather": 2.0,
+       "Scale": 40.0,
+       "Position X": 0.5
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 40.0,
+        "ceiling": 50.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Wind Sort again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 6,
+    "name": "Floor Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#eb8f86be",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Vertical"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 6,
+    "name": "sort each row",
+    "source": "Text Block",
+    "params": {
+     "Text": "sort each row\nby brightness",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 6,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 18.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#eb8f86ff",
+     "Color 2": "#f7e6dcff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 6,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 6,
+    "name": "Scope 10",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 10,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f7e6dcff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 7,
+    "name": "Undertow",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0,
+     "Palette": 0.5,
+     "Contrast": 0.8,
+     "Form": 0.3
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.4
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Echo",
+      "params": {
+       "Drive": 0.0,
+       "Memory": 0.45,
+       "Bend": 1.0,
+       "Zoom": 0.6
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 1.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Smooth random numbers, looked up at places other smooth random numbers chose."
+   },
+   {
+    "layer": 2,
+    "column": 7,
+    "name": "Cells Line 7",
+    "source": "Path Cells",
+    "params": {
+     "Fill": 0.0,
+     "Edge": 0.04,
+     "Scale": 0.7,
+     "Jitter": 1.0,
+     "Rings": 0.0,
+     "Palette": 0.5,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Cell), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 7,
+    "name": "Lens Octagon",
+    "source": "Path Field",
+    "params": {
+     "Drive": 0.0,
+     "Palette": 0.5,
+     "Contrast": 0.8,
+     "Form": 0.3,
+     "Scale": 0.1
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.4
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Octagon",
+       "Feather": 2.0,
+       "Scale": 66.0,
+       "Position X": 0.3
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 66.0,
+        "ceiling": 82.5
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Undertow again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 7,
+    "name": "Beam",
+    "source": "Lines",
+    "params": {
+     "Fuzzyness": 1.0,
+     "Amount": 1,
+     "Width": 0.25,
+     "Rotation": 325.0,
+     "Position": 0.5,
+     "Color": "#94c3cbff"
+    },
+    "fft": {
+     "Width": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 450,
+      "floor": 0.25,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 7,
+    "name": "last frame, moved",
+    "source": "Text Block",
+    "params": {
+     "Text": "last frame, moved\nby this one",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 7,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.45,
+     "Low": "#2d70a0ff",
+     "Mid": "#94c3cbff",
+     "High": "#f2ecd9ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 7,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 7,
+    "name": "Scope 7",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 7,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f2ecd9ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 8,
+    "name": "Survey",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.45,
+     "Detail": 0.5,
+     "Form": 0.5,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Drive": 0.0,
+       "Edge": 1.0,
+       "Radius": 0.25,
+       "Relief": 0.3,
+       "Palette": 0.6
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 0.6
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Smooth random numbers, looked up at places other smooth random numbers chose."
+   },
+   {
+    "layer": 2,
+    "column": 8,
+    "name": "Cells Line 8",
+    "source": "Path Cells",
+    "params": {
+     "Fill": 0.0,
+     "Edge": 0.04,
+     "Scale": 0.25,
+     "Jitter": 0.7,
+     "Rings": 0.3,
+     "Palette": 1.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Cell), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 8,
+    "name": "Rings 9",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 9,
+     "Size": 1.8,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f4f2ecff",
+     "Color 2": "#b9bcbbff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 1.8,
+      "ceiling": 2.1
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 8,
+    "name": "Side Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#b9bcbbbe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Horizontal"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 8,
+    "name": "LINES OF EQUAL HEI",
+    "source": "Text Block",
+    "params": {
+     "Text": "LINES OF EQUAL HEIGHT",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 8,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 22.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#b9bcbbff",
+     "Color 2": "#f4f2ecff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 8,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 8,
+    "name": "Scope 12",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 12,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f4f2ecff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   }
+  ]
+ },
+ {
+  "name": "Cell",
+  "clips": [
+   {
+    "layer": 1,
+    "column": 1,
+    "name": "Leaded Glass",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "One tile, repeated, then disturbed. Every pixel asks which point is nearest."
+   },
+   {
+    "layer": 2,
+    "column": 1,
+    "name": "Escape Line 1",
+    "source": "Path Escape",
+    "params": {
+     "Orbit": 0.48,
+     "Offset": 0.55,
+     "Zoom": 0.15,
+     "Bands": 0.05,
+     "Trap": 0.2,
+     "Palette": 0.4,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Escape), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 1,
+    "name": "Lens Circle",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Scale": 0.12
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Circle",
+       "Feather": 2.0,
+       "Scale": 62.0,
+       "Position X": 0.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 62.0,
+        "ceiling": 77.5
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Leaded Glass again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 1,
+    "name": "Centre Glow",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#8db7e8be",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Radial"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 1,
+    "name": "THE NEAREST POINT ",
+    "source": "Text Block",
+    "params": {
+     "Text": "THE NEAREST POINT WINS",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 1,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.45,
+     "Low": "#2e57c8ff",
+     "Mid": "#8db7e8ff",
+     "High": "#f3efe2ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 1,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 1,
+    "name": "Scope 3",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 3,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f3efe2ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 2,
+    "name": "Leaf Vein",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Depth": 1.0,
+     "Rings": 0.4,
+     "Scale": 0.25,
+     "Palette": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "One tile, repeated, then disturbed. Every pixel asks which point is nearest."
+   },
+   {
+    "layer": 2,
+    "column": 2,
+    "name": "Escape Line 2",
+    "source": "Path Escape",
+    "params": {
+     "Orbit": 0.6,
+     "Offset": 0.6,
+     "Zoom": 0.25,
+     "Bands": 0.05,
+     "Trap": 0.2,
+     "Palette": 0.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Escape), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 2,
+    "name": "Rings 3",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 3,
+     "Size": 1.2,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f6e3c2ff",
+     "Color 2": "#e8893aff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 1.2,
+      "ceiling": 1.5
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 2,
+    "name": "Floor Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#e8893abe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Vertical"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 2,
+    "name": "d2 - d1 = 0",
+    "source": "Text Block",
+    "params": {
+     "Text": "d2 - d1 = 0\nis a wall",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 2,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 10.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#e8893aff",
+     "Color 2": "#f6e3c2ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 2,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 2,
+    "name": "Scope 5",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 5,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6e3c2ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 3,
+    "name": "Courtyard",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Jitter": 0.0,
+     "Rings": 0.6,
+     "Scale": 0.3,
+     "Palette": 0.8
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "One tile, repeated, then disturbed. Every pixel asks which point is nearest."
+   },
+   {
+    "layer": 2,
+    "column": 3,
+    "name": "Escape Line 3",
+    "source": "Path Escape",
+    "params": {
+     "Orbit": 0.3,
+     "Offset": 0.7,
+     "Zoom": 0.1,
+     "Bands": 0.05,
+     "Trap": 0.2,
+     "Palette": 0.8,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Escape), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 3,
+    "name": "Lens Square",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Jitter": 0.0,
+     "Rings": 0.6,
+     "Scale": 0.12,
+     "Palette": 0.8
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Square",
+       "Feather": 2.0,
+       "Scale": 48.0,
+       "Position X": 0.42
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 48.0,
+        "ceiling": 60.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Courtyard again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 3,
+    "name": "Beam",
+    "source": "Lines",
+    "params": {
+     "Fuzzyness": 1.0,
+     "Amount": 1,
+     "Width": 0.25,
+     "Rotation": 35.0,
+     "Position": 0.5,
+     "Color": "#e0d34aff"
+    },
+    "fft": {
+     "Width": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 450,
+      "floor": 0.25,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 3,
+    "name": "fract(p)",
+    "source": "Text Block",
+    "params": {
+     "Text": "fract(p)\none tile, repeated",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 3,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.4,
+     "Low": "#8a9a2bff",
+     "Mid": "#e0d34aff",
+     "High": "#f8f4d4ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 3,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 3,
+    "name": "Scope 8",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 8,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f8f4d4ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 4,
+    "name": "Loosening Grid",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Jitter": 0.1,
+     "Scale": 0.45,
+     "Edge": 0.12,
+     "Palette": 0.6
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.9
+     },
+     "Jitter": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 700,
+      "floor": 0.1,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "One tile, repeated, then disturbed. Every pixel asks which point is nearest."
+   },
+   {
+    "layer": 2,
+    "column": 4,
+    "name": "Escape Line 4",
+    "source": "Path Escape",
+    "params": {
+     "Orbit": 0.2,
+     "Offset": 0.6,
+     "Zoom": 0.2,
+     "Bands": 0.05,
+     "Trap": 0.2,
+     "Palette": 0.6,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Escape), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 4,
+    "name": "Lens Hexagon",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Jitter": 0.1,
+     "Scale": 0.12,
+     "Edge": 0.12,
+     "Palette": 0.6
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.9
+     },
+     "Jitter": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 700,
+      "floor": 0.1,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Hexagon",
+       "Feather": 2.0,
+       "Scale": 60.0,
+       "Position X": 0.36
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 60.0,
+        "ceiling": 75.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Loosening Grid again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 4,
+    "name": "Side Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#9ccfaebe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Horizontal"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 4,
+    "name": "jitter 0 is a grid",
+    "source": "Text Block",
+    "params": {
+     "Text": "jitter 0 is a grid\njitter 1 is a crowd",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 4,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 14.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#9ccfaeff",
+     "Color 2": "#f2ead0ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 4,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 4,
+    "name": "Scope 4",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 4,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f2ead0ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 5,
+    "name": "Wire",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Fill": 0.0,
+     "Edge": 0.05,
+     "Scale": 0.5,
+     "Palette": 1.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Echo",
+      "params": {
+       "Drive": 0.0,
+       "Memory": 0.6,
+       "Zoom": 0.6,
+       "Turn": 0.6,
+       "Bend": 0.5
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 1.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "One tile, repeated, then disturbed. Every pixel asks which point is nearest."
+   },
+   {
+    "layer": 2,
+    "column": 5,
+    "name": "Escape Line 5",
+    "source": "Path Escape",
+    "params": {
+     "Orbit": 0.55,
+     "Offset": 0.7,
+     "Zoom": 0.2,
+     "Bands": 0.05,
+     "Trap": 0.2,
+     "Palette": 1.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Escape), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 5,
+    "name": "Rings 1",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 1,
+     "Size": 0.9,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f4f2ecff",
+     "Color 2": "#b9bcbbff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.9,
+      "ceiling": 1.2
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 5,
+    "name": "Centre Glow",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#b9bcbbbe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Radial"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 5,
+    "name": "ONLY THE BORDERS",
+    "source": "Text Block",
+    "params": {
+     "Text": "ONLY THE BORDERS",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 5,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.5,
+     "Low": "#6d7174ff",
+     "Mid": "#b9bcbbff",
+     "High": "#f4f2ecff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 5,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 5,
+    "name": "Scope 6",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 6,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f4f2ecff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 6,
+    "name": "Cobbles",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Edge": 0.3,
+     "Scale": 0.5,
+     "Palette": 0.1
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.8
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Drive": 0.0,
+       "Radius": 0.5,
+       "Relief": 1.0
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 0.7
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "One tile, repeated, then disturbed. Every pixel asks which point is nearest."
+   },
+   {
+    "layer": 2,
+    "column": 6,
+    "name": "Escape Line 6",
+    "source": "Path Escape",
+    "params": {
+     "Orbit": 0.35,
+     "Offset": 0.6,
+     "Zoom": 0.15,
+     "Bands": 0.05,
+     "Trap": 0.2,
+     "Palette": 0.1,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Escape), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 6,
+    "name": "Lens Circle",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Edge": 0.3,
+     "Scale": 0.12,
+     "Palette": 0.1
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.8
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Circle",
+       "Feather": 2.0,
+       "Scale": 40.0,
+       "Position X": 0.5
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 40.0,
+        "ceiling": 50.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Cobbles again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 6,
+    "name": "Floor Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#ea8c60be",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Vertical"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 6,
+    "name": "EVERY STONE IS",
+    "source": "Text Block",
+    "params": {
+     "Text": "EVERY STONE IS\nTHE SAME STONE",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 6,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 18.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#ea8c60ff",
+     "Color 2": "#f6e4cfff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 6,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 6,
+    "name": "Scope 10",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 10,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6e4cfff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 7,
+    "name": "Ripple Yard",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Edge": 0.0,
+     "Rings": 1.0,
+     "Fill": 0.3,
+     "Scale": 0.2,
+     "Palette": 0.5
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "One tile, repeated, then disturbed. Every pixel asks which point is nearest."
+   },
+   {
+    "layer": 2,
+    "column": 7,
+    "name": "Escape Line 7",
+    "source": "Path Escape",
+    "params": {
+     "Orbit": 0.45,
+     "Offset": 0.65,
+     "Zoom": 0.3,
+     "Bands": 0.05,
+     "Trap": 0.2,
+     "Palette": 0.5,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Escape), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 7,
+    "name": "Lens Octagon",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Edge": 0.0,
+     "Rings": 1.0,
+     "Fill": 0.3,
+     "Scale": 0.12,
+     "Palette": 0.5
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Octagon",
+       "Feather": 2.0,
+       "Scale": 66.0,
+       "Position X": 0.3
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 66.0,
+        "ceiling": 82.5
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Ripple Yard again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 7,
+    "name": "Beam",
+    "source": "Lines",
+    "params": {
+     "Fuzzyness": 1.0,
+     "Amount": 1,
+     "Width": 0.25,
+     "Rotation": 325.0,
+     "Position": 0.5,
+     "Color": "#94c3cbff"
+    },
+    "fft": {
+     "Width": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 450,
+      "floor": 0.25,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 7,
+    "name": "distance, again",
+    "source": "Text Block",
+    "params": {
+     "Text": "distance, again\nand again",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 7,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.45,
+     "Low": "#2d70a0ff",
+     "Mid": "#94c3cbff",
+     "High": "#f2ecd9ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 7,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 7,
+    "name": "Scope 7",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 7,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f2ecd9ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 8,
+    "name": "Shear",
+    "source": "Path Cells",
+    "params": {
+     "Drive": 0.0,
+     "Edge": 0.15,
+     "Palette": 0.25
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Sort",
+      "params": {
+       "Drive": 0.0,
+       "Direction": 0.6,
+       "Floor": 0.1,
+       "Refresh": 0.15
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 0.8
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "One tile, repeated, then disturbed. Every pixel asks which point is nearest."
+   },
+   {
+    "layer": 2,
+    "column": 8,
+    "name": "Escape Line 8",
+    "source": "Path Escape",
+    "params": {
+     "Orbit": 0.65,
+     "Offset": 0.7,
+     "Zoom": 0.2,
+     "Bands": 0.05,
+     "Trap": 0.2,
+     "Palette": 0.25,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Escape), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 8,
+    "name": "Rings 9",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 9,
+     "Size": 1.8,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f6e8deff",
+     "Color 2": "#d4999eff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 1.8,
+      "ceiling": 2.1
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 8,
+    "name": "Side Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#d4999ebe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Horizontal"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 8,
+    "name": "sort each column",
+    "source": "Text Block",
+    "params": {
+     "Text": "sort each column\nby brightness",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 8,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 22.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#d4999eff",
+     "Color 2": "#f6e8deff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 8,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 8,
+    "name": "Scope 12",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 12,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6e8deff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   }
+  ]
+ },
+ {
+  "name": "Escape",
+  "clips": [
+   {
+    "layer": 1,
+    "column": 1,
+    "name": "Seahorse",
+    "source": "Path Escape",
+    "params": {
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.8
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Square it, add c, do it again. The picture is how many times that took."
+   },
+   {
+    "layer": 2,
+    "column": 1,
+    "name": "Reaction Line 1",
+    "source": "Path Reaction",
+    "params": {
+     "Form": 0.0,
+     "Grain": 0.5,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 0.4,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Memory), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 1,
+    "name": "Lens Circle",
+    "source": "Path Escape",
+    "params": {
+     "Drive": 0.0,
+     "Zoom": 0.6
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.8
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Circle",
+       "Feather": 2.0,
+       "Scale": 62.0,
+       "Position X": 0.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 62.0,
+        "ceiling": 77.5
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Seahorse again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 1,
+    "name": "Centre Glow",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#8db7e8be",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Radial"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 1,
+    "name": "z = z*z + c",
+    "source": "Text Block",
+    "params": {
+     "Text": "z = z*z + c",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 1,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.45,
+     "Low": "#2e57c8ff",
+     "Mid": "#8db7e8ff",
+     "High": "#f3efe2ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 1,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 1,
+    "name": "Scope 3",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 3,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f3efe2ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 2,
+    "name": "Coral Lace",
+    "source": "Path Escape",
+    "params": {
+     "Drive": 0.0,
+     "Orbit": 0.12,
+     "Zoom": 0.4,
+     "Trap": 0.8,
+     "Palette": 0.1
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Square it, add c, do it again. The picture is how many times that took."
+   },
+   {
+    "layer": 2,
+    "column": 2,
+    "name": "Reaction Line 2",
+    "source": "Path Reaction",
+    "params": {
+     "Form": 1.0,
+     "Grain": 0.7,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 0.1,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Memory), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 2,
+    "name": "Rings 3",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 3,
+     "Size": 1.2,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f6e4cfff",
+     "Color 2": "#ea8c60ff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 1.2,
+      "ceiling": 1.5
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 2,
+    "name": "Floor Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#ea8c60be",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Vertical"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 2,
+    "name": "COUNT THE STEPS",
+    "source": "Text Block",
+    "params": {
+     "Text": "COUNT THE STEPS\nUNTIL IT LEAVES",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 2,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 10.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#ea8c60ff",
+     "Color 2": "#f6e4cfff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 2,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 2,
+    "name": "Scope 5",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 5,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6e4cfff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 3,
+    "name": "Dendrite",
+    "source": "Path Escape",
+    "params": {
+     "Drive": 0.0,
+     "Orbit": 0.48,
+     "Offset": 0.55,
+     "Zoom": 0.15,
+     "Bands": 0.1,
+     "Palette": 1.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Square it, add c, do it again. The picture is how many times that took."
+   },
+   {
+    "layer": 2,
+    "column": 3,
+    "name": "Reaction Line 3",
+    "source": "Path Reaction",
+    "params": {
+     "Form": 0.1,
+     "Grain": 0.3,
+     "Light": 0.8,
+     "Contrast": 1.0,
+     "Palette": 1.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Memory), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 3,
+    "name": "Lens Square",
+    "source": "Path Escape",
+    "params": {
+     "Drive": 0.0,
+     "Orbit": 0.48,
+     "Offset": 0.55,
+     "Zoom": 0.6,
+     "Bands": 0.1,
+     "Palette": 1.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Square",
+       "Feather": 2.0,
+       "Scale": 48.0,
+       "Position X": 0.42
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 48.0,
+        "ceiling": 60.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Dendrite again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 3,
+    "name": "Beam",
+    "source": "Lines",
+    "params": {
+     "Fuzzyness": 1.0,
+     "Amount": 1,
+     "Width": 0.25,
+     "Rotation": 35.0,
+     "Position": 0.5,
+     "Color": "#b9bcbbff"
+    },
+    "fft": {
+     "Width": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 450,
+      "floor": 0.25,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 3,
+    "name": "A COASTLINE",
+    "source": "Text Block",
+    "params": {
+     "Text": "A COASTLINE\nWITHOUT A LENGTH",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 3,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.4,
+     "Low": "#6d7174ff",
+     "Mid": "#b9bcbbff",
+     "High": "#f4f2ecff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 3,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 3,
+    "name": "Scope 8",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 8,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f4f2ecff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 4,
+    "name": "Verdigris Wheel",
+    "source": "Path Escape",
+    "params": {
+     "Drive": 0.0,
+     "Orbit": 0.2,
+     "Turn": 0.3,
+     "Bands": 0.7,
+     "Trap": 0.2,
+     "Palette": 0.6
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Square it, add c, do it again. The picture is how many times that took."
+   },
+   {
+    "layer": 2,
+    "column": 4,
+    "name": "Reaction Line 4",
+    "source": "Path Reaction",
+    "params": {
+     "Form": 0.0,
+     "Grain": 1.0,
+     "Light": 0.2,
+     "Contrast": 1.0,
+     "Palette": 0.6,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Memory), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 4,
+    "name": "Lens Hexagon",
+    "source": "Path Escape",
+    "params": {
+     "Drive": 0.0,
+     "Orbit": 0.2,
+     "Turn": 0.3,
+     "Bands": 0.7,
+     "Trap": 0.2,
+     "Palette": 0.6,
+     "Zoom": 0.6
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Hexagon",
+       "Feather": 2.0,
+       "Scale": 60.0,
+       "Position X": 0.36
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 60.0,
+        "ceiling": 75.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Verdigris Wheel again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 4,
+    "name": "Side Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#9ccfaebe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Horizontal"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 4,
+    "name": "c walks a circle",
+    "source": "Text Block",
+    "params": {
+     "Text": "c walks a circle\nthe set follows",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 4,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 14.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#9ccfaeff",
+     "Color 2": "#f2ead0ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 4,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 4,
+    "name": "Scope 4",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 4,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f2ead0ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 5,
+    "name": "Hung Threads",
+    "source": "Path Escape",
+    "params": {
+     "Drive": 0.0,
+     "Palette": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.4
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Sort",
+      "params": {
+       "Drive": 0.0,
+       "Direction": 0.6,
+       "Refresh": 0.1
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 0.8
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Square it, add c, do it again. The picture is how many times that took."
+   },
+   {
+    "layer": 2,
+    "column": 5,
+    "name": "Reaction Line 5",
+    "source": "Path Reaction",
+    "params": {
+     "Form": 1.0,
+     "Grain": 1.0,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 0.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Memory), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 5,
+    "name": "Rings 1",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 1,
+     "Size": 0.9,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f6e3c2ff",
+     "Color 2": "#e8893aff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.9,
+      "ceiling": 1.2
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 5,
+    "name": "Centre Glow",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#e8893abe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Radial"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 5,
+    "name": "SOME NEVER LEAVE",
+    "source": "Text Block",
+    "params": {
+     "Text": "SOME NEVER LEAVE",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 5,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.5,
+     "Low": "#a3381aff",
+     "Mid": "#e8893aff",
+     "High": "#f6e3c2ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 5,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 5,
+    "name": "Scope 6",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 6,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6e3c2ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 6,
+    "name": "Cast Iron",
+    "source": "Path Escape",
+    "params": {
+     "Palette": 0.95,
+     "Bands": 0.2
+    },
+    "fft": {},
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Drive": 0.0,
+       "Radius": 0.2,
+       "Relief": 0.9
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 0.7
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Square it, add c, do it again. The picture is how many times that took."
+   },
+   {
+    "layer": 2,
+    "column": 6,
+    "name": "Reaction Line 6",
+    "source": "Path Reaction",
+    "params": {
+     "Form": 0.15,
+     "Grain": 0.6,
+     "Light": 0.5,
+     "Contrast": 1.0,
+     "Palette": 0.95,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Memory), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 6,
+    "name": "Lens Circle",
+    "source": "Path Escape",
+    "params": {
+     "Palette": 0.95,
+     "Bands": 0.2,
+     "Zoom": 0.6
+    },
+    "fft": {},
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Circle",
+       "Feather": 2.0,
+       "Scale": 40.0,
+       "Position X": 0.5
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 40.0,
+        "ceiling": 50.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Cast Iron again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 6,
+    "name": "Floor Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#c3c29fbe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Vertical"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 6,
+    "name": "steps, read as hei",
+    "source": "Text Block",
+    "params": {
+     "Text": "steps, read as height",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 6,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 18.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#c3c29fff",
+     "Color 2": "#f5f2e6ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 6,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 6,
+    "name": "Scope 10",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 10,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f5f2e6ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 7,
+    "name": "Deep Zoom",
+    "source": "Path Escape",
+    "params": {
+     "Drive": 0.0,
+     "Orbit": 0.05,
+     "Zoom": 0.75,
+     "Trap": 1.0,
+     "Palette": 0.35
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Square it, add c, do it again. The picture is how many times that took."
+   },
+   {
+    "layer": 2,
+    "column": 7,
+    "name": "Reaction Line 7",
+    "source": "Path Reaction",
+    "params": {
+     "Form": 0.0,
+     "Grain": 0.2,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 0.35,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Memory), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 7,
+    "name": "Lens Octagon",
+    "source": "Path Escape",
+    "params": {
+     "Drive": 0.0,
+     "Orbit": 0.05,
+     "Zoom": 0.6,
+     "Trap": 1.0,
+     "Palette": 0.35
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Octagon",
+       "Feather": 2.0,
+       "Scale": 66.0,
+       "Position X": 0.3
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 66.0,
+        "ceiling": 82.5
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Deep Zoom again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 7,
+    "name": "Beam",
+    "source": "Lines",
+    "params": {
+     "Fuzzyness": 1.0,
+     "Amount": 1,
+     "Width": 0.25,
+     "Rotation": 325.0,
+     "Position": 0.5,
+     "Color": "#a4add0ff"
+    },
+    "fft": {
+     "Width": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 450,
+      "floor": 0.25,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 7,
+    "name": "zoom in",
+    "source": "Text Block",
+    "params": {
+     "Text": "zoom in\nand it is still there",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 7,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.45,
+     "Low": "#4f4da8ff",
+     "Mid": "#a4add0ff",
+     "High": "#f4ede0ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 7,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 7,
+    "name": "Scope 7",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 7,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f4ede0ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 8,
+    "name": "Afterimage",
+    "source": "Path Escape",
+    "params": {
+     "Drive": 0.0,
+     "Orbit": 0.6,
+     "Bands": 0.05,
+     "Trap": 0.0,
+     "Offset": 0.6,
+     "Palette": 0.2
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.8
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Echo",
+      "params": {
+       "Drive": 0.0,
+       "Memory": 0.6,
+       "Zoom": 0.6,
+       "Turn": 0.44
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 1.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Square it, add c, do it again. The picture is how many times that took."
+   },
+   {
+    "layer": 2,
+    "column": 8,
+    "name": "Reaction Line 8",
+    "source": "Path Reaction",
+    "params": {
+     "Form": 0.9,
+     "Grain": 0.5,
+     "Light": 0.3,
+     "Contrast": 1.0,
+     "Palette": 0.2,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Memory), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 8,
+    "name": "Rings 9",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 9,
+     "Size": 1.8,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f7e6dcff",
+     "Color 2": "#eb8f86ff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 1.8,
+      "ceiling": 2.1
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 8,
+    "name": "Side Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#eb8f86be",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Horizontal"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 8,
+    "name": "abs(z) > 2",
+    "source": "Text Block",
+    "params": {
+     "Text": "abs(z) > 2\nand it is gone",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 8,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 22.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#eb8f86ff",
+     "Color 2": "#f7e6dcff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 8,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 8,
+    "name": "Scope 12",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 12,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f7e6dcff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   }
+  ]
+ },
+ {
+  "name": "Memory",
+  "clips": [
+   {
+    "layer": 1,
+    "column": 1,
+    "name": "Spores",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Two chemicals, one rule for every pixel. No frame exists without the one before it."
+   },
+   {
+    "layer": 2,
+    "column": 1,
+    "name": "Swarm Line 1",
+    "source": "Path Swarm",
+    "params": {
+     "Amount": 0.5,
+     "Size": 0.0,
+     "Sense": 0.15,
+     "Spread": 0.35,
+     "Follow": 0.7,
+     "Memory": 0.4,
+     "Palette": 0.6,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Swarm), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 1,
+    "name": "Lens Circle",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.0,
+     "Grain": 1.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Circle",
+       "Feather": 2.0,
+       "Scale": 62.0,
+       "Position X": 0.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 62.0,
+        "ceiling": 77.5
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Spores again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 1,
+    "name": "Centre Glow",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#9ccfaebe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Radial"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 1,
+    "name": "A + 2B -> 3B",
+    "source": "Text Block",
+    "params": {
+     "Text": "A + 2B -> 3B",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 1,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.45,
+     "Low": "#2c8a78ff",
+     "Mid": "#9ccfaeff",
+     "High": "#f2ead0ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 1,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 1,
+    "name": "Scope 3",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 3,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f2ead0ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 2,
+    "name": "Coral",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.25,
+     "Palette": 0.1
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Two chemicals, one rule for every pixel. No frame exists without the one before it."
+   },
+   {
+    "layer": 2,
+    "column": 2,
+    "name": "Swarm Line 2",
+    "source": "Path Swarm",
+    "params": {
+     "Amount": 0.5,
+     "Size": 0.0,
+     "Sense": 0.5,
+     "Spread": 0.6,
+     "Follow": 0.7,
+     "Memory": 0.7,
+     "Palette": 0.1,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Swarm), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 2,
+    "name": "Rings 3",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 3,
+     "Size": 1.2,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f6e4cfff",
+     "Color 2": "#ea8c60ff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 1.2,
+      "ceiling": 1.5
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 2,
+    "name": "Floor Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#ea8c60be",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Vertical"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 2,
+    "name": "FEED AND KILL",
+    "source": "Text Block",
+    "params": {
+     "Text": "FEED AND KILL",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 2,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 10.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#ea8c60ff",
+     "Color 2": "#f6e4cfff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 2,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 2,
+    "name": "Scope 5",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 5,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6e4cfff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 3,
+    "name": "Labyrinth",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.6,
+     "Palette": 0.2,
+     "Light": 0.7
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Two chemicals, one rule for every pixel. No frame exists without the one before it."
+   },
+   {
+    "layer": 2,
+    "column": 3,
+    "name": "Swarm Line 3",
+    "source": "Path Swarm",
+    "params": {
+     "Amount": 0.5,
+     "Size": 0.0,
+     "Sense": 0.4,
+     "Spread": 0.35,
+     "Follow": 0.0,
+     "Memory": 0.8,
+     "Palette": 0.2,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Swarm), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 3,
+    "name": "Lens Square",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.6,
+     "Palette": 0.2,
+     "Light": 0.7,
+     "Grain": 1.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Square",
+       "Feather": 2.0,
+       "Scale": 48.0,
+       "Position X": 0.42
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 48.0,
+        "ceiling": 60.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Labyrinth again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 3,
+    "name": "Beam",
+    "source": "Lines",
+    "params": {
+     "Fuzzyness": 1.0,
+     "Amount": 1,
+     "Width": 0.25,
+     "Rotation": 35.0,
+     "Position": 0.5,
+     "Color": "#eb8f86ff"
+    },
+    "fft": {
+     "Width": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 450,
+      "floor": 0.25,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 3,
+    "name": "TWO CHEMICALS",
+    "source": "Text Block",
+    "params": {
+     "Text": "TWO CHEMICALS\nONE SPREADS FASTER",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 3,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.4,
+     "Low": "#b3304aff",
+     "Mid": "#eb8f86ff",
+     "High": "#f7e6dcff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 3,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 3,
+    "name": "Scope 8",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 8,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f7e6dcff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 4,
+    "name": "Churn",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.8,
+     "Grain": 1.0,
+     "Palette": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Two chemicals, one rule for every pixel. No frame exists without the one before it."
+   },
+   {
+    "layer": 2,
+    "column": 4,
+    "name": "Swarm Line 4",
+    "source": "Path Swarm",
+    "params": {
+     "Amount": 0.5,
+     "Size": 0.0,
+     "Sense": 0.8,
+     "Spread": 0.8,
+     "Follow": 1.0,
+     "Memory": 0.5,
+     "Palette": 0.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Swarm), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 4,
+    "name": "Lens Hexagon",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.8,
+     "Grain": 1.0,
+     "Palette": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Hexagon",
+       "Feather": 2.0,
+       "Scale": 60.0,
+       "Position X": 0.36
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 60.0,
+        "ceiling": 75.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Churn again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 4,
+    "name": "Side Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#e8893abe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Horizontal"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 4,
+    "name": "NO FRAME WITHOUT",
+    "source": "Text Block",
+    "params": {
+     "Text": "NO FRAME WITHOUT\nTHE FRAME BEFORE",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 4,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 14.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#e8893aff",
+     "Color 2": "#f6e3c2ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 4,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 4,
+    "name": "Scope 4",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 4,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6e3c2ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 5,
+    "name": "Wavefront",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 1.0,
+     "Grain": 1.0,
+     "Palette": 0.5,
+     "Speed": 0.4
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Two chemicals, one rule for every pixel. No frame exists without the one before it."
+   },
+   {
+    "layer": 2,
+    "column": 5,
+    "name": "Swarm Line 5",
+    "source": "Path Swarm",
+    "params": {
+     "Amount": 0.5,
+     "Size": 0.0,
+     "Sense": 0.3,
+     "Spread": 0.5,
+     "Follow": 0.35,
+     "Memory": 0.6,
+     "Palette": 0.5,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Swarm), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 5,
+    "name": "Rings 1",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 1,
+     "Size": 0.9,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f2ecd9ff",
+     "Color 2": "#94c3cbff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.9,
+      "ceiling": 1.2
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 5,
+    "name": "Centre Glow",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#94c3cbbe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Radial"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 5,
+    "name": "each pixel asks",
+    "source": "Text Block",
+    "params": {
+     "Text": "each pixel asks\nits neighbours",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 5,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.5,
+     "Low": "#2d70a0ff",
+     "Mid": "#94c3cbff",
+     "High": "#f2ecd9ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 5,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 5,
+    "name": "Scope 6",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 6,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f2ecd9ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 6,
+    "name": "Comet Field",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.0,
+     "Palette": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Echo",
+      "params": {
+       "Drive": 0.0,
+       "Memory": 0.7,
+       "Zoom": 0.7,
+       "Bend": 0.6,
+       "Bleed": 0.6
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 1.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Two chemicals, one rule for every pixel. No frame exists without the one before it."
+   },
+   {
+    "layer": 2,
+    "column": 6,
+    "name": "Swarm Line 6",
+    "source": "Path Swarm",
+    "params": {
+     "Amount": 0.5,
+     "Size": 0.0,
+     "Sense": 0.6,
+     "Spread": 0.3,
+     "Follow": 0.9,
+     "Memory": 0.5,
+     "Palette": 0.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Swarm), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 6,
+    "name": "Lens Circle",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.0,
+     "Palette": 0.0,
+     "Grain": 1.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Circle",
+       "Feather": 2.0,
+       "Scale": 40.0,
+       "Position X": 0.5
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 40.0,
+        "ceiling": 50.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Comet Field again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 6,
+    "name": "Floor Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#e8893abe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Vertical"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 6,
+    "name": "feedback = 1",
+    "source": "Text Block",
+    "params": {
+     "Text": "feedback = 1\nand it never ends",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 6,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 18.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#e8893aff",
+     "Color 2": "#f6e3c2ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 6,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 6,
+    "name": "Scope 10",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 10,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6e3c2ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 7,
+    "name": "Brain Coral",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.5,
+     "Grain": 1.0,
+     "Palette": 0.15
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Drive": 0.0,
+       "Radius": 0.25,
+       "Relief": 1.0
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 0.6
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Two chemicals, one rule for every pixel. No frame exists without the one before it."
+   },
+   {
+    "layer": 2,
+    "column": 7,
+    "name": "Swarm Line 7",
+    "source": "Path Swarm",
+    "params": {
+     "Amount": 0.5,
+     "Size": 0.0,
+     "Sense": 0.2,
+     "Spread": 0.7,
+     "Follow": 0.5,
+     "Memory": 0.7,
+     "Palette": 0.15,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Swarm), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 7,
+    "name": "Lens Octagon",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.5,
+     "Grain": 1.0,
+     "Palette": 0.15
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Octagon",
+       "Feather": 2.0,
+       "Scale": 66.0,
+       "Position X": 0.3
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 66.0,
+        "ceiling": 82.5
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Brain Coral again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 7,
+    "name": "Beam",
+    "source": "Lines",
+    "params": {
+     "Fuzzyness": 1.0,
+     "Amount": 1,
+     "Width": 0.25,
+     "Rotation": 325.0,
+     "Position": 0.5,
+     "Color": "#ea8e73ff"
+    },
+    "fft": {
+     "Width": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 450,
+      "floor": 0.25,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 7,
+    "name": "ONE RULE",
+    "source": "Text Block",
+    "params": {
+     "Text": "ONE RULE\nEVERY PIXEL",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 7,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.45,
+     "Low": "#af323eff",
+     "Mid": "#ea8e73ff",
+     "High": "#f7e5d6ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 7,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 7,
+    "name": "Scope 7",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 7,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f7e5d6ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 8,
+    "name": "Woodcut",
+    "source": "Path Reaction",
+    "params": {
+     "Drive": 0.0,
+     "Form": 0.45,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 1.0,
+     "Flow": 0.6
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 1.0
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "Two chemicals, one rule for every pixel. No frame exists without the one before it."
+   },
+   {
+    "layer": 2,
+    "column": 8,
+    "name": "Swarm Line 8",
+    "source": "Path Swarm",
+    "params": {
+     "Amount": 0.5,
+     "Size": 0.0,
+     "Sense": 0.9,
+     "Spread": 0.5,
+     "Follow": 0.6,
+     "Memory": 0.4,
+     "Palette": 1.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Swarm), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 8,
+    "name": "Rings 9",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 9,
+     "Size": 1.8,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f4f2ecff",
+     "Color 2": "#b9bcbbff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 1.8,
+      "ceiling": 2.1
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 8,
+    "name": "Side Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#b9bcbbbe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Horizontal"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 8,
+    "name": "IT CANNOT BE REWOU",
+    "source": "Text Block",
+    "params": {
+     "Text": "IT CANNOT BE REWOUND",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 8,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 22.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#b9bcbbff",
+     "Color 2": "#f4f2ecff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 8,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 8,
+    "name": "Scope 12",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 12,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f4f2ecff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   }
+  ]
+ },
+ {
+  "name": "Swarm",
+  "clips": [
+   {
+    "layer": 1,
+    "column": 1,
+    "name": "Mycelium",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   },
+   {
+    "layer": 2,
+    "column": 1,
+    "name": "Field Line 1",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.3,
+     "Detail": 0.2,
+     "Form": 0.0,
+     "Warp": 0.8,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 0.2,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Edge": 1.0,
+       "Radius": 0.06,
+       "Relief": 0.0,
+       "Palette": 0.2
+      }
+     }
+    ],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Field), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 1,
+    "name": "Lens Circle",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Size": 0.7
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Circle",
+       "Feather": 2.0,
+       "Scale": 62.0,
+       "Position X": 0.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 62.0,
+        "ceiling": 77.5
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Mycelium again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 1,
+    "name": "Centre Glow",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#eb8f86be",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Radial"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 1,
+    "name": "left, ahead, right",
+    "source": "Text Block",
+    "params": {
+     "Text": "left, ahead, right\nturn. step.",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 1,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.45,
+     "Low": "#b3304aff",
+     "Mid": "#eb8f86ff",
+     "High": "#f7e6dcff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 1,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 1,
+    "name": "Scope 3",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 3,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f7e6dcff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 2,
+    "name": "Current",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Follow": 0.0,
+     "Palette": 0.4,
+     "Memory": 0.8
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.4
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   },
+   {
+    "layer": 2,
+    "column": 2,
+    "name": "Field Line 2",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.2,
+     "Detail": 0.1,
+     "Form": 0.0,
+     "Warp": 0.8,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 0.4,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Edge": 1.0,
+       "Radius": 0.06,
+       "Relief": 0.0,
+       "Palette": 0.4
+      }
+     }
+    ],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Field), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 2,
+    "name": "Rings 3",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 3,
+     "Size": 1.2,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f3efe2ff",
+     "Color 2": "#8db7e8ff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 1.2,
+      "ceiling": 1.5
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 2,
+    "name": "Floor Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#8db7e8be",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Vertical"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 2,
+    "name": "follow = 0",
+    "source": "Text Block",
+    "params": {
+     "Text": "follow = 0\nand they drift",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 2,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 10.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#8db7e8ff",
+     "Color 2": "#f3efe2ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 2,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 2,
+    "name": "Scope 5",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 5,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f3efe2ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 3,
+    "name": "Contours",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Follow": 0.35
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   },
+   {
+    "layer": 2,
+    "column": 3,
+    "name": "Field Line 3",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.35,
+     "Detail": 0.1,
+     "Form": 0.3,
+     "Warp": 0.8,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 0.2,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Edge": 1.0,
+       "Radius": 0.06,
+       "Relief": 0.0,
+       "Palette": 0.2
+      }
+     }
+    ],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Field), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 3,
+    "name": "Lens Square",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Follow": 0.35,
+     "Size": 0.7
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Square",
+       "Feather": 2.0,
+       "Scale": 48.0,
+       "Position X": 0.42
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 48.0,
+        "ceiling": 60.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Contours again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 3,
+    "name": "Beam",
+    "source": "Lines",
+    "params": {
+     "Fuzzyness": 1.0,
+     "Amount": 1,
+     "Width": 0.25,
+     "Rotation": 35.0,
+     "Position": 0.5,
+     "Color": "#eb8f86ff"
+    },
+    "fft": {
+     "Width": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 450,
+      "floor": 0.25,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 3,
+    "name": "THE TRAIL IS THE M",
+    "source": "Text Block",
+    "params": {
+     "Text": "THE TRAIL IS THE MAP",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 3,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.4,
+     "Low": "#b3304aff",
+     "Mid": "#eb8f86ff",
+     "High": "#f7e6dcff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 3,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 3,
+    "name": "Scope 8",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 8,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f7e6dcff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 4,
+    "name": "Honeycomb",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Sense": 0.8,
+     "Spread": 0.8,
+     "Follow": 1.0,
+     "Palette": 0.9
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   },
+   {
+    "layer": 2,
+    "column": 4,
+    "name": "Field Line 4",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.25,
+     "Detail": 0.2,
+     "Form": 0.5,
+     "Warp": 0.8,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 0.9,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Edge": 1.0,
+       "Radius": 0.06,
+       "Relief": 0.0,
+       "Palette": 0.9
+      }
+     }
+    ],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Field), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 4,
+    "name": "Lens Hexagon",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Sense": 0.8,
+     "Spread": 0.8,
+     "Follow": 1.0,
+     "Palette": 0.9,
+     "Size": 0.7
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Hexagon",
+       "Feather": 2.0,
+       "Scale": 60.0,
+       "Position X": 0.36
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 60.0,
+        "ceiling": 75.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Honeycomb again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 4,
+    "name": "Side Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#ccc882be",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Horizontal"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 4,
+    "name": "LOOK FURTHER",
+    "source": "Text Block",
+    "params": {
+     "Text": "LOOK FURTHER\nAND CELLS APPEAR",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 4,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 14.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#ccc882ff",
+     "Color 2": "#f6f3e0ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 4,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 4,
+    "name": "Scope 4",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 4,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6f3e0ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 5,
+    "name": "Filament",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Amount": 1.0,
+     "Size": 0.0,
+     "Sense": 0.15,
+     "Palette": 0.0,
+     "Memory": 0.5
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [],
+    "opacity": 1.0,
+    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   },
+   {
+    "layer": 2,
+    "column": 5,
+    "name": "Field Line 5",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.15,
+     "Detail": 0.2,
+     "Form": 0.0,
+     "Warp": 0.8,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 0.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Edge": 1.0,
+       "Radius": 0.06,
+       "Relief": 0.0,
+       "Palette": 0.0
+      }
+     }
+    ],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Field), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 5,
+    "name": "Rings 1",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 1,
+     "Size": 0.9,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f6e3c2ff",
+     "Color 2": "#e8893aff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.9,
+      "ceiling": 1.2
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 5,
+    "name": "Centre Glow",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#e8893abe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Radial"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 5,
+    "name": "250,000 WALKERS",
+    "source": "Text Block",
+    "params": {
+     "Text": "250,000 WALKERS\nNO LEADER",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 5,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.5,
+     "Low": "#a3381aff",
+     "Mid": "#e8893aff",
+     "High": "#f6e3c2ff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 5,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 5,
+    "name": "Scope 6",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 6,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6e3c2ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 6,
+    "name": "Smoulder",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Palette": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Echo",
+      "params": {
+       "Drive": 0.0,
+       "Memory": 0.65,
+       "Bend": 1.0,
+       "Zoom": 0.58
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 1.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   },
+   {
+    "layer": 2,
+    "column": 6,
+    "name": "Field Line 6",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.3,
+     "Detail": 0.1,
+     "Form": 0.6,
+     "Warp": 0.8,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 0.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Edge": 1.0,
+       "Radius": 0.06,
+       "Relief": 0.0,
+       "Palette": 0.0
+      }
+     }
+    ],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Field), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 6,
+    "name": "Lens Circle",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Palette": 0.0,
+     "Size": 0.7
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Circle",
+       "Feather": 2.0,
+       "Scale": 40.0,
+       "Position X": 0.5
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 40.0,
+        "ceiling": 50.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Smoulder again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 6,
+    "name": "Floor Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#e8893abe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Vertical"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 6,
+    "name": "trail = trail * 0.",
+    "source": "Text Block",
+    "params": {
+     "Text": "trail = trail * 0.98\neach frame",
+     "Font": "Cascadia Mono",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 0.8,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 6,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 18.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#e8893aff",
+     "Color 2": "#f6e3c2ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 6,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 6,
+    "name": "Scope 10",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 10,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f6e3c2ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 7,
+    "name": "Repousse",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Follow": 0.7,
+     "Size": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Drive": 0.0,
+       "Radius": 0.4,
+       "Relief": 1.0,
+       "Tint": 1.0,
+       "Palette": 0.0
+      },
+      "fft": {
+       "Drive": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 350,
+        "floor": 0.0,
+        "ceiling": 0.6
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   },
+   {
+    "layer": 2,
+    "column": 7,
+    "name": "Field Line 7",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.2,
+     "Detail": 0.2,
+     "Form": 0.3,
+     "Warp": 0.8,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 1.0,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Edge": 1.0,
+       "Radius": 0.06,
+       "Relief": 0.0,
+       "Palette": 1.0
+      }
+     }
+    ],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Field), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 7,
+    "name": "Lens Octagon",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Follow": 0.7,
+     "Size": 0.7,
+     "Palette": 1.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Shape Mask",
+      "params": {
+       "Shape": "Octagon",
+       "Feather": 2.0,
+       "Scale": 66.0,
+       "Position X": 0.3
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 9.0,
+        "release": 300,
+        "floor": 66.0,
+        "ceiling": 82.5
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Repousse again, closer, through a lens that opens on the bass."
+   },
+   {
+    "layer": 4,
+    "column": 7,
+    "name": "Beam",
+    "source": "Lines",
+    "params": {
+     "Fuzzyness": 1.0,
+     "Amount": 1,
+     "Width": 0.25,
+     "Rotation": 325.0,
+     "Position": 0.5,
+     "Color": "#b9bcbbff"
+    },
+    "fft": {
+     "Width": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 450,
+      "floor": 0.25,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 7,
+    "name": "THE CROWD, IN META",
+    "source": "Text Block",
+    "params": {
+     "Text": "THE CROWD, IN METAL",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 7,
+    "name": "Drops",
+    "source": "Spectral Drops",
+    "params": {
+     "Speed": 0.5,
+     "Stillness": 0.75,
+     "Detail": 0.25,
+     "Size": 0.5,
+     "Force": 0.45,
+     "Low": "#6d7174ff",
+     "Mid": "#b9bcbbff",
+     "High": "#f4f2ecff",
+     "Range": 0.4,
+     "Balance": 0.4
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 7,
+    "name": "Grain",
+    "source": "Static",
+    "params": {
+     "Mode": "Grayscale"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.06,
+    "why": "Film grain, barely there."
+   },
+   {
+    "layer": 8,
+    "column": 7,
+    "name": "Scope 7",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 7,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": true,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f4f2ecff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   },
+   {
+    "layer": 1,
+    "column": 8,
+    "name": "Weather",
+    "source": "Path Swarm",
+    "params": {
+     "Drive": 0.0,
+     "Follow": 0.1,
+     "Speed": 0.7,
+     "Memory": 0.9,
+     "Size": 0.5,
+     "Palette": 0.6
+    },
+    "fft": {
+     "Drive": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 0.0,
+      "ceiling": 0.7
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Echo",
+      "params": {
+       "Memory": 0.5,
+       "Bend": 0.6,
+       "Turn": 0.52
+      },
+      "fft": {}
+     }
+    ],
+    "opacity": 1.0,
+    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   },
+   {
+    "layer": 2,
+    "column": 8,
+    "name": "Field Line 8",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.4,
+     "Detail": 0.1,
+     "Form": 0.0,
+     "Warp": 0.8,
+     "Light": 0.0,
+     "Contrast": 1.0,
+     "Palette": 0.6,
+     "Drive": 0.0
+    },
+    "fft": {
+     "Drive": {
+      "band": "mid",
+      "gain": 9.0,
+      "release": 260,
+      "floor": 0.0,
+      "ceiling": 0.6
+     }
+    },
+    "effects": [
+     {
+      "effect": "Path Relief",
+      "params": {
+       "Edge": 1.0,
+       "Radius": 0.06,
+       "Relief": 0.0,
+       "Palette": 0.6
+      }
+     }
+    ],
+    "opacity": 0.25,
+    "why": "The next deck's rule (Field), in lines."
+   },
+   {
+    "layer": 3,
+    "column": 8,
+    "name": "Rings 9",
+    "source": "Rings",
+    "params": {
+     "Num Rings": 9,
+     "Size": 1.8,
+     "Spacing": 0.3,
+     "Line Width": 0.02,
+     "Style": "Stroke",
+     "Gap": 0.0,
+     "Color 1": "#f2ead0ff",
+     "Color 2": "#9ccfaeff"
+    },
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 9.0,
+      "release": 350,
+      "floor": 1.8,
+      "ceiling": 2.1
+     }
+    },
+    "effects": [],
+    "opacity": 0.6,
+    "why": "Drawn circles over a picture nobody drew."
+   },
+   {
+    "layer": 4,
+    "column": 8,
+    "name": "Side Wash",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#9ccfaebe",
+     "Color 2": "#00000000",
+     "Mode": "Smooth",
+     "Dither": 0.0,
+     "Type": "Horizontal"
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.25,
+    "why": "Light in the scene's own ink."
+   },
+   {
+    "layer": 5,
+    "column": 8,
+    "name": "EACH ONE READS WHA",
+    "source": "Text Block",
+    "params": {
+     "Text": "EACH ONE READS WHAT\nTHE LAST ONE WROTE",
+     "Font": "Bahnschrift",
+     "Style": "Regular",
+     "Color": "#f4f2ecff",
+     "Size": 1.0,
+     "Alignment": "Left",
+     "AlignmentVertically": "Bottom",
+     "Line Width": 1760.0,
+     "Position X": 10.0,
+     "Position Y": -80.0,
+     "Spacing Y": 10.0,
+     "Outline Color": "#050505ff",
+     "Outline Width": 0.3,
+     "Glow In": 0.0,
+     "Glow Out": 0.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 1.0,
+    "why": "The rule on screen, in as few words as it takes."
+   },
+   {
+    "layer": 6,
+    "column": 8,
+    "name": "Spectrum Ring",
+    "source": "Spectral Shape",
+    "params": {
+     "Amount": 22.0,
+     "Thickness": 0.15,
+     "Glow": 0.2,
+     "Animation": 0.2,
+     "Speed": 0.1,
+     "Color 1": "#9ccfaeff",
+     "Color 2": "#f2ead0ff",
+     "Fallback": 0.3
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.35,
+    "why": "Avenue's own spectrum, in the scene's ink."
+   },
+   {
+    "layer": 7,
+    "column": 8,
+    "name": "Laid Paper",
+    "source": "Path Field",
+    "params": {
+     "Scale": 0.9,
+     "Speed": 0.05,
+     "Warp": 0.1,
+     "Detail": 1.0,
+     "Contrast": 0.4,
+     "Light": 0.6,
+     "Palette": 1.0
+    },
+    "fft": {},
+    "effects": [],
+    "opacity": 0.1,
+    "why": "Grey noise as a paper tooth."
+   },
+   {
+    "layer": 8,
+    "column": 8,
+    "name": "Scope 12",
+    "source": "Sine Wave",
+    "params": {
+     "Waves": 12,
+     "Mode": "Line",
+     "Line Width": 0.03,
+     "Fuzzyness": 0.05,
+     "Direction": "Horizontal",
+     "Mirror": false,
+     "Frequency": 4.0,
+     "Main Speed": 3.0,
+     "Modulator": 2.0,
+     "Modulation Depth": 0.6,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.02,
+     "Position": 0.5,
+     "Color": "#f2ead0ff",
+     "BG Color": "#00000000"
+    },
+    "fft": {
+     "Amplitude": {
+      "band": "mid",
+      "gain": 10.0,
+      "release": 260,
+      "floor": 0.02,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 16.0,
+       "Position X": 720.0,
+       "Position Y": 395.0
+      }
+     }
+    ],
+    "opacity": 0.9,
+    "why": "A small scope in the bottom right corner, reading the mids."
+   }
+  ]
+ }
+]

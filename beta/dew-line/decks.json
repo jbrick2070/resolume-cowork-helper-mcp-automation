@@ -5,174 +5,266 @@
    {
     "layer": 1,
     "column": 1,
-    "name": "Hedge Half Light",
-    "source": "Abstract Field",
+    "name": "Strands",
+    "source": "Sine Wave",
     "params": {
-     "Octaves": 1,
-     "Amplitude": 0.06,
-     "Density": 0.25
+     "Waves": 6,
+     "Mode": "Line",
+     "Line Width": 0.35,
+     "Fuzzyness": 0.05,
+     "Mirror": false,
+     "Frequency": 2.2,
+     "Main Speed": 3.0,
+     "Modulator": 4.0,
+     "Modulation Depth": 1.2,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.3,
+     "Color": "#835e2aff",
+     "BG Color": "#0c1113ff"
     },
     "fft": {
      "Amplitude": {
-      "band": "mid",
-      "gain": 6,
-      "release": 900,
-      "floor": 0.05,
-      "ceiling": 0.12
+      "band": "low",
+      "gain": 8.0,
+      "release": 220,
+      "floor": 0.22,
+      "ceiling": 0.5
      }
     },
     "effects": [
      {
-      "effect": "Tint",
+      "effect": "Transform",
       "params": {
-       "Black To": "#0c1113ff",
-       "White To": "#1a2226ff"
+       "Scale": 178.0,
+       "Rotation Z": 90.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 178.0,
+        "ceiling": 199.36
+       }
       }
      }
     ],
-    "why": "The hedge in the grey half-hour, slate on slate, barely moving."
+    "opacity": 1.0,
+    "why": "Graphics pass: thick strands hanging and swaying, in the deck's own colours."
    },
    {
     "layer": 1,
     "column": 2,
-    "name": "Hedge Y Light",
-    "source": "Abstract Field",
+    "name": "Flower",
+    "source": "Spiral",
     "params": {
-     "Octaves": 1,
-     "Amplitude": 0.07,
-     "Density": 0.3
-    },
-    "fft": {
-     "Amplitude": {
-      "band": "mid",
-      "gain": 6,
-      "release": 900,
-      "floor": 0.06,
-      "ceiling": 0.13
-     }
-    },
-    "effects": [
-     {
-      "effect": "Tint",
-      "params": {
-       "Black To": "#0c1113ff",
-       "White To": "#1a2226ff"
-      }
-     }
-    ],
-    "why": "Same hedge, a shade more density as the frame goes up."
-   },
-   {
-    "layer": 1,
-    "column": 3,
-    "name": "Hedge Drafting",
-    "source": "Abstract Field",
-    "params": {
-     "Octaves": 2,
-     "Amplitude": 0.08,
-     "Density": 0.35
-    },
-    "fft": {
-     "Density": {
-      "band": "mid",
-      "gain": 6,
-      "release": 800,
-      "floor": 0.3,
-      "ceiling": 0.42
-     }
-    },
-    "effects": [
-     {
-      "effect": "Tint",
-      "params": {
-       "Black To": "#0c1113ff",
-       "White To": "#1c2529ff"
-      }
-     }
-    ],
-    "why": "Second octave of thin lines under thirty radii, the plate ground of an engraving."
-   },
-   {
-    "layer": 1,
-    "column": 4,
-    "name": "Hub Dark Plate",
-    "source": "Abstract Field",
-    "params": {
-     "Octaves": 1,
-     "Amplitude": 0.04,
-     "Density": 0.18
+     "Direction": "Clockwise",
+     "Leafs": 2,
+     "Zoom": 0.4,
+     "Distortion": 40.0,
+     "Fuzzyness": 0.04,
+     "Speed": 0.4,
+     "Ramification": 0.0,
+     "Color": "#6d6549ff",
+     "BG Color": "#0c1113ff"
     },
     "fft": {},
     "effects": [
      {
-      "effect": "Tint",
+      "effect": "PolarKaleido",
       "params": {
-       "Black To": "#0c1113ff",
-       "White To": "#161d21ff"
+       "Rings": 3,
+       "Parts": 6
+      }
+     },
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 112.0
+       }
       }
      }
     ],
-    "why": "Darkest plate in the deck so the small hub rings carry the frame alone."
+    "opacity": 1.0,
+    "why": "Graphics pass: a spiral folded into a flower, in the deck's own colours."
+   },
+   {
+    "layer": 1,
+    "column": 3,
+    "name": "Starburst",
+    "source": "Checkered",
+    "params": {
+     "Num X": 24,
+     "Num Y": 14,
+     "Color 1": "#0c1113ff",
+     "Color 2": "#b07f39ff"
+    },
+    "fft": {},
+    "effects": [
+     {
+      "effect": "Infinite Zoom",
+      "params": {
+       "Zoom": 0.05,
+       "Rotation Speed": 0.0,
+       "Range": 2.0,
+       "Num Slices": 3,
+       "Alpha": 0.9
+      }
+     },
+     {
+      "effect": "Suckr",
+      "params": {
+       "Suck": 0.75
+      },
+      "fft": {
+       "Suck": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 0.6,
+        "ceiling": 0.9
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: chequers pulled into a star, in the deck's own colours."
+   },
+   {
+    "layer": 1,
+    "column": 4,
+    "name": "Ripple",
+    "source": "Gradient",
+    "params": {
+     "Method": "2 Colors",
+     "Color 1": "#6d6549ff",
+     "Color 2": "#0c1113ff",
+     "Type": "Radial",
+     "Mode": "Stepped"
+    },
+    "fft": {},
+    "effects": [
+     {
+      "effect": "Infinite Zoom",
+      "params": {
+       "Zoom": 0.05,
+       "Rotation Speed": 0.0,
+       "Range": 2.0,
+       "Num Slices": 4,
+       "Alpha": 0.9
+      }
+     },
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 112.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: rings of light going out, in the deck's own colours."
    },
    {
     "layer": 1,
     "column": 5,
-    "name": "Hedge Breathing",
-    "source": "Abstract Field",
+    "name": "Mandala",
+    "source": "Sine Wave",
     "params": {
-     "Octaves": 2,
-     "Amplitude": 0.1,
-     "Density": 0.4
+     "Waves": 5,
+     "Mode": "Fill",
+     "Line Width": 0.2,
+     "Fuzzyness": 0.05,
+     "Mirror": false,
+     "Frequency": 3.0,
+     "Main Speed": 3.0,
+     "Modulator": 4.0,
+     "Modulation Depth": 1.2,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.5,
+     "Color": "#835e2aff",
+     "BG Color": "#0c1113ff"
     },
-    "fft": {
-     "Amplitude": {
-      "band": "mid",
-      "gain": 7,
-      "release": 700,
-      "floor": 0.08,
-      "ceiling": 0.18
-     }
-    },
+    "fft": {},
     "effects": [
      {
-      "effect": "Tint",
+      "effect": "PolarKaleido",
       "params": {
-       "Black To": "#0c1113ff",
-       "White To": "#1a2226ff"
+       "Rings": 2,
+       "Parts": 4
+      }
+     },
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 112.0
+       }
       }
      }
     ],
-    "why": "A busier mix makes the hedge breathe faster under the temporary spiral, never flicker."
+    "opacity": 1.0,
+    "why": "Graphics pass: waves folded into a rosette, in the deck's own colours."
    },
    {
     "layer": 1,
     "column": 6,
-    "name": "Hedge Busy Mix",
-    "source": "Abstract Field",
+    "name": "Ribbons",
+    "source": "Spiral",
     "params": {
-     "Octaves": 3,
-     "Amplitude": 0.12,
-     "Density": 0.45
+     "Direction": "Anti-clockwise",
+     "Leafs": 3,
+     "Zoom": 1.0,
+     "Distortion": 3.0,
+     "Fuzzyness": 0.04,
+     "Speed": 0.6,
+     "Ramification": 0.0,
+     "Color": "#6d6549ff",
+     "BG Color": "#0c1113ff"
     },
-    "fft": {
-     "Density": {
-      "band": "mid",
-      "gain": 8,
-      "release": 600,
-      "floor": 0.4,
-      "ceiling": 0.55
-     }
-    },
+    "fft": {},
     "effects": [
      {
-      "effect": "Tint",
+      "effect": "Transform",
       "params": {
-       "Black To": "#0c1113ff",
-       "White To": "#1e272cff"
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 112.0
+       }
       }
      }
     ],
-    "why": "Peak of the build: three octaves of hedge behind the dense capture spiral."
+    "opacity": 1.0,
+    "why": "Graphics pass: wide spiral ribbons turning, in the deck's own colours."
    },
    {
     "layer": 1,
@@ -207,19 +299,46 @@
    {
     "layer": 1,
     "column": 8,
-    "name": "Sun Over Hedge",
-    "source": "Gradient",
+    "name": "Silk",
+    "source": "Abstract Field",
     "params": {
-     "Method": "2 Colors",
-     "Color 1": "#1b2733ff",
-     "Color 2": "#0c1113ff",
-     "Mode": "Smooth",
-     "Dither": 6,
-     "Type": "Radial"
+     "Octaves": 4.0,
+     "Amplitude": 0.8,
+     "Density": 0.6
     },
     "fft": {},
-    "effects": [],
-    "why": "Plate to North Light as the sun arrives behind the web, dithered like a steel engraving."
+    "effects": [
+     {
+      "effect": "Tint",
+      "params": {
+       "Black To": "#0c1113ff",
+       "White To": "#887d5aff"
+      }
+     },
+     {
+      "effect": "Kuwahara",
+      "params": {
+       "Radius": 9.0
+      }
+     },
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 125.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: a painted cloud, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -900,7 +1019,7 @@
     "params": {
      "Text": "BRIDGE LINE CAST",
      "Font": "Consolas",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#c7b784ff",
      "Size": 1,
      "Alignment": "Left",
@@ -909,7 +1028,7 @@
      "Position Y": 400,
      "Spacing X": 6,
      "Spacing Y": 0,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0,
      "Animated": true,
@@ -917,7 +1036,8 @@
      "Order": "Front to back",
      "Delay": 320,
      "Opacity": 0,
-     "Scale": 1
+     "Scale": 1,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -931,7 +1051,7 @@
     "params": {
      "Text": "Y FRAME. THEN RADII.",
      "Font": "Consolas",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#c7b784ff",
      "Size": 1,
      "Alignment": "Left",
@@ -940,7 +1060,7 @@
      "Position Y": 400,
      "Spacing X": 6,
      "Spacing Y": 0,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0,
      "Animated": true,
@@ -948,7 +1068,8 @@
      "Order": "Front to back",
      "Delay": 300,
      "Opacity": 0,
-     "Scale": 1
+     "Scale": 1,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -962,7 +1083,7 @@
     "params": {
      "Text": "RADIUS 14 OF 32",
      "Font": "Consolas",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#c7b784ff",
      "Size": 1,
      "Alignment": "Left",
@@ -971,7 +1092,7 @@
      "Position Y": 400,
      "Spacing X": 6,
      "Spacing Y": 0,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0,
      "Animated": true,
@@ -979,7 +1100,8 @@
      "Order": "Front to back",
      "Delay": 320,
      "Opacity": 0,
-     "Scale": 1
+     "Scale": 1,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -993,7 +1115,7 @@
     "params": {
      "Text": "HUB LEFT OPEN",
      "Font": "Consolas",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#c7b784ff",
      "Size": 1,
      "Alignment": "Left",
@@ -1002,7 +1124,7 @@
      "Position Y": 400,
      "Spacing X": 6,
      "Spacing Y": 0,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0,
      "Animated": true,
@@ -1010,7 +1132,8 @@
      "Order": "Front to back",
      "Delay": 340,
      "Opacity": 0,
-     "Scale": 1
+     "Scale": 1,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -1024,7 +1147,7 @@
     "params": {
      "Text": "DRY SPIRAL, TEMPORARY",
      "Font": "Consolas",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#c7b784ff",
      "Size": 1,
      "Alignment": "Left",
@@ -1033,7 +1156,7 @@
      "Position Y": 400,
      "Spacing X": 6,
      "Spacing Y": 0,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0,
      "Animated": true,
@@ -1041,7 +1164,8 @@
      "Order": "Front to back",
      "Delay": 280,
      "Opacity": 0,
-     "Scale": 1
+     "Scale": 1,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -1064,7 +1188,7 @@
      "Position Y": 400,
      "Spacing X": 8,
      "Spacing Y": 0,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0,
      "Animated": true,
@@ -1072,7 +1196,8 @@
      "Order": "Front to back",
      "Delay": 260,
      "Opacity": 0,
-     "Scale": 1
+     "Scale": 1,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -1086,7 +1211,7 @@
     "params": {
      "Text": "DEW OUTWEIGHS THE WEB",
      "Font": "Consolas",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#c7b784ff",
      "Size": 1,
      "Alignment": "Left",
@@ -1095,7 +1220,7 @@
      "Position Y": 400,
      "Spacing X": 6,
      "Spacing Y": 0,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0,
      "Animated": true,
@@ -1103,7 +1228,8 @@
      "Order": "Front to back",
      "Delay": 280,
      "Opacity": 0,
-     "Scale": 1
+     "Scale": 1,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -1117,7 +1243,7 @@
     "params": {
      "Text": "EATEN AT DAWN",
      "Font": "Consolas",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#c7b784ff",
      "Size": 1.1,
      "Alignment": "Left",
@@ -1126,7 +1252,7 @@
      "Position Y": 400,
      "Spacing X": 6,
      "Spacing Y": 0,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0,
      "Animated": true,
@@ -1134,7 +1260,8 @@
      "Order": "Front to back",
      "Delay": 360,
      "Opacity": 0,
-     "Scale": 1
+     "Scale": 1,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -1766,29 +1893,45 @@
    {
     "layer": 1,
     "column": 1,
-    "name": "Funnel Sheet Slow",
+    "name": "Well",
     "source": "Tunnelines",
     "params": {
-     "Color 1": "#6c707366",
-     "Color 2": "#050407ff",
-     "Line Width": 0.006,
-     "Zoom": 0.5,
-     "Vertical": 0.25,
-     "Horizontal": 0.1,
-     "Frequency": 0.35
+     "Color 1": "#b43b23ff",
+     "Color 2": "#45484aff",
+     "Line Width": 0.1,
+     "Zoom": 1.2,
+     "Vertical": 0.15,
+     "Frequency": 0.9,
+     "Horizontal": 0.18
     },
     "fft": {
-     "Line Width": {
+     "Zoom": {
       "band": "low",
-      "gain": 5,
-      "release": 500,
-      "floor": 0.005,
-      "ceiling": 0.009
+      "gain": 8.0,
+      "release": 220,
+      "floor": 1.0,
+      "ceiling": 1.6
      }
     },
-    "effects": [],
-    "opacity": 1,
-    "why": "Inside the funnel looking out: dim Sheet-grey tunnel lines on Funnel black, mouth drifted low-left, barely thickening on the kick."
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 112.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: a deep well, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -1880,8 +2023,9 @@
      "Position Y": -400,
      "Glow In": 0,
      "Glow Out": 0,
-     "Outline Width": 0,
-     "Animated": false
+     "Outline Width": 0.3,
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -1980,21 +2124,45 @@
    {
     "layer": 1,
     "column": 2,
-    "name": "Funnel Near Still",
-    "source": "Tunnelines",
+    "name": "Ripple",
+    "source": "Gradient",
     "params": {
-     "Color 1": "#6c707350",
+     "Method": "2 Colors",
+     "Color 1": "#525658ff",
      "Color 2": "#050407ff",
-     "Line Width": 0.005,
-     "Zoom": 0.2,
-     "Vertical": 0.25,
-     "Horizontal": 0.1,
-     "Frequency": 0.3
+     "Type": "Radial",
+     "Mode": "Stepped"
     },
     "fft": {},
-    "effects": [],
-    "opacity": 1,
-    "why": "The same funnel slowed almost to a stop and dimmed further: twelve days of nothing."
+    "effects": [
+     {
+      "effect": "Infinite Zoom",
+      "params": {
+       "Zoom": 0.05,
+       "Rotation Speed": 0.0,
+       "Range": 2.0,
+       "Num Slices": 4,
+       "Alpha": 0.9
+      }
+     },
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 112.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: rings of light going out, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -2086,8 +2254,9 @@
      "Position Y": -400,
      "Glow In": 0,
      "Glow Out": 0,
-     "Outline Width": 0,
-     "Animated": false
+     "Outline Width": 0.3,
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -2175,29 +2344,51 @@
    {
     "layer": 1,
     "column": 3,
-    "name": "Funnel Tightens",
-    "source": "Tunnelines",
+    "name": "Waves",
+    "source": "Sine Wave",
     "params": {
-     "Color 1": "#6c707370",
-     "Color 2": "#050407ff",
-     "Line Width": 0.007,
-     "Zoom": 0.6,
-     "Vertical": 0.25,
-     "Horizontal": 0.12,
-     "Frequency": 0.4
+     "Waves": 7,
+     "Mode": "Line",
+     "Line Width": 0.35,
+     "Fuzzyness": 0.05,
+     "Mirror": false,
+     "Frequency": 2.2,
+     "Main Speed": 3.0,
+     "Modulator": 4.0,
+     "Modulation Depth": 1.2,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.3,
+     "Color": "#565552ff",
+     "BG Color": "#050407ff"
     },
     "fft": {
-     "Line Width": {
+     "Amplitude": {
       "band": "low",
-      "gain": 6,
-      "release": 450,
-      "floor": 0.005,
-      "ceiling": 0.012
+      "gain": 8.0,
+      "release": 220,
+      "floor": 0.22,
+      "ceiling": 0.5
      }
     },
-    "effects": [],
-    "opacity": 1,
-    "why": "The funnel wakes slightly; lines thicken on the kick like a load coming onto silk."
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 112.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: thick waves that rise with the bass, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -2305,8 +2496,9 @@
      "Position Y": -400,
      "Glow In": 0,
      "Glow Out": 0,
-     "Outline Width": 0,
-     "Animated": false
+     "Outline Width": 0.3,
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -2391,29 +2583,41 @@
    {
     "layer": 1,
     "column": 4,
-    "name": "Funnel Bearing",
-    "source": "Tunnelines",
+    "name": "Rays",
+    "source": "Checkered",
     "params": {
-     "Color 1": "#6c707378",
-     "Color 2": "#050407ff",
-     "Line Width": 0.008,
-     "Zoom": 0.7,
-     "Vertical": 0.25,
-     "Horizontal": 0.12,
-     "Frequency": 0.5
+     "Num X": 28,
+     "Num Y": 1,
+     "Color 1": "#050407ff",
+     "Color 2": "#b43b23ff"
     },
-    "fft": {
-     "Line Width": {
-      "band": "low",
-      "gain": 6,
-      "release": 450,
-      "floor": 0.006,
-      "ceiling": 0.012
+    "fft": {},
+    "effects": [
+     {
+      "effect": "Tunnel",
+      "params": {
+       "Speed": 0.55,
+       "Twist": 0.6
+      }
+     },
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 150.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 150.0,
+        "ceiling": 168.0
+       }
+      }
      }
-    },
-    "effects": [],
-    "opacity": 1,
-    "why": "Funnel a touch brighter and denser as she brings her attention up; structural tension on the lows only."
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: rays twisting towards the middle, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -2525,8 +2729,9 @@
      "Position Y": -400,
      "Glow In": 0,
      "Glow Out": 0,
-     "Outline Width": 0,
-     "Animated": false
+     "Outline Width": 0.3,
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -2611,29 +2816,42 @@
    {
     "layer": 1,
     "column": 5,
-    "name": "Funnel Taut",
-    "source": "Tunnelines",
+    "name": "Tunnel",
+    "source": "Checkered",
     "params": {
-     "Color 1": "#6c707380",
-     "Color 2": "#050407ff",
-     "Line Width": 0.008,
-     "Zoom": 0.8,
-     "Vertical": 0.25,
-     "Horizontal": 0.12,
-     "Frequency": 0.5
+     "Num X": 24,
+     "Num Y": 14,
+     "Color 1": "#050407ff",
+     "Color 2": "#b43b23ff"
     },
-    "fft": {
-     "Line Width": {
-      "band": "low",
-      "gain": 7,
-      "release": 400,
-      "floor": 0.006,
-      "ceiling": 0.014
+    "fft": {},
+    "effects": [
+     {
+      "effect": "Tunnel",
+      "params": {
+       "Speed": 0.55,
+       "Twist": 0.6000000000000001,
+       "Kaleidoscope": 0.3
+      }
+     },
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 150.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 150.0,
+        "ceiling": 168.0
+       }
+      }
      }
-    },
-    "effects": [],
-    "opacity": 1,
-    "why": "The funnel pulled taut; each kick is a load on the structure, released over 400 ms."
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: a flight down a chequered tunnel, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -2749,8 +2967,9 @@
      "Position Y": -400,
      "Glow In": 0,
      "Glow Out": 0,
-     "Outline Width": 0,
-     "Animated": false
+     "Outline Width": 0.3,
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -2983,8 +3202,9 @@
      "Position Y": -400,
      "Glow In": 0,
      "Glow Out": 0,
-     "Outline Width": 0,
-     "Animated": false
+     "Outline Width": 0.3,
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -3223,8 +3443,9 @@
      "Position Y": -400,
      "Glow In": 0,
      "Glow Out": 0,
-     "Outline Width": 0,
-     "Animated": false
+     "Outline Width": 0.3,
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -3397,8 +3618,9 @@
      "Position Y": -400,
      "Glow In": 0,
      "Glow Out": 0,
-     "Outline Width": 0,
-     "Animated": false
+     "Outline Width": 0.3,
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -3582,7 +3804,18 @@
      "Spacing Y": 10
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.002,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1,
     "why": "The catalogue card for the first exhibit, Linen on the lower edge like a museum label."
    },
@@ -3799,7 +4032,18 @@
      "Spacing Y": 8
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.002,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1,
     "why": "The exhibit label moves to the top edge and ends with the museum's own warning."
    },
@@ -4041,7 +4285,18 @@
      "Spacing Y": 10
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.002,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1,
     "why": "Two lines of the blow, back on the lower edge, Linen so it reads at 2am."
    },
@@ -4269,7 +4524,18 @@
      "Animated": false
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.002,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1,
     "why": "The only text allowed dead centre: the sentence stamped in madder across the woman herself."
    },
@@ -4365,18 +4631,52 @@
    {
     "layer": 1,
     "column": 5,
-    "name": "Loom Ground",
-    "source": "Checkered",
+    "name": "Strands",
+    "source": "Sine Wave",
     "params": {
-     "Num X": 48,
-     "Num Y": 27,
-     "Color 1": "#140f0cff",
-     "Color 2": "#1f1813ff"
+     "Waves": 7,
+     "Mode": "Line",
+     "Line Width": 0.35,
+     "Fuzzyness": 0.05,
+     "Mirror": false,
+     "Frequency": 2.2,
+     "Main Speed": 3.0,
+     "Modulator": 4.0,
+     "Modulation Depth": 1.2,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.3,
+     "Color": "#7a6218ff",
+     "BG Color": "#140f0cff"
     },
-    "fft": {},
-    "effects": [],
-    "opacity": 1,
-    "why": "Back to the walnut cloth ground: the gallery lights come up again after the verdict."
+    "fft": {
+     "Amplitude": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 220,
+      "floor": 0.22,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 178.0,
+       "Rotation Z": 90.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 178.0,
+        "ceiling": 199.36
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: thick strands hanging and swaying, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -4484,7 +4784,18 @@
      "Spacing Y": 8
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.002,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1,
     "why": "The sentence commuted, three short lines on the lower edge in Linen, the HANG no longer in madder."
    },
@@ -4731,7 +5042,9 @@
      "Line Width": 1400,
      "Position X": 0,
      "Position Y": -380,
-     "Spacing Y": 10
+     "Spacing Y": 10,
+     "Outline Color": "#000000ff",
+     "Outline Width": 0.3
     },
     "fft": {},
     "effects": [],
@@ -4971,7 +5284,7 @@
      "AlignmentVertically": "Center",
      "Position X": -300,
      "Position Y": -380,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0,
      "Animated": true,
@@ -4979,7 +5292,8 @@
      "Order": "Random",
      "Delay": 120,
      "Opacity": 0,
-     "Scale": 2.5
+     "Scale": 2.5,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -5214,7 +5528,7 @@
      "AlignmentVertically": "Center",
      "Position X": 300,
      "Position Y": 380,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0,
      "Animated": true,
@@ -5222,7 +5536,8 @@
      "Order": "Random",
      "Delay": 140,
      "Opacity": 0,
-     "Scale": 2.5
+     "Scale": 2.5,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -5320,20 +5635,47 @@
    {
     "layer": 1,
     "column": 1,
-    "name": "Linen Lantern",
-    "source": "Gradient",
+    "name": "Blobs",
+    "source": "Metaballs",
     "params": {
-     "Method": "2 Colors",
-     "Color 1": "#efe6d3ff",
-     "Color 2": "#d9a35bff",
-     "Mode": "Smooth",
-     "Dither": 6,
-     "Type": "Radial"
+     "Grid": 2,
+     "Blend": "Minimal",
+     "Size": 0.8,
+     "Distance": 0.5,
+     "Radius": 0.55,
+     "Fuzzyness": 0.05,
+     "Speed": 1.5,
+     "Color": "#7f5f35ff",
+     "BG Color": "#0f1a22ff"
     },
-    "fft": {},
-    "effects": [],
-    "opacity": 0.65,
-    "why": "The only light ground in the instrument: Lantern centre to Lamp edge, dimmed so the Add and Screen layers above have headroom instead of blowing to white."
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 220,
+      "floor": 0.72,
+      "ceiling": 0.88
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 112.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: drops joining and parting, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -5422,8 +5764,8 @@
     "params": {
      "Text": "sac spun in one night\nguarded until frost\nquiet please",
      "Font": "Georgia",
-     "Style": "Italic",
-     "Color": "#8ea2afff",
+     "Style": "Bold Italic",
+     "Color": "#dce2e6ff",
      "Size": 0.9,
      "Alignment": "Left",
      "AlignmentVertically": "Center",
@@ -5434,8 +5776,8 @@
      "Scale": 1,
      "Spacing X": 0,
      "Spacing Y": 0,
-     "Outline Color": "#3a2a24ff",
-     "Outline Width": 0.1,
+     "Outline Color": "#000000ff",
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0
     },
@@ -5649,8 +5991,8 @@
     "params": {
      "Text": "three hundred inside\nhatch. huddle. wait.",
      "Font": "Georgia",
-     "Style": "Italic",
-     "Color": "#8ea2afff",
+     "Style": "Bold Italic",
+     "Color": "#dce2e6ff",
      "Size": 0.9,
      "Alignment": "Left",
      "AlignmentVertically": "Center",
@@ -5661,8 +6003,8 @@
      "Scale": 1,
      "Spacing X": 0,
      "Spacing Y": 0,
-     "Outline Color": "#3a2a24ff",
-     "Outline Width": 0.1,
+     "Outline Color": "#000000ff",
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0
     },
@@ -5893,8 +6235,8 @@
     "params": {
      "Text": "she does not leave\nthe mother is the meal",
      "Font": "Georgia",
-     "Style": "Italic",
-     "Color": "#8ea2afff",
+     "Style": "Bold Italic",
+     "Color": "#dce2e6ff",
      "Size": 0.9,
      "Alignment": "Left",
      "AlignmentVertically": "Center",
@@ -5905,8 +6247,8 @@
      "Scale": 1,
      "Spacing X": 0,
      "Spacing Y": 0,
-     "Outline Color": "#3a2a24ff",
-     "Outline Width": 0.1,
+     "Outline Color": "#000000ff",
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0
     },
@@ -5998,20 +6340,46 @@
    {
     "layer": 1,
     "column": 4,
-    "name": "Linen Fading",
-    "source": "Gradient",
+    "name": "Silk",
+    "source": "Abstract Field",
     "params": {
-     "Method": "2 Colors",
-     "Color 1": "#efe6d3ff",
-     "Color 2": "#d9a35bff",
-     "Mode": "Smooth",
-     "Dither": 8,
-     "Type": "Radial"
+     "Octaves": 4.0,
+     "Amplitude": 0.8,
+     "Density": 0.6
     },
     "fft": {},
-    "effects": [],
-    "opacity": 0.65,
-    "why": "The ground begins to dim toward the dark columns."
+    "effects": [
+     {
+      "effect": "Tint",
+      "params": {
+       "Black To": "#0f1a22ff",
+       "White To": "#9e7742ff"
+      }
+     },
+     {
+      "effect": "Kuwahara",
+      "params": {
+       "Radius": 9.0
+      }
+     },
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 125.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: a painted cloud, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -6111,8 +6479,8 @@
     "params": {
      "Text": "moult. still soft.",
      "Font": "Georgia",
-     "Style": "Italic",
-     "Color": "#8ea2afff",
+     "Style": "Bold Italic",
+     "Color": "#dce2e6ff",
      "Size": 0.9,
      "Alignment": "Left",
      "AlignmentVertically": "Center",
@@ -6123,8 +6491,8 @@
      "Scale": 1,
      "Spacing X": 0,
      "Spacing Y": 0,
-     "Outline Color": "#3a2a24ff",
-     "Outline Width": 0.1,
+     "Outline Color": "#000000ff",
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0
     },
@@ -6211,20 +6579,54 @@
    {
     "layer": 1,
     "column": 5,
-    "name": "Last Linen",
-    "source": "Gradient",
+    "name": "Splash",
+    "source": "Metaballs",
     "params": {
-     "Method": "2 Colors",
-     "Color 1": "#efe6d3ff",
-     "Color 2": "#d9a35bff",
-     "Mode": "Smooth",
-     "Dither": 8,
-     "Type": "Radial"
+     "Grid": 3,
+     "Blend": "Minimal",
+     "Size": 0.8,
+     "Distance": 0.5,
+     "Radius": 0.5,
+     "Fuzzyness": 0.05,
+     "Speed": 1.5,
+     "Color": "#4c575eff",
+     "BG Color": "#0f1a22ff"
     },
-    "fft": {},
-    "effects": [],
-    "opacity": 0.6,
-    "why": "The last of the light ground before the Offing."
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 220,
+      "floor": 0.72,
+      "ceiling": 0.88
+     }
+    },
+    "effects": [
+     {
+      "effect": "PolarKaleido",
+      "params": {
+       "Rings": 1,
+       "Parts": 5
+      }
+     },
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 112.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: drops thrown out from the middle, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -6316,8 +6718,8 @@
     "params": {
      "Text": "the old skin stays\n300 small engineers",
      "Font": "Georgia",
-     "Style": "Italic",
-     "Color": "#8ea2afff",
+     "Style": "Bold Italic",
+     "Color": "#dce2e6ff",
      "Size": 0.9,
      "Alignment": "Left",
      "AlignmentVertically": "Center",
@@ -6328,8 +6730,8 @@
      "Scale": 1,
      "Spacing X": 0,
      "Spacing Y": 0,
-     "Outline Color": "#3a2a24ff",
-     "Outline Width": 0.1,
+     "Outline Color": "#000000ff",
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0
     },
@@ -6454,7 +6856,7 @@
      }
     },
     "effects": [],
-    "opacity": 1,
+    "opacity": 0.4,
     "why": "Sixty hairline threads thrown straight up in Lantern, now the gossamer colour; the highs make them shiver, the Bank C Displace does the rest."
    },
    {
@@ -6527,8 +6929,8 @@
     "params": {
      "Text": "tiptoe\nabdomen to the wind\nsky voltage 100 v/m",
      "Font": "Georgia",
-     "Style": "Italic",
-     "Color": "#8ea2afff",
+     "Style": "Bold Italic",
+     "Color": "#dce2e6ff",
      "Size": 0.9,
      "Alignment": "Left",
      "AlignmentVertically": "Center",
@@ -6539,8 +6941,8 @@
      "Scale": 1,
      "Spacing X": 0,
      "Spacing Y": 0,
-     "Outline Color": "#3a2a24ff",
-     "Outline Width": 0,
+     "Outline Color": "#000000ff",
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0
     },
@@ -6678,7 +7080,7 @@
       }
      }
     ],
-    "opacity": 1,
+    "opacity": 0.4,
     "why": "Fewer threads, bending slowly in a baked wind, thickening a hair on the kick as the load comes on the line."
    },
    {
@@ -6744,8 +7146,8 @@
     "params": {
      "Text": "silk up, feet off\nthey sail on nothing\nnever see each other",
      "Font": "Georgia",
-     "Style": "Italic",
-     "Color": "#8ea2afff",
+     "Style": "Bold Italic",
+     "Color": "#dce2e6ff",
      "Size": 0.9,
      "Alignment": "Left",
      "AlignmentVertically": "Center",
@@ -6756,8 +7158,8 @@
      "Scale": 1,
      "Spacing X": 0,
      "Spacing Y": 0,
-     "Outline Color": "#3a2a24ff",
-     "Outline Width": 0,
+     "Outline Color": "#000000ff",
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0
     },
@@ -6844,20 +7246,51 @@
    {
     "layer": 1,
     "column": 8,
-    "name": "Sky Opening",
-    "source": "Gradient",
+    "name": "Waves",
+    "source": "Sine Wave",
     "params": {
-     "Method": "2 Colors",
-     "Color 1": "#9ec4d8ff",
-     "Color 2": "#0f1a22ff",
-     "Mode": "Smooth",
-     "Dither": 6,
-     "Type": "Vertical"
+     "Waves": 8,
+     "Mode": "Line",
+     "Line Width": 0.35,
+     "Fuzzyness": 0.05,
+     "Mirror": false,
+     "Frequency": 2.2,
+     "Main Speed": 3.0,
+     "Modulator": 4.0,
+     "Modulation Depth": 1.2,
+     "Modulator Speed": 2.0,
+     "Amplitude": 0.3,
+     "Color": "#4c575eff",
+     "BG Color": "#0f1a22ff"
     },
-    "fft": {},
-    "effects": [],
-    "opacity": 0.7,
-    "why": "Offing to Morning, the first open air in the deck, dimmed so the rigging stays legible against it."
+    "fft": {
+     "Amplitude": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 220,
+      "floor": 0.22,
+      "ceiling": 0.5
+     }
+    },
+    "effects": [
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 112.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: thick waves that rise with the bass, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -6958,8 +7391,8 @@
     "params": {
      "Text": "beagle. 60 miles out.\nrigging coated in silk\ngossamer: goose summer",
      "Font": "Georgia",
-     "Style": "Italic",
-     "Color": "#8ea2afff",
+     "Style": "Bold Italic",
+     "Color": "#dce2e6ff",
      "Size": 0.9,
      "Alignment": "Left",
      "AlignmentVertically": "Center",
@@ -6970,8 +7403,8 @@
      "Scale": 1,
      "Spacing X": 0,
      "Spacing Y": 0,
-     "Outline Color": "#3a2a24ff",
-     "Outline Width": 0,
+     "Outline Color": "#000000ff",
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0
     },
@@ -7181,10 +7614,11 @@
      "Position X": 0,
      "Position Y": -380,
      "Spacing X": 6,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0.08,
-     "Animated": false
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -7411,10 +7845,11 @@
      "Position X": 0,
      "Position Y": 380,
      "Spacing X": 6,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0.08,
-     "Animated": false
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -7507,15 +7942,51 @@
    {
     "layer": 1,
     "column": 3,
-    "name": "Housing Still",
-    "source": "Solid Color",
+    "name": "Dartboard",
+    "source": "Checkered",
     "params": {
-     "Color": "#020814ff"
+     "Num X": 12,
+     "Num Y": 8,
+     "Color 1": "#020814ff",
+     "Color 2": "#208753ff"
     },
     "fft": {},
-    "effects": [],
-    "opacity": 1,
-    "why": "Back to a dead-still housing black so a single strand of silk can be the whole picture."
+    "effects": [
+     {
+      "effect": "PolarKaleido",
+      "params": {
+       "Rings": 2,
+       "Parts": 2
+      }
+     },
+     {
+      "effect": "Infinite Zoom",
+      "params": {
+       "Zoom": 0.05,
+       "Rotation Speed": 0.1,
+       "Range": 2.0,
+       "Num Slices": 3,
+       "Alpha": 0.9
+      }
+     },
+     {
+      "effect": "Transform",
+      "params": {
+       "Scale": 100.0
+      },
+      "fft": {
+       "Scale": {
+        "band": "low",
+        "gain": 8.0,
+        "release": 220,
+        "floor": 100.0,
+        "ceiling": 112.0
+       }
+      }
+     }
+    ],
+    "opacity": 1.0,
+    "why": "Graphics pass: a dartboard that keeps coming, in the deck's own colours."
    },
    {
     "layer": 2,
@@ -7603,10 +8074,11 @@
      "Position X": 0,
      "Position Y": 380,
      "Spacing X": 6,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0.08,
-     "Animated": false
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -7846,9 +8318,10 @@
      "Position X": 0,
      "Position Y": 380,
      "Spacing Y": 10,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
-     "Glow Out": 0.08
+     "Glow Out": 0.08,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -8034,10 +8507,11 @@
      "Position X": 0,
      "Position Y": -380,
      "Spacing X": 4,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0.08,
-     "Animated": false
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -8301,10 +8775,11 @@
      "Position X": 0,
      "Position Y": 380,
      "Spacing X": 4,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0.08,
-     "Animated": false
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -8462,10 +8937,11 @@
      "Position X": 0,
      "Position Y": 0,
      "Spacing X": 8,
-     "Outline Width": 0,
+     "Outline Width": 0.3,
      "Glow In": 0,
      "Glow Out": 0.15,
-     "Animated": false
+     "Animated": false,
+     "Outline Color": "#000000ff"
     },
     "fft": {},
     "effects": [],
@@ -8627,8 +9103,8 @@
      "Position X": 0,
      "Position Y": 0,
      "Spacing Y": 12,
-     "Outline Width": 0.08,
-     "Outline Color": "#020814ff",
+     "Outline Width": 0.3,
+     "Outline Color": "#000000ff",
      "Glow In": 0,
      "Glow Out": 0.05
     },

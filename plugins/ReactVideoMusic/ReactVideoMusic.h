@@ -23,6 +23,7 @@ public:
 private:
 	ffglex::FFGLShader shader;  //!< Compiles and links the pattern shader program.
 	ffglex::FFGLScreenQuad quad;//!< Renders a full screen quad.
+	void* home = nullptr;//!< The GL context InitGL was called in.
 
 	float level;  //!< 0-1, THE driver - shape scale; FFT-link this in Resolume.
 	float pattern;//!< 0-1, selects 1 of 4 modes: diamonds / bars / rectangles / mirror diamonds.

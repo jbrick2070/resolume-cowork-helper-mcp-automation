@@ -10,6 +10,7 @@ every repair is written to the report rather than silently accepted.
     from resolume_build.pack import build_pack
     build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base)
 """
+import copy
 import json
 import os
 import re
@@ -72,9 +73,17 @@ class Report(object):
         return "\n".join(self.lines) + "\n"
 
 
+PLAIN = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
+                       "\u2013": "-", "\u2014": "-", "\u2026": "...", "\u00a0": " "})
+
+
 def _clean_text(s, rep, where, multiline=False):
-    s = str(s).replace("\r", "")
-    s = "".join(ch for ch in s if ord(ch) < 0x250 and (ch == "\n" or ord(ch) >= 32))
+    s = str(s).replace("\r", "").translate(PLAIN)
+    kept = "".join(ch for ch in s if ord(ch) < 0x250 and (ch == "\n" or ord(ch) >= 32))
+    if kept != s:
+        rep.repair("%s: dropped %r, which Avenue's text sources do not draw" % (
+            where, "".join(sorted(set(s) - set(kept)))))
+    s = kept
     lines = s.split("\n") if multiline else [s.replace("\n", " ")]
     out = []
     for ln in lines:
@@ -103,7 +112,7 @@ def _coerce_params(item, params, rep, where):
             fixed[spec.name] = spec.coerce(v)
             continue
         except Exception as exc:
-            pass
+            why = exc
         # repair attempts
         if spec.kind == "range":
             try:
@@ -132,7 +141,7 @@ def _coerce_params(item, params, rep, where):
                 where, item.display_name, spec.name, v))
         else:
             rep.repair("%s: %s/%s=%r dropped (%s)" % (
-                where, item.display_name, spec.name, v, exc))
+                where, item.display_name, spec.name, v, why))
     return fixed
 
 
@@ -231,6 +240,13 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
                         fft=fft, bypassed=False)
 
     # ---- layers ------------------------------------------------------------
+    # opt-in: bible["full_centre"]. Measured on 7.29: an Alpha crossfader at its centre halves both sides, and an Add or
+    # Screen layer is fully in at opacity 0.5; from there to 1.0 Avenue fades out what lies under it. Lighten keeps
+    # both sides whole without burning out where they overlap. An Alpha layer has to cover the picture, so it leaves the
+    # crossfader; "full_centre": "sides" keeps it there, so an older pack's crossfader still does what it did.
+    full = bible.get("full_centre")
+    if full:
+        comp.crossfader_blend = "Lighten"
     names = INST.LAYER_ROLES
     layers = []
     # opt-in, per layer: effects that stay on every clip of the layer, and a clip-change fade
@@ -240,7 +256,7 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
         from . import kinetic_pass as KP
         layer_fx, layer_ms = KP.LAYER_EFFECTS, dict(layer_ms or KP.LAYER_TRANSITION_MS)
     for n in range(1, 9):
-        xf = 1 if n in INST.XFADE_A else (2 if n in INST.XFADE_B else 0)
+        xf = INST.crossfader_side(n, blends[n], full)
         fx = []
         for e in (layer_fx.get(str(n)) or layer_fx.get(n) or [])[:MAX_CLIP_EFFECTS]:
             where = "layer %d %s" % (n, names[n - 1])
@@ -255,7 +271,8 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
                                        _wet(e, rep, where), ffft or None, False))
         ms = layer_ms.get(str(n), layer_ms.get(n, 0))
         layers.append(comp.add_layer(
-            names[n - 1], blend=blends[n], opacity=1.0, crossfader=xf,
+            names[n - 1], blend=blends[n],
+            opacity=0.5 if full and n > 1 and blends[n] in ("Add", "Screen") else 1.0, crossfader=xf,
             ignore_column=(n == INST.SCOPE_LAYER), master=1.0,
             color_id=LAYER_COLOR_IDS[n], transition_ms=max(0, min(10000, int(ms))),
             effects=fx))
@@ -266,7 +283,7 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
     kin = bible.get("kinetic")
     if kin:
         from . import kinetic_pass as KP
-        decks = [dict(d, clips=[dict(c) for c in d.get("clips", [])]) for d in decks]
+        decks = copy.deepcopy(decks)              # the caller saves its own decks afterwards
         KP.pass_decks(decks, KP.default_motion(kin.get("colour", "#e8e4d8ff"), kin.get("dim")),
                       lambda m: rep.repair("kinetic: " + m))
 
@@ -275,7 +292,7 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
     # must still obey the flash, red and GPU caps the rest of the library obeys.
     if bible.get("safety") and not kin:
         from . import kinetic as K
-        decks = [dict(d, clips=[dict(c) for c in d.get("clips", [])]) for d in decks]
+        decks = copy.deepcopy(decks)
         for d in decks:
             K.clamp_deck(d, lambda m: rep.repair("safety: " + m))
 
@@ -431,6 +448,7 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
         f.write(deck_sheets_markdown(bible, sheets))
     with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump({"bible": bible, "rack": rack, "counts": counts,
+                   "crossfader": {names[n - 1]: " AB"[INST.crossfader_side(n, blends[n], full)].strip() for n in range(1, 9)},
                    "preset": preport["shortcuts"], "repairs": rep.repairs,
                    "sheets": sheets}, f, indent=1)
     rep.note("repairs: %d" % rep.repairs)

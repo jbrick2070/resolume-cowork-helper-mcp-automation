@@ -18,12 +18,21 @@ Colours: Resolume's ParamColor uint32 is A<<24 | B<<16 | G<<8 | R (ABGR),
 confirmed again on this rig: Tunnelines "Color 1" is #ff2222ff in the REST
 JSON and 4280427263 = 0xFF2222FF in the XML Resolume wrote.
 """
+import glob
 import json
 import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 LIBRARY_JSON = os.path.join(ROOT, "harvest", "out_729", "avenue_729_library.json")
+
+# This workspace's own FFGL plugins (plugins/path), as `PathPlayer --describe` prints them.
+# In the public kit this folder is beta/tools: the packs are its neighbours, and plugins/ is one level further up.
+IN_KIT = not os.path.isdir(os.path.join(ROOT, "packs"))
+PLUGINS_JSON = os.path.join(ROOT, *([os.pardir, os.pardir] if IN_KIT else []), "plugins", "path", "plugins.json")
+# Shaders that belong to one pack, turned into plugins by plugins/from-glsl/make.py.
+PACK_PLUGINS = os.path.join(ROOT, os.pardir if IN_KIT else "packs", "*", "plugins.json")
+BLENDS_JSON = os.path.join(ROOT, "harvest", "out", "blend_modes_7281.json")
 
 PRODUCT = ("Resolume Avenue", 7, 29, 0, 33052)
 
@@ -192,6 +201,7 @@ class Item(object):
         self.inner_tid = entry.get("inner_uniqueTypeId") or self.tid
         self.wrapper_type = entry.get("wrapper_type", "DryWetEffect")
         self.source_type = entry.get("source_type")
+        self.ffgl = entry.get("ffgl")          # an FFGL plugin's four-letter id, or None
         self.presets = [p["name"] if isinstance(p, dict) else p
                         for p in entry.get("presets", [])]
         live = entry.get("params_live") or {}
@@ -228,10 +238,40 @@ class Item(object):
         return out
 
 
+def plugin_entries(path=PLUGINS_JSON):
+    """({source name: entry}, {effect name: entry}) in the harvest's shape."""
+    sources, effects = {}, {}
+    with open(path, encoding="utf-8") as f:
+        plugins = json.load(f)
+    for p in plugins:
+        entry = {"xml_name": p["name"], "uniqueTypeId": p["id"], "ffgl": p["id"],
+                 "params_live": {n: {"valuetype": "ParamRange", "min": 0.0, "max": 1.0, "value": float(v)}
+                                 for n, v in p["params"].items()}}
+        if p["kind"] == "source":
+            sources[p["name"]] = dict(entry, xml_type="FFGLGenerator", source_type="GeneratorVideoSource")
+        else:
+            effects[p["name"]] = dict(entry, xml_type="FFGLEffect", wrapper_type="DryWetEffect")
+    return sources, effects
+
+
 class Library(object):
     def __init__(self, path=LIBRARY_JSON):
         with open(path, encoding="utf-8") as f:
             self.raw = json.load(f)
+        with open(BLENDS_JSON, encoding="utf-8") as f:
+            blends = {mode[1][2] for mode in json.load(f).values()}
+        for path in [p for p in [PLUGINS_JSON] if os.path.exists(p)] + sorted(glob.glob(PACK_PLUGINS)):
+            sources, effects = plugin_entries(path)
+            taken = (set(sources) & set(self.raw["sources"])) | (set(effects) & set(self.raw["effects"]))
+            if taken:
+                raise ValueError("%s: name already used: %s" % (path, ", ".join(sorted(taken))))
+            ids = [e["uniqueTypeId"] for e in list(sources.values()) + list(effects.values())]
+            taken = {i for i in ids if ids.count(i) > 1 or i in blends}
+            taken |= set(ids) & {e.get("uniqueTypeId") for kind in ("sources", "effects") for e in self.raw[kind].values()}
+            if taken:
+                raise ValueError("%s: id already used: %s" % (path, ", ".join(sorted(taken))))
+            self.raw["sources"].update(sources)
+            self.raw["effects"].update(effects)
         self.sources = {n: Item(n, e, False)
                         for n, e in self.raw["sources"].items()
                         if e.get("xml_name") and n not in THIRD_PARTY}

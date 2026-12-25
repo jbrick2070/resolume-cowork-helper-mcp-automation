@@ -22,6 +22,7 @@ public:
 private:
 	ffglex::FFGLShader shader;  //!< Compiles and links the gate shader program.
 	ffglex::FFGLScreenQuad quad;//!< Renders a full screen quad.
+	void* home = nullptr;//!< The GL context InitGL was called in.
 
 	float weave;    //!< 0-1, slow sinusoidal frame drift amplitude.
 	float judder;   //!< 0-1, probability/strength of vertical frame slips.

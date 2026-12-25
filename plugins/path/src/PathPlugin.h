@@ -1,0 +1,103 @@
+#pragma once
+#include <FFGLSDK.h>
+#include <chrono>
+#include <random>
+#include <string>
+#include <vector>
+
+/// What every Path plugin shares: a table of 0-1 parameters, a clock, the ink ramps and
+/// off-screen targets. A plugin adds its shaders and one Draw().
+///
+/// Parameter 0 is always "Drive". Link it to an FFT band in Resolume.
+class PathPlugin : public CFFGLPlugin
+{
+public:
+	~PathPlugin() override;
+	FFResult InitGL( const FFGLViewportStruct* vp ) override;
+	FFResult DeInitGL() override;
+	FFResult ProcessOpenGL( ProcessOpenGLStruct* gl ) override;
+	FFResult SetFloatParameter( unsigned int index, float value ) override;
+	float GetFloatParameter( unsigned int index ) override;
+
+	struct Param
+	{
+		std::string name;
+		float value;
+		std::vector< std::string > choices = {};///< A menu instead of a slider: value is the index.
+		bool isSwitch = false;
+		std::string group = {}, label = {};     ///< The fold it is shown in, and its name there.
+	};
+	const std::vector< Param >& Params() const { return params; }
+
+protected:
+	PathPlugin( unsigned int inputs, std::vector< Param > params );
+
+	/// A pair of float textures: read one, write the other, Swap(). SDK FFGLFBO is not used
+	/// because its Release() deletes the depth buffer twice and never the colour texture.
+	struct Loop
+	{
+		GLuint fbo[ 2 ] = {}, tex[ 2 ] = {};
+		int width = 0, height = 0, front = 0;
+		bool Create( int w, int h, GLint format, GLint filter, GLint wrap );
+		void Release();
+		GLuint Read() const { return tex[ front ]; }
+		GLuint Write() const { return fbo[ 1 - front ]; }
+		void Swap() { front = 1 - front; }
+	};
+
+	virtual bool Compile() = 0;                 ///< Build the shaders.
+	virtual bool Allocate( int w, int h );      ///< (Re)create targets. Called again when the size changes.
+	virtual void Free() {}                      ///< Release targets. Must be safe to call twice.
+	virtual void Draw() = 0;                    ///< Render one frame and finish on ToHost().
+
+	float P( int index ) const { return params[ index ].value; }
+	double Drift( int slot, double rate );      ///< Integrates rate over time, so moving a speed knob never jumps.
+	float Random() { return std::uniform_real_distribution< float >( 0.0f, 1.0f )( rng ); }
+	int StepsAt60();                            ///< Whole 60 Hz steps owed this frame, at most 4.
+
+	bool AtHome() const;                        ///< False when called from another GL context than InitGL was.
+	bool Build( ffglex::FFGLShader& shader, const char* fragment );
+	void Use( ffglex::FFGLShader& shader, int w, int h, float t );
+	void Texture( ffglex::FFGLShader& shader, const char* name, int unit, GLuint texture );
+	void Into( const Loop& loop );              ///< Draw to the loop's back texture.
+	void ToHost();                              ///< Draw to Resolume.
+	void Quad() { quad.Draw(); }
+
+	std::vector< ffglex::FFGLShader* > shaders; ///< Freed for you.
+	ProcessOpenGLStruct* frame = nullptr;
+	int width = 0, height = 0;
+	double dt = 0.0, clock = 0.0;
+	unsigned int frames = 0;
+
+private:
+	void SetRamp( ffglex::FFGLShader& shader );
+	void FreeIdle();                            ///< Takes the targets back from instances that stopped drawing.
+	std::vector< Param > params;
+	std::chrono::steady_clock::time_point drawn;
+	void* home = nullptr;                       ///< The GL context this instance was made in.
+	int palette = -1;
+	double drift[ 4 ] = {};
+	double lastHost = -1.0, owed = 0.0;
+	ffglex::FFGLScreenQuad quad;
+	std::mt19937 rng{ 1967 };
+};
+
+/// Copies the host texture into a plain one: the host's may be padded, and has no mips.
+class PathEffect : public PathPlugin
+{
+protected:
+	using PathPlugin::PathPlugin;
+	bool Compile() override;
+	bool Allocate( int w, int h ) override;
+	void Free() override;
+	void CopyInput( bool mips = false );
+	void ShowInput();                           ///< Draws the copy, unchanged, to Resolume.
+	void Blank();                               ///< Black instead of a copy.
+	Loop input;
+
+private:
+	ffglex::FFGLShader copy;
+};
+
+#define PATH_PLUGIN( Class, id, name, type, about )                                                        \
+	static CFFGLPluginInfo PluginInfo( PluginFactory< Class >, id, name, 2, 1, 1, 0, type, about, "Path / Res_Fable" );

@@ -64,6 +64,11 @@ def num(v):
     return repr(float(v))
 
 
+def ffgl_plugin(t, plugin_id):
+    """The line that tells Avenue which installed plugin draws this RenderPass."""
+    return '%s<FFGLPlugin name="FFGLPlugin" uniqueId="%s" />' % ("\t" * t, plugin_id)
+
+
 class _Ids(object):
     def __init__(self, base):
         self.n = base
@@ -321,6 +326,8 @@ class Effect(object):
             body.append('%s\t\t<Params name="Params">' % ind)
             body.extend(inner)
             body.append('%s\t\t</Params>' % ind)
+            if it.ffgl:
+                body.append(ffgl_plugin(t + 2, it.ffgl))
             body.append('%s\t</RenderPass>' % ind)
         else:
             body.append('%s\t<RenderPass name="%s" type="%s" uniqueTypeId="%s" '
@@ -513,6 +520,8 @@ class Clip(object):
             p.append('%s\t\t\t\t\t<Params name="Params">' % ind)
             p.extend(inner)
             p.append('%s\t\t\t\t\t</Params>' % ind)
+            if it.ffgl:
+                p.append(ffgl_plugin(t + 5, it.ffgl))
             p.append('%s\t\t\t\t</RenderPass>' % ind)
         else:
             p.append('%s\t\t\t\t<RenderPass name="%s" type="%s" '
@@ -547,6 +556,8 @@ class Deck(object):
                     layer.color_id if color_id is None else color_id,
                     opacity, fx, seconds, blend, file=file, size=size,
                     audio=audio)
+        if not 0 <= column < len(self.columns):
+            raise ValueError("deck %s has no column %d (clip %r)" % (self.name, column + 1, name))
         if (layer.index, column) in self.clips:
             raise ValueError("deck %s already has a clip at layer %d col %d"
                              % (self.name, layer.number, column + 1))
@@ -603,6 +614,7 @@ class Composition(object):
         self.layers = []
         self.decks = []
         self.crossfader_phase = 0.0
+        self.crossfader_blend = "Alpha"
         self.master = 1.0
 
     # ---- construction -------------------------------------------------
@@ -715,7 +727,7 @@ class Composition(object):
         p.append(prange(4, "Height", self.height, self.height))
         p.append('\t\t\t</Params>')
         p.append('\t\t\t<RenderPass name="RenderPassChain" />')
-        p.append(mixer(3, ids, "Blend mode", "Alpha"))
+        p.append(mixer(3, ids, "Blend mode", self.crossfader_blend))
         p.append('\t\t</VideoTrack>')
         p.append('\t</CrossFader>')
         p.append('\t<TempoController name="TempoController" />')
@@ -755,5 +767,5 @@ class Composition(object):
         return {"layers": len(self.layers), "decks": len(self.decks),
                 "clips": data.count("<Clip "),
                 "comp_effects": len(self.effects),
-                "fft_nodes": data.count("PhaseSourceFFT"),
+                "fft_nodes": data.count("<PhaseSourceFFT "),
                 "bytes": len(data.encode("utf-8"))}

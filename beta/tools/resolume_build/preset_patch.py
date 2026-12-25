@@ -25,9 +25,9 @@ Profiles
   instrument   presets made by the instrument builder at an earlier date (Dead Air, Dew Line,
                EarthSearch): swap UP/DOWN if they still have the old direction, TEMPO -> FFT gain,
                METRONOME -> FFT gain home, TAP -> TIME home, CUE LEVEL absolute -> relative.
-  legacy       the React family (Lexicon, Nisei, TestCard, Orbit, React, SPECIMEN): fill the free
+  legacy       the React family (Lexicon, Nisei, TestCard, Telemetry, Orbit, React, SPECIMEN): fill the free
                standard controls, fix reversed arrows, replace the broken absolute scrub on CUE LEVEL
-               with TIME, and keep everything else exactly as it was.
+               with TIME, then give every control that still does nothing a job (fill_legacy).
 
 Nothing is written over the input: output goes to --out, plus <name>.changes.txt beside it.
 """
@@ -131,7 +131,7 @@ class Doc(object):
     def add(self, spec, why):
         self.adds.append(dict(spec))
         s = dict(spec)
-        self.log.append("added    %-34s %s  (%s)" % (self.name_of(ident(s["kind"], s.get("note", s.get("cc")))),
+        self.log.append("added    %-34s %s  (%s)" % (self.name_of(ident(s["kind"], s.get("note", s.get("cc")), s.get("channel", 1))),
                                                     s["path"].replace("/composition/", ""), why))
 
     @staticmethod
@@ -242,6 +242,147 @@ def show_legacy(d):
 
 
 
+# ------------------------------------------------------------- no dead controls --
+# Knob start positions, 0..1, for the "home" buttons. Anything not listed starts at 0.
+KNOB_HOME = {"shiftrgb/effect/distance": 1.0, "bloom/effect/threshold": 0.9, "bloom/effect/size": 0.25,
+             "bloom/effect/amount": 1.0, "huerotate/effect/huescale": 1.0}
+SAFE_FEEDBACK = 0.95                  # Trails feedback at 1.0 never decays: the picture locks up
+
+
+def fill_legacy(d, layers):
+    """Give every control that still does nothing a job. Nothing that already has one is touched.
+
+    Only path names Avenue has written itself are used, and nothing here arms Freeze or Trails."""
+    every = list(range(1, layers + 1))
+    five = layers == 5
+    group = "No dead controls"
+
+    def note(num, ch, control, paths, shape, led=None, **kw):
+        if not d.free("note", num, ch):
+            return
+        for i, p in enumerate(paths):
+            d.add(dict(control=control, kind="note", path="/composition/" + p, shape=shape, note=num, channel=ch,
+                       group=group, led=led if i == 0 else None, **kw), control)
+
+    def go(num, ch, control, paths, shape="action11"):
+        note(num, ch, control, paths, shape, ONE)
+
+    def lit(num):                     # clip pads and Scene Launch take a colour, the other buttons only on or off
+        return {"Off": 2, "On": 3} if num < 40 or 82 <= num <= 86 else OFFON
+
+    def put(num, ch, control, paths, value):
+        note(num, ch, control, paths, "ccrange", lit(num), value_range=("%g" % value, "%g" % value), init="%g" % value)
+
+    def turn(cc, ch, control, paths, lo=0.0, hi=1.0, init=1.0):
+        if d.free("cc", cc, ch):
+            for p in paths:
+                d.add(dict(control=control, kind="cc", path="/composition/" + p, shape="cc11", cc=cc, channel=ch,
+                           group=group, value_range=("%g" % lo, "%g" % hi), init="%g" % init), control)
+
+    def ls(ns):
+        return "layer %s" % "+".join(map(str, ns))
+
+    glow = [n for n in every if five and n > 1 or not five and n == layers]
+
+    # faders: a master for each part of the picture, separate from the layer faders
+    if five:
+        parts = {6: [1, 2], 7: [3, 4], 8: [5]}
+    else:
+        parts = {5: [1], 6: [2, 3], 8: [4]}
+        turn(7, 7, "SLOW MOTION: 0.05x to normal speed at the top", ["speed"], 0.005, 0.1)
+    for col, ns in parts.items():
+        turn(7, col, "%s together" % ls(ns), ["layers/%d/master" % n for n in ns])
+        put(48, col, "%s back to full" % ls(ns), ["layers/%d/master" % n for n in ns], 1.0)
+    if not five:
+        put(48, 7, "normal speed", ["speed"], 0.1)
+
+    # track buttons: clips
+    for n in every:
+        go(50, n, "next clip on layer %d" % n, ["layers/%d/connectnextclip" % n])
+    if five:
+        for col, ns in parts.items():
+            go(50, col, "previous clip on %s" % ls(ns), ["layers/%d/connectprevclip" % n for n in ns])
+        only = parts
+        put(52, 7, "half speed", ["speed"], 0.05)
+        put(52, 8, "normal speed", ["speed"], 0.1)
+    else:
+        for n in every:
+            go(50, n + 4, "previous clip on layer %d" % n, ["layers/%d/connectprevclip" % n])
+        only = {5: [1], 6: [2, 3], 7: [1, 4], 8: [4]}
+        for col, ns in {5: [1, 2], 6: [2, 3], 7: [3, 4], 8: [1, 4]}.items():
+            go(52, col, "next clip on %s" % ls(ns), ["layers/%d/connectnextclip" % n for n in ns])
+        for num, x in ((82, 0.25), (83, 0.5), (84, 1.0), (85, 2.0)):
+            put(num, 1, "TIME %gx" % x, ["speed"], x / 10.0)
+    for col, ns in only.items():
+        go(49, col, "leave only %s playing" % ls(ns), ["layers/%d/clear" % n for n in every if n not in ns])
+    for i in range(8):                # every layer takes its clip from a different scene
+        go(66, i + 1, "REMIX %d" % (i + 1), ["layers/%d/clips/%d/connect" % (n, (i + (n - 1) * 3) % 8 + 1) for n in every], "clip")
+    go(100, 1, "previous clip on every layer", ["layers/%d/connectprevclip" % n for n in every])
+    go(101, 1, "next clip on every layer", ["layers/%d/connectnextclip" % n for n in every])
+
+    # how hard the music hits
+    for num, name, v in ((87, "calm", 0.4), (88, "normal", 0.5), (89, "hot", 0.6)):
+        if d.free("note", num):
+            d.add(dict(STD["fft_home"], control="FFT GAIN %s" % name, note=num, value_range=("%g" % v, "%g" % v),
+                       init="%g" % v, group=group), "FFT gain %s" % name)
+
+    # device knobs that had nothing, then the eight buttons under them
+    turn(16, 1, "glow size", ["layers/%d/video/effects/bloom/effect/size" % n for n in glow], init=0.25)
+    turn(23, 1, "hue scale", ["video/effects/huerotate/effect/huescale"])
+    homes = []
+    for i in range(8):
+        paths = [s["path"] for s in d.at("cc", 16 + i)] + [a["path"] for a in d.adds if a.get("cc") == 16 + i]
+        paths = [p.replace("/composition/", "", 1) for p in paths]
+        value = next((v for k, v in KNOB_HOME.items() if paths and paths[0].endswith(k)), 0.0)
+        if five and paths and paths[0].endswith("bloom/effect/amount"):
+            value = 0.0               # these compositions are saved with their lamps off
+        put(58 + i, 1, "device knob %d back to its start" % (i + 1), paths, value)
+        homes.append((paths, value))
+
+    # the rest
+    clean = [(p, v) for paths, v in homes for p in paths if p.startswith("video/")]
+    for num in (103,) if five else (103, 38, 6):
+        if d.free("note", num):
+            for i, (p, v) in enumerate(clean):
+                d.add(dict(control="CLEAN: effect knobs back to their start", kind="note", path="/composition/" + p,
+                           shape="ccrange", note=num, group=group, led=lit(num) if i == 0 else None,
+                           value_range=("%g" % v, "%g" % v), init="%g" % v), "CLEAN")
+    for num in (102,) if five else (102, 32, 0):
+        note(num, 1, "glow on / off", ["layers/%d/video/effects/bloom/bypassed" % n for n in glow], "boolparam", lit(num))
+    put(98, 1, "crossfader to the middle", ["crossfader/phase"], 0.5)
+    go(80, 1, "select the composition", ["select"], "selectcomp")
+
+
+def rewrite(d, s, block, why):
+    """Swap one shortcut's XML in place and keep the other shortcuts' positions right."""
+    d.text = d.text[:s["span"][0]] + block + d.text[s["span"][1]:]
+    move = len(block) - len(s["block"])
+    for t in d.sc:
+        if t["span"][0] > s["span"][0]:
+            t["span"] = (t["span"][0] + move, t["span"][1] + move)
+    s["span"] = (s["span"][0], s["span"][1] + move)
+    s["block"] = block
+    d.log.append("changed  %-34s %s" % (d.name_of(s["id"]), why))
+
+
+def cap_feedback(d):
+    """A Trails feedback control that reaches 1.0 breaks the standard's own limit."""
+    for i, s in enumerate(d.sc):
+        if s["path"].endswith("trails/effect/feedback") and i not in d.remove_idx:
+            capped = re.sub(r'(<ValueRange min="[^"]*" max=")1(?:\.0)?"', r'\g<1>%g"' % SAFE_FEEDBACK, s["block"])
+            if capped != s["block"]:
+                rewrite(d, s, capped, "Trails feedback now stops at %g  (1.0 locks the picture)" % SAFE_FEEDBACK)
+
+
+def fix_bloom(d):
+    """Bloom has no "brightness": Avenue calls it Amount and always saved it so. These knobs did nothing."""
+    for s in list(d.sc):
+        if s["path"].endswith("bloom/effect/brightness"):
+            s["path"] = s["path"].replace("brightness", "amount")
+            rewrite(d, s, s["block"].replace("bloom/effect/brightness", "bloom/effect/amount"),
+                    "%s  (was \"brightness\", which Bloom does not have)" % s["path"].replace("/composition/", ""))
+
+
 # ------------------------------------------------------------------ conformance --
 def _paths(d, kind, num, ch=1):
     return [s["path"] for s in d.at(kind, num, ch)]
@@ -284,9 +425,10 @@ PROFILES = {
     "instrument": lambda d, o: (arrows_instrument(d) if o.get("arrows", True) else None,
                                 tempo_to_fft(d), cue_relative(d, "fxmaster"),
                                 buttons_instrument(d, o.get("time_knob", True))),
-    "legacy": lambda d, o: (tempo_to_fft(d), cue_relative(d, "time"), arrows_legacy(d, o.get("decks", True)),
-                            show_legacy(d)),
+    "legacy": lambda d, o: (fix_bloom(d), tempo_to_fft(d), cue_relative(d, "time"), arrows_legacy(d, o.get("decks", True)),
+                            show_legacy(d), cap_feedback(d), fill_legacy(d, o["layers"]) if o.get("layers") else None),
 }
+
 
 def _resolume_dir(*parts):
     """Avenue's folder: $RESOLUME_DIR, else Documents (or OneDrive's Documents) / Resolume Avenue."""
@@ -301,14 +443,14 @@ def _resolume_dir(*parts):
 MIDI = _resolume_dir("Shortcuts", "MIDI")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TARGETS = [
-    ("Lexicon v1", os.path.join(MIDI, "APC 40 MK II - Lexicon v1.xml"), "legacy", dict(decks=False)),
-    ("Lexicon v2", os.path.join(MIDI, "APC 40 MK II - Lexicon v2.xml"), "legacy", dict(decks=True)),
-    ("Nisei v1", os.path.join(MIDI, "APC 40 MK II - Nisei v1.xml"), "legacy", dict(decks=True)),
-    ("TestCard v1", os.path.join(MIDI, "APC 40 MK II - TestCard v1.xml"), "legacy", dict(decks=True)),
-    ("Telemetry v1", os.path.join(MIDI, "APC 40 MK II - Telemetry v1.xml"), "legacy", dict(decks=True)),
-    ("Orbit v1", os.path.join(MIDI, "APC 40 MK II - Orbit v1.xml"), "legacy", dict(decks=True)),
-    ("React v4.4", os.path.join(MIDI, "APC 40 MK II - React v4.4.xml"), "legacy", dict(decks=True)),
-    ("SPECIMEN", os.path.join(MIDI, "APC 40 MK II - SPECIMEN.xml"), "legacy", dict(decks=True)),
+    ("Lexicon v1", os.path.join(MIDI, "APC 40 MK II - Lexicon v1.xml"), "legacy", dict(decks=False, layers=5)),
+    ("Lexicon v2", os.path.join(MIDI, "APC 40 MK II - Lexicon v2.xml"), "legacy", dict(decks=True, layers=5)),
+    ("Nisei v1", os.path.join(MIDI, "APC 40 MK II - Nisei v1.xml"), "legacy", dict(decks=True, layers=5)),
+    ("TestCard v1", os.path.join(MIDI, "APC 40 MK II - TestCard v1.xml"), "legacy", dict(decks=True, layers=5)),
+    ("Telemetry v1", os.path.join(MIDI, "APC 40 MK II - Telemetry v1.xml"), "legacy", dict(decks=True, layers=5)),
+    ("Orbit v1", os.path.join(MIDI, "APC 40 MK II - Orbit v1.xml"), "legacy", dict(decks=True, layers=4)),
+    ("React v4.4", os.path.join(MIDI, "APC 40 MK II - React v4.4.xml"), "legacy", dict(decks=True, layers=4)),
+    ("SPECIMEN", os.path.join(MIDI, "APC 40 MK II - SPECIMEN.xml"), "legacy", dict(decks=True, layers=4)),
     ("EarthSearch EP01", os.path.join(MIDI, "APC 40 MK II - EarthSearch EP01.xml"), "instrument",
      dict(arrows=False, time_knob=False)),
     ("Dead Air", os.path.join(ROOT, "packs", "dead-air", "APC 40 MK II - Dead Air.xml"), "instrument", {}),
@@ -325,7 +467,8 @@ def patch_file(src, profile, opts, out_dir):
     n_after = len(Doc(new).sc)
     os.makedirs(out_dir, exist_ok=True)
     dst = os.path.join(out_dir, os.path.basename(src))
-    with open(dst, "w", encoding="utf-8", newline="") as f:
+    crlf = b"\r\n" in open(src, "rb").read()
+    with open(dst, "w", encoding="utf-8", newline="\r\n" if crlf else "\n") as f:
         f.write(new)
     ids = re.findall(r'uniqueId="(\d+)"', new)
     assert len(ids) == len(set(ids)), "duplicate uniqueIds after patch"
@@ -347,17 +490,18 @@ def run_check(a):
         + [(n, p, o) for n, p, prof, o in TARGETS if prof == "legacy" or "EarthSearch" in n])
     for name, path, opts in files:
         if not os.path.exists(path):
-            rows.append((name, None))
+            rows.append((name, None, 0))
             continue
-        rows.append((name, check(path, opts)))
+        d = Doc(open(path, encoding="utf-8").read())
+        rows.append((name, check(path, opts), sum(not d.free(kind, num, ch) for kind, ch, num in A.physical_inventory())))
     labels = [r[0] for r in RULES]
     print("%-18s %s" % ("preset", " ".join("%2d" % (i + 1) for i in range(len(labels)))))
-    for name, res in rows:
+    for name, res, used in rows:
         if res is None:
             print("%-18s missing" % name)
             continue
-        print("%-18s %s   %d/%d" % (name, " ".join(" ." if ok else " X" for _, ok in res),
-                                    sum(ok for _, ok in res), len(res)))
+        print("%-18s %s   %d/%d   %d of 149 controls" % (name, " ".join(" ." if ok else " X" for _, ok in res),
+                                                         sum(ok for _, ok in res), len(res), used))
     print()
     for i, l in enumerate(labels):
         print("  %2d  %s" % (i + 1, l))

@@ -12,7 +12,6 @@ file by nothing but what you changed on purpose. Recovered per pack: id base and
 the .avc / preset), layer blend overrides (read off the shipped layers' mixers), theme (SPEC).
 """
 import argparse
-import difflib
 import glob
 import json
 import os
@@ -20,6 +19,7 @@ import re
 import shutil
 import sys
 import xml.etree.ElementTree as ET
+from collections import Counter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -29,17 +29,20 @@ from resolume_build import build_cli as CLI        # noqa: E402
 from resolume_build import spectral_pass as SP     # noqa: E402
 
 # slug -> (folder, avc glob, theme). Theme is the rack theme the pack was built with.
+# Motion Dive is not here: it renames its layers, so only packs/motion-dive/build_motion_dive.py can rebuild it.
 SPEC = {
     "studio-one": ("studio-one", "Studio One - War Of The Worlds 1938.avc", "studio"),
     "dead-air": ("dead-air", "Dead Air Listening Posts.avc", "dead-air"),
-    "dew-line": ("dew-line", "Dew Line - The Spinningwork.avc", "dew-line"),
+    "dew-line": ("dew-line", "Dew Line - The Spinningwork.avc", "arachne"),
     "library-hand": ("library-hand", "The Library And The Hand - GUSTO.avc", "library-hand"),
+    "path-dependence": ("path-dependence", "Path Dependence.avc", "path-dependence"),
     "signal-lost": ("signal-lost", "Signal Lost - Transmission From Tomorrow.avc", "signal-lost"),
     "the-manual": ("the-manual", "The Manual - Avenue 7.28.1.avc", "the-manual"),
     "the-surface": ("the-surface", "The Surface - APC40 mkII + MIDI.avc", "the-surface"),
     "the-mixers": ("the-mixers", "The Mixers - V-4, MXPro, MX-1 + JVC.avc", "the-mixers"),
+    "ecdysis": ("ecdysis", "Ecdysis - Complete Metamorphosis.avc", "ecdysis"),
+    "night-shift": ("night-shift", "The Night Shift.avc", "night-shift"),
     "the-mixers-still": ("the-mixers-still", "The Mixers - V-4, MXPro, MX-1 + JVC.avc", "the-mixers"),
-    "motion-dive": ("motion-dive", "Motion Dive Tokyo on APC40.avc", "motion-dive"),
 }
 
 
@@ -88,12 +91,14 @@ def build(slug, out_dir, decks_path=None, spectral=False):
     return avc, preset, rep, counts, rec, blends, decks
 
 
-def diff(a, b, n=6):
+def diff(a, b):
+    """Lines that only one of the two files has. Counted, not aligned: aligning 60,000 changed lines takes minutes."""
     x = open(a, encoding="utf-8").read().splitlines()
     y = open(b, encoding="utf-8").read().splitlines()
-    d = [l for l in difflib.unified_diff(x, y, lineterm="", n=0)
-         if not l.startswith(("---", "+++", "@@"))]
-    return d
+    if x == y:
+        return []
+    gone, new = Counter(x) - Counter(y), Counter(y) - Counter(x)
+    return ["-" + l for l in gone.elements()] + ["+" + l for l in new.elements()] or ["(the same lines in another order)"]
 
 
 def main():
@@ -104,7 +109,10 @@ def main():
     ap.add_argument("--spectral", action="store_true", help="apply the Spectral pass to empty AURA slots")
     ap.add_argument("--scratch", default=os.path.join(ROOT, ".rebuild_scratch"))
     a = ap.parse_args()
-    slugs = a.only.split(",") if a.only else [k for k in SPEC if k not in ("dew-line", "motion-dive")]
+    slugs = a.only.split(",") if a.only else list(SPEC)
+    unknown = [s for s in slugs if s not in SPEC]
+    if unknown:
+        ap.error("cannot rebuild %s; known packs: %s" % (", ".join(unknown), ", ".join(SPEC)))
     for slug in slugs:
         out = os.path.join(a.scratch, slug)
         avc, preset, rep, counts, rec, blends, decks = build(slug, out, spectral=a.spectral)

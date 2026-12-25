@@ -1,0 +1,281 @@
+{
+ "pack_name": "Path Dependence",
+ "comp_name": "Path Dependence",
+ "tagline": "Five ways to make a picture from a rule. Two of them remember.",
+ "made_from": "drawn by this repository's own Path plugins (five generators, three effects) with stock Resolume generators around them, and no media files",
+ "needs": "copy the `Path*.dll` files from `plugins/path/bin` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them the BED and BODY layers are empty.",
+ "fft_philosophy": "Bass drives the BED through each plugin's Drive and opens the lens. Mids drive the BODY lines and the scope in the corner.",
+ "wildcard_rationale": "MEMORY and SWARM never play the same way twice: they start from nothing when a scene has been off for ten seconds, and grow from there.",
+ "full_centre": true,
+ "layer_transition_ms": {
+  "1": 400,
+  "2": 400,
+  "3": 100,
+  "4": 200,
+  "6": 200,
+  "7": 200,
+  "8": 100
+ },
+ "decks": [
+  {
+   "name": "Field",
+   "slug": "field",
+   "theme": "noise",
+   "world": "Smooth random numbers, looked up at places other smooth random numbers chose.",
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#0b0a0d",
+     "why": "Ink step 0."
+    },
+    {
+     "role": "figure",
+     "hex": "#a3381a",
+     "why": "Ink step 2."
+    },
+    {
+     "role": "light",
+     "hex": "#e8893a",
+     "why": "Ink step 3."
+    },
+    {
+     "role": "text",
+     "hex": "#f6e3c2",
+     "why": "Ink step 4."
+    }
+   ],
+   "columns": [
+    "Magma",
+    "Slate Bed",
+    "Marbled Paper",
+    "Lichen",
+    "Quicksilver",
+    "Wind Sort",
+    "Undertow",
+    "Survey"
+   ],
+   "text_corpus": [
+    "f(p + f(p + f(p)))",
+    "NOISE THAT ASKS NOISE WHERE TO LOOK",
+    "OCTAVE ON OCTAVE EACH ONE QUIETER",
+    "a smooth random number at every point",
+    "height -> slope -> light",
+    "sort each row by brightness",
+    "last frame, moved by this one",
+    "LINES OF EQUAL HEIGHT"
+   ],
+   "moments": [
+    "Start on Magma with only fader 1 up. Bring BODY in on the first chorus: the cell walls are the next deck.",
+    "Wind Sort into Undertow on a breakdown: the same noise, first sorted, then smeared."
+   ]
+  },
+  {
+   "name": "Cell",
+   "slug": "cell",
+   "theme": "Voronoi and tiling",
+   "world": "One tile, repeated, then disturbed. Every pixel asks which point is nearest.",
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#060b0a",
+     "why": "Ink step 0."
+    },
+    {
+     "role": "figure",
+     "hex": "#2c8a78",
+     "why": "Ink step 2."
+    },
+    {
+     "role": "light",
+     "hex": "#9ccfae",
+     "why": "Ink step 3."
+    },
+    {
+     "role": "text",
+     "hex": "#f2ead0",
+     "why": "Ink step 4."
+    }
+   ],
+   "columns": [
+    "Leaded Glass",
+    "Leaf Vein",
+    "Courtyard",
+    "Loosening Grid",
+    "Wire",
+    "Cobbles",
+    "Ripple Yard",
+    "Shear"
+   ],
+   "text_corpus": [
+    "THE NEAREST POINT WINS",
+    "d2 - d1 = 0 is a wall",
+    "fract(p) one tile, repeated",
+    "jitter 0 is a grid jitter 1 is a crowd",
+    "ONLY THE BORDERS",
+    "EVERY STONE IS THE SAME STONE",
+    "distance, again and again",
+    "sort each column by brightness"
+   ],
+   "moments": [
+    "Courtyard into Loosening Grid on a build: the grid is square until the level rises.",
+    "Hold the Path Echo macro half up on Leaded Glass and the walls leave a corridor behind them."
+   ]
+  },
+  {
+   "name": "Escape",
+   "slug": "escape",
+   "theme": "fractals",
+   "world": "Square it, add c, do it again. The picture is how many times that took.",
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#05060f",
+     "why": "Ink step 0."
+    },
+    {
+     "role": "figure",
+     "hex": "#2e57c8",
+     "why": "Ink step 2."
+    },
+    {
+     "role": "light",
+     "hex": "#8db7e8",
+     "why": "Ink step 3."
+    },
+    {
+     "role": "text",
+     "hex": "#f3efe2",
+     "why": "Ink step 4."
+    }
+   ],
+   "columns": [
+    "Seahorse",
+    "Coral Lace",
+    "Dendrite",
+    "Verdigris Whee",
+    "Hung Threads",
+    "Cast Iron",
+    "Deep Zoom",
+    "Afterimage"
+   ],
+   "text_corpus": [
+    "z = z*z + c",
+    "COUNT THE STEPS UNTIL IT LEAVES",
+    "A COASTLINE WITHOUT A LENGTH",
+    "c walks a circle the set follows",
+    "SOME NEVER LEAVE",
+    "steps, read as height",
+    "zoom in and it is still there",
+    "abs(z) > 2 and it is gone"
+   ],
+   "moments": [
+    "Seahorse to Deep Zoom is a climb. Take the TIME knob down first and the climb lasts a verse.",
+    "Lens on, BED fader down: a set the size of a coin on black."
+   ]
+  },
+  {
+   "name": "Memory",
+   "slug": "memory",
+   "theme": "reaction-diffusion",
+   "world": "Two chemicals, one rule for every pixel. No frame exists without the one before it.",
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#0c0709",
+     "why": "Ink step 0."
+    },
+    {
+     "role": "figure",
+     "hex": "#b3304a",
+     "why": "Ink step 2."
+    },
+    {
+     "role": "light",
+     "hex": "#eb8f86",
+     "why": "Ink step 3."
+    },
+    {
+     "role": "text",
+     "hex": "#f7e6dc",
+     "why": "Ink step 4."
+    }
+   ],
+   "columns": [
+    "Spores",
+    "Coral",
+    "Labyrinth",
+    "Churn",
+    "Wavefront",
+    "Comet Field",
+    "Brain Coral",
+    "Woodcut"
+   ],
+   "text_corpus": [
+    "A + 2B -> 3B",
+    "FEED AND KILL",
+    "TWO CHEMICALS ONE SPREADS FASTER",
+    "NO FRAME WITHOUT THE FRAME BEFORE",
+    "each pixel asks its neighbours",
+    "feedback = 1 and it never ends",
+    "ONE RULE EVERY PIXEL",
+    "IT CANNOT BE REWOUND"
+   ],
+   "moments": [
+    "Launch Spores early and leave it: it needs about ten seconds to fill the frame.",
+    "Let Labyrinth fill, then turn the FFT gain up: each kick drops new seeds into the maze."
+   ]
+  },
+  {
+   "name": "Swarm",
+   "slug": "swarm",
+   "theme": "particles",
+   "world": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked.",
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#0a0b08",
+     "why": "Ink step 0."
+    },
+    {
+     "role": "figure",
+     "hex": "#8a9a2b",
+     "why": "Ink step 2."
+    },
+    {
+     "role": "light",
+     "hex": "#e0d34a",
+     "why": "Ink step 3."
+    },
+    {
+     "role": "text",
+     "hex": "#f8f4d4",
+     "why": "Ink step 4."
+    }
+   ],
+   "columns": [
+    "Mycelium",
+    "Current",
+    "Contours",
+    "Honeycomb",
+    "Filament",
+    "Smoulder",
+    "Repousse",
+    "Weather"
+   ],
+   "text_corpus": [
+    "left, ahead, right turn. step.",
+    "follow = 0 and they drift",
+    "THE TRAIL IS THE MAP",
+    "LOOK FURTHER AND CELLS APPEAR",
+    "250,000 WALKERS NO LEADER",
+    "trail = trail * 0.98 each frame",
+    "THE CROWD, IN METAL",
+    "EACH ONE READS WHAT THE LAST ONE WROTE"
+   ],
+   "moments": [
+    "Mycelium at the end of a set: pull every other fader and let the trail settle.",
+    "Contours to Weather loosens the crowd without a cut."
+   ]
+  }
+ ]
+}

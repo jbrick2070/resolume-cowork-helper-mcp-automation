@@ -22,6 +22,7 @@ public:
 private:
 	ffglex::FFGLShader shader;  //!< Compiles and links the anamorphic shader program.
 	ffglex::FFGLScreenQuad quad;//!< Renders a full screen quad.
+	void* home = nullptr;//!< The GL context InitGL was called in.
 
 	float streak;   //!< 0-1, horizontal flare streak length/intensity.
 	float threshold;//!< 0-1, luma threshold feeding the streak pass.

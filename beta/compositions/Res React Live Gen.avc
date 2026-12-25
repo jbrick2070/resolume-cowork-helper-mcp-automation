@@ -1892,7 +1892,7 @@
 								</ParamRange>
 							</Params>
 						</PhaseSourceFFT>
-					</ParamRange>
+					<ValueRange name="startStop" min="0" max="0.45"/></ParamRange>
 					<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
 						<PhaseSourceStatic name="PhaseSourceStatic"/>
 					</ParamRange>
@@ -1915,7 +1915,7 @@
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
 						<RenderPass name="StroboscopeGenerator" type="StroboscopeGenerator" uniqueTypeId="MSTR" uniqueId="1784183996128" baseType="Generator">
-							<Params name="Params">
+							<Params name="Params"><ParamRange name="Frequency" T="DOUBLE" default="0.5" value="0.08"><PhaseSourceStatic name="PhaseSourceStatic"/></ParamRange><Param name="Fade" T="BOOL" default="0" value="1"/>
 								<ParamColor name="Color 1" T="COLOR" default="4294967295" value="4294967295" channelmode="2" paletteEnabled="0" color="4294967295" interpolated="0"/>
 								<ParamColor name="Color 2" T="COLOR" default="4278190080" value="4278190080" channelmode="2" paletteEnabled="0" color="4278190080" interpolated="0"/>
 							</Params>
@@ -2138,7 +2138,7 @@
 			</ClipView>
 			<VideoTrack name="VideoTrack">
 				<Params name="Params">
-					<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
+					<ParamRange name="Opacity" T="DOUBLE" default="1" value="0.45"><PhaseSourceStatic name="PhaseSourceStatic"/><ValueRange name="startStop" min="0" max="0.45"/></ParamRange><ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
 						<PhaseSourceStatic name="PhaseSourceStatic"/>
 					</ParamRange>
 					<ParamRange name="Height" T="DOUBLE" default="1080" value="1080">
@@ -2153,7 +2153,7 @@
 					<RenderPass storage="0" name="Strobe" type="DryWetEffect" uniqueTypeId="MSTX" uniqueId="1784239731911" baseType="DryWetEffect">
 						<RenderPass name="Strobe" type="Strobe" uniqueTypeId="MSTX" uniqueId="1784239731897" baseType="Effect" dwType="Effect">
 							<Params name="Params">
-								<ParamRange name="Frequency" T="DOUBLE" default="0.5" value="0.4000000000000000222">
+								<ParamRange name="Frequency" T="DOUBLE" default="0.5" value="0.35">
 									<PhaseSourceStatic name="PhaseSourceStatic"/>
 								</ParamRange>
 								<ParamColor name="Color" T="COLOR" default="4294967295" value="4294967295" channelmode="2" paletteEnabled="0" color="4294967295" interpolated="0"/>
@@ -4836,7 +4836,7 @@
 								</ParamRange>
 							</Params>
 						</PhaseSourceFFT>
-					</ParamRange>
+					<ValueRange name="startStop" min="0" max="0.45"/></ParamRange>
 					<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
 						<PhaseSourceStatic name="PhaseSourceStatic"/>
 					</ParamRange>
@@ -4859,7 +4859,7 @@
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
 						<RenderPass name="StroboscopeGenerator" type="StroboscopeGenerator" uniqueTypeId="MSTR" uniqueId="1784242313930" baseType="Generator">
-							<Params name="Params">
+							<Params name="Params"><ParamRange name="Frequency" T="DOUBLE" default="0.5" value="0.08"><PhaseSourceStatic name="PhaseSourceStatic"/></ParamRange><Param name="Fade" T="BOOL" default="0" value="1"/>
 								<ParamColor name="Color 1" T="COLOR" default="4294967295" value="4294967295" channelmode="2" paletteEnabled="0" color="4294967295" interpolated="0"/>
 								<ParamColor name="Color 2" T="COLOR" default="4278190080" value="4278190080" channelmode="2" paletteEnabled="0" color="4278190080" interpolated="0"/>
 							</Params>
@@ -7508,7 +7508,7 @@
 								</ParamRange>
 							</Params>
 						</PhaseSourceFFT>
-					</ParamRange>
+					<ValueRange name="startStop" min="0" max="0.45"/></ParamRange>
 					<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
 						<PhaseSourceStatic name="PhaseSourceStatic"/>
 					</ParamRange>
@@ -7531,7 +7531,7 @@
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
 						<RenderPass name="StroboscopeGenerator" type="StroboscopeGenerator" uniqueTypeId="MSTR" uniqueId="1784242325577" baseType="Generator">
-							<Params name="Params">
+							<Params name="Params"><ParamRange name="Frequency" T="DOUBLE" default="0.5" value="0.08"><PhaseSourceStatic name="PhaseSourceStatic"/></ParamRange><Param name="Fade" T="BOOL" default="0" value="1"/>
 								<ParamColor name="Color 1" T="COLOR" default="4294967295" value="4294967295" channelmode="2" paletteEnabled="0" color="4294967295" interpolated="0"/>
 								<ParamColor name="Color 2" T="COLOR" default="4278190080" value="4278190080" channelmode="2" paletteEnabled="0" color="4278190080" interpolated="0"/>
 							</Params>
@@ -17408,7 +17408,7 @@
 								</ParamRange>
 							</Params>
 						</PhaseSourceFFT>
-					</ParamRange>
+					<ValueRange name="startStop" min="0" max="0.45"/></ParamRange>
 					<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
 						<PhaseSourceStatic name="PhaseSourceStatic"/>
 					</ParamRange>
@@ -17431,10 +17431,7 @@
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
 						<RenderPass name="StroboscopeGenerator" type="StroboscopeGenerator" uniqueTypeId="MSTR" uniqueId="1784242345588" baseType="Generator">
-							<Params name="Params">
-								<ParamRange name="Frequency" T="DOUBLE" default="0.5" value="0.5999999999999999778">
-									<PhaseSourceStatic name="PhaseSourceStatic"/>
-								</ParamRange>
+							<Params name="Params"><ParamRange name="Frequency" T="DOUBLE" default="0.5" value="0.08"><PhaseSourceStatic name="PhaseSourceStatic"/></ParamRange><Param name="Fade" T="BOOL" default="0" value="1"/>
 								<ParamColor name="Color 1" T="COLOR" default="4294967295" value="4294111986" channelmode="2" paletteEnabled="0" color="4294111986" interpolated="0">
 									<Params name="Channels">
 										<ParamRange name="Red" T="DOUBLE" default="1" value="0.94901961088180541992">
@@ -18683,7 +18680,7 @@
 								</ParamRange>
 							</Params>
 						</PhaseSourceFFT>
-					</ParamRange>
+					<ValueRange name="startStop" min="0" max="0.45"/></ParamRange>
 					<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
 						<PhaseSourceStatic name="PhaseSourceStatic"/>
 					</ParamRange>
@@ -18706,10 +18703,7 @@
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
 						<RenderPass name="StroboscopeGenerator" type="StroboscopeGenerator" uniqueTypeId="MSTR" uniqueId="1784242346980" baseType="Generator">
-							<Params name="Params">
-								<ParamRange name="Frequency" T="DOUBLE" default="0.5" value="0.69999999999999995559">
-									<PhaseSourceStatic name="PhaseSourceStatic"/>
-								</ParamRange>
+							<Params name="Params"><ParamRange name="Frequency" T="DOUBLE" default="0.5" value="0.08"><PhaseSourceStatic name="PhaseSourceStatic"/></ParamRange><Param name="Fade" T="BOOL" default="0" value="1"/>
 								<ParamColor name="Color 1" T="COLOR" default="4294967295" value="4294111986" channelmode="2" paletteEnabled="0" color="4294111986" interpolated="0">
 									<Params name="Channels">
 										<ParamRange name="Red" T="DOUBLE" default="1" value="0.94901961088180541992">

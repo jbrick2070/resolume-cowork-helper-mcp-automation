@@ -157,7 +157,18 @@
       "Glow Out": 0.0
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Drop Shadow",
+       "params": {
+        "Distance": 3.0,
+        "Angle": 45.0,
+        "Color": "#000000ff",
+        "Spread": 0.002,
+        "Strength": 32.0
+       }
+      }
+     ],
      "opacity": 1.0,
      "why": "The network opening, in the building's own serif."
     },
@@ -268,20 +279,52 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Linoleum",
-     "source": "Lines",
+     "name": "Strands",
+     "source": "Sine Wave",
      "params": {
+      "Waves": 7,
+      "Mode": "Line",
+      "Line Width": 0.35,
       "Fuzzyness": 0.05,
-      "Amount": 14,
-      "Width": 0.01,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#58554eff",
+      "BG Color": "#121212ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 178.0,
+        "Rotation Z": 90.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 178.0,
+         "ceiling": 199.36
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: thick strands hanging and swaying, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -414,7 +457,7 @@
      "params": {
       "Text": "ROLL IT",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 2.0,
       "Alignment": "Center",
@@ -424,12 +467,13 @@
       "Animated": true,
       "Glow In": 0.0,
       "Glow Out": 0.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Range": "Characters",
       "Order": "Front to back",
       "Delay": 90,
       "Opacity": 1.0,
-      "Scale": 1.0
+      "Scale": 1.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -494,7 +538,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -542,20 +586,43 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Linoleum",
-     "source": "Lines",
+     "name": "Hills",
+     "source": "Sine Wave",
      "params": {
+      "Waves": 6,
+      "Mode": "Fill",
+      "Line Width": 0.2,
       "Fuzzyness": 0.05,
-      "Amount": 14,
-      "Width": 0.01,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Mirror": false,
+      "Frequency": 2.5,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#58554eff",
+      "BG Color": "#121212ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: rows of hills passing, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -684,7 +751,7 @@
       "Text": "RCA 44-BX\n12 x 4.75 x 3.375 IN\n8.5 LB - FIGURE-8",
       "Font": "Courier New",
       "Style": "Regular",
-      "Color": "#e9e1cfff",
+      "Color": "#121212ff",
       "Size": 0.8,
       "Alignment": "Left",
       "AlignmentVertically": "Bottom",
@@ -759,7 +826,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -807,20 +874,48 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Sandbox Boards",
-     "source": "Lines",
+     "name": "Dots",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.05,
-      "Amount": 28,
-      "Width": 0.01,
-      "Rotation": 90.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Method": "2 Colors",
+      "Color 1": "#807b71ff",
+      "Color 2": "#6c6860ff",
+      "Type": "Horizontal",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Circle",
+        "Scale": 80.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 13.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 20.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: a wall of lamps that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -960,7 +1055,7 @@
      "params": {
       "Text": "JAR + IRON POT\nSANDBOX - CORNSTARCH\nROLLER SKATES",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -969,9 +1064,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1038,7 +1134,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -1086,20 +1182,42 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Linoleum",
-     "source": "Lines",
+     "name": "Tunnel",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.05,
-      "Amount": 14,
-      "Width": 0.01,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Num X": 24,
+      "Num Y": 14,
+      "Color 1": "#121212ff",
+      "Color 2": "#58554eff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.6000000000000001,
+        "Kaleidoscope": 0.3
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: a flight down a chequered tunnel, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1220,7 +1338,7 @@
      "params": {
       "Text": "GIANT-CUBE MACHINE\n5 FT x 2 FT\n9 MOTORS - PUMPS -\nWHISTLES",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -1229,9 +1347,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1300,7 +1419,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -1348,20 +1467,51 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Linoleum",
-     "source": "Lines",
+     "name": "Waves",
+     "source": "Sine Wave",
      "params": {
+      "Waves": 6,
+      "Mode": "Line",
+      "Line Width": 0.35,
       "Fuzzyness": 0.05,
-      "Amount": 14,
-      "Width": 0.01,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#58554eff",
+      "BG Color": "#121212ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: thick waves that rise with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1482,7 +1632,7 @@
      "params": {
       "Text": "BERNARD HERRMANN\n27 MUSICIANS\nDEBUSSY - CHOPIN\nFILLER",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -1491,9 +1641,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1558,7 +1709,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -1606,20 +1757,47 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Linoleum",
-     "source": "Lines",
+     "name": "Facets",
+     "source": "Abstract Field",
      "params": {
-      "Fuzzyness": 0.05,
-      "Amount": 14,
-      "Width": 0.01,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Octaves": 2.0,
+      "Amplitude": 1.0,
+      "Density": 0.9
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tint",
+       "params": {
+        "Black To": "#121212ff",
+        "White To": "#837e74ff"
+       }
+      },
+      {
+       "effect": "Triangulate",
+       "params": {
+        "Scale": 0.3,
+        "Levels": 6.0
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: a cloud cut into facets, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1737,7 +1915,7 @@
      "params": {
       "Text": "CONTROL BOOTH\nHOUSEMAN - TAYLOR\nACOUSTICALLY SEVERED",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -1746,9 +1924,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1813,7 +1992,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -1940,7 +2119,7 @@
      "params": {
       "Text": "... ",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 1.4,
       "Alignment": "Left",
@@ -1949,9 +2128,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2019,20 +2199,45 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Night Field",
+     "name": "Ripple",
      "source": "Gradient",
      "params": {
       "Method": "2 Colors",
-      "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Color 1": "#58554eff",
+      "Color 2": "#121212ff",
+      "Type": "Radial",
+      "Mode": "Stepped"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: rings of light going out, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2150,7 +2355,7 @@
      "params": {
       "Text": "PRINCETON OBSERVATORY\nPIERSON - PHILLIPS",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -2159,9 +2364,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2223,7 +2429,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -2271,20 +2477,46 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Night Field",
-     "source": "Gradient",
+     "name": "Silk",
+     "source": "Abstract Field",
      "params": {
-      "Method": "2 Colors",
-      "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Octaves": 4.0,
+      "Amplitude": 0.8,
+      "Density": 0.6
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tint",
+       "params": {
+        "Black To": "#121212ff",
+        "White To": "#6e6a62ff"
+       }
+      },
+      {
+       "effect": "Kuwahara",
+       "params": {
+        "Radius": 9.0
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 125.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: a painted cloud, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2401,7 +2633,7 @@
      "params": {
       "Text": "WILMUTH FARM\nGROVERS MILL, N.J.",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -2410,9 +2642,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2476,7 +2709,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -2524,20 +2757,39 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Night Field",
-     "source": "Gradient",
+     "name": "Ribbons",
+     "source": "Spiral",
      "params": {
-      "Method": "2 Colors",
-      "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Direction": "Clockwise",
+      "Leafs": 4,
+      "Zoom": 1.0,
+      "Distortion": 3.0,
+      "Fuzzyness": 0.04,
+      "Speed": 0.6,
+      "Ramification": 0.0,
+      "Color": "#58554eff",
+      "BG Color": "#121212ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: wide spiral ribbons turning, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2659,7 +2911,7 @@
      "params": {
       "Text": "THE HUM",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 1.2,
       "Alignment": "Left",
@@ -2668,9 +2920,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2732,7 +2985,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -2780,20 +3033,45 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Night Field",
-     "source": "Gradient",
+     "name": "Whirl",
+     "source": "Checkered",
      "params": {
-      "Method": "2 Colors",
+      "Num X": 18,
+      "Num Y": 10,
       "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Color 2": "#77736aff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.03,
+        "Rotation Speed": 0.12,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Twisted",
+       "params": {
+        "Twirl": 0.7,
+        "Radius": 1.0
+       },
+       "fft": {
+        "Twirl": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.85
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: chequers wrung by the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2911,7 +3189,7 @@
      "params": {
       "Text": "THE TOP IS\nBEGINNING TO TURN",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -2920,9 +3198,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2983,7 +3262,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -3031,20 +3310,54 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Night Field",
-     "source": "Gradient",
+     "name": "Splash",
+     "source": "Metaballs",
      "params": {
-      "Method": "2 Colors",
-      "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Grid": 3,
+      "Blend": "Minimal",
+      "Size": 0.8,
+      "Distance": 0.5,
+      "Radius": 0.5,
+      "Fuzzyness": 0.05,
+      "Speed": 1.5,
+      "Color": "#58554eff",
+      "BG Color": "#121212ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Size": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.72,
+       "ceiling": 0.88
+      }
+     },
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 1,
+        "Parts": 5
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: drops thrown out from the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3164,7 +3477,7 @@
      "params": {
       "Text": "SOMETHING'S WRIGGLING\nOUT OF THE SHADOW",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -3173,9 +3486,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3237,7 +3551,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -3285,20 +3599,41 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Night Field",
-     "source": "Gradient",
+     "name": "Rays",
+     "source": "Checkered",
      "params": {
-      "Method": "2 Colors",
+      "Num X": 20,
+      "Num Y": 1,
       "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Color 2": "#58554eff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.6
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: rays twisting towards the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3413,7 +3748,7 @@
      "params": {
       "Text": "A JET OF FLAME\nSPRINGS FROM THE\nMIRROR",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -3422,9 +3757,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3484,7 +3820,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -3589,7 +3925,7 @@
      "params": {
       "Text": "WE ARE UNABLE TO\nCONTINUE THE BROADCAST",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -3598,9 +3934,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3712,20 +4049,30 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Night Field",
-     "source": "Gradient",
+     "name": "Terrain",
+     "source": "Line Scape",
      "params": {
-      "Method": "2 Colors",
-      "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Tilt": 45.0,
+      "Height": 18.0,
+      "Line Width": 1.6,
+      "Jagginess": 0.45000000000000007,
+      "Speed": 0.8,
+      "Color": "#807b71ff",
+      "Position Y": 6.0,
+      "Attenuation": 160.0
      },
-     "fft": {},
+     "fft": {
+      "Height": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 12.0,
+       "ceiling": 22.0
+      }
+     },
      "effects": [],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: a landscape of lines that rises with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3833,7 +4180,7 @@
      "params": {
       "Text": "FORTY PEOPLE\nMARTIAL LAW",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -3842,9 +4189,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3906,7 +4254,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -3959,20 +4307,39 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Wet Pavement",
-     "source": "Lines",
+     "name": "Ribbons",
+     "source": "Spiral",
      "params": {
-      "Fuzzyness": 0.05,
-      "Amount": 6,
-      "Width": 0.01,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Direction": "Clockwise",
+      "Leafs": 2,
+      "Zoom": 0.6,
+      "Distortion": 3.0,
+      "Fuzzyness": 0.04,
+      "Speed": 0.6,
+      "Ramification": 0.0,
+      "Color": "#58554eff",
+      "BG Color": "#121212ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: wide spiral ribbons turning, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4146,7 +4513,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4194,20 +4561,43 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Marble",
-     "source": "Lines",
+     "name": "Zebra",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.05,
-      "Amount": 20,
-      "Width": 0.01,
-      "Rotation": 45.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Num X": 20,
+      "Num Y": 12,
+      "Color 1": "#121212ff",
+      "Color 2": "#58554eff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Wave Warp",
+       "params": {
+        "Mode": 0.0,
+        "Height": 0.6,
+        "Width": 0.45,
+        "Speed": 0.55
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: bands bent like a zebra's coat, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4395,7 +4785,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4443,15 +4833,44 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Charcoal",
-     "source": "Solid Color",
+     "name": "Starburst",
+     "source": "Checkered",
      "params": {
-      "Color": "#121212ff"
+      "Num X": 24,
+      "Num Y": 14,
+      "Color 1": "#121212ff",
+      "Color 2": "#77736aff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Suckr",
+       "params": {
+        "Suck": 0.75
+       },
+       "fft": {
+        "Suck": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.9
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Black: the windowless room before a lamp."
+     "why": "Graphics pass: chequers pulled into a star, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4596,7 +5015,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4644,20 +5063,52 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Door Panels",
-     "source": "Lines",
+     "name": "Strands",
+     "source": "Sine Wave",
      "params": {
+      "Waves": 6,
+      "Mode": "Line",
+      "Line Width": 0.35,
       "Fuzzyness": 0.05,
-      "Amount": 8,
-      "Width": 0.01,
-      "Rotation": 90.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#58554eff",
+      "BG Color": "#121212ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 178.0,
+        "Rotation Z": 90.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 178.0,
+         "ceiling": 199.36
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: thick strands hanging and swaying, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4780,7 +5231,7 @@
      "params": {
       "Text": "FEDERAL SUPERVISION\nDO NOT ENTER",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -4789,9 +5240,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4854,7 +5306,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4902,20 +5354,47 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Jack Field",
-     "source": "Lines",
+     "name": "Blobs",
+     "source": "Metaballs",
      "params": {
+      "Grid": 3,
+      "Blend": "Minimal",
+      "Size": 0.8,
+      "Distance": 0.5,
+      "Radius": 0.55,
       "Fuzzyness": 0.05,
-      "Amount": 24,
-      "Width": 0.01,
-      "Rotation": 90.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Speed": 1.5,
+      "Color": "#58554eff",
+      "BG Color": "#121212ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Size": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.72,
+       "ceiling": 0.88
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: drops joining and parting, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5100,7 +5579,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -5148,15 +5627,67 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Charcoal",
-     "source": "Solid Color",
+     "name": "Pinwheel",
+     "source": "Gradient",
      "params": {
-      "Color": "#121212ff"
+      "Method": "2 Colors",
+      "Color 1": "#6b675fff",
+      "Color 2": "#121212ff",
+      "Type": "Angular",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 1,
+        "Parts": 7
+       }
+      },
+      {
+       "effect": "Twisted",
+       "params": {
+        "Twirl": 0.72,
+        "Radius": 1.0
+       },
+       "fft": {
+        "Twirl": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.85
+        }
+       }
+      },
+      {
+       "effect": "Goo",
+       "params": {
+        "Resolution": 4.0,
+        "Speed": 0.1,
+        "MaxDistortionX": 0.3,
+        "MaxDistortionY": 0.3
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Black: the windowless room before a lamp."
+     "why": "Graphics pass: a shaded pinwheel, wrung by the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5315,7 +5846,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -5363,20 +5894,48 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Linoleum",
-     "source": "Lines",
+     "name": "Barrel",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.05,
-      "Amount": 14,
-      "Width": 0.01,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Num X": 16,
+      "Num Y": 11,
+      "Color 1": "#121212ff",
+      "Color 2": "#77736aff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.04,
+        "Rotation Speed": 0.05,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Fish Eye",
+       "params": {}
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: chequers over a ball, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5496,7 +6055,7 @@
      "params": {
       "Text": "YOU ARE LISTENING\nTO A CBS PRESENTATION",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -5505,9 +6064,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5568,7 +6128,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -5727,7 +6287,7 @@
      "params": {
       "Text": "8:41 PM",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 1.4,
       "Alignment": "Left",
@@ -5736,9 +6296,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5827,20 +6388,43 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Night Field",
-     "source": "Gradient",
+     "name": "Hills",
+     "source": "Sine Wave",
      "params": {
-      "Method": "2 Colors",
-      "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Waves": 4,
+      "Mode": "Fill",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.5,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#58554eff",
+      "BG Color": "#121212ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: rows of hills passing, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5956,7 +6540,7 @@
      "params": {
       "Text": "THE BATTERY\nWATCHUNG MOUNTAINS",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -5965,9 +6549,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6037,7 +6622,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -6085,20 +6670,46 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Night Field",
-     "source": "Gradient",
+     "name": "Silk",
+     "source": "Abstract Field",
      "params": {
-      "Method": "2 Colors",
-      "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Octaves": 4.0,
+      "Amplitude": 0.8,
+      "Density": 0.6
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tint",
+       "params": {
+        "Black To": "#121212ff",
+        "White To": "#6e6a61ff"
+       }
+      },
+      {
+       "effect": "Kuwahara",
+       "params": {
+        "Radius": 9.0
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 125.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: a painted cloud, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6228,7 +6839,7 @@
      "params": {
       "Text": "LANGHAM FIELD\nBOMBERS IN FORMATION",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -6237,9 +6848,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6308,7 +6920,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -6356,20 +6968,47 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Night Field",
-     "source": "Gradient",
+     "name": "Diamond",
+     "source": "Checkered",
      "params": {
-      "Method": "2 Colors",
-      "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Num X": 2,
+      "Num Y": 1,
+      "Color 1": "#58554eff",
+      "Color 2": "#4a4741ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Square",
+        "Scale": 52.0,
+        "Rotation": 45.0,
+        "Feather": 2.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 52.0,
+         "ceiling": 72.8
+        }
+       }
+      },
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: a diamond wipe, over and over, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6486,7 +7125,7 @@
      "params": {
       "Text": "DIVING ON THE\nFIRST MACHINE",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -6495,9 +7134,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6567,7 +7207,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -6615,20 +7255,47 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Night Field",
-     "source": "Gradient",
+     "name": "Facets",
+     "source": "Abstract Field",
      "params": {
-      "Method": "2 Colors",
-      "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Octaves": 2.0,
+      "Amplitude": 1.0,
+      "Density": 0.9
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tint",
+       "params": {
+        "Black To": "#121212ff",
+        "White To": "#837e74ff"
+       }
+      },
+      {
+       "effect": "Triangulate",
+       "params": {
+        "Scale": 0.3,
+        "Levels": 6.0
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: a cloud cut into facets, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6742,7 +7409,7 @@
      "params": {
       "Text": "ROOF OF\nBROADCASTING BUILDING",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -6751,9 +7418,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6825,7 +7493,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -6873,20 +7541,57 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Night Field",
-     "source": "Gradient",
+     "name": "Cracks",
+     "source": "Sine Wave",
      "params": {
-      "Method": "2 Colors",
-      "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Waves": 8,
+      "Mode": "Line",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 6.0,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.8,
+      "Color": "#757067ff",
+      "BG Color": "#121212ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 1,
+        "Parts": 6
+       }
+      },
+      {
+       "effect": "Trails",
+       "params": {
+        "Feedback": 0.7,
+        "Mode": "Lighten"
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: lines running out from the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7001,7 +7706,7 @@
      "params": {
       "Text": "FIFTY FEET\nAWAY",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 1.0,
       "Alignment": "Left",
@@ -7010,9 +7715,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7082,7 +7788,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -7130,20 +7836,52 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Tall Window",
-     "source": "Lines",
+     "name": "Strands",
+     "source": "Sine Wave",
      "params": {
+      "Waves": 8,
+      "Mode": "Line",
+      "Line Width": 0.35,
       "Fuzzyness": 0.05,
-      "Amount": 4,
-      "Width": 0.01,
-      "Rotation": 90.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#58554eff",
+      "BG Color": "#121212ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 178.0,
+        "Rotation Z": 90.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 178.0,
+         "ceiling": 199.36
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: thick strands hanging and swaying, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7247,7 +7985,7 @@
      "params": {
       "Text": "THE AVENUE\nUNTOUCHED",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.9,
       "Alignment": "Left",
@@ -7256,9 +7994,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7327,7 +8066,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -7375,20 +8114,48 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Night Field",
+     "name": "Triangle",
      "source": "Gradient",
      "params": {
       "Method": "2 Colors",
-      "Color 1": "#121212ff",
-      "Color 2": "#262420ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Color 1": "#67645bff",
+      "Color 2": "#57544dff",
+      "Type": "Vertical",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Triangle",
+        "Scale": 70.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 70.0,
+         "ceiling": 98.0
+        }
+       }
+      },
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.04,
+        "Rotation Speed": 0.12,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "New Jersey night: a charcoal-to-grey sky gradient."
+     "why": "Graphics pass: a triangle wipe, over and over, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7503,7 +8270,7 @@
      "params": {
       "Text": "NINETEEN MACHINES\nCENTRAL PARK",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -7512,9 +8279,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7584,7 +8352,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -7632,20 +8400,51 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Study Shelves",
-     "source": "Lines",
+     "name": "Waves",
+     "source": "Sine Wave",
      "params": {
+      "Waves": 8,
+      "Mode": "Line",
+      "Line Width": 0.35,
       "Fuzzyness": 0.05,
-      "Amount": 10,
-      "Width": 0.01,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#58554eff",
+      "BG Color": "#121212ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: thick waves that rise with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7753,7 +8552,7 @@
      "params": {
       "Text": "PEACEFUL STUDY\nAT PRINCETON",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -7762,9 +8561,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7836,7 +8636,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8008,7 +8808,7 @@
      "params": {
       "Text": "9:00 PM\nTHE DOORS OPEN",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.9,
       "Alignment": "Left",
@@ -8017,9 +8817,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8136,20 +8937,48 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Switchboard Jacks",
-     "source": "Lines",
+     "name": "Dots",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.05,
-      "Amount": 30,
-      "Width": 0.01,
-      "Rotation": 90.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Method": "2 Colors",
+      "Color 1": "#807b71ff",
+      "Color 2": "#6c6860ff",
+      "Type": "Horizontal",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Circle",
+        "Scale": 80.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 13.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 20.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: a wall of lamps that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8241,7 +9070,7 @@
      "params": {
       "Text": "A VAST SEA\nOF LIGHT",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 1.0,
       "Alignment": "Left",
@@ -8250,9 +9079,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8322,7 +9152,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8370,15 +9200,43 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Charcoal",
-     "source": "Solid Color",
+     "name": "Crazy",
+     "source": "Checkered",
      "params": {
-      "Color": "#121212ff"
+      "Num X": 16,
+      "Num Y": 9,
+      "Color 1": "#121212ff",
+      "Color 2": "#58554eff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Goo",
+       "params": {
+        "Resolution": 12,
+        "Speed": 0.12,
+        "MaxDistortionX": 0.5,
+        "MaxDistortionY": 0.5
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Black: the windowless room before a lamp."
+     "why": "Graphics pass: tiles sliding out of square, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8501,7 +9359,7 @@
      "params": {
       "Text": "DEFINITELY NOT",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 1.2,
       "Alignment": "Left",
@@ -8510,9 +9368,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8584,7 +9443,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8632,20 +9491,43 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Column Rules",
-     "source": "Lines",
+     "name": "Zebra",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.05,
-      "Amount": 5,
-      "Width": 0.01,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Num X": 20,
+      "Num Y": 12,
+      "Color 1": "#121212ff",
+      "Color 2": "#58554eff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Wave Warp",
+       "params": {
+        "Mode": 0.0,
+        "Height": 0.6,
+        "Width": 0.55,
+        "Speed": 0.55
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: bands bent like a zebra's coat, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8790,7 +9672,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8838,15 +9720,48 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Charcoal",
-     "source": "Solid Color",
+     "name": "Pads",
+     "source": "Gradient",
      "params": {
-      "Color": "#121212ff"
+      "Method": "2 Colors",
+      "Color 1": "#7a766dff",
+      "Color 2": "#67645cff",
+      "Type": "Horizontal",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Square",
+        "Scale": 100.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 12.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 18.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Black: the windowless room before a lamp."
+     "why": "Graphics pass: a wall of pads that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8937,7 +9852,7 @@
      "params": {
       "Text": "C.E. HOOPER: ~2%\nOF THE AUDIENCE",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.9,
       "Alignment": "Left",
@@ -8946,9 +9861,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9017,7 +9933,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -9065,15 +9981,42 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Charcoal",
-     "source": "Solid Color",
+     "name": "Tunnel",
+     "source": "Checkered",
      "params": {
-      "Color": "#121212ff"
+      "Num X": 24,
+      "Num Y": 14,
+      "Color 1": "#121212ff",
+      "Color 2": "#58554eff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.65,
+        "Kaleidoscope": 0.3
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Black: the windowless room before a lamp."
+     "why": "Graphics pass: a flight down a chequered tunnel, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -9153,7 +10096,7 @@
      "params": {
       "Text": "THE PANIC WAS\nPRINTED, NOT\nBROADCAST",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.9,
       "Alignment": "Left",
@@ -9162,9 +10105,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9234,7 +10178,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -9282,20 +10226,39 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Rehearsal Rack",
-     "source": "Lines",
+     "name": "Grooves",
+     "source": "Rings",
      "params": {
-      "Fuzzyness": 0.05,
-      "Amount": 40,
-      "Width": 0.01,
-      "Rotation": 90.0,
-      "Position": 0.5,
-      "Color": "#262420ff"
+      "Num Rings": 24.0,
+      "Size": 0.5,
+      "Spacing": 0.27999999999999997,
+      "Line Width": 0.2,
+      "Style": "Alternate",
+      "Gap": 14.0,
+      "Rotation Step": 11.0,
+      "Color 1": "#7a766dff",
+      "Color 2": "#67645cff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 118.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Studio linoleum ruling, charcoal on charcoal."
+     "why": "Graphics pass: grooves of a record, every ring open at one point, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -9418,7 +10381,7 @@
      "params": {
       "Text": "EVERYONE FORGETS\nTHE RECORD DOESN'T",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#e9e1cfff",
       "Size": 0.9,
       "Alignment": "Left",
@@ -9427,9 +10390,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9501,7 +10465,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -9549,15 +10513,45 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Charcoal",
-     "source": "Solid Color",
+     "name": "Ripple",
+     "source": "Gradient",
      "params": {
-      "Color": "#121212ff"
+      "Method": "2 Colors",
+      "Color 1": "#58554eff",
+      "Color 2": "#121212ff",
+      "Type": "Radial",
+      "Mode": "Stepped"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Black: the windowless room before a lamp."
+     "why": "Graphics pass: rings of light going out, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -9651,7 +10645,18 @@
       "Glow Out": 0.0
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Drop Shadow",
+       "params": {
+        "Distance": 3.0,
+        "Angle": 45.0,
+        "Color": "#000000ff",
+        "Spread": 0.002,
+        "Strength": 32.0
+       }
+      }
+     ],
      "opacity": 1.0,
      "why": "Typed script copy, Courier, bottom-left."
     },
@@ -9718,7 +10723,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {

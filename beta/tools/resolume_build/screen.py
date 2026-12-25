@@ -11,11 +11,13 @@ Windows only (ctypes + PIL.ImageGrab). The process is made DPI-aware so window
 coordinates are physical pixels. Avenue is brought to the front first, so this is for
 a rig the user has handed over: it takes the screen for a moment.
 """
+import contextlib
 import ctypes
 import ctypes.wintypes as wt
 import subprocess
 import time
 
+import numpy as np
 from PIL import ImageGrab
 
 user32 = ctypes.windll.user32
@@ -77,6 +79,50 @@ def monitor_box(size):
 def grab_monitor(hwnd=None, front=True):
     win = grab_window(hwnd, front)
     return win.crop(monitor_box(win.size))
+
+
+@contextlib.contextmanager
+def pinned(hwnd):
+    """Avenue on top for the length of a with block, however the block ends."""
+    pin(hwnd)
+    try:
+        yield hwnd
+    finally:
+        pin(hwnd, False)
+
+
+def sample_luma(hwnd, seconds, size=(64, 36)):
+    """The Composition Monitor as fast as the desktop redraws: (times, frames), frames 0..1.
+    ImageGrab copies the whole screen for every frame, which is far too slow to catch a flash."""
+    left, top, right, bottom = client_rect(hwnd)
+    x0, y0, x1, y1 = monitor_box((right - left, bottom - top))
+    gdi = ctypes.windll.gdi32
+    for fn in (user32.GetDC, gdi.CreateCompatibleDC, gdi.CreateDIBSection, gdi.SelectObject):
+        fn.restype = ctypes.c_void_p
+    w, h = size
+    info = (ctypes.c_uint32 * 10)(40, w, ctypes.c_uint32(-h).value, 1 | 32 << 16)      # BITMAPINFOHEADER
+    bits = ctypes.c_void_p()
+    source = ctypes.c_void_p(user32.GetDC(None))
+    memory = ctypes.c_void_p(gdi.CreateCompatibleDC(source))
+    bitmap = ctypes.c_void_p(gdi.CreateDIBSection(memory, info, 0, ctypes.byref(bits), None, 0))
+    old = ctypes.c_void_p(gdi.SelectObject(memory, bitmap))
+    gdi.SetStretchBltMode(memory, 4)                                                   # HALFTONE averages
+    times, frames = [], []
+    try:
+        start = time.perf_counter()
+        while not times or times[-1] < seconds:
+            ctypes.windll.dwmapi.DwmFlush()
+            gdi.StretchBlt(memory, 0, 0, w, h, source, left + x0, top + y0, x1 - x0, y1 - y0, 0x00CC0020)
+            gdi.GdiFlush()
+            bgra = np.frombuffer(ctypes.string_at(bits, w * h * 4), np.uint8).reshape(h, w, 4)
+            times.append(time.perf_counter() - start)
+            frames.append(bgra[:, :, :3] @ np.array([0.0722, 0.7152, 0.2126], np.float32) / 255.0)
+    finally:
+        gdi.SelectObject(memory, old)
+        gdi.DeleteObject(bitmap)
+        gdi.DeleteDC(memory)
+        user32.ReleaseDC(None, source)
+    return times, frames
 
 
 def pin(hwnd, on=True):

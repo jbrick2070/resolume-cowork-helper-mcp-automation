@@ -1122,7 +1122,7 @@
 		</AudioTrack>
 		<VideoTrack name="VideoTrack">
 			<Params name="Params">
-				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="1.0">
+				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="0.5">
 					<PhaseSourceStatic name="PhaseSourceStatic" />
 				</ParamRange>
 				<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
@@ -1175,7 +1175,7 @@
 		</AudioTrack>
 		<VideoTrack name="VideoTrack">
 			<Params name="Params">
-				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="1.0">
+				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="0.5">
 					<PhaseSourceStatic name="PhaseSourceStatic" />
 				</ParamRange>
 				<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
@@ -1275,7 +1275,7 @@
 		</AudioTrack>
 		<VideoTrack name="VideoTrack">
 			<Params name="Params">
-				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="1.0">
+				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="0.5">
 					<PhaseSourceStatic name="PhaseSourceStatic" />
 				</ParamRange>
 				<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
@@ -1354,7 +1354,7 @@
 		</AudioTrack>
 		<VideoTrack name="VideoTrack">
 			<Params name="Params">
-				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="1.0">
+				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="0.5">
 					<PhaseSourceStatic name="PhaseSourceStatic" />
 				</ParamRange>
 				<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
@@ -1561,7 +1561,7 @@
 		</AudioTrack>
 		<VideoTrack name="VideoTrack">
 			<Params name="Params">
-				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="1.0">
+				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="0.5">
 					<PhaseSourceStatic name="PhaseSourceStatic" />
 				</ParamRange>
 				<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
@@ -1614,7 +1614,7 @@
 		</AudioTrack>
 		<VideoTrack name="VideoTrack">
 			<Params name="Params">
-				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="1.0">
+				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="0.5">
 					<PhaseSourceStatic name="PhaseSourceStatic" />
 				</ParamRange>
 				<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
@@ -1707,10 +1707,10 @@
 			<RenderPass name="RenderPassChain" />
 			<ChoosableMixer name="Blend mode">
 				<Params name="Params">
-					<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+					<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464116" storeChoices="0" />
 				</Params>
 				<VideoMixerStateID uniqueId="1792000000208" />
-				<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1792000000209" baseType="Mixer" />
+				<RenderPass name="Lighten" type="Lighten" uniqueTypeId="A007" uniqueId="1792000000209" baseType="Mixer" />
 			</ChoosableMixer>
 		</VideoTrack>
 	</CrossFader>

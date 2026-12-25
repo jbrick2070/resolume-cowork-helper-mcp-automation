@@ -6,15 +6,42 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Tunnel",
+     "source": "Checkered",
      "params": {
-      "Color": "#1e1f24ff"
+      "Num X": 24,
+      "Num Y": 14,
+      "Color 1": "#1e1f24ff",
+      "Color 2": "#3566a5ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.4,
+        "Kaleidoscope": 0.3
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: a flight down a chequered tunnel, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -102,7 +129,7 @@
      "params": {
       "Text": "COMPOSITION\n1920 x 1080 - 60 FPS\n8-BIT",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.9,
       "Alignment": "Left",
@@ -111,9 +138,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -179,7 +207,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -227,15 +255,46 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Flower",
+     "source": "Spiral",
      "params": {
-      "Color": "#1e1f24ff"
+      "Direction": "Clockwise",
+      "Leafs": 2,
+      "Zoom": 0.4,
+      "Distortion": 40.0,
+      "Fuzzyness": 0.04,
+      "Speed": 0.4,
+      "Ramification": 0.0,
+      "Color": "#3566a5ff",
+      "BG Color": "#1e1f24ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 3,
+        "Parts": 4
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: a spiral folded into a flower, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -384,9 +443,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -453,7 +513,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -501,15 +561,45 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Well",
+     "source": "Tunnelines",
      "params": {
-      "Color": "#1e1f24ff"
+      "Color 1": "#3566a5ff",
+      "Color 2": "#335f33ff",
+      "Line Width": 0.1,
+      "Zoom": 1.2,
+      "Vertical": 0.15,
+      "Frequency": 0.9,
+      "Horizontal": 0.18
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Zoom": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 1.0,
+       "ceiling": 1.6
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: a deep well, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -613,7 +703,7 @@
      "params": {
       "Text": "SOURCE > CLIP FX >\nLAYER\n> GROUP > COMP FX\n> OUTPUT",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -622,9 +712,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -693,7 +784,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -741,18 +832,48 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Clip Grid",
-     "source": "Checkered",
+     "name": "Hexes",
+     "source": "Gradient",
      "params": {
-      "Num X": 8,
-      "Num Y": 5,
-      "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Method": "2 Colors",
+      "Color 1": "#4c93eeff",
+      "Color 2": "#4a8a4aff",
+      "Type": "Vertical",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Hexagon",
+        "Scale": 90.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 13.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 21.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: a wall of hexagons that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -896,9 +1017,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1007,18 +1129,43 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Clip Grid",
-     "source": "Checkered",
+     "name": "Hills",
+     "source": "Sine Wave",
      "params": {
-      "Num X": 8,
-      "Num Y": 5,
-      "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Waves": 6,
+      "Mode": "Fill",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.5,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#3c713cff",
+      "BG Color": "#1e1f24ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: rows of hills passing, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1131,9 +1278,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1242,18 +1390,48 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Clip Grid",
+     "name": "Barrel",
      "source": "Checkered",
      "params": {
-      "Num X": 8,
-      "Num Y": 5,
+      "Num X": 16,
+      "Num Y": 12,
       "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Color 2": "#478adeff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.04,
+        "Rotation Speed": 0.05,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Fish Eye",
+       "params": {}
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: chequers over a ball, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1357,9 +1535,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1468,18 +1647,39 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Clip Grid",
-     "source": "Checkered",
+     "name": "Ribbons",
+     "source": "Spiral",
      "params": {
-      "Num X": 8,
-      "Num Y": 5,
-      "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Direction": "Clockwise",
+      "Leafs": 2,
+      "Zoom": 0.8,
+      "Distortion": 3.0,
+      "Fuzzyness": 0.04,
+      "Speed": 0.6,
+      "Ramification": 0.0,
+      "Color": "#3566a5ff",
+      "BG Color": "#1e1f24ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: wide spiral ribbons turning, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1624,9 +1824,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1735,18 +1936,52 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Clip Grid",
-     "source": "Checkered",
+     "name": "Strands",
+     "source": "Sine Wave",
      "params": {
-      "Num X": 8,
-      "Num Y": 5,
-      "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Waves": 8,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#3c713cff",
+      "BG Color": "#1e1f24ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 178.0,
+        "Rotation Z": 90.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 178.0,
+         "ceiling": 199.36
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: thick strands hanging and swaying, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1828,9 +2063,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1944,15 +2180,47 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Diamond",
+     "source": "Checkered",
      "params": {
-      "Color": "#1e1f24ff"
+      "Num X": 2,
+      "Num Y": 1,
+      "Color 1": "#895c1bff",
+      "Color 2": "#2d568bff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Square",
+        "Scale": 52.0,
+        "Rotation": 45.0,
+        "Feather": 2.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 52.0,
+         "ceiling": 72.8
+        }
+       }
+      },
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: a diamond wipe, over and over, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2082,9 +2350,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2146,7 +2415,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -2194,15 +2463,45 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Ripple",
+     "source": "Gradient",
      "params": {
-      "Color": "#1e1f24ff"
+      "Method": "2 Colors",
+      "Color 1": "#3566a5ff",
+      "Color 2": "#1e1f24ff",
+      "Type": "Radial",
+      "Mode": "Stepped"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: rings of light going out, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2323,9 +2622,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2389,7 +2689,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -2437,15 +2737,45 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Whirl",
+     "source": "Checkered",
      "params": {
-      "Color": "#1e1f24ff"
+      "Num X": 18,
+      "Num Y": 10,
+      "Color 1": "#1e1f24ff",
+      "Color 2": "#478adeff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.03,
+        "Rotation Speed": 0.12,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Twisted",
+       "params": {
+        "Twirl": 0.7,
+        "Radius": 1.0
+       },
+       "fft": {
+        "Twirl": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.85
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: chequers wrung by the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2575,9 +2905,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2639,7 +2970,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -2687,15 +3018,48 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Triangle",
+     "source": "Gradient",
      "params": {
-      "Color": "#1e1f24ff"
+      "Method": "2 Colors",
+      "Color 1": "#a16b20ff",
+      "Color 2": "#3465a3ff",
+      "Type": "Vertical",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Triangle",
+        "Scale": 70.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 70.0,
+         "ceiling": 98.0
+        }
+       }
+      },
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.04,
+        "Rotation Speed": 0.12,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: a triangle wipe, over and over, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2838,9 +3202,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2956,18 +3321,48 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Four Bars",
-     "source": "Checkered",
+     "name": "Pads",
+     "source": "Gradient",
      "params": {
-      "Num X": 4,
-      "Num Y": 1,
-      "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Method": "2 Colors",
+      "Color 1": "#498de4ff",
+      "Color 2": "#478447ff",
+      "Type": "Horizontal",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Square",
+        "Scale": 100.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 12.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 18.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: a wall of pads that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3078,9 +3473,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3196,18 +3592,44 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Clip Grid",
+     "name": "Starburst",
      "source": "Checkered",
      "params": {
-      "Num X": 8,
-      "Num Y": 5,
+      "Num X": 24,
+      "Num Y": 14,
       "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Color 2": "#519851ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Suckr",
+       "params": {
+        "Suck": 0.75
+       },
+       "fft": {
+        "Suck": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.9
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: chequers pulled into a star, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3320,9 +3742,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3438,18 +3861,52 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Clip Grid",
-     "source": "Checkered",
+     "name": "Strands",
+     "source": "Sine Wave",
      "params": {
-      "Num X": 8,
-      "Num Y": 5,
-      "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Waves": 8,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#3c713cff",
+      "BG Color": "#1e1f24ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 178.0,
+        "Rotation Z": 90.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 178.0,
+         "ceiling": 199.36
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: thick strands hanging and swaying, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3567,9 +4024,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3685,18 +4143,51 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Clip Grid",
+     "name": "Dartboard",
      "source": "Checkered",
      "params": {
       "Num X": 8,
-      "Num Y": 5,
+      "Num Y": 6,
       "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Color 2": "#a16b20ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 2,
+        "Parts": 2
+       }
+      },
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.1,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: a dartboard that keeps coming, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3827,9 +4318,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3950,15 +4442,39 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Grooves",
+     "source": "Rings",
      "params": {
-      "Color": "#1e1f24ff"
+      "Num Rings": 24.0,
+      "Size": 0.5,
+      "Spacing": 0.24,
+      "Line Width": 0.2,
+      "Style": "Alternate",
+      "Gap": 14.0,
+      "Rotation Step": 11.0,
+      "Color 1": "#bd7e26ff",
+      "Color 2": "#3e78c1ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 118.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: grooves of a record, every ring open at one point, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4091,9 +4607,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4158,7 +4675,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4206,15 +4723,43 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Hills",
+     "source": "Sine Wave",
      "params": {
-      "Color": "#1e1f24ff"
+      "Waves": 4,
+      "Mode": "Fill",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.5,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#895c1bff",
+      "BG Color": "#1e1f24ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: rows of hills passing, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4332,7 +4877,7 @@
      "params": {
       "Text": "EXTERNAL FFT\nINPUT: CABLE OUTPUT\nL - M - H",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -4341,9 +4886,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4406,7 +4952,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4454,15 +5000,45 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Ripple",
+     "source": "Gradient",
      "params": {
-      "Color": "#1e1f24ff"
+      "Method": "2 Colors",
+      "Color 1": "#3566a5ff",
+      "Color 2": "#1e1f24ff",
+      "Type": "Radial",
+      "Mode": "Stepped"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: rings of light going out, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4602,7 +5178,7 @@
      "params": {
       "Text": "GAIN - FALL\n> LOW TO HIGH  < HIGH\nTO LOW\n- / + DRIVE SPEED",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -4611,9 +5187,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4675,7 +5252,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4723,15 +5300,50 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Mandala",
+     "source": "Sine Wave",
      "params": {
-      "Color": "#1e1f24ff"
+      "Waves": 5,
+      "Mode": "Fill",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 3.0,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#3c713cff",
+      "BG Color": "#1e1f24ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 2,
+        "Parts": 5
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: waves folded into a rosette, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4867,9 +5479,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4932,7 +5545,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4980,15 +5593,67 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Pinwheel",
+     "source": "Gradient",
      "params": {
-      "Color": "#1e1f24ff"
+      "Method": "2 Colors",
+      "Color 1": "#a66f21ff",
+      "Color 2": "#1e1f24ff",
+      "Type": "Angular",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 1,
+        "Parts": 8
+       }
+      },
+      {
+       "effect": "Twisted",
+       "params": {
+        "Twirl": 0.72,
+        "Radius": 1.0
+       },
+       "fft": {
+        "Twirl": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.85
+        }
+       }
+      },
+      {
+       "effect": "Goo",
+       "params": {
+        "Resolution": 4.0,
+        "Speed": 0.1,
+        "MaxDistortionX": 0.3,
+        "MaxDistortionY": 0.3
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: a shaded pinwheel, wrung by the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5137,9 +5802,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5204,7 +5870,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -5252,15 +5918,41 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Rays",
+     "source": "Checkered",
      "params": {
-      "Color": "#1e1f24ff"
+      "Num X": 28,
+      "Num Y": 1,
+      "Color 1": "#1e1f24ff",
+      "Color 2": "#3566a5ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.6
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: rays twisting towards the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5390,9 +6082,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5455,7 +6148,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -5503,15 +6196,43 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Zebra",
+     "source": "Checkered",
      "params": {
-      "Color": "#1e1f24ff"
+      "Num X": 20,
+      "Num Y": 12,
+      "Color 1": "#1e1f24ff",
+      "Color 2": "#3566a5ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Wave Warp",
+       "params": {
+        "Mode": 0.0,
+        "Height": 0.6,
+        "Width": 0.45,
+        "Speed": 0.55
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: bands bent like a zebra's coat, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5624,9 +6345,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5742,18 +6464,51 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Sixteen Beats",
-     "source": "Checkered",
+     "name": "Waves",
+     "source": "Sine Wave",
      "params": {
-      "Num X": 16,
-      "Num Y": 1,
-      "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Waves": 7,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#3c713cff",
+      "BG Color": "#1e1f24ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: thick waves that rise with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5855,7 +6610,7 @@
      "params": {
       "Text": "BPM SYNC\nTIME IN BEATS - 4 - 8\n- 16\nTAP - RESYNC - NUDGE",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -5864,9 +6619,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5987,15 +6743,47 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Blobs",
+     "source": "Metaballs",
      "params": {
-      "Color": "#1e1f24ff"
+      "Grid": 2,
+      "Blend": "Minimal",
+      "Size": 0.8,
+      "Distance": 0.5,
+      "Radius": 0.55,
+      "Fuzzyness": 0.05,
+      "Speed": 1.5,
+      "Color": "#3566a5ff",
+      "BG Color": "#1e1f24ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Size": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.72,
+       "ceiling": 0.88
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: drops joining and parting, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6136,9 +6924,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6208,7 +6997,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -6256,15 +7045,51 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Waves",
+     "source": "Sine Wave",
      "params": {
-      "Color": "#1e1f24ff"
+      "Waves": 6,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#3c713cff",
+      "BG Color": "#1e1f24ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: thick waves that rise with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6405,9 +7230,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6475,7 +7301,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -6523,15 +7349,39 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Ribbons",
+     "source": "Spiral",
      "params": {
-      "Color": "#1e1f24ff"
+      "Direction": "Clockwise",
+      "Leafs": 4,
+      "Zoom": 1.0,
+      "Distortion": 3.0,
+      "Fuzzyness": 0.04,
+      "Speed": 0.6,
+      "Ramification": 0.0,
+      "Color": "#3566a5ff",
+      "BG Color": "#1e1f24ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: wide spiral ribbons turning, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6667,9 +7517,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6738,7 +7589,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -6786,15 +7637,43 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Crazy",
+     "source": "Checkered",
      "params": {
-      "Color": "#1e1f24ff"
+      "Num X": 16,
+      "Num Y": 9,
+      "Color 1": "#1e1f24ff",
+      "Color 2": "#3c713cff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Goo",
+       "params": {
+        "Resolution": 13,
+        "Speed": 0.12,
+        "MaxDistortionX": 0.5,
+        "MaxDistortionY": 0.5
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: tiles sliding out of square, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6935,9 +7814,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7007,7 +7887,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -7055,15 +7935,54 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Splash",
+     "source": "Metaballs",
      "params": {
-      "Color": "#1e1f24ff"
+      "Grid": 3,
+      "Blend": "Minimal",
+      "Size": 0.8,
+      "Distance": 0.5,
+      "Radius": 0.5,
+      "Fuzzyness": 0.05,
+      "Speed": 1.5,
+      "Color": "#3566a5ff",
+      "BG Color": "#1e1f24ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Size": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.72,
+       "ceiling": 0.88
+      }
+     },
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 1,
+        "Parts": 5
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: drops thrown out from the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7204,9 +8123,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7278,7 +8198,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -7326,18 +8246,48 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Luma Checker",
-     "source": "Checkered",
+     "name": "Pads",
+     "source": "Gradient",
      "params": {
-      "Num X": 6,
-      "Num Y": 4,
-      "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Method": "2 Colors",
+      "Color 1": "#539b53ff",
+      "Color 2": "#3e78c1ff",
+      "Type": "Horizontal",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Square",
+        "Scale": 100.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 12.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 18.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: a wall of pads that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7478,9 +8428,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7550,7 +8501,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -7598,15 +8549,46 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Silk",
+     "source": "Abstract Field",
      "params": {
-      "Color": "#1e1f24ff"
+      "Octaves": 4.0,
+      "Amplitude": 0.8,
+      "Density": 0.6
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tint",
+       "params": {
+        "Black To": "#1e1f24ff",
+        "White To": "#427fcdff"
+       }
+      },
+      {
+       "effect": "Kuwahara",
+       "params": {
+        "Radius": 9.0
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 125.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: a painted cloud, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7720,9 +8702,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7791,7 +8774,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -7839,15 +8822,43 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Zebra",
+     "source": "Checkered",
      "params": {
-      "Color": "#1e1f24ff"
+      "Num X": 20,
+      "Num Y": 12,
+      "Color 1": "#1e1f24ff",
+      "Color 2": "#3c713cff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Wave Warp",
+       "params": {
+        "Mode": 0.0,
+        "Height": 0.6,
+        "Width": 0.75,
+        "Speed": 0.55
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: bands bent like a zebra's coat, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7973,9 +8984,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8045,7 +9057,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8098,15 +9110,43 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Hills",
+     "source": "Sine Wave",
      "params": {
-      "Color": "#1e1f24ff"
+      "Waves": 4,
+      "Mode": "Fill",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.5,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#3566a5ff",
+      "BG Color": "#1e1f24ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: rows of hills passing, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8229,7 +9269,7 @@
      "params": {
       "Text": "PREFERENCES > AUDIO\nINPUT: CABLE OUTPUT\n(VB-AUDIO) - FFT GAIN",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -8238,9 +9278,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8309,7 +9350,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8357,15 +9398,43 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Portal",
+     "source": "Tunnelines",
      "params": {
-      "Color": "#1e1f24ff"
+      "Color 1": "#4586d9ff",
+      "Color 2": "#437d43ff",
+      "Line Width": 0.06,
+      "Zoom": 2.2,
+      "Vertical": 0.1,
+      "Frequency": 0.5,
+      "Horizontal": 0.12
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Zoom": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 1.8,
+       "ceiling": 2.8
+      }
+     },
+     "effects": [
+      {
+       "effect": "Trails",
+       "params": {
+        "Feedback": 0.8,
+        "Mode": "Lighten"
+       }
+      },
+      {
+       "effect": "Kaleidoscope",
+       "params": {
+        "Angles": 0.25
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: a glowing tunnel, folded, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8469,7 +9538,7 @@
      "params": {
       "Text": "PREFERENCES >\nWEBSERVER\nREST API: ON - PORT\n8080\n/api/v1/composition",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -8478,9 +9547,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8550,7 +9620,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8598,15 +9668,42 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Tunnel",
+     "source": "Checkered",
      "params": {
-      "Color": "#1e1f24ff"
+      "Num X": 24,
+      "Num Y": 14,
+      "Color 1": "#1e1f24ff",
+      "Color 2": "#3c713cff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.55,
+        "Kaleidoscope": 0.3
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: a flight down a chequered tunnel, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8700,7 +9797,7 @@
      "params": {
       "Text": "PREFERENCES > OSC\nIN 7000 - OUT 7001\n/composition/layers/1\n/clips/1/connect",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.7,
       "Alignment": "Left",
@@ -8709,9 +9806,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8783,7 +9881,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8831,15 +9929,47 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Facets",
+     "source": "Abstract Field",
      "params": {
-      "Color": "#1e1f24ff"
+      "Octaves": 2.0,
+      "Amplitude": 1.0,
+      "Density": 0.9
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tint",
+       "params": {
+        "Black To": "#1e1f24ff",
+        "White To": "#4e96f3ff"
+       }
+      },
+      {
+       "effect": "Triangulate",
+       "params": {
+        "Scale": 0.3,
+        "Levels": 6.0
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: a cloud cut into facets, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8938,7 +10068,7 @@
      "params": {
       "Text": "PREFERENCES > VIDEO\nDMA: AUTODETECT\n(MANUAL: FORCE ON)",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -8947,9 +10077,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9019,7 +10150,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -9067,15 +10198,48 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Panel",
-     "source": "Solid Color",
+     "name": "Triangle",
+     "source": "Gradient",
      "params": {
-      "Color": "#1e1f24ff"
+      "Method": "2 Colors",
+      "Color 1": "#3e78c1ff",
+      "Color 2": "#3465a3ff",
+      "Type": "Vertical",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Triangle",
+        "Scale": 70.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 70.0,
+         "ceiling": 98.0
+        }
+       }
+      },
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.04,
+        "Rotation Speed": 0.12,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The interface's charcoal panel."
+     "why": "Graphics pass: a triangle wipe, over and over, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -9171,7 +10335,7 @@
      "params": {
       "Text": "PREFERENCES > DEFAULTS\nBLEND: ADD -\nTRANSPORT:\nTIMELINE - PLAY MODE:\nLOOP",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -9180,9 +10344,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9251,7 +10416,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -9452,12 +10617,13 @@
       "Animated": true,
       "Glow In": 0.0,
       "Glow Out": 0.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Range": "Characters",
       "Order": "Front to back",
       "Delay": 90,
       "Opacity": 1.0,
-      "Scale": 1.0
+      "Scale": 1.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9573,18 +10739,48 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "APC Pads",
-     "source": "Checkered",
+     "name": "Dots",
+     "source": "Gradient",
      "params": {
-      "Num X": 8,
-      "Num Y": 5,
-      "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Method": "2 Colors",
+      "Color 1": "#4c93eeff",
+      "Color 2": "#417dcaff",
+      "Type": "Horizontal",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Circle",
+        "Scale": 80.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 13.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 20.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: a wall of lamps that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -9708,7 +10904,7 @@
      "params": {
       "Text": "PREFERENCES > MIDI\nAPC40 MKII: IN + OUT\nOUTPUT DRIVES THE LEDS",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -9717,9 +10913,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9832,18 +11029,48 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Source Grid",
-     "source": "Checkered",
+     "name": "Hexes",
+     "source": "Gradient",
      "params": {
-      "Num X": 22,
-      "Num Y": 5,
-      "Color 1": "#1e1f24ff",
-      "Color 2": "#2a2b33ff"
+      "Method": "2 Colors",
+      "Color 1": "#4c93eeff",
+      "Color 2": "#4a8a4aff",
+      "Type": "Vertical",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Hexagon",
+        "Scale": 90.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 13.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 21.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The deck's clip grid: columns across, layers down."
+     "why": "Graphics pass: a wall of hexagons that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -9977,7 +11204,7 @@
      "params": {
       "Text": "THE HARVEST -\n7.28.1.26535\n22 SOURCES - 115\nEFFECTS\n1,094 PARAMS - 62\nBLENDS",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#cfd0d6ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -9986,9 +11213,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],

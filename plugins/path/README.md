@@ -1,0 +1,67 @@
+# Path
+
+Ten FFGL plugins for Resolume Avenue and Arena (Windows, 64-bit), and Path Player, a small app that runs them without
+Resolume. The shaders were written for this repository, after working through a shader course; none of its code is here.
+
+| plugin | what it does |
+|---|---|
+| **Path One** (effect) | everything below in one plugin. Its Picture menu starts at Input, which treats the clip it sits on, and goes on to the five generators. Sort, Relief and Echo are switches |
+| **Path One Source** | the same, listed under Sources, for an empty clip |
+| Path Field | noise that looks up noise, lit as a surface |
+| Path Cells | Voronoi cells, from a strict grid to a crowd |
+| Path Escape | Julia sets that never leave the interesting part |
+| Path Reaction | reaction-diffusion: spots, worms, labyrinths, waves |
+| Path Swarm | 262,144 walkers that follow the trail they leave |
+| Path Echo (effect) | feedback, bent by a second, slower feedback |
+| Path Relief (effect) | reads brightness as height and lights it |
+| Path Sort (effect) | sorts rows or columns of pixels by brightness |
+
+An FFGL plugin is registered as a source or as an effect, never both, so Path One comes as two files made from one source.
+
+## Install
+
+Copy the `.dll` files from `bin/` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. To take only the
+all-in-one, copy `PathOne.dll` and `PathOneSource.dll`. The composition in `packs/path-dependence` needs the other eight.
+
+Every plugin starts with **Drive**. Link it to an FFT band and the picture follows the music. **Palette** slides through six
+inks: iron, madder, ultramarine, verdigris, sulphur, silver. In Path One each stage has its own Drive, which says how much of
+the shared one it gets.
+
+## Path Player
+
+`bin/PathPlayer.exe` opens the forty looks in `looks.txt`, one a line, and listens to what the computer is playing. An APC40
+mkII works as soon as it is plugged in: the pads are the looks.
+
+| key | does |
+|---|---|
+| Left / Right | previous, next look |
+| M | nudge every knob a little |
+| S | save the look to `looks.txt` |
+| P | save a picture |
+| Space, B, F, Tab | pause, blackout, full screen, hide the panel |
+
+Drag a slider to set it. Click the number beside it to hang it on a band of the music; the wheel sets how much.
+
+```
+PathPlayer --shot "Path Escape Palette=0.6 | Path Relief" --out shot.png
+PathPlayer --test       every plugin: extremes, resizing, GL state, leaks, every knob does something
+PathPlayer --compare    Path One draws what the separate plugins draw, pixel for pixel
+PathPlayer --describe > plugins.json      what resolume_build knows about the plugins
+```
+
+## Build
+
+Needs Visual Studio 2022 Build Tools, CMake, and the FFGL SDK in `../../ffgl`.
+
+```
+cmake -S . -B build -A x64
+cmake --build build --config Release
+cmake --install build --prefix .
+```
+
+## For the next plugin
+
+Avenue draws a new plugin's thumbnail in a second GL context and destroys that instance from its main one. Framebuffers and
+vertex arrays are numbered per context, so a plugin that deletes its own there deletes Avenue's: the whole output goes flat
+until a restart, once, right after installing. `PathPlugin::DeInitGL` checks which context it is in, and `--test` repeats
+the sequence.

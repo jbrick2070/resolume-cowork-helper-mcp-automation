@@ -128,6 +128,7 @@ def rack_for(palette, theme="nightfield"):
         {"label": "VOID", "effect": "Vignette",
          "params": {"Roundness": 0.4, "Size": 0.5, "Softness": 0.8}},
     ]
+    low = ("Trails", "Feedback")
     if theme == "arachne":
         banks[2]["effects"][5] = {
             "label": "SILK CLONE", "effect": "Linear Cloner",
@@ -144,7 +145,27 @@ def rack_for(palette, theme="nightfield"):
                      "fft": {"Size": {"band": "high", "gain": 9.0,
                                       "release": 400, "floor": 0.08,
                                       "ceiling": 0.22}}}
+    if theme == "path-dependence":
+        # The workspace's own effects take the seats of the stock ones they replace.
+        banks[1]["effects"][4] = {
+            "label": "RELIEF", "effect": "Path Relief",
+            "params": {"Radius": 0.3, "Relief": 0.9, "Tint": 0.0}, "wet_max": 0.85}
+        banks[1]["effects"][7] = {
+            "label": "CONTOUR", "effect": "Edge Detection",
+            "params": {"Use Color": True, "Color": paper, "Multiplier": 0.25}, "wet_max": 0.75}
+        banks[3]["effects"][0] = {
+            "label": "SORT", "effect": "Path Sort",
+            "params": {"Floor": 0.2, "Speed": 0.6, "Refresh": 0.25},
+            "fft": {"Drive": {"band": "low", "gain": 9.0, "release": 400, "floor": 0.0, "ceiling": 0.8}}}
+        banks[3]["effects"][2] = {
+            "label": "TEAR", "effect": "Shift Glitch",
+            "params": {"Frequency": 0.15, "Vertical": 0.1, "Horizontal": 0.3, "Size": 0.06}}
+        banks[3]["effects"][4]["wet_max"] = 0.35
+        macros[1] = {"label": "ECHO", "effect": "Path Echo",
+                     "params": {"Memory": 0.6, "Zoom": 0.56, "Bend": 0.4, "Bleed": 0.15},
+                     "fft": {"Drive": {"band": "low", "gain": 9.0, "release": 900, "floor": 0.0, "ceiling": 0.8}}}
+        low = ("Path Echo", "Drive")
     return {"banks": banks, "macros": macros,
-            "fft_anchor": {"low": ("Trails", "Feedback"),
+            "fft_anchor": {"low": low,
                            "mid": ("Bloom", "Amount"),
                            "high": ("ShiftRGB", "Distance")}}

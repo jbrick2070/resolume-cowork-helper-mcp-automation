@@ -15,7 +15,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from resolume_build.avc import Composition          # noqa: E402
-from resolume_build import rig                      # noqa: E402
+from resolume_build import gallery, rig              # noqa: E402
 from resolume_build.library import u32_to_hex       # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "_smoke.avc")
@@ -74,7 +74,7 @@ def main():
         return
     if not rig.ensure_running():
         raise SystemExit("Avenue not reachable")
-    ok = rig.open_composition(OUT, expect_name="Smoke Test", timeout=90)
+    ok = gallery.open_and_wait(OUT, timeout=90) is not None
     print("opened:", ok, "alive:", rig.alive())
     time.sleep(2)
     c = rig.composition()

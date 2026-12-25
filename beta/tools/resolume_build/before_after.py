@@ -143,22 +143,21 @@ def record(avc, tag, shots, fps, seconds, size, verify=None, expected=None):
     time.sleep(2.5)
     print("%s: composition revealed, nothing connected, recording" % tag, flush=True)
     hwnd = screen.avenue_hwnd()
-    screen.pin(hwnd)
-    clips = []
-    for deck, col in shots:
-        if not land(deck, col, (expected or {}).get((deck, col))):
-            raise SystemExit("%s: deck %d column %d never landed on the expected cell" % (tag, deck, col))
-        cd = rig.composition()
-        label = "%s - %s" % (cd["decks"][deck - 1]["name"]["value"], cd["columns"][col - 1]["name"]["value"])
-        screen.bring_to_front(hwnd)
-        frames = []
-        for _ in range(int(fps * seconds)):
-            t = time.time()
-            frames.append(screen.grab_monitor(hwnd, front=False).resize(size, Image.LANCZOS))
-            time.sleep(max(0.0, 1.0 / fps - (time.time() - t)))
-        clips.append((label, frames))
-        print("%s  %s  %d frames" % (tag, label, len(frames)), flush=True)
-    screen.pin(hwnd, False)
+    with screen.pinned(hwnd):
+        clips = []
+        for deck, col in shots:
+            if not land(deck, col, (expected or {}).get((deck, col))):
+                raise SystemExit("%s: deck %d column %d never landed on the expected cell" % (tag, deck, col))
+            cd = rig.composition()
+            label = "%s - %s" % (cd["decks"][deck - 1]["name"]["value"], cd["columns"][col - 1]["name"]["value"])
+            screen.bring_to_front(hwnd)
+            frames = []
+            for _ in range(int(fps * seconds)):
+                t = time.time()
+                frames.append(screen.grab_monitor(hwnd, front=False).resize(size, Image.LANCZOS))
+                time.sleep(max(0.0, 1.0 / fps - (time.time() - t)))
+            clips.append((label, frames))
+            print("%s  %s  %d frames" % (tag, label, len(frames)), flush=True)
     return clips, verdict
 
 

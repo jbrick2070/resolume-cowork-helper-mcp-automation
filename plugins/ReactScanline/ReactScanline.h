@@ -21,6 +21,7 @@ public:
 private:
 	ffglex::FFGLShader shader;  //!< Compiles and links the scanline shader program.
 	ffglex::FFGLScreenQuad quad;//!< Renders a full screen quad.
+	void* home = nullptr;//!< The GL context InitGL was called in.
 
 	float lines;    //!< 0-1, maps to 16-480 scanlines.
 	float displace; //!< 0-1, luminance displacement strength.

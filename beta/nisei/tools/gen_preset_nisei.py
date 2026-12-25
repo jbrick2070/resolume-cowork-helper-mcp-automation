@@ -182,10 +182,10 @@ KNOBS = [
     (17, '/composition/video/effects/shiftrgb/effect/distance'),
     (18, '/composition/video/effects/lorezeffect/effect/pixelsize'),
     (19, '/composition/video/effects/lorezeffect/effect/bitreduction'),
-    (20, '/composition/layers/2/video/effects/bloom/effect/brightness'),
-    (21, '/composition/layers/3/video/effects/bloom/effect/brightness'),
-    (22, '/composition/layers/4/video/effects/bloom/effect/brightness'),
-    (23, '/composition/layers/5/video/effects/bloom/effect/brightness'),
+    (20, '/composition/layers/2/video/effects/bloom/effect/amount'),
+    (21, '/composition/layers/3/video/effects/bloom/effect/amount'),
+    (22, '/composition/layers/4/video/effects/bloom/effect/amount'),
+    (23, '/composition/layers/5/video/effects/bloom/effect/amount'),
 ]
 for cc, p in KNOBS:
     add(sc_fader(p, cc_key(cc, 1), value='0', allowed='1'))

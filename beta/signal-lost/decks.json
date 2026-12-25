@@ -6,15 +6,46 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Silk",
+     "source": "Abstract Field",
      "params": {
-      "Color": "#0b0a14ff"
+      "Octaves": 4.0,
+      "Amplitude": 0.8,
+      "Density": 0.6
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tint",
+       "params": {
+        "Black To": "#0b0a14ff",
+        "White To": "#a6742eff"
+       }
+      },
+      {
+       "effect": "Kuwahara",
+       "params": {
+        "Radius": 9.0
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 125.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: a painted cloud, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -128,7 +159,7 @@
      "params": {
       "Text": "[WARM UP]",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 1.0,
       "Alignment": "Left",
@@ -137,9 +168,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -205,7 +237,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -253,15 +285,43 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Zebra",
+     "source": "Checkered",
      "params": {
-      "Color": "#0b0a14ff"
+      "Num X": 20,
+      "Num Y": 12,
+      "Color 1": "#0b0a14ff",
+      "Color 2": "#855d25ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Wave Warp",
+       "params": {
+        "Mode": 0.0,
+        "Height": 0.6,
+        "Width": 0.45,
+        "Speed": 0.55
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: bands bent like a zebra's coat, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -378,7 +438,7 @@
      "params": {
       "Text": "[TUNING]\n540 - 1600 KC",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.9,
       "Alignment": "Left",
@@ -387,9 +447,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -456,7 +517,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -497,15 +558,41 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Rays",
+     "source": "Checkered",
      "params": {
-      "Color": "#0b0a14ff"
+      "Num X": 24,
+      "Num Y": 1,
+      "Color 1": "#0b0a14ff",
+      "Color 2": "#5c995cff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.6
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: rays twisting towards the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -631,9 +718,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -698,7 +786,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -739,20 +827,43 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Script Ruling",
-     "source": "Lines",
+     "name": "Crazy",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 24,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Num X": 16,
+      "Num Y": 9,
+      "Color 1": "#0b0a14ff",
+      "Color 2": "#855d25ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Goo",
+       "params": {
+        "Resolution": 13,
+        "Speed": 0.12,
+        "MaxDistortionX": 0.5,
+        "MaxDistortionY": 0.5
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Ruled script paper, barely lifted from the night."
+     "why": "Graphics pass: tiles sliding out of square, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -876,7 +987,7 @@
      "params": {
       "Text": "SCIENCE DAILY:\nTONIGHT'S\nHEADLINE SEEDS THE\nSCRIPT",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -885,9 +996,10 @@
       "Position X": -160.0,
       "Position Y": 80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -956,7 +1068,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -1004,15 +1116,51 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Waves",
+     "source": "Sine Wave",
      "params": {
-      "Color": "#0b0a14ff"
+      "Waves": 5,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#855d25ff",
+      "BG Color": "#0b0a14ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: thick waves that rise with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1153,7 +1301,7 @@
      "params": {
       "Text": "[MUSIC: THEME]",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 1.0,
       "Alignment": "Left",
@@ -1162,9 +1310,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1229,7 +1378,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -1277,15 +1426,45 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Ripple",
+     "source": "Gradient",
      "params": {
-      "Color": "#0b0a14ff"
+      "Method": "2 Colors",
+      "Color 1": "#b83722ff",
+      "Color 2": "#0b0a14ff",
+      "Type": "Radial",
+      "Mode": "Stepped"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: rings of light going out, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1429,9 +1608,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1496,7 +1676,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -1544,20 +1724,52 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Script Ruling",
-     "source": "Lines",
+     "name": "Strands",
+     "source": "Sine Wave",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Waves": 6,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#855d25ff",
+      "BG Color": "#0b0a14ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 178.0,
+        "Rotation Z": 90.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 178.0,
+         "ceiling": 199.36
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Ruled script paper, barely lifted from the night."
+     "why": "Graphics pass: thick strands hanging and swaying, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1685,12 +1897,13 @@
       "Animated": true,
       "Glow In": 0.0,
       "Glow Out": 0.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Range": "Characters",
       "Order": "Front to back",
       "Delay": 90,
       "Opacity": 1.0,
-      "Scale": 1.0
+      "Scale": 1.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1757,7 +1970,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -1805,15 +2018,45 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Whirl",
+     "source": "Checkered",
      "params": {
-      "Color": "#0b0a14ff"
+      "Num X": 18,
+      "Num Y": 10,
+      "Color 1": "#0b0a14ff",
+      "Color 2": "#b37e32ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.03,
+        "Rotation Speed": 0.12,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Twisted",
+       "params": {
+        "Twirl": 0.7,
+        "Radius": 1.0
+       },
+       "fft": {
+        "Twirl": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.85
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: chequers wrung by the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1939,9 +2182,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2007,7 +2251,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -2053,20 +2297,48 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Script Ruling",
-     "source": "Lines",
+     "name": "Pads",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Method": "2 Colors",
+      "Color 1": "#b78133ff",
+      "Color 2": "#4e824eff",
+      "Type": "Horizontal",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Square",
+        "Scale": 100.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 12.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 18.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Ruled script paper, barely lifted from the night."
+     "why": "Graphics pass: a wall of pads that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2190,7 +2462,7 @@
      "params": {
       "Text": "OTR_LedgerScriptWriter\nsource_bank: my_story\ncustom_premise:",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -2199,9 +2471,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2263,7 +2536,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -2311,20 +2584,54 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Script Ruling",
-     "source": "Lines",
+     "name": "Splash",
+     "source": "Metaballs",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Grid": 3,
+      "Blend": "Minimal",
+      "Size": 0.8,
+      "Distance": 0.5,
+      "Radius": 0.5,
+      "Fuzzyness": 0.05,
+      "Speed": 1.5,
+      "Color": "#436f43ff",
+      "BG Color": "#0b0a14ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Size": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.72,
+       "ceiling": 0.88
+      }
+     },
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 1,
+        "Parts": 6
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Ruled script paper, barely lifted from the night."
+     "why": "Graphics pass: drops thrown out from the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2441,7 +2748,7 @@
      "params": {
       "Text": "story_characters:\nTHE ARCHIVIST\nTHE APPRENTICE",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -2450,9 +2757,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2516,7 +2824,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -2564,20 +2872,50 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Script Ruling",
-     "source": "Lines",
+     "name": "Mandala",
+     "source": "Sine Wave",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 12,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Waves": 5,
+      "Mode": "Fill",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 3.0,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#436f43ff",
+      "BG Color": "#0b0a14ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 2,
+        "Parts": 6
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Ruled script paper, barely lifted from the night."
+     "why": "Graphics pass: waves folded into a rosette, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2666,7 +3004,7 @@
      "params": {
       "Text": "story_plot:\nONE NIGHT IN THE LAB\nRACING VINEGAR\nSYNDROME",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -2675,9 +3013,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2739,7 +3078,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -2787,20 +3126,47 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Shelving",
-     "source": "Lines",
+     "name": "Facets",
+     "source": "Abstract Field",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 30,
-      "Width": 0.012,
-      "Rotation": 90.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Octaves": 2.0,
+      "Amplitude": 1.0,
+      "Density": 0.9
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tint",
+       "params": {
+        "Black To": "#0b0a14ff",
+        "White To": "#c48937ff"
+       }
+      },
+      {
+       "effect": "Triangulate",
+       "params": {
+        "Scale": 0.3,
+        "Levels": 6.0
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Ruled script paper, barely lifted from the night."
+     "why": "Graphics pass: a cloud cut into facets, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2918,7 +3284,7 @@
      "params": {
       "Text": "story_setting:\nA FILM LAB, AFTER\nHOURS\nDEVELOPING TANKS",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -2927,9 +3293,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2990,7 +3357,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -3038,20 +3405,51 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Script Ruling",
-     "source": "Lines",
+     "name": "Dartboard",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Num X": 10,
+      "Num Y": 7,
+      "Color 1": "#0b0a14ff",
+      "Color 2": "#4e824eff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 2,
+        "Parts": 2
+       }
+      },
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.1,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Ruled script paper, barely lifted from the night."
+     "why": "Graphics pass: a dartboard that keeps coming, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3105,7 +3503,7 @@
      "params": {
       "Text": "[SFX: TANK LID]\n[MUSIC: STING]\n[BEAT] [PAUSE] [ACT]",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#ffb347ff",
       "Size": 1.0,
       "Alignment": "Left",
@@ -3114,9 +3512,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3178,7 +3577,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -3292,9 +3691,10 @@
       "Position X": 0,
       "Position Y": 0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3381,20 +3781,43 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Script Ruling",
-     "source": "Lines",
+     "name": "Portal",
+     "source": "Tunnelines",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 8,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Color 1": "#af7b31ff",
+      "Color 2": "#4b7c4bff",
+      "Line Width": 0.06,
+      "Zoom": 2.2,
+      "Vertical": 0.1,
+      "Frequency": 0.5,
+      "Horizontal": 0.12
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Zoom": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 1.8,
+       "ceiling": 2.8
+      }
+     },
+     "effects": [
+      {
+       "effect": "Trails",
+       "params": {
+        "Feedback": 0.8,
+        "Mode": "Lighten"
+       }
+      },
+      {
+       "effect": "Kaleidoscope",
+       "params": {
+        "Angles": 0.25
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Ruled script paper, barely lifted from the night."
+     "why": "Graphics pass: a glowing tunnel, folded, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3518,7 +3941,7 @@
      "params": {
       "Text": "OTR_Ledger\nFreezeCascade\nPHASE 7 + 8: NORMALIZE",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -3527,9 +3950,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3591,7 +4015,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -3639,20 +4063,42 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Script Ruling",
-     "source": "Lines",
+     "name": "Tunnel",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 24,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Num X": 24,
+      "Num Y": 14,
+      "Color 1": "#0b0a14ff",
+      "Color 2": "#436f43ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.75,
+        "Kaleidoscope": 0.3
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Ruled script paper, barely lifted from the night."
+     "why": "Graphics pass: a flight down a chequered tunnel, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3776,7 +4222,7 @@
      "params": {
       "Text": "LEDGER LOCKED\nSCRIPT IS SOURCE OF\nTRUTH",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#7fd37fff",
       "Size": 0.9,
       "Alignment": "Left",
@@ -3785,9 +4231,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3848,7 +4295,7 @@
        }
       }
      ],
-     "opacity": 0.32,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -3901,20 +4348,48 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Script Ruling",
-     "source": "Lines",
+     "name": "Hexes",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Method": "2 Colors",
+      "Color 1": "#c08635ff",
+      "Color 2": "#a3722dff",
+      "Type": "Vertical",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Hexagon",
+        "Scale": 90.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 13.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 21.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Ruled script paper, barely lifted from the night."
+     "why": "Graphics pass: a wall of hexagons that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4037,7 +4512,7 @@
      "params": {
       "Text": "OTR_CastLock\nBINDS A VOICE TO A\nNAME\nFOR THE WHOLE EPISODE",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -4046,9 +4521,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4113,7 +4589,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4161,15 +4637,39 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Grooves",
+     "source": "Rings",
      "params": {
-      "Color": "#0b0a14ff"
+      "Num Rings": 24.0,
+      "Size": 0.5,
+      "Spacing": 0.26,
+      "Line Width": 0.2,
+      "Style": "Alternate",
+      "Gap": 14.0,
+      "Rotation Step": 11.0,
+      "Color 1": "#b78133ff",
+      "Color 2": "#4e824eff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 118.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: grooves of a record, every ring open at one point, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4299,7 +4799,7 @@
      "params": {
       "Text": "kokoro-onnx\naf_heart - am_michael\n24 KHZ",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -4308,9 +4808,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4373,7 +4874,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4421,15 +4922,45 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Ripple",
+     "source": "Gradient",
      "params": {
-      "Color": "#0b0a14ff"
+      "Method": "2 Colors",
+      "Color 1": "#b83722ff",
+      "Color 2": "#0b0a14ff",
+      "Type": "Radial",
+      "Mode": "Stepped"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: rings of light going out, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4573,9 +5104,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4636,7 +5168,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4684,20 +5216,48 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Script Ruling",
-     "source": "Lines",
+     "name": "Barrel",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 8,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Num X": 16,
+      "Num Y": 12,
+      "Color 1": "#0b0a14ff",
+      "Color 2": "#5a965aff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.04,
+        "Rotation Speed": 0.05,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Fish Eye",
+       "params": {}
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Ruled script paper, barely lifted from the night."
+     "why": "Graphics pass: chequers over a ball, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4780,7 +5340,7 @@
      "params": {
       "Text": "EN ES PT IT FR HI JA\nZH\nONE episode_language\nSWITCH",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#ffb347ff",
       "Size": 0.9,
       "Alignment": "Left",
@@ -4789,9 +5349,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4853,7 +5414,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4901,15 +5462,47 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Blobs",
+     "source": "Metaballs",
      "params": {
-      "Color": "#0b0a14ff"
+      "Grid": 3,
+      "Blend": "Minimal",
+      "Size": 0.8,
+      "Distance": 0.5,
+      "Radius": 0.55,
+      "Fuzzyness": 0.05,
+      "Speed": 1.5,
+      "Color": "#855d25ff",
+      "BG Color": "#0b0a14ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Size": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.72,
+       "ceiling": 0.88
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: drops joining and parting, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5031,7 +5624,7 @@
      "params": {
       "Text": "VOICE POOL\nGENDER - AGE - ACCENT\nCOVERAGE REPAIR",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -5040,9 +5633,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5105,7 +5699,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -5153,15 +5747,51 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Waves",
+     "source": "Sine Wave",
      "params": {
-      "Color": "#0b0a14ff"
+      "Waves": 6,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#855d25ff",
+      "BG Color": "#0b0a14ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: thick waves that rise with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5300,9 +5930,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5367,7 +5998,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -5415,15 +6046,41 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Rays",
+     "source": "Checkered",
      "params": {
-      "Color": "#0b0a14ff"
+      "Num X": 24,
+      "Num Y": 1,
+      "Color 1": "#0b0a14ff",
+      "Color 2": "#436f43ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.6
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: rays twisting towards the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5531,9 +6188,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5596,7 +6254,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -5644,15 +6302,43 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Scrolls",
+     "source": "Spiral",
      "params": {
-      "Color": "#0b0a14ff"
+      "Direction": "Clockwise",
+      "Leafs": 5,
+      "Zoom": 0.8,
+      "Distortion": 20.0,
+      "Fuzzyness": 0.04,
+      "Speed": 0.4,
+      "Ramification": 1.2,
+      "Color": "#436f43ff",
+      "BG Color": "#0b0a14ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Mirror Quad",
+       "params": {}
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: four mirrored scrolls, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5715,9 +6401,10 @@
       "Position X": 0,
       "Position Y": 0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5779,7 +6466,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -5832,20 +6519,48 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Canvas Grid",
-     "source": "Lines",
+     "name": "Pads",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 22,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Method": "2 Colors",
+      "Color 1": "#b78133ff",
+      "Color 2": "#9c6d2bff",
+      "Type": "Horizontal",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Square",
+        "Scale": 100.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 12.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 18.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The ComfyUI canvas grid."
+     "why": "Graphics pass: a wall of pads that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5981,7 +6696,7 @@
      "params": {
       "Text": "OTR_Ledger\nScriptWriter\nIN: gate_in\nOUT: script_text\nscript_json",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.75,
       "Alignment": "Left",
@@ -5990,9 +6705,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6074,7 +6790,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -6122,20 +6838,48 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Canvas Grid",
-     "source": "Lines",
+     "name": "Hexes",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 22,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Method": "2 Colors",
+      "Color 1": "#c08635ff",
+      "Color 2": "#a3722dff",
+      "Type": "Vertical",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Hexagon",
+        "Scale": 90.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 13.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 21.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The ComfyUI canvas grid."
+     "why": "Graphics pass: a wall of hexagons that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6271,7 +7015,7 @@
      "params": {
       "Text": "OTR_Ledger\nFreezeCascade\nIN: script_text\nscript_json\nOUT: script_json\nv2_ledger_json",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.75,
       "Alignment": "Left",
@@ -6280,9 +7024,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6364,7 +7109,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -6412,20 +7157,52 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Canvas Grid",
-     "source": "Lines",
+     "name": "Strands",
+     "source": "Sine Wave",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 22,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Waves": 8,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#855d25ff",
+      "BG Color": "#0b0a14ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 178.0,
+        "Rotation Z": 90.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 178.0,
+         "ceiling": 199.36
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The ComfyUI canvas grid."
+     "why": "Graphics pass: thick strands hanging and swaying, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6561,7 +7338,7 @@
      "params": {
       "Text": "OTR_CastLock\nIN: script_json\nOUT: ledger_json",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.75,
       "Alignment": "Left",
@@ -6570,9 +7347,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6654,7 +7432,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -6702,20 +7480,50 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Canvas Grid",
-     "source": "Lines",
+     "name": "Mandala",
+     "source": "Sine Wave",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 22,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Waves": 5,
+      "Mode": "Fill",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 3.0,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#436f43ff",
+      "BG Color": "#0b0a14ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 2,
+        "Parts": 7
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The ComfyUI canvas grid."
+     "why": "Graphics pass: waves folded into a rosette, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6851,7 +7659,7 @@
      "params": {
       "Text": "OTR_Batch\nCharacterVoices\nIN: script_json\nledger_json\nOUT: character_audio\ndone",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.75,
       "Alignment": "Left",
@@ -6860,9 +7668,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6944,7 +7753,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -6992,20 +7801,51 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Canvas Grid",
-     "source": "Lines",
+     "name": "Waves",
+     "source": "Sine Wave",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 22,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Waves": 5,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#855d25ff",
+      "BG Color": "#0b0a14ff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The ComfyUI canvas grid."
+     "why": "Graphics pass: thick waves that rise with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7141,7 +7981,7 @@
      "params": {
       "Text": "OTR_SceneSequencer\nIN: tts_audio_clips\nannouncer_audio_clips\nOUT: scene_audio",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.75,
       "Alignment": "Left",
@@ -7150,9 +7990,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7234,7 +8075,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -7282,20 +8123,47 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Canvas Grid",
-     "source": "Lines",
+     "name": "Diamond",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 22,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Num X": 2,
+      "Num Y": 1,
+      "Color 1": "#855d25ff",
+      "Color 2": "#704f1fff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Square",
+        "Scale": 52.0,
+        "Rotation": 45.0,
+        "Feather": 2.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 52.0,
+         "ceiling": 72.8
+        }
+       }
+      },
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The ComfyUI canvas grid."
+     "why": "Graphics pass: a diamond wipe, over and over, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7431,7 +8299,7 @@
      "params": {
       "Text": "OTR_EpisodeAssembler\nIN: scene_audio\nmusic_cue_audio\nOUT: episode_audio\noutput_path",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.75,
       "Alignment": "Left",
@@ -7440,9 +8308,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7524,7 +8393,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -7572,20 +8441,42 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Canvas Grid",
-     "source": "Lines",
+     "name": "Tunnel",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 22,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Num X": 24,
+      "Num Y": 14,
+      "Color 1": "#0b0a14ff",
+      "Color 2": "#855d25ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.7000000000000001,
+        "Kaleidoscope": 0.3
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The ComfyUI canvas grid."
+     "why": "Graphics pass: a flight down a chequered tunnel, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7721,7 +8612,7 @@
      "params": {
       "Text": "OTR_VideoRenderBatch\nIN:\npatched_ledger_json\nmaster_audio_path\nOUT:\nclip_manifest_json",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f4e9c8ff",
       "Size": 0.75,
       "Alignment": "Left",
@@ -7730,9 +8621,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7814,7 +8706,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -7862,20 +8754,46 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Canvas Grid",
-     "source": "Lines",
+     "name": "Flower",
+     "source": "Spiral",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 22,
-      "Width": 0.012,
-      "Rotation": 0.0,
-      "Position": 0.5,
-      "Color": "#1c1826ff"
+      "Direction": "Clockwise",
+      "Leafs": 2,
+      "Zoom": 0.4,
+      "Distortion": 40.0,
+      "Fuzzyness": 0.04,
+      "Speed": 0.4,
+      "Ramification": 0.0,
+      "Color": "#855d25ff",
+      "BG Color": "#0b0a14ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 3,
+        "Parts": 6
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The ComfyUI canvas grid."
+     "why": "Graphics pass: a spiral folded into a flower, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7979,7 +8897,7 @@
      "params": {
       "Text": "OTR_MasterAudioMux\nIN: silent_video_path\nmaster_audio_path\nOUT: EPISODE.MP4",
       "Font": "Courier New",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#7fd37fff",
       "Size": 0.75,
       "Alignment": "Left",
@@ -7988,9 +8906,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8092,15 +9011,45 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Whirl",
+     "source": "Checkered",
      "params": {
-      "Color": "#0b0a14ff"
+      "Num X": 18,
+      "Num Y": 10,
+      "Color 1": "#0b0a14ff",
+      "Color 2": "#b37e32ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.03,
+        "Rotation Speed": 0.12,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Twisted",
+       "params": {
+        "Twirl": 0.7,
+        "Radius": 1.0
+       },
+       "fft": {
+        "Twirl": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.85
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: chequers wrung by the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8226,9 +9175,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8297,7 +9247,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8345,15 +9295,43 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Hills",
+     "source": "Sine Wave",
      "params": {
-      "Color": "#0b0a14ff"
+      "Waves": 5,
+      "Mode": "Fill",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.5,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#855d25ff",
+      "BG Color": "#0b0a14ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: rows of hills passing, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8471,9 +9449,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8543,7 +9522,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8591,15 +9570,57 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Cracks",
+     "source": "Sine Wave",
      "params": {
-      "Color": "#0b0a14ff"
+      "Waves": 8,
+      "Mode": "Line",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 6.0,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.8,
+      "Color": "#af7b31ff",
+      "BG Color": "#0b0a14ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 1,
+        "Parts": 7
+       }
+      },
+      {
+       "effect": "Trails",
+       "params": {
+        "Feedback": 0.7,
+        "Mode": "Lighten"
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: lines running out from the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8725,9 +9746,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8799,7 +9821,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8847,15 +9869,46 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Silk",
+     "source": "Abstract Field",
      "params": {
-      "Color": "#0b0a14ff"
+      "Octaves": 4.0,
+      "Amplitude": 0.8,
+      "Density": 0.6
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tint",
+       "params": {
+        "Black To": "#0b0a14ff",
+        "White To": "#a6742eff"
+       }
+      },
+      {
+       "effect": "Kuwahara",
+       "params": {
+        "Radius": 9.0
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 125.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: a painted cloud, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8980,9 +10033,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9050,7 +10104,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -9098,15 +10152,39 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Grooves",
+     "source": "Rings",
      "params": {
-      "Color": "#0b0a14ff"
+      "Num Rings": 24.0,
+      "Size": 0.5,
+      "Spacing": 0.24,
+      "Line Width": 0.2,
+      "Style": "Alternate",
+      "Gap": 14.0,
+      "Rotation Step": 11.0,
+      "Color 1": "#b78133ff",
+      "Color 2": "#9c6d2bff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 118.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: grooves of a record, every ring open at one point, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -9255,9 +10333,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9327,7 +10406,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -9375,15 +10454,67 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Pinwheel",
+     "source": "Gradient",
      "params": {
-      "Color": "#0b0a14ff"
+      "Method": "2 Colors",
+      "Color 1": "#a1712dff",
+      "Color 2": "#0b0a14ff",
+      "Type": "Angular",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 1,
+        "Parts": 7
+       }
+      },
+      {
+       "effect": "Twisted",
+       "params": {
+        "Twirl": 0.72,
+        "Radius": 1.0
+       },
+       "fft": {
+        "Twirl": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.85
+        }
+       }
+      },
+      {
+       "effect": "Goo",
+       "params": {
+        "Resolution": 4.0,
+        "Speed": 0.1,
+        "MaxDistortionX": 0.3,
+        "MaxDistortionY": 0.3
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: a shaded pinwheel, wrung by the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -9507,9 +10638,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9578,7 +10710,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -9626,20 +10758,45 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Dawn",
+     "name": "Ripple",
      "source": "Gradient",
      "params": {
       "Method": "2 Colors",
-      "Color 1": "#0b0a14ff",
-      "Color 2": "#1c1826ff",
-      "Mode": "Smooth",
-      "Dither": 0.0,
-      "Type": "Vertical"
+      "Color 1": "#855d25ff",
+      "Color 2": "#0b0a14ff",
+      "Type": "Radial",
+      "Mode": "Stepped"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "First light under the door."
+     "why": "Graphics pass: rings of light going out, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -9765,9 +10922,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9835,7 +10993,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -9883,15 +11041,41 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Bakelite",
-     "source": "Solid Color",
+     "name": "Rays",
+     "source": "Checkered",
      "params": {
-      "Color": "#0b0a14ff"
+      "Num X": 28,
+      "Num Y": 1,
+      "Color 1": "#0b0a14ff",
+      "Color 2": "#b83722ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.6
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Midnight bakelite: the set's cabinet."
+     "why": "Graphics pass: rays twisting towards the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -10007,9 +11191,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -10079,7 +11264,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {

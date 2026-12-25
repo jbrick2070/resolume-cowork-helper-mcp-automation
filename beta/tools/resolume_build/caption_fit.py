@@ -100,28 +100,27 @@ def main():
     time.sleep(2.5)
     hwnd = screen.avenue_hwnd()
     screen.bring_to_front(hwnd)
-    screen.pin(hwnd)
-    table, bad = {}, []
-    for deck in range(1, len(c["decks"]) + 1):
-        if decks and deck not in decks:
-            continue
-        for col in range(1, len(c["columns"]) + 1):
-            if not land(deck, col, expected.get((deck, col))):
-                print("deck %d col %d  did not land; skipped" % (deck, col), flush=True)
+    with screen.pinned(hwnd):
+        table, bad = {}, []
+        for deck in range(1, len(c["decks"]) + 1):
+            if decks and deck not in decks:
                 continue
-            rig.put("/composition/layers/%d" % LAYER, {"solo": {"value": True}})
-            res = fit_one(hwnd, col)
-            rig.put("/composition/layers/%d" % LAYER, {"solo": {"value": False}})
-            if res is None:
-                continue
-            vals, ok = res
-            table["d%dc%d" % (deck, col)] = vals
-            if not ok:
-                bad.append("d%dc%d" % (deck, col))
-            print("deck %d col %d  Size %.2f  X %.0f  Y %.0f  %s" % (deck, col, vals["Size"], vals["Position X"], vals["Position Y"],
-                                                                     "ok" if ok else "NOT FITTED"), flush=True)
-    rig.post("/composition/disconnect-all")
-    screen.pin(hwnd, False)
+            for col in range(1, len(c["columns"]) + 1):
+                if not land(deck, col, expected.get((deck, col))):
+                    print("deck %d col %d  did not land; skipped" % (deck, col), flush=True)
+                    continue
+                rig.put("/composition/layers/%d" % LAYER, {"solo": {"value": True}})
+                res = fit_one(hwnd, col)
+                rig.put("/composition/layers/%d" % LAYER, {"solo": {"value": False}})
+                if res is None:
+                    continue
+                vals, ok = res
+                table["d%dc%d" % (deck, col)] = vals
+                if not ok:
+                    bad.append("d%dc%d" % (deck, col))
+                print("deck %d col %d  Size %.2f  X %.0f  Y %.0f  %s" % (deck, col, vals["Size"], vals["Position X"], vals["Position Y"],
+                                                                         "ok" if ok else "NOT FITTED"), flush=True)
+        rig.post("/composition/disconnect-all")
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(table, f, indent=1)
     print("wrote %s (%d captions, %d not fitted: %s)" % (a.out, len(table), len(bad), bad), flush=True)

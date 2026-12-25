@@ -37,6 +37,7 @@ from resolume_build.before_after import temp_copy          # noqa: E402
 SIZE = (320, 180)
 FPS = 8
 SECONDS = 2.5
+FLASH_SECONDS = 1.5               # a second capture, at the screen's own rate, only for flashes
 SETTLE = 1.3
 SAFE = 0.03                      # captions must stay this far (fraction of the frame) from every edge
 CAPTION_LAYER = 5
@@ -84,10 +85,6 @@ def grab(hwnd, n, fps):
 def stats(frames, fps):
     means = np.array([f.mean() for f in frames])
     diffs = [float(np.abs(frames[i + 1] - frames[i]).mean()) for i in range(len(frames) - 1)]
-    dm = np.diff(means)
-    sig = dm[np.abs(dm) > 0.03]
-    reversals = int(np.sum(np.sign(sig[1:]) != np.sign(sig[:-1]))) if len(sig) > 1 else 0
-    dur = len(frames) / float(fps)
     moving = [float((np.abs(frames[i + 1] - frames[i]) > 0.03).mean()) for i in range(len(frames) - 1)]
     lag = max(1, int(fps))                                  # one second apart: slow drift shows up here
     drift = [float((np.abs(frames[i + lag] - frames[i]) > 0.03).mean()) for i in range(len(frames) - lag)]
@@ -95,8 +92,27 @@ def stats(frames, fps):
                 white=float(np.mean([(f > 0.95).mean() for f in frames])),
                 motion=float(np.mean(diffs)) if diffs else 0.0, swing=float(means.max() - means.min()),
                 moving_px=float(np.mean(moving)) if moving else 0.0,
-                drift_px=float(np.mean(drift)) if drift else 0.0,
-                flash_hz=round(reversals / 2.0 / dur, 2))
+                drift_px=float(np.mean(drift)) if drift else 0.0)
+
+
+def flash_rate(times, frames, step=0.10, area=0.25):
+    """Flashes a second, the way the guidelines count them: a flash is a pair of opposite luminance
+    changes of a tenth or more over at least a quarter of the frame. Also returns the fastest rate
+    this capture could have seen."""
+    if len(frames) < 3 or times[-1] <= times[0]:
+        return 0.0, 0.0
+    stack = np.asarray(frames, dtype=np.float32)
+    turn = stack[0].copy()                       # each pixel's last extreme
+    way = np.zeros_like(turn)                    # and the direction it has moved since
+    flips = 0
+    for frame in stack[1:]:
+        up, down = frame - turn > step, turn - frame > step
+        flips += max((up & (way <= 0)).mean(), (down & (way >= 0)).mean()) >= area
+        way = np.where(up, 1, np.where(down, -1, way))
+        turn = np.where(way > 0, np.maximum(turn, frame), np.where(way < 0, np.minimum(turn, frame), turn))
+        turn = np.where(up | down, frame, turn)
+    seconds = times[-1] - times[0]
+    return round(float(flips / 2.0 / seconds), 1), round(float((len(frames) - 1) / seconds / 2.0), 1)
 
 
 def caption_box(hwnd, layer, settle=1.2, dark=False):
@@ -162,44 +178,44 @@ def run(avc, still, out, decks=None, captions=True):
     time.sleep(2.5)
     hwnd = screen.avenue_hwnd()
     screen.bring_to_front(hwnd)
-    screen.pin(hwnd)
-    pid = avenue_pid()
-    ndecks = len(c["decks"])
-    ncols = len(c["columns"])
-    cells = []
-    for deck in range(1, ndecks + 1):
-        if decks and deck not in decks:
-            continue
-        rig.post("/composition/decks/%d/select" % deck)
-        time.sleep(1.2)
-        cd = rig.composition()
-        dname = cd["decks"][deck - 1]["name"]["value"]
-        for col in range(1, ncols + 1):
-            rig.post("/composition/columns/%d/connect" % col)
-            time.sleep(SETTLE)
-            gpu = start_gpu(pid) if pid else None
-            frames = grab(hwnd, int(FPS * SECONDS), FPS)
-            s = stats(frames, FPS)
-            try:
-                from PIL import Image
-                d_ = os.path.join(os.path.dirname(out) or ".", "frames", os.path.basename(out))
-                os.makedirs(d_, exist_ok=True)
-                Image.fromarray((frames[-1] * 255).astype("uint8")).save(os.path.join(d_, "d%dc%d.png" % (deck, col)))
-            except Exception:
-                pass
-            s["gpu_max"] = collect_gpu(gpu) if gpu else None
-            cn = cd["columns"][col - 1]["name"]["value"]
-            exp, lumi = caption_info(col) if captions else (False, 1.0)
-            cb = caption_box(hwnd, CAPTION_LAYER, dark=(lumi < 0.25)) if captions else None
-            s.update(deck=deck, deck_name=dname, col=col, col_name=cn, caption=cb, caption_expected=exp,
-                     still=((deck, col) in still))
-            cells.append(s)
-            print("deck %d col %d %-18s mean %.2f motion %.4f swing %.2f flash %.1f Hz gpu %s caption %s" % (
-                deck, col, cn[:18], s["mean"], s["motion"], s["swing"], s["flash_hz"],
-                "-" if s["gpu_max"] is None else "%.0f%%" % s["gpu_max"],
-                "-" if cb is None else "%.2f..%.2f x %.2f..%.2f" % (cb["x0"], cb["x1"], cb["y0"], cb["y1"])), flush=True)
-    rig.post("/composition/disconnect-all")
-    screen.pin(hwnd, False)
+    with screen.pinned(hwnd):
+        pid = avenue_pid()
+        ndecks = len(c["decks"])
+        ncols = len(c["columns"])
+        cells = []
+        for deck in range(1, ndecks + 1):
+            if decks and deck not in decks:
+                continue
+            rig.post("/composition/decks/%d/select" % deck)
+            time.sleep(1.2)
+            cd = rig.composition()
+            dname = cd["decks"][deck - 1]["name"]["value"]
+            for col in range(1, ncols + 1):
+                rig.post("/composition/columns/%d/connect" % col)
+                time.sleep(SETTLE)
+                gpu = start_gpu(pid) if pid else None
+                frames = grab(hwnd, int(FPS * SECONDS), FPS)
+                s = stats(frames, FPS)
+                s["flash_hz"], s["flash_limit_hz"] = flash_rate(*screen.sample_luma(hwnd, FLASH_SECONDS))
+                try:
+                    from PIL import Image
+                    d_ = os.path.join(os.path.dirname(out) or ".", "frames", os.path.basename(out))
+                    os.makedirs(d_, exist_ok=True)
+                    Image.fromarray((frames[-1] * 255).astype("uint8")).save(os.path.join(d_, "d%dc%d.png" % (deck, col)))
+                except Exception:
+                    pass
+                s["gpu_max"] = collect_gpu(gpu) if gpu else None
+                cn = cd["columns"][col - 1]["name"]["value"]
+                exp, lumi = caption_info(col) if captions else (False, 1.0)
+                cb = caption_box(hwnd, CAPTION_LAYER, dark=(lumi < 0.25)) if captions else None
+                s.update(deck=deck, deck_name=dname, col=col, col_name=cn, caption=cb, caption_expected=exp,
+                         still=((deck, col) in still))
+                cells.append(s)
+                print("deck %d col %d %-18s mean %.2f motion %.4f swing %.2f flash %.1f Hz gpu %s caption %s" % (
+                    deck, col, cn[:18], s["mean"], s["motion"], s["swing"], s["flash_hz"],
+                    "-" if s["gpu_max"] is None else "%.0f%%" % s["gpu_max"],
+                    "-" if cb is None else "%.2f..%.2f x %.2f..%.2f" % (cb["x0"], cb["x1"], cb["y0"], cb["y1"])), flush=True)
+        rig.post("/composition/disconnect-all")
     return cells
 
 
@@ -215,8 +231,8 @@ def findings(cells):
                 and s.get("drift_px", 0.0) < 0.01 and s["mean"] >= 0.025 and not s["still"]):
             f["frozen"].append("%s (%.2f%% of pixels change per frame, %.2f%% over a second)" % (
                 tag, 100 * s.get("moving_px", 0.0), 100 * s.get("drift_px", 0.0)))
-        if s["flash_hz"] >= 3.0 and s["swing"] >= 0.12:
-            f["flashy"].append("%s (%.1f Hz, swing %.2f)" % (tag, s["flash_hz"], s["swing"]))
+        if s["flash_hz"] > 3.0:
+            f["flashy"].append("%s (%.1f flashes a second)" % (tag, s["flash_hz"]))
         if s.get("caption_expected") and s["caption"] is None:
             f["caption_missing"].append("%s (a caption is set but nothing is visible)" % tag)
         if not caption_ok(s["caption"]):
@@ -234,7 +250,8 @@ def write(out, name, cells):
         json.dump(dict(composition=name, cells=cells, findings=f), fh, indent=1)
     gp = [s["gpu_max"] for s in cells if s["gpu_max"] is not None]
     lines = ["# Live audit - %s" % name, "",
-             "%d columns walked. Motion in silence unless music was playing; flash rate is an estimate at %d fps." % (len(cells), FPS), ""]
+             "%d columns walked. Motion in silence unless music was playing; flashes up to %.0f Hz could be seen." % (
+                 len(cells), min([s["flash_limit_hz"] for s in cells] or [0])), ""]
     lines.append("| finding | count |")
     lines.append("|---|---|")
     for k, v in f.items():

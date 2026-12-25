@@ -6,15 +6,39 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Lacquer",
-     "source": "Solid Color",
+     "name": "Grooves",
+     "source": "Rings",
      "params": {
-      "Color": "#17171cff"
+      "Num Rings": 24.0,
+      "Size": 0.5,
+      "Spacing": 0.24,
+      "Line Width": 0.2,
+      "Style": "Alternate",
+      "Gap": 14.0,
+      "Rotation Step": 11.0,
+      "Color 1": "#484745ff",
+      "Color 2": "#3c3b39ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 118.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Black. A single disc turns at frame centre."
+     "why": "Graphics pass: grooves of a record, every ring open at one point, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -148,9 +172,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -216,7 +241,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -264,20 +289,41 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Rays",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Num X": 20,
+      "Num Y": 1,
+      "Color 1": "#17171cff",
+      "Color 2": "#5f2f11ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.6
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: rays twisting towards the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -388,7 +434,7 @@
      "params": {
       "Text": "RANDOM ACCESS - FLIP\nDUAL DECK - BEATMATCH\nSCRATCH - CUT",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -397,9 +443,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -487,20 +534,52 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Strands",
+     "source": "Sine Wave",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Waves": 8,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#144245ff",
+      "BG Color": "#17171cff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 178.0,
+        "Rotation Z": 90.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 178.0,
+         "ceiling": 199.36
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: thick strands hanging and swaying, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -626,7 +705,7 @@
      "params": {
       "Text": "GLENTON 150\n150 LPs - 2 STONE\nDECKS\n169 x 215 x 104 CM",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -635,9 +714,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -725,20 +805,50 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Mandala",
+     "source": "Sine Wave",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Waves": 5,
+      "Mode": "Fill",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 3.0,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#144245ff",
+      "BG Color": "#17171cff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 2,
+        "Parts": 7
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: waves folded into a rosette, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -854,7 +964,7 @@
      "params": {
       "Text": "SOUND LEISURE LP\nCONCEPT 1968 -\nLAUNCHED\n13 OCT 2018",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -863,9 +973,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -953,26 +1064,42 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Iso Floor",
-     "source": "Line Scape",
+     "name": "Tunnel",
+     "source": "Checkered",
      "params": {
-      "Tilt": 62.0,
-      "Direction": 0.0,
-      "Position Y": 6.0,
-      "Speed": 0.5,
-      "Height": 4.0,
-      "Jagginess": 0.0,
-      "Wobble": 0.0,
-      "Attenuation": 140.0,
-      "Line Width": 0.25,
-      "Fuzzyness": 0.0,
-      "Color": "#24242bff",
-      "Show Knots": false
+      "Num X": 24,
+      "Num Y": 14,
+      "Color 1": "#17171cff",
+      "Color 2": "#144245ff"
      },
      "fft": {},
-     "effects": [],
-     "opacity": 0.9,
-     "why": "A tilted wireframe floor: the booth seen from the isometric camera."
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.6000000000000001,
+        "Kaleidoscope": 0.3
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
+     "opacity": 1.0,
+     "why": "Graphics pass: a flight down a chequered tunnel, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1079,7 +1206,7 @@
      "params": {
       "Text": "ROBOT DJ v1 -> v2\n1 M RAIL - 5-NODE\nCANopen\nPHYSICAL BUILD\nINCOMPLETE",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -1088,9 +1215,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1186,20 +1314,45 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Ripple",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Method": "2 Colors",
+      "Color 1": "#144245ff",
+      "Color 2": "#17171cff",
+      "Type": "Radial",
+      "Mode": "Stepped"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: rings of light going out, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1315,7 +1468,7 @@
      "params": {
       "Text": "robotlab - juke_bots\n2001-2007 - 22 RECORDS\nNO PLAYBACK PLATTER",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -1324,9 +1477,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1414,20 +1568,45 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Whirl",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Num X": 18,
+      "Num Y": 10,
+      "Color 1": "#17171cff",
+      "Color 2": "#1c5b60ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.03,
+        "Rotation Speed": 0.12,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Twisted",
+       "params": {
+        "Twirl": 0.7,
+        "Radius": 1.0
+       },
+       "fft": {
+        "Twirl": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.85
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: chequers wrung by the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1547,7 +1726,7 @@
      "params": {
       "Text": "DJ I, ROBOT - MIT\n1998 / 1999 / 2001\nEARLIER SCRATCH / CUT\n/ MIX",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -1556,9 +1735,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1646,20 +1826,48 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Hexes",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Method": "2 Colors",
+      "Color 1": "#1e6267ff",
+      "Color 2": "#195256ff",
+      "Type": "Vertical",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Hexagon",
+        "Scale": 90.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 13.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 21.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: a wall of hexagons that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -1761,7 +1969,7 @@
      "params": {
       "Text": "YuMi - AUTOMATICA - DJ\nKUKA\nPERFORMANCE !=\nCOMPLETE\nAUTONOMY",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -1770,9 +1978,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -1886,26 +2095,51 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Iso Floor",
-     "source": "Line Scape",
+     "name": "Waves",
+     "source": "Sine Wave",
      "params": {
-      "Tilt": 62.0,
-      "Direction": 0.0,
-      "Position Y": 6.0,
-      "Speed": 0.5,
-      "Height": 3.0,
-      "Jagginess": 0.0,
-      "Wobble": 0.0,
-      "Attenuation": 140.0,
-      "Line Width": 0.25,
-      "Fuzzyness": 0.0,
-      "Color": "#24242bff",
-      "Show Knots": false
+      "Waves": 5,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#144245ff",
+      "BG Color": "#17171cff"
      },
-     "fft": {},
-     "effects": [],
-     "opacity": 0.9,
-     "why": "A tilted wireframe floor: the booth seen from the isometric camera."
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
+     "opacity": 1.0,
+     "why": "Graphics pass: thick waves that rise with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2034,7 +2268,7 @@
      "params": {
       "Text": "SCRATCHBOT - 2015\nARDUINO MEGA 2560\nHEEL CUSHION -\nGRIP-MAT",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -2043,9 +2277,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2133,20 +2368,43 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Crazy",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 32,
-      "Width": 0.006,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Num X": 16,
+      "Num Y": 9,
+      "Color 1": "#17171cff",
+      "Color 2": "#144245ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Goo",
+       "params": {
+        "Resolution": 11,
+        "Speed": 0.12,
+        "MaxDistortionX": 0.5,
+        "MaxDistortionY": 0.5
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: tiles sliding out of square, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2262,7 +2520,7 @@
      "params": {
       "Text": "5:00:00 - MIDI SYNC\nTEST\nTRAKTOR > loopMIDI >\nHAIRLESS > MEGA 2560",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -2271,9 +2529,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2361,20 +2620,45 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Exploded Layers",
-     "source": "Lines",
+     "name": "Whirl",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 6,
-      "Width": 0.02,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#f2efe866"
+      "Num X": 18,
+      "Num Y": 10,
+      "Color 1": "#17171cff",
+      "Color 2": "#824117ff"
      },
      "fft": {},
-     "effects": [],
-     "opacity": 0.5,
-     "why": "Three stacked layers in side elevation: platter, slipmat, record."
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.03,
+        "Rotation Speed": 0.12,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Twisted",
+       "params": {
+        "Twirl": 0.7,
+        "Radius": 1.0
+       },
+       "fft": {
+        "Twirl": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.85
+        }
+       }
+      }
+     ],
+     "opacity": 1.0,
+     "why": "Graphics pass: chequers wrung by the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2493,7 +2777,7 @@
      "params": {
       "Text": "I ~ 1/2 m r^2\n180 g LP ~ 13.2 x 40 g\nSINGLE\n8-15 REVERSALS/s",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.9,
       "Alignment": "Left",
@@ -2502,9 +2786,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2600,26 +2885,47 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Iso Floor",
-     "source": "Line Scape",
+     "name": "Diamond",
+     "source": "Checkered",
      "params": {
-      "Tilt": 62.0,
-      "Direction": 0.0,
-      "Position Y": 6.0,
-      "Speed": 0.5,
-      "Height": 4.0,
-      "Jagginess": 0.0,
-      "Wobble": 0.0,
-      "Attenuation": 140.0,
-      "Line Width": 0.25,
-      "Fuzzyness": 0.0,
-      "Color": "#24242bff",
-      "Show Knots": false
+      "Num X": 2,
+      "Num Y": 1,
+      "Color 1": "#5f2f11ff",
+      "Color 2": "#4f270eff"
      },
      "fft": {},
-     "effects": [],
-     "opacity": 0.9,
-     "why": "A tilted wireframe floor: the booth seen from the isometric camera."
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Square",
+        "Scale": 52.0,
+        "Rotation": 45.0,
+        "Feather": 2.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 52.0,
+         "ceiling": 72.8
+        }
+       }
+      },
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      }
+     ],
+     "opacity": 1.0,
+     "why": "Graphics pass: a diamond wipe, over and over, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2730,7 +3036,7 @@
      "params": {
       "Text": "LIBRARY != PERFORMANCE\n~20 s TRANSFER\nNO LOOSE SLEEVES",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -2739,9 +3045,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -2837,20 +3144,39 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Grooves",
+     "source": "Rings",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Num Rings": 24.0,
+      "Size": 0.5,
+      "Spacing": 0.26,
+      "Line Width": 0.2,
+      "Style": "Alternate",
+      "Gap": 14.0,
+      "Rotation Step": 11.0,
+      "Color 1": "#854218ff",
+      "Color 2": "#703814ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 118.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: grooves of a record, every ring open at one point, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -2965,7 +3291,7 @@
      "params": {
       "Text": "A RING - B RAIL\n(PROPOSED)\nC CAROUSEL - D CABINET\nREAR / MIDDLE / FRONT",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -2974,9 +3300,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3064,20 +3391,48 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Pads",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 40,
-      "Width": 0.004,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Method": "2 Colors",
+      "Color 1": "#854218ff",
+      "Color 2": "#703814ff",
+      "Type": "Horizontal",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Square",
+        "Scale": 100.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 12.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 18.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: a wall of pads that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3192,7 +3547,7 @@
      "params": {
       "Text": "COMB SLOTS - VERIFIED\nGRIP\nSPINDLE GUIDE - LIFT /\nPOSITION / LOWER",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -3201,9 +3556,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3291,26 +3647,43 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Iso Floor",
-     "source": "Line Scape",
+     "name": "Hills",
+     "source": "Sine Wave",
      "params": {
-      "Tilt": 62.0,
-      "Direction": 0.0,
-      "Position Y": 6.0,
-      "Speed": 0.5,
-      "Height": 4.0,
-      "Jagginess": 0.0,
-      "Wobble": 0.0,
-      "Attenuation": 140.0,
-      "Line Width": 0.25,
-      "Fuzzyness": 0.0,
-      "Color": "#24242bff",
-      "Show Knots": false
+      "Waves": 5,
+      "Mode": "Fill",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.5,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#144245ff",
+      "BG Color": "#17171cff"
      },
      "fft": {},
-     "effects": [],
-     "opacity": 0.9,
-     "why": "A tilted wireframe floor: the booth seen from the isometric camera."
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
+     "opacity": 1.0,
+     "why": "Graphics pass: rows of hills passing, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3426,7 +3799,7 @@
      "params": {
       "Text": "S1 + D5312s + OA1 =\n$247\nTHREE COMPONENTS ONLY\n8 kHz INTERNAL CONTROL",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -3435,9 +3808,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3533,20 +3907,39 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Ribbons",
+     "source": "Spiral",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Direction": "Clockwise",
+      "Leafs": 4,
+      "Zoom": 1.0,
+      "Distortion": 3.0,
+      "Fuzzyness": 0.04,
+      "Speed": 0.6,
+      "Ramification": 0.0,
+      "Color": "#144245ff",
+      "BG Color": "#17171cff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: wide spiral ribbons turning, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3684,7 +4077,7 @@
      "params": {
       "Text": "7-INCH: WORKED OKAY\n12-INCH: POOR\nPERFORMANCE",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.9,
       "Alignment": "Left",
@@ -3693,9 +4086,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -3816,20 +4210,48 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Three Shelves",
-     "source": "Lines",
+     "name": "Dots",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 3,
-      "Width": 0.02,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#f2792b66"
+      "Method": "2 Colors",
+      "Color 1": "#8b4619ff",
+      "Color 2": "#753b15ff",
+      "Type": "Horizontal",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
-     "opacity": 0.6,
-     "why": "Three tiers stack like shelves, all dashed orange."
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Circle",
+        "Scale": 80.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 13.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 20.0
+        }
+       }
+      }
+     ],
+     "opacity": 1.0,
+     "why": "Graphics pass: a wall of lamps that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -3945,7 +4367,7 @@
      "params": {
       "Text": "TIER 1 NFC - TIER 2\nCAMERA\nTIER 3 OPTIONAL ArUco\nVERIFIED COPY + SIDE",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -3954,9 +4376,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4044,20 +4467,45 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Ripple",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Method": "2 Colors",
+      "Color 1": "#5f2f11ff",
+      "Color 2": "#17171cff",
+      "Type": "Radial",
+      "Mode": "Stepped"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: rings of light going out, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4172,7 +4620,7 @@
      "params": {
       "Text": "TIER 1 - NFC\nEXPECTED SLOT\nNOT PROOF OF THE DISC",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -4181,9 +4629,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4271,15 +4720,47 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Lacquer",
-     "source": "Solid Color",
+     "name": "Facets",
+     "source": "Abstract Field",
      "params": {
-      "Color": "#17171cff"
+      "Octaves": 2.0,
+      "Amplitude": 1.0,
+      "Density": 0.9
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tint",
+       "params": {
+        "Black To": "#17171cff",
+        "White To": "#257a80ff"
+       }
+      },
+      {
+       "effect": "Triangulate",
+       "params": {
+        "Scale": 0.3,
+        "Levels": 6.0
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Black: the marker fills the frame."
+     "why": "Graphics pass: a cloud cut into facets, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4393,7 +4874,7 @@
      "params": {
       "Text": "MARKER ID -> LOCAL\nLOOKUP\n-> COPY_1 - SIDE A",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.9,
       "Alignment": "Center",
@@ -4402,9 +4883,10 @@
       "Position X": 0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4469,7 +4951,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -4517,20 +4999,48 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Table Rows",
-     "source": "Lines",
+     "name": "Barrel",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 9,
-      "Width": 0.01,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#f2efe866"
+      "Num X": 20,
+      "Num Y": 9,
+      "Color 1": "#17171cff",
+      "Color 2": "#824117ff"
      },
      "fft": {},
-     "effects": [],
-     "opacity": 0.6,
-     "why": "The permission table: one row per physical copy."
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.04,
+        "Rotation Speed": 0.05,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Fish Eye",
+       "params": {}
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
+     "opacity": 1.0,
+     "why": "Graphics pass: chequers over a ball, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4636,7 +5146,7 @@
      "params": {
       "Text": "PLAY_ONLY\nSCRATCH_APPROVED\nARCHIVAL_LOCKED",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 1.0,
       "Alignment": "Left",
@@ -4645,9 +5155,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4735,20 +5246,47 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Diamond",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Num X": 2,
+      "Num Y": 1,
+      "Color 1": "#323230ff",
+      "Color 2": "#292928ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Square",
+        "Scale": 52.0,
+        "Rotation": 45.0,
+        "Feather": 2.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 52.0,
+         "ceiling": 72.8
+        }
+       }
+      },
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: a diamond wipe, over and over, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -4874,9 +5412,10 @@
       "Position X": 0,
       "Position Y": 0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -4964,20 +5503,43 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Three Layers",
-     "source": "Lines",
+     "name": "Portal",
+     "source": "Tunnelines",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 3,
-      "Width": 0.03,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#3cc6d066"
+      "Color 1": "#1b595dff",
+      "Color 2": "#174a4eff",
+      "Line Width": 0.06,
+      "Zoom": 2.2,
+      "Vertical": 0.1,
+      "Frequency": 0.5,
+      "Horizontal": 0.12
      },
-     "fft": {},
-     "effects": [],
-     "opacity": 0.7,
-     "why": "Cross-section beneath the floor: AI host, Pi 5 supervision, Teensy execution."
+     "fft": {
+      "Zoom": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 1.8,
+       "ceiling": 2.8
+      }
+     },
+     "effects": [
+      {
+       "effect": "Trails",
+       "params": {
+        "Feedback": 0.8,
+        "Mode": "Lighten"
+       }
+      },
+      {
+       "effect": "Kaleidoscope",
+       "params": {
+        "Angles": 0.25
+       }
+      }
+     ],
+     "opacity": 1.0,
+     "why": "Graphics pass: a glowing tunnel, folded, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5096,7 +5658,7 @@
      "params": {
       "Text": "REQUEST / SUPERVISE /\nEXECUTE\nTEENSY 1 kHz - S1 8\nkHz\nHOST-DISCONNECT TEST",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -5105,9 +5667,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5195,20 +5758,54 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Splash",
+     "source": "Metaballs",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Grid": 3,
+      "Blend": "Minimal",
+      "Size": 0.8,
+      "Distance": 0.5,
+      "Radius": 0.5,
+      "Fuzzyness": 0.05,
+      "Speed": 1.5,
+      "Color": "#5f2f11ff",
+      "BG Color": "#17171cff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Size": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.72,
+       "ceiling": 0.88
+      }
+     },
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 1,
+        "Parts": 8
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: drops thrown out from the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5316,7 +5913,7 @@
      "params": {
       "Text": "TORQUE OFF != INSTANT\nSTOP\nTONEARM HOME - HEAD\nRETRACTED\nPLATTER STOPPED",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -5325,9 +5922,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5415,20 +6013,43 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Zebra",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 24,
-      "Width": 0.006,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Num X": 20,
+      "Num Y": 12,
+      "Color 1": "#17171cff",
+      "Color 2": "#5f2f11ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Wave Warp",
+       "params": {
+        "Mode": 0.0,
+        "Height": 0.6,
+        "Width": 0.5,
+        "Speed": 0.55
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: bands bent like a zebra's coat, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5545,7 +6166,7 @@
      "params": {
       "Text": "TIER 2 - CAMERA\nBOTH LABELS BEFORE\nLOAD\nAMBIGUOUS ->\nINSPECTION",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -5554,9 +6175,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5677,20 +6299,44 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Starburst",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 12,
-      "Width": 0.006,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Num X": 24,
+      "Num Y": 14,
+      "Color 1": "#17171cff",
+      "Color 2": "#824117ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Suckr",
+       "params": {
+        "Suck": 0.75
+       },
+       "fft": {
+        "Suck": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.9
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: chequers pulled into a star, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -5792,7 +6438,7 @@
      "params": {
       "Text": "~$3.4K - 180-260 H\n~$15.2K - 500-750 H\n~$39.8K - 1,200-1,800\nH",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -5801,9 +6447,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -5891,26 +6538,51 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Iso Floor",
-     "source": "Line Scape",
+     "name": "Dartboard",
+     "source": "Checkered",
      "params": {
-      "Tilt": 62.0,
-      "Direction": 0.0,
-      "Position Y": 6.0,
-      "Speed": 0.5,
-      "Height": 3.0,
-      "Jagginess": 0.0,
-      "Wobble": 0.0,
-      "Attenuation": 140.0,
-      "Line Width": 0.25,
-      "Fuzzyness": 0.0,
-      "Color": "#24242bff",
-      "Show Knots": false
+      "Num X": 12,
+      "Num Y": 8,
+      "Color 1": "#17171cff",
+      "Color 2": "#703814ff"
      },
      "fft": {},
-     "effects": [],
-     "opacity": 0.9,
-     "why": "A tilted wireframe floor: the booth seen from the isometric camera."
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 2,
+        "Parts": 2
+       }
+      },
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.1,
+        "Range": 2.0,
+        "Num Slices": 3,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
+     "opacity": 1.0,
+     "why": "Graphics pass: a dartboard that keeps coming, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6026,7 +6698,7 @@
      "params": {
       "Text": "STAGE 1A - HANDLING\nTARGET: 50 CYCLES - 0\nDROPS\nRESULT: NOT RUN",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -6035,9 +6707,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6133,26 +6806,51 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Iso Floor",
-     "source": "Line Scape",
+     "name": "Waves",
+     "source": "Sine Wave",
      "params": {
-      "Tilt": 62.0,
-      "Direction": 0.0,
-      "Position Y": 6.0,
-      "Speed": 0.5,
-      "Height": 3.0,
-      "Jagginess": 0.0,
-      "Wobble": 0.0,
-      "Attenuation": 140.0,
-      "Line Width": 0.25,
-      "Fuzzyness": 0.0,
-      "Color": "#24242bff",
-      "Show Knots": false
+      "Waves": 8,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#5f2f11ff",
+      "BG Color": "#17171cff"
      },
-     "fft": {},
-     "effects": [],
-     "opacity": 0.9,
-     "why": "A tilted wireframe floor: the booth seen from the isometric camera."
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
+     "opacity": 1.0,
+     "why": "Graphics pass: thick waves that rise with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6268,7 +6966,7 @@
      "params": {
       "Text": "STAGE 1B - PERFORMANCE\nREQUIRED 15:00 -\nELAPSED 00:00\nTARGET: 0 SKIPS - NOT\nRUN",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -6277,9 +6975,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6375,20 +7074,46 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Flower",
+     "source": "Spiral",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Direction": "Clockwise",
+      "Leafs": 2,
+      "Zoom": 0.4,
+      "Distortion": 40.0,
+      "Fuzzyness": 0.04,
+      "Speed": 0.4,
+      "Ramification": 0.0,
+      "Color": "#5f2f11ff",
+      "BG Color": "#17171cff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 3,
+        "Parts": 6
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: a spiral folded into a flower, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6502,7 +7227,7 @@
      "params": {
       "Text": "STAGE 2 - SINGLE-DECK\nAUTONOMY\nDETECT MISFILE -\nREFUSE\nSURVIVE HOST\nDISCONNECT",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -6511,9 +7236,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6601,20 +7327,67 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Pinwheel",
+     "source": "Gradient",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Method": "2 Colors",
+      "Color 1": "#743a15ff",
+      "Color 2": "#17171cff",
+      "Type": "Angular",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 1,
+        "Parts": 7
+       }
+      },
+      {
+       "effect": "Twisted",
+       "params": {
+        "Twirl": 0.72,
+        "Radius": 1.0
+       },
+       "fft": {
+        "Twirl": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 0.6,
+         "ceiling": 0.85
+        }
+       }
+      },
+      {
+       "effect": "Goo",
+       "params": {
+        "Resolution": 4.0,
+        "Speed": 0.1,
+        "MaxDistortionX": 0.3,
+        "MaxDistortionY": 0.3
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: a shaded pinwheel, wrung by the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6752,7 +7525,7 @@
      "params": {
       "Text": "STAGE 3 - TWO-DECK SET\n50 RECORDS - 60\nMINUTES\nCONTINUE / REDESIGN /\nSTOP",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -6761,9 +7534,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -6859,15 +7633,39 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Lacquer",
-     "source": "Solid Color",
+     "name": "Grooves",
+     "source": "Rings",
      "params": {
-      "Color": "#17171cff"
+      "Num Rings": 24.0,
+      "Size": 0.5,
+      "Spacing": 0.27999999999999997,
+      "Line Width": 0.2,
+      "Style": "Alternate",
+      "Gap": 14.0,
+      "Rotation Step": 11.0,
+      "Color 1": "#854218ff",
+      "Color 2": "#703814ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 118.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Lacquer black; the full booth stands in faint dashed outline, unlit."
+     "why": "Graphics pass: grooves of a record, every ring open at one point, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -6992,7 +7790,7 @@
      "params": {
       "Text": "NEXT ACTION: STAGE 1B\n12-INCH SCRATCH + CUT\nBENCH\n~$1,616 - UNDER 4\nWEEKS",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -7001,9 +7799,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7071,7 +7870,7 @@
        }
       }
      ],
-     "opacity": 0.3,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -7176,7 +7975,7 @@
      "params": {
       "Text": "SOURCES\nGLENTON JKB - SOUND\nLEISURE\nIVAN BUILDS - robotlab\nDJ TECHTOOLS - MIT\nMEDIA LAB\nODRIVE - TECHNICS -\nRANE",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.7,
       "Alignment": "Center",
@@ -7185,9 +7984,10 @@
       "Position X": 0,
       "Position Y": 0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7305,20 +8105,43 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Six Rungs",
-     "source": "Lines",
+     "name": "Hills",
+     "source": "Sine Wave",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 6,
-      "Width": 0.03,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#f2efe866"
+      "Waves": 4,
+      "Mode": "Fill",
+      "Line Width": 0.2,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.5,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.5,
+      "Color": "#323230ff",
+      "BG Color": "#17171cff"
      },
      "fft": {},
-     "effects": [],
-     "opacity": 0.7,
-     "why": "A vertical ladder of six rungs."
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
+     "opacity": 1.0,
+     "why": "Graphics pass: rows of hills passing, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7420,7 +8243,7 @@
      "params": {
       "Text": "1 PLAYBACK - 2\nBEATMATCH\n3 BABY SCRATCH - 4\nCHIRP\n5 FLARE / ORBIT - 6\nJUGGLE",
       "Font": "Cascadia Mono",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2efe8ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -7429,9 +8252,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7545,20 +8369,39 @@
     {
      "layer": 1,
      "column": 1,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Grooves",
+     "source": "Rings",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Num Rings": 24.0,
+      "Size": 0.5,
+      "Spacing": 0.24,
+      "Line Width": 0.2,
+      "Style": "Alternate",
+      "Gap": 14.0,
+      "Rotation Step": 11.0,
+      "Color 1": "#1c5d62ff",
+      "Color 2": "#184e52ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 118.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: grooves of a record, every ring open at one point, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7682,7 +8525,7 @@
      "params": {
       "Text": "SL-1210MKX\n33 1/3 RPM - 1.8 s /\nREV\n0.7 s START - 11.9 kg",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -7691,9 +8534,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7781,15 +8625,48 @@
     {
      "layer": 1,
      "column": 2,
-     "name": "Lacquer",
-     "source": "Solid Color",
+     "name": "Dots",
+     "source": "Gradient",
      "params": {
-      "Color": "#17171cff"
+      "Method": "2 Colors",
+      "Color 1": "#1e6267ff",
+      "Color 2": "#195256ff",
+      "Type": "Horizontal",
+      "Mode": "Smooth"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Shape Mask",
+       "params": {
+        "Shape": "Circle",
+        "Scale": 80.0,
+        "Rotation": 0.0,
+        "Feather": 2.0
+       }
+      },
+      {
+       "effect": "Grid Cloner",
+       "params": {
+        "Columns": 6,
+        "Rows": 4,
+        "Input Scale": 13.0,
+        "Width": 1.5,
+        "Height": 0.9
+       },
+       "fft": {
+        "Input Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 11.0,
+         "ceiling": 20.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Black lacquer under the platter."
+     "why": "Graphics pass: a wall of lamps that swell with the bass, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -7903,7 +8780,7 @@
      "params": {
       "Text": "DIP SW1 LED - SW3 REV\n- SW4 78\nSW5-6 TORQUE - SW7-8\nBRAKE\nMK7 PLATFORM",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -7912,9 +8789,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -7983,7 +8861,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -8031,20 +8909,52 @@
     {
      "layer": 1,
      "column": 3,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Strands",
+     "source": "Sine Wave",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Waves": 8,
+      "Mode": "Line",
+      "Line Width": 0.35,
+      "Fuzzyness": 0.05,
+      "Mirror": false,
+      "Frequency": 2.2,
+      "Main Speed": 3.0,
+      "Modulator": 4.0,
+      "Modulation Depth": 1.2,
+      "Modulator Speed": 2.0,
+      "Amplitude": 0.3,
+      "Color": "#144245ff",
+      "BG Color": "#17171cff"
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Amplitude": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 0.22,
+       "ceiling": 0.5
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 178.0,
+        "Rotation Z": 90.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 178.0,
+         "ceiling": 199.36
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: thick strands hanging and swaying, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8156,7 +9066,7 @@
      "params": {
       "Text": "PITCH +-4 / 8 / 16 /\n50 %\n+-4 %: 2x FINER PER MM\nDIGITAL SLIDER - NO\nTRACK",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -8165,9 +9075,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8255,20 +9166,43 @@
     {
      "layer": 1,
      "column": 5,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Zebra",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Num X": 20,
+      "Num Y": 12,
+      "Color 1": "#17171cff",
+      "Color 2": "#5f2f11ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Wave Warp",
+       "params": {
+        "Mode": 0.0,
+        "Height": 0.6,
+        "Width": 0.6000000000000001,
+        "Speed": 0.55
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: bands bent like a zebra's coat, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8392,7 +9326,7 @@
      "params": {
       "Text": "SLIPMAT: RECORD OVER\nFORWARD PLATTER\nGRIP > REQUIRED TORQUE",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2792bff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -8401,9 +9335,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8499,20 +9434,41 @@
     {
      "layer": 1,
      "column": 6,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Rays",
+     "source": "Checkered",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Num X": 20,
+      "Num Y": 1,
+      "Color 1": "#17171cff",
+      "Color 2": "#144245ff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Tunnel",
+       "params": {
+        "Speed": 0.55,
+        "Twist": 0.6
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 150.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 150.0,
+         "ceiling": 168.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: rays twisting towards the middle, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8636,7 +9592,7 @@
      "params": {
       "Text": "45 RPM - 1.33 s / REV\n78 RPM VIA DIP SW4",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 1.0,
       "Alignment": "Left",
@@ -8645,9 +9601,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8735,20 +9692,43 @@
     {
      "layer": 1,
      "column": 7,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Scrolls",
+     "source": "Spiral",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Direction": "Clockwise",
+      "Leafs": 5,
+      "Zoom": 0.8,
+      "Distortion": 20.0,
+      "Fuzzyness": 0.04,
+      "Speed": 0.4,
+      "Ramification": 1.2,
+      "Color": "#144245ff",
+      "BG Color": "#17171cff"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Mirror Quad",
+       "params": {}
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: four mirrored scrolls, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -8872,7 +9852,7 @@
      "params": {
       "Text": "REVERSE PLAYBACK\nDIP SW3 - CORELESS\nDIRECT DRIVE",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -8881,9 +9861,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -8971,15 +9952,45 @@
     {
      "layer": 1,
      "column": 8,
-     "name": "Lacquer",
-     "source": "Solid Color",
+     "name": "Ripple",
+     "source": "Gradient",
      "params": {
-      "Color": "#17171cff"
+      "Method": "2 Colors",
+      "Color 1": "#323230ff",
+      "Color 2": "#17171cff",
+      "Type": "Radial",
+      "Mode": "Stepped"
      },
      "fft": {},
-     "effects": [],
+     "effects": [
+      {
+       "effect": "Infinite Zoom",
+       "params": {
+        "Zoom": 0.05,
+        "Rotation Speed": 0.0,
+        "Range": 2.0,
+        "Num Slices": 4,
+        "Alpha": 0.9
+       }
+      },
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "Black: one spiral and one click."
+     "why": "Graphics pass: rings of light going out, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -9108,7 +10119,7 @@
      "params": {
       "Text": "ONE TICK EVERY 1.8 s\nNEVER MELODIC - NEVER\nDOUBLED\nNO REVERB - NO SWING",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#f2efe8ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -9117,9 +10128,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],
@@ -9189,7 +10201,7 @@
        }
       }
      ],
-     "opacity": 0.28,
+     "opacity": 0.1,
      "why": "Kinetic pass: the room keeps moving."
     },
     {
@@ -9237,20 +10249,45 @@
     {
      "layer": 1,
      "column": 4,
-     "name": "Lacquer Grid",
-     "source": "Lines",
+     "name": "Well",
+     "source": "Tunnelines",
      "params": {
-      "Fuzzyness": 0.0,
-      "Amount": 18,
-      "Width": 0.012,
-      "Rotation": 0,
-      "Position": 0.5,
-      "Color": "#24242bff"
+      "Color 1": "#144245ff",
+      "Color 2": "#11373aff",
+      "Line Width": 0.1,
+      "Zoom": 1.2,
+      "Vertical": 0.15,
+      "Frequency": 0.9,
+      "Horizontal": 0.18
      },
-     "fft": {},
-     "effects": [],
+     "fft": {
+      "Zoom": {
+       "band": "low",
+       "gain": 8.0,
+       "release": 220,
+       "floor": 1.0,
+       "ceiling": 1.6
+      }
+     },
+     "effects": [
+      {
+       "effect": "Transform",
+       "params": {
+        "Scale": 100.0
+       },
+       "fft": {
+        "Scale": {
+         "band": "low",
+         "gain": 8.0,
+         "release": 220,
+         "floor": 100.0,
+         "ceiling": 112.0
+        }
+       }
+      }
+     ],
      "opacity": 1.0,
-     "why": "The isometric lacquer grid every scene stands on."
+     "why": "Graphics pass: a deep well, in the deck's own colours."
     },
     {
      "layer": 2,
@@ -9376,7 +10413,7 @@
      "params": {
       "Text": "S-TONEARM 230 mm - 22\nDEG\nOVERHANG 15 mm\nLIFT - POSITION -\nLOWER",
       "Font": "Consolas",
-      "Style": "Regular",
+      "Style": "Bold",
       "Color": "#3cc6d0ff",
       "Size": 0.8,
       "Alignment": "Left",
@@ -9385,9 +10422,10 @@
       "Position X": -160.0,
       "Position Y": -80.0,
       "Spacing Y": 12.0,
-      "Outline Width": 0.0,
+      "Outline Width": 0.3,
       "Glow In": 0.0,
-      "Glow Out": 0.0
+      "Glow Out": 0.0,
+      "Outline Color": "#000000ff"
      },
      "fft": {},
      "effects": [],

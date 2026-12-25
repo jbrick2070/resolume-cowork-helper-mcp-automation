@@ -30,6 +30,7 @@ Usage:
 import glob
 import json
 import os
+import re
 import sys
 import time
 import urllib.parse
@@ -86,8 +87,10 @@ def alive():
 
 def save_to(avc, timeout=240):
     url = "file:///" + urllib.parse.quote(avc.replace("\\", "/"))
+    # The old file steps aside until the new one is on disk: Avenue can die in the middle of a save.
+    kept = avc + ".previous"
     if os.path.exists(avc):
-        os.remove(avc)
+        os.replace(avc, kept)
     try:
         req("POST", "/composition/save", url, timeout=timeout)
     except Exception as exc:
@@ -95,8 +98,12 @@ def save_to(avc, timeout=240):
     for _ in range(timeout):
         if os.path.exists(avc) and os.path.getsize(avc) > 2000:
             time.sleep(1)
+            if os.path.exists(kept):
+                os.remove(kept)
             return True
         time.sleep(1)
+    if os.path.exists(kept):
+        os.replace(kept, avc)
     return False
 
 
@@ -169,7 +176,8 @@ def harvest_effects(batch_size, only=None, skip=()):
                 cur = []
     if cur:
         batches.append(cur)
-    existing = len(glob.glob(os.path.join(OUT, "effects_*.avc")))
+    # From the highest number, not the count: a failed batch leaves a gap.
+    existing = max([int(n) for n in re.findall(r"effects_(\d+)\.", " ".join(os.listdir(OUT)))] or [0])
     for bi, batch in enumerate(batches, start=existing + 1):
         if not alive():
             print("AVENUE NOT RESPONDING before batch %d (%s) - stopping"

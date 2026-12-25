@@ -152,7 +152,11 @@ class Router(object):
         """Advance time: due touch messages, then ambient / re-theme diffs."""
         out = []
         while self.queue and self.queue[0][0] <= t:
-            out.append(heapq.heappop(self.queue)[2])
+            msg = heapq.heappop(self.queue)[2]
+            if isinstance(msg, int):                 # a one-shot has run out on this pad
+                self.sent[msg] = (self.sent[msg][0], None)
+            else:
+                out.append(msg)
         for note in P.ALL_PADS:
             out += self._refresh(note, t)
         return out
@@ -295,6 +299,11 @@ class Router(object):
                 plan.append((hash01(j + 50, self.presses) * tc.get("spread", 0.35), m,
                              cs[int(hash01(j + 90, self.presses) * len(cs))]))
         out = []
+        # A one-shot replaces the pad's animation, so the pad has to be sent again once it is over.
+        length = P.DIV_BEATS[tc["div"]] * 60.0 / self.bpm
+        for delay, m, _ in plan:
+            self.seq += 1
+            heapq.heappush(self.queue, (t + delay + length, self.seq, m))
         for delay, m, colour in sorted(plan, key=lambda x: (x[0], x[1])):
             msg = P.on(ch, m, colour)
             if delay <= 0:

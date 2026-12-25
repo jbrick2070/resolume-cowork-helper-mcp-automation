@@ -18,7 +18,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from resolume_build import rig                    # noqa: E402
+from resolume_build import gallery, rig           # noqa: E402
 from resolume_build import library as LIB         # noqa: E402
 from resolume_build import pack as PACK           # noqa: E402
 from resolume_build import instrument as INST     # noqa: E402
@@ -56,9 +56,10 @@ def main():
     if not rig.ensure_running():
         raise SystemExit("Avenue not reachable")
     if not a.no_open:
-        ok = rig.open_composition(a.avc, expect_name=bible["comp_name"],
-                                  timeout=240)
-        print("opened:", ok)
+        # Avenue can load the file at once and never answer the call
+        if gallery.open_and_wait(os.path.abspath(a.avc)) is None:
+            raise SystemExit("%s did not open" % a.avc)
+        print("opened")
     time.sleep(2)
     c = rig.composition()
     fails = []
@@ -90,8 +91,7 @@ def main():
         blends.update({int(k): v for k, v in (x.split(":", 1) for x in
                                                a.layer_blends.split(","))})
     for i, L in enumerate(c["layers"], start=1):
-        want_xf = "A" if i in INST.XFADE_A else ("B" if i in INST.XFADE_B
-                                                  else "None")
+        want_xf = ("None", "A", "B")[INST.crossfader_side(i, blends[i], bible.get("full_centre"))]
         check("layer %d %s" % (i, L["name"]["value"]),
               L["name"]["value"] == INST.LAYER_ROLES[i - 1]
               and L["crossfadergroup"]["value"] == want_xf
@@ -194,6 +194,8 @@ def main():
                                            "verify")
 
                 def diffs(sp):
+                    if want and not sp:
+                        return [("source", cl["source"], "nothing loaded")]
                     out = []
                     for k, v in want.items():
                         spec = item.params[k]

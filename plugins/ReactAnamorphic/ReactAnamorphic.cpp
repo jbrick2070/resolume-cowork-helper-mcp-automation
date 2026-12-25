@@ -142,6 +142,7 @@ ReactAnamorphic::~ReactAnamorphic()
 
 FFResult ReactAnamorphic::InitGL( const FFGLViewportStruct* vp )
 {
+	home = wglGetCurrentContext();
 	if( !shader.Compile( _vertexShaderCode, _fragmentShaderCode ) )
 	{
 		DeInitGL();
@@ -196,6 +197,11 @@ FFResult ReactAnamorphic::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 }
 FFResult ReactAnamorphic::DeInitGL()
 {
+	//Avenue draws a new plugin's preview in a second GL context and cleans up from its main one. Vertex arrays are
+	//numbered per context, so deleting ours there would delete one of Avenue's own and break its picture until a restart.
+	if( wglGetCurrentContext() != home )
+		return FF_SUCCESS;
+
 	shader.FreeGLResources();
 	quad.Release();
 

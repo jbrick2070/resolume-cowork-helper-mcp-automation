@@ -52,6 +52,15 @@ XFADE_A = {1, 2, 6}                 # environment
 XFADE_B = {3, 4, 5}                 # figures
 SCOPE_LAYER = 8
 
+
+def crossfader_side(layer, blend, full_centre=False):
+    """1 = side A, 2 = side B, 0 = neither. With full_centre an Alpha layer is on neither, so it can cover the picture,
+    unless it is "sides": then every layer keeps its side, for packs whose crossfader people already know."""
+    if full_centre and full_centre != "sides" and blend == "Alpha":
+        return 0
+    return 1 if layer in XFADE_A else 2 if layer in XFADE_B else 0
+
+
 BANK_SEATS = [
     ("RECORD ARM n48 ch%d", [("note", ch, 48) for ch in range(1, 9)]),
     ("CROSSFADE A/B n66 ch%d", [("note", ch, 66) for ch in range(1, 9)]),

@@ -347,10 +347,10 @@ KNOBS = [
     ('/composition/video/effects/shiftrgb/effect/distance', 'comp RGB shift distance'),
     ('/composition/video/effects/lorezeffect/effect/pixelsize', 'comp pixel size'),
     ('/composition/video/effects/lorezeffect/effect/bitreduction', 'comp bit reduction'),
-    ('/composition/layers/2/video/effects/bloom/effect/brightness', 'TRACE lamp brightness'),
-    ('/composition/layers/3/video/effects/bloom/effect/brightness', 'NEEDLE lamp brightness'),
-    ('/composition/layers/4/video/effects/bloom/effect/brightness', 'STAMP lamp brightness'),
-    ('/composition/layers/5/video/effects/bloom/effect/brightness', 'READOUT lamp brightness'),
+    ('/composition/layers/2/video/effects/bloom/effect/amount', 'TRACE lamp brightness'),
+    ('/composition/layers/3/video/effects/bloom/effect/amount', 'NEEDLE lamp brightness'),
+    ('/composition/layers/4/video/effects/bloom/effect/amount', 'STAMP lamp brightness'),
+    ('/composition/layers/5/video/effects/bloom/effect/amount', 'READOUT lamp brightness'),
 ]
 for i, (p, gloss) in enumerate(KNOBS):
     rec('device knob %d' % (i + 1), 'CC', 16 + i, 1, gloss,

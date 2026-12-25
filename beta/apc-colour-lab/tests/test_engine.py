@@ -261,8 +261,30 @@ def test_sparkle_spread_comes_from_the_theme():
     r.tick(0.0)
     r.from_apc(P.on(1, 12, 100), 1.0)
     spread = E.THEMES["purplerain"]["touch"]["spread"]
-    assert r.queue and max(due for due, _, _ in r.queue) <= 1.0 + spread + 1e-9
-    assert max(due for due, _, _ in r.queue) > 1.0 + 0.35              # wider than the default
+    sparks = [due for due, _, msg in r.queue if not isinstance(msg, int)]
+    assert sparks and max(sparks) <= 1.0 + spread + 1e-9
+    assert max(sparks) > 1.0 + 0.35              # wider than the default
+
+
+def test_a_playing_pad_pulses_again_after_a_touch_effect():
+    for name, th in E.THEMES.items():
+        if "playing" not in th or th["touch"]["kind"] not in ("ripple", "cross", "invert"):
+            continue
+        r = E.Router(name)
+        r.tick(0.0)
+        r.from_resolume(P.on(1, 12, 21), 0.1)
+        r.tick(0.2)
+        want = r.desired(12, 0.2)[1]
+        if want is None:
+            continue
+        r.from_apc(P.on(1, 12, 100), 1.0)
+        later = [m for k in range(80) for m in r.tick(1.0 + k * 0.05)]
+        pulse = P.on(P.mode_to_channel(want[1], want[2]), 12, want[0])
+        assert pulse in later, name
+        assert r.sent[12][1] == want, name
+        break
+    else:
+        raise AssertionError("no theme exercises this")
 
 
 def test_default_tempo_is_the_slowed_one():

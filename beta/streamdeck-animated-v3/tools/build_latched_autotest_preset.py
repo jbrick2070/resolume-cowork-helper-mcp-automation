@@ -20,6 +20,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
+from typing import NoReturn
 
 
 PRESET_NAME = "APC 40 MK II - Visual QA V3 Animated AUTOTEST LATCHED"
@@ -27,7 +28,7 @@ NEXT_RE = re.compile(r"^/composition/layers/(\d+)/connectnextclip$")
 DIRECT_ACTIVE_RE = re.compile(r"^/composition/layers/(\d+)/clips/2/connect$")
 
 
-def fail(message: str) -> "NoReturn":
+def fail(message: str) -> NoReturn:
     raise ValueError(message)
 
 

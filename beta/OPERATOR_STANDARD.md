@@ -24,7 +24,9 @@ one-off live show EarthSearch EP01, whose arrow buttons are effect toggles.
 | **RECORD** | Blackout toggle. Press again to return. |
 | **FOOTSWITCH** | Momentary blackout. |
 | **MASTER fader** | Composition master level. |
-| **CROSSFADER** | Instrument packs: environment (BED BODY AURA) against figures (FIGURE LIGHT TEXT), centre is everything. |
+| **CROSSFADER** | Instrument packs: environment (BED BODY AURA) against figures (FIGURE LIGHT TEXT), centre is everything, at full brightness since 24 Dec 2026. Path Dependence keeps FIGURE and TEXT up on both sides. |
+
+Every preset gives all 149 controls of the APC40 a job. `preset_patch --check` counts them.
 
 The audio-reactive motion needs Avenue's External FFT pointed at a real input (Preferences, Audio).
 Without one every reactive parameter sits at its floor and the picture looks still.
@@ -36,6 +38,7 @@ Thirteen rules, a dot is a pass.
 
 | preset | rules passed |
 |---|---|
+| Path Dependence | 13 of 13 |
 | Signal Lost, Studio One, The Library And The Hand, The Manual, The Surface, The Mixers | 13 of 13 |
 | Dead Air, Dew Line | 13 of 13 |
 | Lexicon v1, Lexicon v2, Nisei v1, TestCard v1, Orbit v1, React v4.4, SPECIMEN | 13 of 13 |
@@ -54,6 +57,7 @@ instead and now asserts the thirteen rules before it writes.
 | preset family | changed |
 |---|---|
 | React family (Lexicon, Nisei, TestCard, Orbit, React, SPECIMEN) | Free controls filled: TEMPO, UP, DOWN, STOP, RECORD, FOOTSWITCH. PLAY now opens scene 1 (tempo resync moved to METRONOME). CUE LEVEL was an absolute scrub on a relative knob and is now TIME. Nisei and TestCard had RIGHT and LEFT reversed. Orbit, React and SPECIMEN moved RIGHT and LEFT from scenes to decks, because UP and DOWN now walk the scenes. |
+| React family, again (24 Dec 2026) | About 50 controls did nothing. They now hold layer select, solo, bypass, previous clip, dashboard and effect knobs. The Bloom knobs pointed at "brightness", which Bloom does not have, so the glow never came up in Lexicon, Nisei, TestCard and Telemetry; they now turn its Amount. |
 | Dead Air, Dew Line | UP and DOWN were the old direction. TEMPO, METRONOME, TAP and CUE LEVEL as above. |
 | EarthSearch EP01 | TEMPO is FFT gain. CUE LEVEL is relative. METRONOME is FFT gain home. |
 

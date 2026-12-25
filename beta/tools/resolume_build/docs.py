@@ -22,11 +22,10 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
     A("")
     A("*%s*" % bible.get("tagline", ""))
     A("")
-    A("A procedural live instrument for **Resolume Avenue 7.28.1** and an "
-      "**Akai APC40 mkII**. Every one of its %d clips is a stock Resolume "
-      "generator with hand-set parameters - no media files, no third-party "
-      "plugins - and %d of its parameters listen to the music through "
-      "Resolume's external FFT." % (counts["clips"], counts["fft_nodes"]))
+    A("A live instrument for **Resolume Avenue 7.29** and an **Akai APC40 mkII**: "
+      "%d clips, %s. %d parameters follow the music through Resolume's external FFT."
+      % (counts["clips"], bible.get("made_from", "all stock Resolume generators, no media files and no "
+                                                 "third-party plugins"), counts["fft_nodes"]))
     A("")
     A("| | |")
     A("|---|---|")
@@ -37,11 +36,14 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
     A("| `docs/DECKS.md` | the %s worlds, scene by scene |" % nword)
     A("| `BUILD_REPORT.txt` | what the builder repaired, if anything |")
     A("")
+    if bible.get("needs"):
+        A("**Install first:** %s" % bible["needs"])
+        A("")
     A("## The %s worlds" % nword)
     A("")
     for i, d in enumerate(decks, start=1):
-        A("**%d. %s** (%s) - %s" % (i, d["name"], d.get("theme", ""),
-                                    d.get("world", "")))
+        A("**%d. %s**%s - %s" % (i, d["name"], " (%s)" % d["theme"] if d.get("theme") else "",
+                                 d.get("world", "")))
         A("")
         A("Scenes: " + " -> ".join(d["columns"]))
         A("")
@@ -54,14 +56,21 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
     A("* **Pads are the five playable layers.** Bottom row = BED, then BODY, "
       "FIGURE, LIGHT, TEXT. Mix any pad with any other; the three "
       "non-pad layers (AURA, GRAIN, SCOPE) only change with a scene.")
-    A("* **The crossfader** is environment <-> figures: hard left shows only "
-      "BED, BODY and AURA; hard right only FIGURE, LIGHT and TEXT; centre "
-      "is everything. Rig-measured, not assumed.")
-    A("* **The rack** is 30 stock effects in four banks on the button rows "
+    if bible.get("full_centre") not in (None, False, "sides"):
+        side = lambda s: " and ".join(", ".join(k for k, v in manifest["crossfader"].items() if v == s).rsplit(", ", 1))
+        A("* **The crossfader** takes the environment (%s) out on the right and %s out on the left. %s stay up. Hard right "
+          "is the figure and its caption on black; centre is everything, at full brightness." % (side("A"), side("B"), side("")))
+    else:
+        A("* **The crossfader** is environment <-> figures: hard left shows only "
+          "BED, BODY and AURA; hard right only FIGURE, LIGHT and TEXT; centre "
+          "is everything%s." % (", at full brightness" if bible.get("full_centre") else ""))
+    rack = manifest["rack"]
+    A("* **The rack** is %d effects in four banks on the button rows "
       "(RECORD ARM, CROSSFADE A/B, the DEVICE row, and PAN/SENDS/USER/"
       "NUDGE/SESSION REC), each bank's wetness on Device knobs 1-4, plus "
-      "four always-armed macros on knobs 5-8: GLOW, ECHO, FRINGE and the "
-      "fourth (VOID or SILK). BANK LOCK is CLEAN - every link to zero.")
+      "four always-armed macros on knobs 5-8: %s. BANK LOCK is CLEAN - every "
+      "link to zero." % (sum(len(b["effects"]) for b in rack["banks"]),
+                         ", ".join(m["label"] for m in rack["macros"])))
     A("* **FFT** lives on the Track Control knobs: depth and release for the "
       "low, mid and high anchors, SCOPE depth, and TIME (composition speed "
       "0-2x) on knob 8.")
@@ -70,13 +79,13 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
     A("")
     A(bible.get("fft_philosophy", ""))
     A("")
-    A("## Built from the running application")
+    A("## Where the names come from")
     A("")
-    A("Every source, effect, parameter name, range, choice and blend-mode id "
-      "in this pack was harvested from Avenue 7.28.1 itself through its REST "
-      "API (`harvest/`), and the composition was opened on the rig and every "
-      "parameter read back before it shipped. Shape Shifter 3D is excluded: "
-      "it crashed Avenue on save, twice.")
+    A("Parameter names, ranges and choices were read from Avenue's own REST API (`harvest/`). "
+      "Shape Shifter 3D is left out because it crashes Avenue on save.")
+    if bible.get("rig_check"):
+        A("")
+        A(bible["rig_check"])
     if extra_notes:
         A("")
         A("## Notes")

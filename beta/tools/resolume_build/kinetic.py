@@ -46,6 +46,7 @@ HEAVY_EFFECTS = ("Radial Cloner", "Linear Cloner", "Grid Cloner", "Iterate", "In
 MAX_STROBE_OPACITY = 0.45            # a strobing clip never fills the frame at full brightness
 MAX_HEAVY_PER_CLIP = 1
 MAX_EFFECTS_LOW_LAYERS = 2           # layers 1-4 carry the picture; keep their chains short
+MAX_EFFECTS_BED = 3                  # the background is one clip on its own: shape, bend, breathe
 
 
 def _hex_rgb(colour):
@@ -127,18 +128,21 @@ def clamp_clip(clip, report=lambda msg: None, where=None):
                 report("%s: second heavy effect %s dropped" % (where, name))
                 continue
         kept.append(e)
-    if clip.get("layer", 5) <= 4 and len(kept) > MAX_EFFECTS_LOW_LAYERS:
-        report("%s: %d effects on a picture layer -> %d" % (where, len(kept), MAX_EFFECTS_LOW_LAYERS))
-        kept = kept[:MAX_EFFECTS_LOW_LAYERS]
+    most = MAX_EFFECTS_BED if clip.get("layer") == 1 else MAX_EFFECTS_LOW_LAYERS
+    if clip.get("layer", 5) <= 4 and len(kept) > most:
+        report("%s: %d effects on a picture layer -> %d" % (where, len(kept), most))
+        kept = kept[:most]
     clip["effects"] = kept
     if _is_strobing(clip):
         if float(clip.get("opacity", 1.0)) > MAX_STROBE_OPACITY:
             report("%s: strobing clip opacity %s -> %s" % (where, clip.get("opacity"), MAX_STROBE_OPACITY))
             clip["opacity"] = MAX_STROBE_OPACITY
-        for k, v in list(params.items()):
-            if k.startswith("Color") and is_saturated_red(v):
-                params[k] = soften_red(v)
-                report("%s: strobing %s was saturated red -> amber" % (where, k))
+        flashing = [params] + [e["params"] for e in kept if e.get("effect") in STROBE_EFFECTS]
+        for p in flashing:
+            for k, v in list(p.items()):
+                if k.startswith("Color") and is_saturated_red(v):
+                    p[k] = soften_red(v)
+                    report("%s: strobing %s was saturated red -> amber" % (where, k))
     return clip
 
 

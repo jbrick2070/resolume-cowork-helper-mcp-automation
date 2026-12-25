@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-rig.py - talk to the running Resolume Avenue over its REST API (port 8080).
+rig.py - talk to the running Resolume Avenue over its REST API (port 8080). To open a file use gallery.open_and_wait.
 
     from resolume_build import rig
     rig.alive()
-    rig.open_composition(path)        # file:/// URL, polls until loaded
     rig.save_composition(path)        # NEVER call without the user's say-so
     comp = rig.composition()
     rig.ensure_running()              # restart Avenue after a crash
@@ -82,27 +81,12 @@ def composition_name():
         return None
 
 
-def open_composition(path, expect_name=None, timeout=180):
-    """POST /composition/open and poll until the named composition is up."""
-    try:
-        post("/composition/open", file_url(path), timeout=timeout)
-    except Exception as exc:
-        print("  open call: %s" % exc)
-    want = expect_name
-    for _ in range(timeout):
-        time.sleep(1)
-        if not alive():
-            continue
-        name = composition_name()
-        if name and (want is None or name == want):
-            return True
-    return False
-
-
 def save_composition(path, timeout=240):
     """Save the open composition to `path`. Caller must have user consent."""
+    # The old file steps aside until the new one is on disk: Avenue can die in the middle of a save.
+    kept = path + ".previous"
     if os.path.exists(path):
-        os.remove(path)
+        os.replace(path, kept)
     try:
         post("/composition/save", file_url(path), timeout=timeout)
     except Exception as exc:
@@ -110,8 +94,12 @@ def save_composition(path, timeout=240):
     for _ in range(timeout):
         if os.path.exists(path) and os.path.getsize(path) > 2000:
             time.sleep(1)
+            if os.path.exists(kept):
+                os.remove(kept)
             return True
         time.sleep(1)
+    if os.path.exists(kept):
+        os.replace(kept, path)
     return False
 
 

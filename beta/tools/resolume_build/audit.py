@@ -32,6 +32,7 @@ import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from resolume_build import kinetic as K                  # noqa: E402
+from resolume_build import library as LIB                # noqa: E402
 from resolume_build import preset_patch as PP            # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,7 +46,7 @@ GLOBAL_PATHS = {
     "/composition/tempocontroller/tempo", "/composition/tempocontroller/tempotap", "/composition/tempocontroller/resync",
 }
 MAX_CLIP_EFFECTS = 4
-TEXT_SOURCES = ("TextBlock", "TextAnimator")
+TEXT_SOURCES = ("Text Block", "Text Animator")
 
 
 def slug(s):
@@ -57,6 +58,70 @@ def fnum(v, default=None):
         return float(v)
     except (TypeError, ValueError):
         return default
+
+
+def _by_xml_name(entries, wanted):
+    """{slug of any name Avenue writes: library item} for the items the rules in kinetic.py name."""
+    out = {}
+    for name in wanted:
+        item = entries(name)
+        for alias in (item.display_name, item.xml_name, item.xml_type):
+            out[slug(alias)] = item
+    return out
+
+
+_LIB = LIB.Library()
+_RULED = {n for n, _ in list(K.PARAM_CAPS) + list(K.PARAM_FLOORS)} | set(K.STROBE_SOURCES + K.STROBE_EFFECTS + K.HEAVY_EFFECTS)
+SOURCES = _by_xml_name(_LIB.source, [n for n in _RULED if n in _LIB.raw["sources"]])
+EFFECTS = _by_xml_name(_LIB.effect, [n for n in _RULED if n in _LIB.raw["effects"]])
+
+
+EFFECT_PARAMS = {}
+for _name in _LIB.raw["effects"]:
+    try:
+        _item = _LIB.effect(_name)
+    except KeyError:                          # banned or third-party
+        continue
+    EFFECT_PARAMS[slug(_item.xml_name)] = {slug(p) for p in _item.params}
+
+
+def display(xml_name, items):
+    item = items.get(slug(xml_name or ""))
+    return item.display_name if item else None
+
+
+def peak(name, params, pname, items):
+    """The highest value a parameter can reach: as set, or its FFT ceiling, or the library default."""
+    el = params.get(pname)
+    if el is None:
+        spec = items[slug(name)].params.get(pname)
+        return fnum(spec.default, 0.0) if spec else 0.0
+    f = fft_of(el)
+    return max([x for x in (fnum(el.get("value")), f["hi"] if f else None) if x is not None] or [0.0])
+
+
+def over_caps(where, name, params, items):
+    shown = display(name, items)
+    if shown == "Grid Cloner":                   # what a grid costs is its copies: 2 x 9 is half of the 6 x 6 the caps allow
+        copies = peak(name, params, "Columns", items) * peak(name, params, "Rows", items)
+        most = K.PARAM_CAPS[shown, "Columns"] * K.PARAM_CAPS[shown, "Rows"]
+        return ["%s %s %.0f copies>%.0f" % (where, shown, copies, most)] if copies > most + 1e-9 else []
+    return ["%s %s %s=%.2f>%.2f" % (where, shown, p, peak(name, params, p, items), cap)
+            for (n, p), cap in K.PARAM_CAPS.items() if n == shown and peak(name, params, p, items) > cap + 1e-9]
+
+
+def is_strobe(name, params, items):
+    return (display(name, items) in K.STROBE_SOURCES + K.STROBE_EFFECTS
+            and peak(name, params, "Frequency", items) > K.SLOW_LAMP_FREQUENCY)
+
+
+def strobe_colours(params):
+    out = []
+    for name, el in params.items():
+        if name.startswith("Color") and (el.get("value") or "").isdigit():
+            abgr = int(el.get("value"))
+            out.append("#%02x%02x%02x" % (abgr & 255, (abgr >> 8) & 255, (abgr >> 16) & 255))
+    return out
 
 
 class Report(object):
@@ -142,9 +207,12 @@ def read_clips(root):
                 ps = vt.find("PrimarySource")
                 if ps is not None:
                     gen = ps.find(".//RenderPass")
+                    film = ps.find(".//VideoFormatReaderSource")
                     if gen is not None:
                         k.src = gen.get("type") or gen.get("name")
                         k.src_params = params_of(gen)
+                    elif film is not None:
+                        k.src = "file " + os.path.basename((film.get("fileName") or "").replace("\\", "/"))
             clips.append(k)
     return clips
 
@@ -176,7 +244,7 @@ def audit_comp(avc, preset=None, quiet_pass=True):
     R.ok("xml parses", "%.1f MB" % (os.path.getsize(avc) / 1048576.0))
 
     # ---- structure
-    ids = [e.get("uniqueId") for e in root.iter() if e.get("uniqueId")]
+    ids = [e.get("uniqueId") for e in root.iter() if e.get("uniqueId") and e.tag != "FFGLPlugin"]   # there it is a type
     dup = [i for i, n in collections.Counter(ids).items() if n > 1]
     nd, nl, nc = (int(root.get(a, "0")) for a in ("numDecks", "numLayers", "numColumns"))
     decks = list(root.iter("Deck"))
@@ -208,69 +276,64 @@ def audit_comp(avc, preset=None, quiet_pass=True):
             bl = grain.find("VideoTrack/ChoosableMixer[@name='Blend']/RenderPass")
             if bl is not None and bl.get("name") != "Add":
                 R.add("INFO", "GRAIN blend", "%s (newer packs use Add)" % bl.get("name"))
+        # Avenue halves both sides of an Alpha crossfader at its centre, and an additive layer above 0.5 fades what is under it.
+        xmix = root.find("CrossFader/VideoTrack/ChoosableMixer/RenderPass")
+        sided = [l for l in layers if pvalue(params_of(l).get("CrossFaderGroup")) in ("1", "2")]
+        halved = bool(sided) and xmix is not None and xmix.get("name") == "Alpha"
+        fading = []
+        for l in layers[1:]:
+            bl = l.find("VideoTrack/ChoosableMixer[@name='Blend']/RenderPass")
+            op = l.find("VideoTrack/Params/ParamRange[@name='Opacity']")
+            if bl is not None and bl.get("name") in ("Add", "Screen") and op is not None and (fnum(pvalue(op)) or 0) > 0.5:
+                fading.append(str(pvalue(params_of(l).get("Name"))))
+        R.add("WARN" if halved or fading else "PASS", "full brightness at the crossfader's centre",
+              "; ".join(["the Alpha crossfader halves it"] * halved + ["dims what is under it: " + " ".join(fading)] * bool(fading)))
     speed = fnum(pvalue(comp_params.get("Speed")))
     R.add("PASS" if speed is not None and abs(speed - 1.0) < 1e-6 else "WARN", "composition speed at load", str(speed))
 
     # ---- safety
-    strobe_bad, fills, redstrobe, heavy_bad, chain_bad, text_small = [], [], [], [], [], []
+    # Flash limits hold everywhere. The clone and slice limits are about GPU load when eight clips
+    # run at once, so on the composition's one rack they are only worth a mention.
+    caps, fills, redstrobe, heavy_bad, chain_bad, text_small, rack = [], [], [], [], [], [], []
     for c in clips:
         where = "deck %d L%d C%d %s" % (c.deck + 1, c.layer, c.col, c.name[:18])
-        sname = slug(c.src or "")
-        strobing = False
-        for (nm, pn), cap in K.PARAM_CAPS.items():
-            if slug(nm) == sname and pn in c.src_params:
-                el = c.src_params[pn]
-                f = fft_of(el)
-                v = max([x for x in (fnum(el.get("value")), f["hi"] if f else None) if x is not None] or [0.0])
-                if v > cap + 1e-9:
-                    strobe_bad.append("%s %s %s=%.2f>%.2f" % (where, c.src, pn, v, cap))
-        if sname in [slug(s) for s in K.STROBE_SOURCES] and "Frequency" in c.src_params:
-            fv = fnum(pvalue(c.src_params["Frequency"]), 0.0)
-            strobing = fv > K.SLOW_LAMP_FREQUENCY
-        efx = []
-        heavy = 0
-        for rp in c.effects:
-            en = effect_name(rp)
-            efx.append(en)
+        caps += over_caps(where, c.src, c.src_params, SOURCES)
+        strobing = is_strobe(c.src, c.src_params, SOURCES)
+        colours = strobe_colours(c.src_params) if strobing else []
+        live = [rp for rp in c.effects if pvalue(effect_params(rp).get("Bypassed")) != "1"]
+        for rp in live:
             ep = effect_params(rp)
-            byp = ep.get("Bypassed")
-            bypassed = byp is not None and pvalue(byp) == "1"
-            if bypassed:
-                continue
-            for (nm, pn), cap in K.PARAM_CAPS.items():
-                if slug(nm) == slug(en) and pn in ep:
-                    el = ep[pn]
-                    f = fft_of(el)
-                    v = max([x for x in (fnum(el.get("value")), f["hi"] if f else None) if x is not None] or [0.0])
-                    if v > cap + 1e-9:
-                        strobe_bad.append("%s %s %s=%.2f>%.2f" % (where, en, pn, v, cap))
-            if slug(en) in [slug(s) for s in K.STROBE_EFFECTS]:
+            caps += over_caps(where, effect_name(rp), ep, EFFECTS)
+            if is_strobe(effect_name(rp), ep, EFFECTS):
                 strobing = True
-            if slug(en) in [slug(s) for s in K.HEAVY_EFFECTS]:
-                heavy += 1
-        if heavy > K.MAX_HEAVY_PER_CLIP:
-            heavy_bad.append("%s %d heavy effects" % (where, heavy))
+                colours += strobe_colours(ep)
+        heavy = [effect_name(rp) for rp in live if display(effect_name(rp), EFFECTS) in K.HEAVY_EFFECTS]
+        if len(heavy) > K.MAX_HEAVY_PER_CLIP:
+            heavy_bad.append("%s %d heavy effects" % (where, len(heavy)))
         if len(c.effects) > MAX_CLIP_EFFECTS:
             chain_bad.append("%s %d effects" % (where, len(c.effects)))
-        if c.layer <= 4 and len([e for e in efx]) > K.MAX_EFFECTS_LOW_LAYERS + 2:
+        elif c.layer <= 4 and len(c.effects) > K.MAX_EFFECTS_LOW_LAYERS + 2:
             chain_bad.append("%s long chain on a picture layer" % where)
-        if strobing and (c.opacity or 0.0) > K.MAX_STROBE_OPACITY + 1e-9:
-            fills.append("%s opacity %.2f" % (where, c.opacity))
-        if strobing:
-            col = c.src_params.get("Color")
-            if col is not None:
-                try:
-                    argb = int(col.get("value", "0"))
-                    rgb = "#%02x%02x%02x" % (argb & 255, (argb >> 8) & 255, (argb >> 16) & 255)   # stored as ABGR
-                    if K.is_saturated_red(rgb):
-                        redstrobe.append(where)
-                except ValueError:
-                    pass
-        if sname in TEXT_SOURCES and "Size" in c.src_params:
+        if strobing and (1.0 if c.opacity is None else c.opacity) > K.MAX_STROBE_OPACITY + 1e-9:
+            fills.append("%s opacity %.2f" % (where, 1.0 if c.opacity is None else c.opacity))
+        if any(K.is_saturated_red(x) for x in colours):
+            redstrobe.append(where)
+        if display(c.src, SOURCES) in TEXT_SOURCES and "Size" in c.src_params:
             sz = fnum(pvalue(c.src_params["Size"]), 1.0)
-            if sz < K.PARAM_FLOORS.get(("Text Block", "Size"), 0.5):
+            if sz < K.PARAM_FLOORS[(display(c.src, SOURCES), "Size")]:
                 text_small.append("%s size %.2f" % (where, sz))
-    for label, bad in (("strobe / cloner / bloom caps", strobe_bad), ("no strobe fills the frame", fills),
+    chains = [("layer %s" % (pvalue(params_of(l).get("Name")) or l.get("layerIndex")), l) for l in layers]
+    for where, node in chains + [("composition", root)]:
+        for rp in node.findall("VideoTrack/RenderPass/RenderPass"):
+            en, ep = effect_name(rp), effect_params(rp)
+            over = over_caps(where, en, ep, EFFECTS)
+            flashes = display(en, EFFECTS) in K.STROBE_EFFECTS + ("Trails",)
+            (caps if node is not root or flashes else rack).extend(over)
+            if is_strobe(en, ep, EFFECTS) and any(K.is_saturated_red(x) for x in strobe_colours(ep)):
+                redstrobe.append(where)
+    if rack:
+        R.add("INFO", "rack above the per-clip GPU caps", "; ".join(rack))
+    for label, bad in (("strobe / cloner / bloom caps", caps), ("no strobe fills the frame", fills),
                        ("no saturated-red strobe", redstrobe), ("one heavy effect per clip", heavy_bad),
                        ("effect chain length", chain_bad), ("text above the readable floor", text_small)):
         R.add(("FAIL" if instrument else "WARN") if bad else "PASS", label,
@@ -315,17 +378,22 @@ def audit_comp(avc, preset=None, quiet_pass=True):
             if os.path.exists(p):
                 pre = p
                 break
+    beside = glob.glob(os.path.join(os.path.dirname(avc), "APC 40 MK II - *.xml"))
+    if beside and midi_name and not preset:
+        own = os.path.join(os.path.dirname(avc), midi_name + ".xml") in beside
+        R.add("PASS" if own else "FAIL", "selects its own preset", midi_name)
     if midi_name and not pre:
         R.add("WARN", "selected preset exists", "%s is not installed or next to the composition" % midi_name)
     if pre:
         R.add("PASS", "selected preset exists", os.path.basename(pre))
-        audit_preset(R, root, pre, nl, nc, nd, instrument)
+        audit_preset(R, root, pre, nl, nc, nd, clips)
     return R
 
 
-def comp_effect_slugs(root):
+def effect_slugs(node):
+    """{address slug: effect} on the composition's or a layer's own chain."""
     out = {}
-    vt = root.find("VideoTrack")
+    vt = node.find("VideoTrack")
     chain = vt.find("RenderPass") if vt is not None else None
     if chain is not None:
         for rp in chain.findall("RenderPass"):
@@ -333,7 +401,7 @@ def comp_effect_slugs(root):
     return out
 
 
-def audit_preset(R, root, pre, nl, nc, nd, instrument):
+def audit_preset(R, root, pre, nl, nc, nd, clips):
     try:
         ptree = ET.parse(pre)
     except ET.ParseError as e:
@@ -343,10 +411,12 @@ def audit_preset(R, root, pre, nl, nc, nd, instrument):
     ids = [s.get("uniqueId") for s in sc]
     dup = len(ids) - len(set(ids))
     R.add("FAIL" if dup else "PASS", "preset ids unique", "%d shortcuts%s" % (len(sc), (", %d duplicate ids" % dup) if dup else ""))
-    fx = comp_effect_slugs(root)
-    layers = list(root.iter("Layer"))
-    dead = []
-    anchors = []
+    fx = effect_slugs(root)
+    layer_fx = {i: effect_slugs(l) for i, l in enumerate(root.iter("Layer"), start=1)}
+
+    def has_param(rp, key, param):    # Avenue leaves parameters at their default out of the file, so ask the library too
+        return slug(param) in {slug(k) for k in effect_params(rp)} | EFFECT_PARAMS.get(key, set())
+    dead, anchors, scope = [], [], []
     for s in sc:
         pe = s.find("ShortcutPath[@name='InputPath']")
         path = pe.get("path") if pe is not None else ""
@@ -356,8 +426,14 @@ def audit_preset(R, root, pre, nl, nc, nd, instrument):
             if not 1 <= n <= nl:
                 dead.append(path)
                 continue
-            mm = re.match(r"/composition/layers/\d+/clips/(\d+)/", path)
+            mm = re.match(r"/composition/layers/\d+/clips/(\d+)/(?:video/source/([^/]+)/behaviour/)?", path)
             if mm and not 1 <= int(mm.group(1)) <= nc:
+                dead.append(path)
+            elif mm and mm.group(2):
+                scope.append((path, n, int(mm.group(1)), mm.group(2)))
+            em = re.match(r"/composition/layers/\d+/video/effects/([^/]+)/(?:effect/([^/]+)$)?", path)
+            if em and (em.group(1) not in layer_fx[n]
+                       or em.group(2) and not has_param(layer_fx[n][em.group(1)], em.group(1), em.group(2))):
                 dead.append(path)
             continue
         m = re.match(r"/composition/columns/(\d+)/connect$", path)
@@ -376,6 +452,9 @@ def audit_preset(R, root, pre, nl, nc, nd, instrument):
                 dead.append(path)
             elif "behaviour/" in m.group(2):
                 anchors.append((path, m.group(1), m.group(2)))
+            elif m.group(2).startswith("effect/"):
+                if not has_param(fx[m.group(1)], m.group(1), m.group(2).split("/")[1]):
+                    dead.append(path)
             continue
         if path in GLOBAL_PATHS or path.startswith("/composition/selectedclip/") or path.startswith("/composition/tempocontroller/"):
             continue
@@ -393,6 +472,18 @@ def audit_preset(R, root, pre, nl, nc, nd, instrument):
         if el is None or el.find("PhaseSourceFFT") is None:
             bad_anchor.append(path.replace("/composition/video/effects/", ""))
     R.add("FAIL" if bad_anchor else "PASS", "fft knobs trim a real binding", ("%d, e.g. %s" % (len(bad_anchor), "; ".join(bad_anchor[:3]))) if bad_anchor else "%d anchors" % len(anchors))
+    # Knobs that trim a clip's own binding follow the open deck, so the cell must carry it in each deck.
+    cells = {(c.deck, c.layer, c.col): c for c in clips}
+    unbound = []
+    for path, layer, col, param in scope:
+        for d in range(nd):
+            c = cells.get((d, layer, col))
+            el = next((v for k, v in c.src_params.items() if slug(k) == param), None) if c else None
+            if el is None or el.find("PhaseSourceFFT") is None:
+                unbound.append("deck %d %s" % (d + 1, path.replace("/composition/", "")))
+    if scope:
+        R.add("FAIL" if len(unbound) == nd * len(scope) else "WARN" if unbound else "PASS", "clip knobs trim a real binding",
+              "%d missing, e.g. %s" % (len(unbound), "; ".join(unbound[:2])) if unbound else "%d anchors" % len(scope))
     # the standard's 13 rules
     res = PP.check(pre, {"decks": nd > 1})
     failed = [l for l, ok in res if not ok]
@@ -402,10 +493,7 @@ def audit_preset(R, root, pre, nl, nc, nd, instrument):
 
 def find_all():
     out = []
-    for slug_ in ("signal-lost", "studio-one", "library-hand", "the-manual", "the-surface", "the-mixers", "dead-air", "dew-line"):
-        g = [p for p in glob.glob(os.path.join(ROOT, "packs", slug_, "*.avc"))]
-        if g:
-            out.append(g[0])
+    out += sorted(glob.glob(os.path.join(ROOT, "packs", "*", "*.avc")))
     cd = PP._resolume_dir("Compositions")
     for f in ("EarthSearch_EP01_Live_Mix.avc", "Res React Lexicon.avc", "Res React Lexicon II.avc", "Res React Nisei.avc",
               "Res React Test Card.avc", "Res React Telemetry.avc", "Res React Orbit.avc",

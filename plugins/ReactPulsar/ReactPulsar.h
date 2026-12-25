@@ -24,6 +24,7 @@ public:
 private:
 	ffglex::FFGLShader shader;  //!< Compiles and links the ridgeline shader program.
 	ffglex::FFGLScreenQuad quad;//!< Renders a full screen quad.
+	void* home = nullptr;//!< The GL context InitGL was called in.
 
 	float level;     //!< 0-1, global amplitude - the plot breathes; FFT-link this in Resolume.
 	float flux;      //!< 0-1, temporal jitter/energy - the plasma lives.

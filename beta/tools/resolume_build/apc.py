@@ -95,7 +95,8 @@ SHAPES = {
 
 
 def physical_inventory():
-    """Every MIDI-emitting control on the APC40 mkII: 148 of them."""
+    """Every control on the APC40 mkII chart: 149 with the footswitch. STOP (note 92) is on the chart,
+    but the performer's unit has no such button."""
     inv = []
     for n in range(0, 40):
         inv.append(("note", 1, n))                      # 40 clip pads

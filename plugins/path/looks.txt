@@ -1,0 +1,53 @@
+# One look a line, in the order of the APC40 pads.
+#   Name: Source Param=value | Effect Param=value
+# "0.3~bass:0.5" is 0.3 plus half of the bass band. Bands: bass, mid, high, level.
+
+# Field: noise that looks up noise
+Magma: Path Field Drive=0~bass:0.8
+Slate Bed: Path Field Drive=0~bass:0.7 Form=0.5 Warp=0.8 Light=0.8 Palette=0.4
+Marbled Paper: Path Field Drive=0~mid:0.6 Scale=0.2 Warp=1 Detail=0.3 Light=0.1 Palette=0.2 Contrast=0.7
+Lichen: Path Field Drive=0~bass:0.6 Form=1 Scale=0.55 Detail=0.8 Light=0.6 Palette=0.8
+Quicksilver: Path Field Drive=0~bass:0.8 Warp=0.9 Detail=0.1 Light=1 Palette=1 Contrast=0.3
+Wind Sort: Path Field Drive=0~bass:0.5 Palette=0.2 | Path Sort Drive=0~bass:1 Floor=0.3 Refresh=0.2
+Undertow: Path Field Drive=0~bass:0.4 Palette=0.5 Contrast=0.8 Form=0.3 | Path Echo Drive=0~bass:1 Memory=0.45 Bend=1 Zoom=0.6
+Survey: Path Field Scale=0.45 Detail=0.5 Form=0.5 Light=0 Contrast=1 Palette=1 | Path Relief Drive=0~bass:0.6 Edge=1 Radius=0.25 Relief=0.3 Palette=0.6
+
+# Cells: one tile, repeated and disturbed
+Leaded Glass: Path Cells Drive=0~bass:1
+Leaf Vein: Path Cells Drive=0~bass:0.7 Depth=1 Rings=0.4 Scale=0.25 Palette=0
+Courtyard: Path Cells Drive=0~bass:1 Jitter=0 Rings=0.6 Scale=0.3 Palette=0.8
+Loosening Grid: Path Cells Drive=0~bass:0.9 Jitter=0.1~level:0.6 Scale=0.45 Edge=0.12 Palette=0.6
+Wire: Path Cells Drive=0~mid:0.6 Fill=0 Edge=0.05 Scale=0.5 Palette=1 | Path Echo Drive=0~bass:1 Memory=0.6 Zoom=0.6 Turn=0.6 Bend=0.5
+Cobbles: Path Cells Drive=0~bass:0.8 Edge=0.3 Scale=0.5 Palette=0.1 | Path Relief Drive=0~bass:0.7 Radius=0.5 Relief=1
+Ripple Yard: Path Cells Drive=0~bass:0.5 Edge=0 Rings=1 Fill=0.3 Scale=0.2 Palette=0.5
+Shear: Path Cells Drive=0~bass:1 Edge=0.15 Palette=0.25 | Path Sort Drive=0~bass:0.8 Direction=0.6 Floor=0.1 Refresh=0.15
+
+# Escape: z squared plus c, until it leaves
+Seahorse: Path Escape Drive=0~bass:0.8
+Coral Lace: Path Escape Drive=0~bass:0.6 Orbit=0.12 Zoom=0.4 Trap=0.8 Palette=0.1
+Dendrite: Path Escape Drive=0~bass:1 Orbit=0.48 Offset=0.55 Zoom=0.15 Bands=0.1 Palette=1
+Verdigris Wheel: Path Escape Drive=0~bass:0.7 Orbit=0.2 Turn=0.3 Bands=0.7 Trap=0.2 Palette=0.6
+Hung Threads: Path Escape Drive=0~bass:0.4 Palette=0 | Path Sort Drive=0~bass:0.8 Direction=0.6 Refresh=0.1
+Cast Iron: Path Escape Palette=0.95 Bands=0.2 | Path Relief Drive=0~bass:0.7 Radius=0.2 Relief=0.9
+Deep Zoom: Path Escape Drive=0~bass:0.7 Orbit=0.05 Zoom=0.75 Trap=1 Palette=0.35
+Afterimage: Path Escape Drive=0~bass:0.8 Orbit=0.6 Bands=0.05 Trap=0 Offset=0.6 Palette=0.2 | Path Echo Drive=0~bass:1 Memory=0.6 Zoom=0.6 Turn=0.44
+
+# Memory: the picture depends on every picture before it
+Spores: Path Reaction Drive=0~bass:1 Form=0
+Coral: Path Reaction Drive=0~bass:1 Form=0.25 Palette=0.1
+Labyrinth: Path Reaction Drive=0~bass:1 Form=0.6 Palette=0.2 Light=0.7
+Churn: Path Reaction Drive=0~bass:1 Form=0.8 Grain=1 Palette=0
+Wavefront: Path Reaction Drive=0~bass:1 Form=1 Grain=1 Palette=0.5 Speed=0.4
+Comet Field: Path Reaction Drive=0~bass:1 Form=0 Palette=0 | Path Echo Drive=0~bass:1 Memory=0.7 Zoom=0.7 Bend=0.6 Bleed=0.6
+Brain Coral: Path Reaction Drive=0~bass:1 Form=0.5 Grain=1 Palette=0.15 | Path Relief Drive=0~bass:0.6 Radius=0.25 Relief=1
+Woodcut: Path Reaction Drive=0~bass:1 Form=0.45 Light=0 Contrast=1 Palette=1 Flow=0.6
+
+# Swarm: agents that follow the trail they drew
+Mycelium: Path Swarm Drive=0~bass:0.5
+Current: Path Swarm Drive=0~bass:0.4 Follow=0 Palette=0.4 Memory=0.8
+Contours: Path Swarm Drive=0~bass:0.5 Follow=0.35
+Honeycomb: Path Swarm Drive=0~bass:0.5 Sense=0.8 Spread=0.8 Follow=1 Palette=0.9
+Filament: Path Swarm Drive=0~bass:0.6 Amount=1 Size=0 Sense=0.15 Palette=0 Memory=0.5
+Smoulder: Path Swarm Drive=0~bass:0.6 Palette=0 | Path Echo Drive=0~bass:1 Memory=0.65 Bend=1 Zoom=0.58
+Repousse: Path Swarm Drive=0~bass:0.5 Follow=0.7 Size=0.6 Palette=1 | Path Relief Drive=0~bass:0.6 Radius=0.4 Relief=1 Tint=1 Palette=0
+Weather: Path Swarm Drive=0~bass:0.7 Follow=0.1 Speed=0.7 Memory=0.9 Size=0.5 Palette=0.6 | Path Echo Memory=0.5 Bend=0.6 Turn=0.52

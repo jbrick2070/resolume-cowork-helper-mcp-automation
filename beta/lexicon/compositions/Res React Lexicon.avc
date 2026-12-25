@@ -561,6 +561,52 @@
 							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1785200000088" baseType="Mixer"/>
 						</ChoosableMixer>
 					</RenderPass>
+					<RenderPass storage="0" name="GridCloner" type="DryWetEffect" uniqueTypeId="c_5f16e905-6ba4-4789-a0a4-f1bfcfb60ba3" uniqueId="8800000000001" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="GridCloner" type="WireEffect" uniqueTypeId="c_5f16e905-6ba4-4789-a0a4-f1bfcfb60ba3" uniqueId="8800000000002" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Columns" T="DOUBLE" default="4.0" value="2.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Rows" T="DOUBLE" default="4.0" value="9.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Width" T="DOUBLE" default="1.2000000476837158" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Height" T="DOUBLE" default="0.699999988079071" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Input Scale" T="DOUBLE" default="20.0" value="42.0">
+									<DurationSource />
+									<PhaseSourceFFT name="PhaseSourceFFT" phase="0" linkId="/audioengine/externalfft">
+										<Params name="Params">
+											<ParamRange name="FrequencyRange" T="DOUBLE" default="0.5" value="0.09">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+												<ValueRange name="startStop" min="0.0" max="0.18" />
+											</ParamRange>
+											<ParamRange name="Gain" T="DOUBLE" default="0" value="8.0">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+											<ParamRange name="Fallback" T="DOUBLE" default="1000" value="240">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+										</Params>
+									</PhaseSourceFFT>
+									<ValueRange name="startStop" min="42.0" max="54.6" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000003" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000004" baseType="Mixer" />
+						</ChoosableMixer>
+					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
 					<VideoMixerStateID uniqueId="1785200000091"/>
@@ -1061,7 +1107,7 @@
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0"/>
 			</Params>
 			<Params name="Dashboard">
-				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.19999999999999998" value="0.19999999999999998">
+				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.126316" value="0.126316">
 					<PhaseSourceStatic name="PhaseSourceStatic"/>
 				</ParamRange>
 				<ParamRange name="Link 2" altName="Glow Out" T="DOUBLE" default="0.6" value="0.6">
@@ -1205,9 +1251,9 @@
 									</Params>
 								</ParamText>
 								<ParamColor name="Color" T="COLOR" default="4294967295" value="4291312895" channelmode="2" paletteEnabled="0" color="4291312895" interpolated="0"/>
-								<ParamRange name="Size" T="DOUBLE" default="1" value="2.4">
+								<ParamRange name="Size" T="DOUBLE" default="1" value="1.7">
 									<DurationSource/>
-									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.19999999999999998" linkId="/link1" linkName="Size"/>
+									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.126316" linkId="/link1" linkName="Size"/>
 								</ParamRange>
 								<ParamRange name="Position Y" T="DOUBLE" default="0" value="330.0">
 									<PhaseSourceStatic name="PhaseSourceStatic"/>
@@ -1360,6 +1406,56 @@
 						<ChoosableMixer name="Mixer">
 							<VideoMixerStateID uniqueId="1785200000152"/>
 							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1785200000153" baseType="Mixer"/>
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="8800000000005" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="8800000000006" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Zoom" T="DOUBLE" default="0.04999999999999999" value="0.06">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Rotation Speed" T="DOUBLE" default="0.0" value="0.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Range" T="DOUBLE" default="3.0" value="3.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Num Slices" T="DOUBLE" default="10.0" value="6.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Alpha" T="DOUBLE" default="0.5" value="0.9">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000007" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000008" baseType="Mixer" />
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="Exposure" type="DryWetEffect" uniqueTypeId="A134" uniqueId="8800000000009" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="Exposure" type="Exposure" uniqueTypeId="A134" uniqueId="8800000000010" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Exposure" T="DOUBLE" default="0.5" value="0.32">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000011" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000012" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
@@ -1862,7 +1958,7 @@
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0"/>
 			</Params>
 			<Params name="Dashboard">
-				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.19999999999999998" value="0.19999999999999998">
+				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.126316" value="0.126316">
 					<PhaseSourceStatic name="PhaseSourceStatic"/>
 				</ParamRange>
 				<ParamRange name="Link 2" altName="Glow Out" T="DOUBLE" default="0.6" value="0.6">
@@ -2006,9 +2102,9 @@
 									</Params>
 								</ParamText>
 								<ParamColor name="Color" T="COLOR" default="4294967295" value="4291312895" channelmode="2" paletteEnabled="0" color="4291312895" interpolated="0"/>
-								<ParamRange name="Size" T="DOUBLE" default="1" value="2.4">
+								<ParamRange name="Size" T="DOUBLE" default="1" value="1.7">
 									<DurationSource/>
-									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.19999999999999998" linkId="/link1" linkName="Size"/>
+									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.126316" linkId="/link1" linkName="Size"/>
 								</ParamRange>
 								<ParamRange name="Position Y" T="DOUBLE" default="0" value="330.0">
 									<PhaseSourceStatic name="PhaseSourceStatic"/>
@@ -2161,6 +2257,62 @@
 						<ChoosableMixer name="Mixer">
 							<VideoMixerStateID uniqueId="1785200000217"/>
 							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1785200000218" baseType="Mixer"/>
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="PolarKaleido" type="DryWetEffect" uniqueTypeId="A190" uniqueId="8800000000013" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="PolarKaleido" type="PolarKaleido" uniqueTypeId="A190" uniqueId="8800000000014" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Rings" T="DOUBLE" default="1.0" value="2.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Parts" T="DOUBLE" default="1.0" value="8.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000015" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000016" baseType="Mixer" />
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="8800000000017" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="8800000000018" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Scale" T="DOUBLE" default="100.0" value="100.0">
+									<DurationSource />
+									<PhaseSourceFFT name="PhaseSourceFFT" phase="0" linkId="/audioengine/externalfft">
+										<Params name="Params">
+											<ParamRange name="FrequencyRange" T="DOUBLE" default="0.5" value="0.09">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+												<ValueRange name="startStop" min="0.0" max="0.18" />
+											</ParamRange>
+											<ParamRange name="Gain" T="DOUBLE" default="0" value="8.0">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+											<ParamRange name="Fallback" T="DOUBLE" default="1000" value="240">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+										</Params>
+									</PhaseSourceFFT>
+									<ValueRange name="startStop" min="100.0" max="125.0" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000019" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000020" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
@@ -2663,7 +2815,7 @@
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0"/>
 			</Params>
 			<Params name="Dashboard">
-				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.19999999999999998" value="0.19999999999999998">
+				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.126316" value="0.126316">
 					<PhaseSourceStatic name="PhaseSourceStatic"/>
 				</ParamRange>
 				<ParamRange name="Link 2" altName="Glow Out" T="DOUBLE" default="0.6" value="0.6">
@@ -2807,9 +2959,9 @@
 									</Params>
 								</ParamText>
 								<ParamColor name="Color" T="COLOR" default="4294967295" value="4291312895" channelmode="2" paletteEnabled="0" color="4291312895" interpolated="0"/>
-								<ParamRange name="Size" T="DOUBLE" default="1" value="2.4">
+								<ParamRange name="Size" T="DOUBLE" default="1" value="1.7">
 									<DurationSource/>
-									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.19999999999999998" linkId="/link1" linkName="Size"/>
+									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.126316" linkId="/link1" linkName="Size"/>
 								</ParamRange>
 								<ParamRange name="Position Y" T="DOUBLE" default="0" value="330.0">
 									<PhaseSourceStatic name="PhaseSourceStatic"/>
@@ -2962,6 +3114,65 @@
 						<ChoosableMixer name="Mixer">
 							<VideoMixerStateID uniqueId="1785200000282"/>
 							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1785200000283" baseType="Mixer"/>
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="GridCloner" type="DryWetEffect" uniqueTypeId="c_5f16e905-6ba4-4789-a0a4-f1bfcfb60ba3" uniqueId="8800000000021" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="GridCloner" type="WireEffect" uniqueTypeId="c_5f16e905-6ba4-4789-a0a4-f1bfcfb60ba3" uniqueId="8800000000022" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Columns" T="DOUBLE" default="4.0" value="2.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Rows" T="DOUBLE" default="4.0" value="9.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Width" T="DOUBLE" default="1.2000000476837158" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Height" T="DOUBLE" default="0.699999988079071" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Input Scale" T="DOUBLE" default="20.0" value="42.0">
+									<DurationSource />
+									<PhaseSourceFFT name="PhaseSourceFFT" phase="0" linkId="/audioengine/externalfft">
+										<Params name="Params">
+											<ParamRange name="FrequencyRange" T="DOUBLE" default="0.5" value="0.09">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+												<ValueRange name="startStop" min="0.0" max="0.18" />
+											</ParamRange>
+											<ParamRange name="Gain" T="DOUBLE" default="0" value="8.0">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+											<ParamRange name="Fallback" T="DOUBLE" default="1000" value="240">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+										</Params>
+									</PhaseSourceFFT>
+									<ValueRange name="startStop" min="42.0" max="54.6" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000023" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000024" baseType="Mixer" />
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="FishEye" type="DryWetEffect" uniqueTypeId="A123" uniqueId="8800000000025" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="FishEye" type="FishEye" uniqueTypeId="A123" uniqueId="8800000000026" baseType="Effect" dwType="Effect" />
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000027" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000028" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
@@ -3464,7 +3675,7 @@
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0"/>
 			</Params>
 			<Params name="Dashboard">
-				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.19999999999999998" value="0.19999999999999998">
+				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.126316" value="0.126316">
 					<PhaseSourceStatic name="PhaseSourceStatic"/>
 				</ParamRange>
 				<ParamRange name="Link 2" altName="Glow Out" T="DOUBLE" default="0.6" value="0.6">
@@ -3608,9 +3819,9 @@
 									</Params>
 								</ParamText>
 								<ParamColor name="Color" T="COLOR" default="4294967295" value="4291312895" channelmode="2" paletteEnabled="0" color="4291312895" interpolated="0"/>
-								<ParamRange name="Size" T="DOUBLE" default="1" value="2.4">
+								<ParamRange name="Size" T="DOUBLE" default="1" value="1.7">
 									<DurationSource/>
-									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.19999999999999998" linkId="/link1" linkName="Size"/>
+									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.126316" linkId="/link1" linkName="Size"/>
 								</ParamRange>
 								<ParamRange name="Position Y" T="DOUBLE" default="0" value="330.0">
 									<PhaseSourceStatic name="PhaseSourceStatic"/>
@@ -3763,6 +3974,89 @@
 						<ChoosableMixer name="Mixer">
 							<VideoMixerStateID uniqueId="1785200000347"/>
 							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1785200000348" baseType="Mixer"/>
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="GridCloner" type="DryWetEffect" uniqueTypeId="c_5f16e905-6ba4-4789-a0a4-f1bfcfb60ba3" uniqueId="8800000000029" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="GridCloner" type="WireEffect" uniqueTypeId="c_5f16e905-6ba4-4789-a0a4-f1bfcfb60ba3" uniqueId="8800000000030" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Columns" T="DOUBLE" default="4.0" value="2.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Rows" T="DOUBLE" default="4.0" value="9.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Width" T="DOUBLE" default="1.2000000476837158" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Height" T="DOUBLE" default="0.699999988079071" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Input Scale" T="DOUBLE" default="20.0" value="42.0">
+									<DurationSource />
+									<PhaseSourceFFT name="PhaseSourceFFT" phase="0" linkId="/audioengine/externalfft">
+										<Params name="Params">
+											<ParamRange name="FrequencyRange" T="DOUBLE" default="0.5" value="0.09">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+												<ValueRange name="startStop" min="0.0" max="0.18" />
+											</ParamRange>
+											<ParamRange name="Gain" T="DOUBLE" default="0" value="8.0">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+											<ParamRange name="Fallback" T="DOUBLE" default="1000" value="240">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+										</Params>
+									</PhaseSourceFFT>
+									<ValueRange name="startStop" min="42.0" max="54.6" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000031" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000032" baseType="Mixer" />
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="Twisted" type="DryWetEffect" uniqueTypeId="A122" uniqueId="8800000000033" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="Twisted" type="Twisted" uniqueTypeId="A122" uniqueId="8800000000034" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Radius" T="DOUBLE" default="0.25" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Twirl" T="DOUBLE" default="0.6000000238418579" value="0.7">
+									<DurationSource />
+									<PhaseSourceFFT name="PhaseSourceFFT" phase="0" linkId="/audioengine/externalfft">
+										<Params name="Params">
+											<ParamRange name="FrequencyRange" T="DOUBLE" default="0.5" value="0.09">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+												<ValueRange name="startStop" min="0.0" max="0.18" />
+											</ParamRange>
+											<ParamRange name="Gain" T="DOUBLE" default="0" value="8.0">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+											<ParamRange name="Fallback" T="DOUBLE" default="1000" value="240">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+										</Params>
+									</PhaseSourceFFT>
+									<ValueRange name="startStop" min="0.6" max="0.85" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000035" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000036" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
@@ -4265,7 +4559,7 @@
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0"/>
 			</Params>
 			<Params name="Dashboard">
-				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.19999999999999998" value="0.19999999999999998">
+				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.126316" value="0.126316">
 					<PhaseSourceStatic name="PhaseSourceStatic"/>
 				</ParamRange>
 				<ParamRange name="Link 2" altName="Glow Out" T="DOUBLE" default="0.6" value="0.6">
@@ -4409,9 +4703,9 @@
 									</Params>
 								</ParamText>
 								<ParamColor name="Color" T="COLOR" default="4294967295" value="4291312895" channelmode="2" paletteEnabled="0" color="4291312895" interpolated="0"/>
-								<ParamRange name="Size" T="DOUBLE" default="1" value="2.4">
+								<ParamRange name="Size" T="DOUBLE" default="1" value="1.7">
 									<DurationSource/>
-									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.19999999999999998" linkId="/link1" linkName="Size"/>
+									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.126316" linkId="/link1" linkName="Size"/>
 								</ParamRange>
 								<ParamRange name="Position Y" T="DOUBLE" default="0" value="330.0">
 									<PhaseSourceStatic name="PhaseSourceStatic"/>
@@ -4564,6 +4858,56 @@
 						<ChoosableMixer name="Mixer">
 							<VideoMixerStateID uniqueId="1785200000412"/>
 							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1785200000413" baseType="Mixer"/>
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="8800000000037" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="8800000000038" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Zoom" T="DOUBLE" default="0.04999999999999999" value="0.05">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Rotation Speed" T="DOUBLE" default="0.0" value="0.25">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Range" T="DOUBLE" default="3.0" value="3.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Num Slices" T="DOUBLE" default="10.0" value="6.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Alpha" T="DOUBLE" default="0.5" value="0.9">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000039" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000040" baseType="Mixer" />
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="Exposure" type="DryWetEffect" uniqueTypeId="A134" uniqueId="8800000000041" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="Exposure" type="Exposure" uniqueTypeId="A134" uniqueId="8800000000042" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Exposure" T="DOUBLE" default="0.5" value="0.32">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000043" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000044" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
@@ -5066,7 +5410,7 @@
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0"/>
 			</Params>
 			<Params name="Dashboard">
-				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.19999999999999998" value="0.19999999999999998">
+				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.126316" value="0.126316">
 					<PhaseSourceStatic name="PhaseSourceStatic"/>
 				</ParamRange>
 				<ParamRange name="Link 2" altName="Glow Out" T="DOUBLE" default="0.6" value="0.6">
@@ -5210,9 +5554,9 @@
 									</Params>
 								</ParamText>
 								<ParamColor name="Color" T="COLOR" default="4294967295" value="4291312895" channelmode="2" paletteEnabled="0" color="4291312895" interpolated="0"/>
-								<ParamRange name="Size" T="DOUBLE" default="1" value="2.4">
+								<ParamRange name="Size" T="DOUBLE" default="1" value="1.7">
 									<DurationSource/>
-									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.19999999999999998" linkId="/link1" linkName="Size"/>
+									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.126316" linkId="/link1" linkName="Size"/>
 								</ParamRange>
 								<ParamRange name="Position Y" T="DOUBLE" default="0" value="330.0">
 									<PhaseSourceStatic name="PhaseSourceStatic"/>
@@ -5365,6 +5709,80 @@
 						<ChoosableMixer name="Mixer">
 							<VideoMixerStateID uniqueId="1785200000477"/>
 							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1785200000478" baseType="Mixer"/>
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="GridCloner" type="DryWetEffect" uniqueTypeId="c_5f16e905-6ba4-4789-a0a4-f1bfcfb60ba3" uniqueId="8800000000045" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="GridCloner" type="WireEffect" uniqueTypeId="c_5f16e905-6ba4-4789-a0a4-f1bfcfb60ba3" uniqueId="8800000000046" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Columns" T="DOUBLE" default="4.0" value="2.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Rows" T="DOUBLE" default="4.0" value="9.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Width" T="DOUBLE" default="1.2000000476837158" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Height" T="DOUBLE" default="0.699999988079071" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Input Scale" T="DOUBLE" default="20.0" value="42.0">
+									<DurationSource />
+									<PhaseSourceFFT name="PhaseSourceFFT" phase="0" linkId="/audioengine/externalfft">
+										<Params name="Params">
+											<ParamRange name="FrequencyRange" T="DOUBLE" default="0.5" value="0.09">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+												<ValueRange name="startStop" min="0.0" max="0.18" />
+											</ParamRange>
+											<ParamRange name="Gain" T="DOUBLE" default="0" value="8.0">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+											<ParamRange name="Fallback" T="DOUBLE" default="1000" value="240">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+										</Params>
+									</PhaseSourceFFT>
+									<ValueRange name="startStop" min="42.0" max="54.6" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000047" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000048" baseType="Mixer" />
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="WaveWarp" type="DryWetEffect" uniqueTypeId="MWWP" uniqueId="8800000000049" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="WaveWarp" type="WaveWarp" uniqueTypeId="MWWP" uniqueId="8800000000050" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Mode" T="DOUBLE" default="0.0" value="0.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Height" T="DOUBLE" default="0.20000000298023224" value="0.3">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Width" T="DOUBLE" default="0.20000000298023224" value="0.5">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Speed" T="DOUBLE" default="0.5" value="0.55">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000051" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000052" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
@@ -5867,7 +6285,7 @@
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0"/>
 			</Params>
 			<Params name="Dashboard">
-				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.19999999999999998" value="0.19999999999999998">
+				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.126316" value="0.126316">
 					<PhaseSourceStatic name="PhaseSourceStatic"/>
 				</ParamRange>
 				<ParamRange name="Link 2" altName="Glow Out" T="DOUBLE" default="0.6" value="0.6">
@@ -6011,9 +6429,9 @@
 									</Params>
 								</ParamText>
 								<ParamColor name="Color" T="COLOR" default="4294967295" value="4291312895" channelmode="2" paletteEnabled="0" color="4291312895" interpolated="0"/>
-								<ParamRange name="Size" T="DOUBLE" default="1" value="2.4">
+								<ParamRange name="Size" T="DOUBLE" default="1" value="1.7">
 									<DurationSource/>
-									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.19999999999999998" linkId="/link1" linkName="Size"/>
+									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.126316" linkId="/link1" linkName="Size"/>
 								</ParamRange>
 								<ParamRange name="Position Y" T="DOUBLE" default="0" value="330.0">
 									<PhaseSourceStatic name="PhaseSourceStatic"/>
@@ -6166,6 +6584,111 @@
 						<ChoosableMixer name="Mixer">
 							<VideoMixerStateID uniqueId="1785200000542"/>
 							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1785200000543" baseType="Mixer"/>
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="GridCloner" type="DryWetEffect" uniqueTypeId="c_5f16e905-6ba4-4789-a0a4-f1bfcfb60ba3" uniqueId="8800000000053" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="GridCloner" type="WireEffect" uniqueTypeId="c_5f16e905-6ba4-4789-a0a4-f1bfcfb60ba3" uniqueId="8800000000054" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Columns" T="DOUBLE" default="4.0" value="2.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Rows" T="DOUBLE" default="4.0" value="9.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Width" T="DOUBLE" default="1.2000000476837158" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Height" T="DOUBLE" default="0.699999988079071" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Input Scale" T="DOUBLE" default="20.0" value="42.0">
+									<DurationSource />
+									<PhaseSourceFFT name="PhaseSourceFFT" phase="0" linkId="/audioengine/externalfft">
+										<Params name="Params">
+											<ParamRange name="FrequencyRange" T="DOUBLE" default="0.5" value="0.09">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+												<ValueRange name="startStop" min="0.0" max="0.18" />
+											</ParamRange>
+											<ParamRange name="Gain" T="DOUBLE" default="0" value="8.0">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+											<ParamRange name="Fallback" T="DOUBLE" default="1000" value="240">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+										</Params>
+									</PhaseSourceFFT>
+									<ValueRange name="startStop" min="42.0" max="54.6" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000055" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000056" baseType="Mixer" />
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="Tunnel" type="DryWetEffect" uniqueTypeId="sy04" uniqueId="8800000000057" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="Tunnel" type="Tunnel" uniqueTypeId="sy04" uniqueId="8800000000058" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Speed" T="DOUBLE" default="0.5" value="0.55">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Twist" T="DOUBLE" default="0.5" value="0.5">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Kaleidoscope" T="DOUBLE" default="0.0" value="0.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000059" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000060" baseType="Mixer" />
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="8800000000061" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="8800000000062" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Scale" T="DOUBLE" default="100.0" value="150.0">
+									<DurationSource />
+									<PhaseSourceFFT name="PhaseSourceFFT" phase="0" linkId="/audioengine/externalfft">
+										<Params name="Params">
+											<ParamRange name="FrequencyRange" T="DOUBLE" default="0.5" value="0.09">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+												<ValueRange name="startStop" min="0.0" max="0.18" />
+											</ParamRange>
+											<ParamRange name="Gain" T="DOUBLE" default="0" value="8.0">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+											<ParamRange name="Fallback" T="DOUBLE" default="1000" value="240">
+												<PhaseSourceStatic name="PhaseSourceStatic" />
+											</ParamRange>
+										</Params>
+									</PhaseSourceFFT>
+									<ValueRange name="startStop" min="150.0" max="170.0" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="8800000000063" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="8800000000064" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
@@ -6668,7 +7191,7 @@
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0"/>
 			</Params>
 			<Params name="Dashboard">
-				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.19999999999999998" value="0.19999999999999998">
+				<ParamRange name="Link 1" altName="Size" T="DOUBLE" default="0.126316" value="0.126316">
 					<PhaseSourceStatic name="PhaseSourceStatic"/>
 				</ParamRange>
 				<ParamRange name="Link 2" altName="Glow Out" T="DOUBLE" default="0.6" value="0.6">
@@ -6812,9 +7335,9 @@
 									</Params>
 								</ParamText>
 								<ParamColor name="Color" T="COLOR" default="4294967295" value="4291312895" channelmode="2" paletteEnabled="0" color="4291312895" interpolated="0"/>
-								<ParamRange name="Size" T="DOUBLE" default="1" value="2.4">
+								<ParamRange name="Size" T="DOUBLE" default="1" value="1.7">
 									<DurationSource/>
-									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.19999999999999998" linkId="/link1" linkName="Size"/>
+									<PhaseSourceDashboardLink name="PhaseSourceDashboardLink" phase="0.126316" linkId="/link1" linkName="Size"/>
 								</ParamRange>
 								<ParamRange name="Position Y" T="DOUBLE" default="0" value="330.0">
 									<PhaseSourceStatic name="PhaseSourceStatic"/>
