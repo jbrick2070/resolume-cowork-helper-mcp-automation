@@ -63,7 +63,7 @@ TRAVEL = {"effect": "Infinite Zoom",
           "params": {"Rotation Speed": 0.08, "Zoom": 0.0, "Range": 1.4, "Alpha": 0.75, "Num Slices": 3}}
 # a tunnel has no clock of its own and is rotation-symmetric, so it travels inward instead
 TRAVEL_TUNNEL = {"effect": "Infinite Zoom",
-                 "params": {"Rotation Speed": 0.04, "Zoom": 0.03, "Range": 1.4, "Alpha": 0.75, "Num Slices": 3}}
+                 "params": {"Rotation Speed": 0.04, "Zoom": 0.01, "Range": 1.4, "Alpha": 0.75, "Num Slices": 3}}
 
 # effects that stay on a whole layer, and clip crossfades per layer (bible keys pack.py reads)
 LAYER_EFFECTS = {
@@ -155,7 +155,7 @@ def has_self_motion(clips):
         if test and test(c.get("params", {})):
             return True
         for e in c.get("effects") or []:                          # a travelling Infinite Zoom is a clock too
-            if e.get("effect") == "Infinite Zoom" and abs(float(e.get("params", {}).get("Zoom", 0.0))) >= 0.02:
+            if e.get("effect") == "Infinite Zoom" and abs(float(e.get("params", {}).get("Zoom", 0.0))) >= 0.005:
                 return True
     return False
 

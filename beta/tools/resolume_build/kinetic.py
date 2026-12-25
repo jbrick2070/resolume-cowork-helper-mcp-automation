@@ -16,6 +16,7 @@ from tempo-synced parameter animation.
 
 # Highest value a parameter (or an FFT ceiling on it) may take. Stroboscope / Strobe Frequency is
 # 0..1 on this build; 0.35 keeps a flash-fading strobe near the three-flashes-a-second guideline.
+# Measured on 7.29: 0.02 gives 0.5 flashes a second and 0.35 gives 0.75, for the source and the effect alike.
 PARAM_CAPS = {
     ("Stroboscope", "Frequency"): 0.35,
     ("Strobe", "Frequency"): 0.35,
@@ -27,6 +28,7 @@ PARAM_CAPS = {
     ("Grid Cloner", "Rows"): 6.0,
     ("Iterate", "Iterations"): 0.45,
     ("Infinite Zoom", "Num Slices"): 8.0,
+    ("Infinite Zoom", "Zoom"): 0.01,      # it pulses about 100 x Zoom times a second, measured on 7.29
     ("Bloom", "Iterations"): 3.0,
     ("Sparkles", "Amount"): 800.0,
     ("Snowy", "Amount"): 120.0,           # harvest tops out at 200 on this build

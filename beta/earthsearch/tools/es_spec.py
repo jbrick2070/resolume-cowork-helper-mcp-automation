@@ -445,7 +445,7 @@ COMP_RACK = [
     (BANK_SPACE, "WARPSPEED",   "WarpSpeed",    {}),
     (BANK_SPACE, "MIRROR QUAD", "MirrorQuad",   {}),
     (BANK_SPACE, "POLAR",       "PolarKaleido", {}),
-    (BANK_SPACE, "ZOOM",        "InfiniteZoom", {"Zoom": 0.08}, 0.60),
+    (BANK_SPACE, "ZOOM",        "InfiniteZoom", {"Zoom": 0.01}, 0.60),
 
     # Size 0.28 tore a 28% slab half a frame sideways. 0.06 is a VHS tracking
     # error, which is the period and survives a dialogue scene.

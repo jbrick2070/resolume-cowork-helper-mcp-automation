@@ -40,7 +40,8 @@ def breathe(ceiling=112.0, scale=100.0, **params):
     return fx("Transform", low("Scale", scale, scale * ceiling / 100.0), Scale=scale, **params)
 
 
-def zoom(speed=0.05, turn=0.0, slices=3, reach=2.0):
+def zoom(speed=0.008, turn=0.0, slices=3, reach=2.0):
+    """Pulses about 100 x speed times a second, measured on 7.29. Keep it at 0.01 or less."""
     return fx("Infinite Zoom", Zoom=speed, Rotation_Speed=turn, Range=reach, Num_Slices=slices, Alpha=0.9)
 
 
@@ -91,13 +92,13 @@ LOOKS = {
                                                          breathe(112.0, 150.0)], {}, "a flight down a chequered tunnel"),
     "rays": lambda d, m, h, v: (checks(16 + 4 * (v % 4), 1, d, m), [fx("Tunnel", Speed=0.55, Twist=0.6), breathe(112.0, 150.0)], {},
                                 "rays twisting towards the middle"),
-    "dartboard": lambda d, m, h, v: (checks(8 + 2 * (v % 3), 6 + v % 3, d, m), [polar(2, 2), zoom(0.05, 0.1), breathe()], {},
+    "dartboard": lambda d, m, h, v: (checks(8 + 2 * (v % 3), 6 + v % 3, d, m), [polar(2, 2), zoom(0.008, 0.1), breathe()], {},
                                      "a dartboard that keeps coming"),
-    "barrel": lambda d, m, h, v: (checks(16 + 4 * (v % 3), 9 + v % 4, d, m), [zoom(0.04, 0.05), fx("Fish Eye"), breathe()], {},
+    "barrel": lambda d, m, h, v: (checks(16 + 4 * (v % 3), 9 + v % 4, d, m), [zoom(0.008, 0.05), fx("Fish Eye"), breathe()], {},
                                   "chequers over a ball"),
-    "whirl": lambda d, m, h, v: (checks(18, 10, d, m), [zoom(0.03, 0.12), fx("Twisted", low("Twirl", 0.6, 0.85), Twirl=0.7, Radius=1.0)], {},
+    "whirl": lambda d, m, h, v: (checks(18, 10, d, m), [zoom(0.008, 0.12), fx("Twisted", low("Twirl", 0.6, 0.85), Twirl=0.7, Radius=1.0)], {},
                                  "chequers wrung by the bass"),
-    "starburst": lambda d, m, h, v: (checks(24, 14, d, m), [zoom(0.05), fx("Suckr", low("Suck", 0.6, 0.9), Suck=0.75)], {},
+    "starburst": lambda d, m, h, v: (checks(24, 14, d, m), [zoom(0.008), fx("Suckr", low("Suck", 0.6, 0.9), Suck=0.75)], {},
                                      "chequers pulled into a star"),
     "zebra": lambda d, m, h, v: (checks(20, 12, d, m), [fx("Wave Warp", Mode=0.0, Height=0.6, Width=0.4 + 0.05 * v, Speed=0.55),
                                                         breathe()], {}, "bands bent like a zebra's coat"),
@@ -115,7 +116,7 @@ LOOKS = {
     "pinwheel": lambda d, m, h, v: (gradient("Angular", m, d), [polar(1, 6 + v % 4), fx("Twisted", low("Twirl", 0.6, 0.85), Twirl=0.72, Radius=1.0),
                                                                 fx("Goo", Resolution=4.0, Speed=0.1, MaxDistortionX=0.3, MaxDistortionY=0.3),
                                                                 breathe()], {}, "a shaded pinwheel, wrung by the bass"),
-    "ripple": lambda d, m, h, v: (gradient("Radial", m, d, "Stepped"), [zoom(0.05, 0.0, 4), breathe()], {}, "rings of light going out"),
+    "ripple": lambda d, m, h, v: (gradient("Radial", m, d, "Stepped"), [zoom(0.008, 0.0, 4), breathe()], {}, "rings of light going out"),
     "blobs": lambda d, m, h, v: (("Metaballs", {"Grid": 2 + v % 3, "Blend": "Minimal", "Size": 0.8, "Distance": 0.5, "Radius": 0.55,
                                                 "Fuzzyness": 0.05, "Speed": 1.5, "Color": m, "BG Color": d}),
                                  [breathe()], low("Size", 0.72, 0.88), "drops joining and parting"),
@@ -128,10 +129,10 @@ LOOKS = {
                                  Columns=6, Rows=4, Input_Scale=13.0, Width=1.5, Height=0.9)], {}, "a wall of hexagons that swell with the bass"),
     "pads": lambda d, m, h, v: (gradient("Horizontal", m, h), [mask("Square", 100.0), fx("Grid Cloner", low("Input Scale", 11.0, 18.0),
                                 Columns=6, Rows=4, Input_Scale=12.0, Width=1.5, Height=0.9)], {}, "a wall of pads that swell with the bass"),
-    "star": lambda d, m, h, v: (gradient("Vertical", m, h), [mask("Triangle", 70.0, swell=1.3), polar(1, 5), zoom(0.05, 0.1, 4)], {},
+    "star": lambda d, m, h, v: (gradient("Vertical", m, h), [mask("Triangle", 70.0, swell=1.3), polar(1, 5), zoom(0.008, 0.1, 4)], {},
                                 "a five-pointed star wipe, over and over"),
-    "diamond": lambda d, m, h, v: (checks(2, 1, m, h), [mask("Square", 52.0, 45.0, 1.4), zoom(0.03, 0.0, 4)], {}, "a diamond wipe, over and over"),
-    "triangle": lambda d, m, h, v: (gradient("Vertical", m, h), [mask("Triangle", 70.0, swell=1.4), zoom(0.04, 0.12, 4)], {}, "a triangle wipe, over and over"),
+    "diamond": lambda d, m, h, v: (checks(2, 1, m, h), [mask("Square", 52.0, 45.0, 1.4), zoom(0.008, 0.0, 4)], {}, "a diamond wipe, over and over"),
+    "triangle": lambda d, m, h, v: (gradient("Vertical", m, h), [mask("Triangle", 70.0, swell=1.4), zoom(0.008, 0.12, 4)], {}, "a triangle wipe, over and over"),
     "portal": lambda d, m, h, v: (("Tunnelines", {"Color 1": m, "Color 2": h, "Line Width": 0.06, "Zoom": 2.2, "Vertical": 0.1,
                                                   "Frequency": 0.5, "Horizontal": 0.12}),
                                   [fx("Trails", Feedback=0.8, Mode="Lighten"), fx("Kaleidoscope", Angles=0.25)], low("Zoom", 1.8, 2.8),

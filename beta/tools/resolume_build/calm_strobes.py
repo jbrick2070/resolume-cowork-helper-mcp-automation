@@ -1,24 +1,29 @@
-"""Slow down and dim every Stroboscope clip in a composition, in place.
+"""Slow down everything that flashes too fast in a composition, in place.
 
     python -m resolume_build.calm_strobes "some.avc" [--out copy.avc]
 
 For the older comps that no builder rebuilds (Live Gen, Orbit Gen, Telemetry). A Stroboscope clip saved without a
 Frequency runs at Avenue's default 0.5, far above three flashes a second. This sets the frequency the packs use, turns
 Fade on, so it swells instead of blinking, and caps the clip's opacity, also where the music drives it. A clip with the
-Strobe effect gets the same caps, and a saturated red becomes amber. Safe to repeat.
+Strobe effect gets the same caps, and a saturated red becomes amber.
+
+Infinite Zoom pulses about 100 x Zoom times a second (measured on 7.29), so its default 0.05 is five flashes a second. It is
+held to one. Safe to repeat.
 """
 import argparse
 import re
 
-from .kinetic import is_saturated_red, soften_red
+from .kinetic import PARAM_CAPS, is_saturated_red, soften_red
 
 FREQUENCY = 0.08
 EFFECT = 0.35            # the Strobe effect's own Frequency, the cap the packs use
 OPACITY = 0.45
+ZOOM = PARAM_CAPS["Infinite Zoom", "Zoom"]
 CLIP = re.compile(r"<Clip .*?</Clip>", re.S)
 SOURCE = re.compile(r'(<RenderPass name="StroboscopeGenerator"[^>]*>\s*<Params name="Params">)(.*?)(</Params>\s*</RenderPass>)', re.S)
 FADER = re.compile(r'<VideoTrack name="VideoTrack">\s*<Params name="Params">\s*(?=<ParamRange name="Opacity")')
 STROBE = re.compile(r'<RenderPass name="Strobe" type="Strobe"[^>]*?(?:/>|>.*?</RenderPass>)', re.S)
+TRAVEL = re.compile(r'<RenderPass name="InfiniteZoom" type="InfiniteZoom"[^>]*?(?:/>|>.*?</RenderPass>)', re.S)
 COLOUR = re.compile(r'(<ParamColor name="Color[^>]*? value=")(\d+)("[^>]*? color=")(\d+)(")')
 
 
@@ -75,17 +80,25 @@ def _dim(clip):
     return _cap(clip, FADER.search(clip).end(), OPACITY, always=True)
 
 
-def _effect(m):
-    """The Strobe effect: capped, never red, and with its Frequency written out, because the default is too fast."""
-    fx = COLOUR.sub(_amber, m.group(0))
+def _written(fx, name, default, value):
+    """The effect with this parameter in it: Avenue leaves out one that is at its default."""
     if fx.endswith("/>") and fx.count("<") == 1:
         fx = fx[:-2].rstrip() + "></RenderPass>"
     if "<Params " not in fx:
         fx = fx.replace(">", '><Params name="Params"></Params>', 1)
-    if '<ParamRange name="Frequency"' not in fx:
-        fx = fx.replace('<Params name="Params">', '<Params name="Params"><ParamRange name="Frequency" T="DOUBLE" default="0.5" '
-                        'value="%s"><PhaseSourceStatic name="PhaseSourceStatic"/></ParamRange>' % EFFECT, 1)
-    return _cap(fx, fx.index('<ParamRange name="Frequency"'), EFFECT)
+    if '<ParamRange name="%s"' % name not in fx:
+        fx = fx.replace('<Params name="Params">', '<Params name="Params"><ParamRange name="%s" T="DOUBLE" default="%s" '
+                        'value="%s"><PhaseSourceStatic name="PhaseSourceStatic"/></ParamRange>' % (name, default, value), 1)
+    return _cap(fx, fx.index('<ParamRange name="%s"' % name), value)
+
+
+def _effect(m):
+    """The Strobe effect: capped, never red, and with its Frequency written out, because the default is too fast."""
+    return _written(COLOUR.sub(_amber, m.group(0)), "Frequency", "0.5", EFFECT)
+
+
+def _travel(m):
+    return _written(m.group(0), "Zoom", "0.05", ZOOM)
 
 
 def patch(text):
@@ -102,7 +115,7 @@ def patch(text):
         n += 1
         return _dim(body)
     text = CLIP.sub(clip, text)
-    return STROBE.sub(_effect, text), n
+    return TRAVEL.sub(_travel, STROBE.sub(_effect, text)), n
 
 
 def main():

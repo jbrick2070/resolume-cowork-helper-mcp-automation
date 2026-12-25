@@ -75,7 +75,7 @@ def rack_for(palette, theme="nightfield"):
             {"label": "TUNNEL", "effect": "Tunnel",
              "params": {"Speed": 0.5, "Twist": 0.5, "Rotation": 0.5}},
             {"label": "ZOOM", "effect": "Infinite Zoom",
-             "params": {"Zoom": 0.05, "Range": 3.0, "Num Slices": 10.0,
+             "params": {"Zoom": 0.01, "Range": 3.0, "Num Slices": 10.0,
                         "Alpha": 0.5}, "wet_max": 0.7},
             {"label": "RADIAL CLONE", "effect": "Radial Cloner",
              "params": {"Clones": 8.0, "Start Radius": 0.3,

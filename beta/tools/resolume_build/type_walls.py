@@ -37,11 +37,11 @@ DIM = ("Exposure", {"Exposure": 0.32}, {})        # these two fill the frame wit
 # One look per column, the same place on every deck, so the pads can be learnt.
 WALLS = [
     ("wall", [grid(2, 9, 42.0, 1.0, 1.0)]),
-    ("tunnel", [("Infinite Zoom", {"Zoom": 0.06, "Rotation Speed": 0.0, "Range": 3.0, "Num Slices": 6, "Alpha": 0.9}, {}), DIM]),
+    ("tunnel", [("Infinite Zoom", {"Zoom": 0.01, "Rotation Speed": 0.0, "Range": 3.0, "Num Slices": 6, "Alpha": 0.9}, {}), DIM]),
     ("star", [("PolarKaleido", {"Rings": 2, "Parts": 8}, {}), ("Transform", {"Scale": 100.0}, low("Scale", 100.0, 125.0))]),
     ("ball", [grid(2, 9, 42.0, 1.0, 1.0), ("Fish Eye", {}, {})]),
     ("whirl", [grid(2, 9, 42.0, 1.0, 1.0), ("Twisted", {"Twirl": 0.7, "Radius": 1.0}, low("Twirl", 0.6, 0.85))]),
-    ("spin", [("Infinite Zoom", {"Zoom": 0.05, "Rotation Speed": 0.25, "Range": 3.0, "Num Slices": 6, "Alpha": 0.9}, {}), DIM]),
+    ("spin", [("Infinite Zoom", {"Zoom": 0.008, "Rotation Speed": 0.25, "Range": 3.0, "Num Slices": 6, "Alpha": 0.9}, {}), DIM]),
     ("flag", [grid(2, 9, 42.0, 1.0, 1.0), ("Wave Warp", {"Mode": 0.0, "Height": 0.3, "Width": 0.5, "Speed": 0.55}, {})]),
     ("corridor", [grid(2, 9, 42.0, 1.0, 1.0), ("Tunnel", {"Speed": 0.55, "Twist": 0.5, "Kaleidoscope": 0.0}, {}),
                   ("Transform", {"Scale": 150.0}, low("Scale", 150.0, 170.0))]),
