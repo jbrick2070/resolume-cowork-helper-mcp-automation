@@ -100,14 +100,23 @@ def peak(name, params, pname, items):
     return max([x for x in (fnum(el.get("value")), f["hi"] if f else None) if x is not None] or [0.0])
 
 
+def fastest(name, params, pname, items):
+    """Like peak(), for a parameter that runs both ways: how far from zero it can get."""
+    el = params.get(pname)
+    f = fft_of(el) if el is not None else None
+    return max([abs(peak(name, params, pname, items))] + ([abs(fnum(el.get("value"), 0.0))] if el is not None else [])
+               + ([float("inf") if f[k] is None else abs(f[k]) for k in ("lo", "hi")] if f else []))      # no range: all of it
+
+
 def over_caps(where, name, params, items):
     shown = display(name, items)
     if shown == "Grid Cloner":                   # what a grid costs is its copies: 2 x 9 is half of the 6 x 6 the caps allow
         copies = peak(name, params, "Columns", items) * peak(name, params, "Rows", items)
         most = K.PARAM_CAPS[shown, "Columns"] * K.PARAM_CAPS[shown, "Rows"]
         return ["%s %s %.0f copies>%.0f" % (where, shown, copies, most)] if copies > most + 1e-9 else []
-    return ["%s %s %s=%.2f>%.2f" % (where, shown, p, peak(name, params, p, items), cap)
-            for (n, p), cap in K.PARAM_CAPS.items() if n == shown and peak(name, params, p, items) > cap + 1e-9]
+    reach = {(n, p): (fastest if (n, p) in K.SIGNED else peak)(name, params, p, items) for n, p in K.PARAM_CAPS if n == shown}
+    return ["%s %s %s=%.3g>%.3g" % (where, shown, p, most, K.PARAM_CAPS[n, p]) for (n, p), most in reach.items()
+            if most > K.PARAM_CAPS[n, p] + 1e-9]
 
 
 def is_strobe(name, params, items):
@@ -328,7 +337,9 @@ def audit_comp(avc, preset=None, quiet_pass=True):
             en, ep = effect_name(rp), effect_params(rp)
             over = over_caps(where, en, ep, EFFECTS)
             flashes = display(en, EFFECTS) in K.STROBE_EFFECTS + ("Trails",)
-            (caps if node is not root or flashes else rack).extend(over)
+            for line in over:
+                limit = any(" %s %s=" % cap in line for cap in K.FLASH_CAPS)
+                (caps if node is not root or flashes or limit else rack).append(line)
             if is_strobe(en, ep, EFFECTS) and any(K.is_saturated_red(x) for x in strobe_colours(ep)):
                 redstrobe.append(where)
     if rack:

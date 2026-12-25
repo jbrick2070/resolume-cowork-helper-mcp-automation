@@ -57,16 +57,19 @@ def _end(text, start):
     raise ValueError("a ParamRange that never closes")
 
 
-def _cap(text, start, most, always=False):
-    """Hold the <ParamRange> at `start` to `most`: its value, and the range the music or a knob sweeps."""
+def _cap(text, start, most, always=False, least=0.0):
+    """Hold the <ParamRange> at `start` between `least` and `most`: its value, and the range the music or a knob sweeps."""
+    def held(v):
+        return min(most, max(least, float(v)))
     end = _end(text, start)
     head, body = re.match(r"(<ParamRange[^>]*?)/?>(.*)", text[start:end], re.S).groups()
     body = body[:-len("</ParamRange>")] if body else '<PhaseSourceStatic name="PhaseSourceStatic"/>'
-    if float(re.search(r'\bvalue="([^"]*)"', head).group(1)) > most:
-        head = re.sub(r'\bvalue="[^"]*"', 'value="%s"' % most, head)
+    value = float(re.search(r'\bvalue="([^"]*)"', head).group(1))
+    if held(value) != value:
+        head = re.sub(r'\bvalue="[^"]*"', 'value="%s"' % held(value), head)
     sweep = re.search(r'<ValueRange name="startStop" min="([^"]*)" max="([^"]*)"\s*/>\s*$', body)
-    if sweep and max(map(float, sweep.groups())) > most:
-        low, high = (min(most, float(v)) for v in sweep.groups())
+    if sweep and any(held(v) != float(v) for v in sweep.groups()):
+        low, high = map(held, sweep.groups())
         body = body[:sweep.start()] + '<ValueRange name="startStop" min="%s" max="%s"/>' % (low, high)
     elif not sweep and (always or not body.lstrip().startswith("<PhaseSourceStatic")):       # without one it sweeps 0 to 1
         body += '<ValueRange name="startStop" min="0" max="%s"/>' % most
@@ -80,7 +83,7 @@ def _dim(clip):
     return _cap(clip, FADER.search(clip).end(), OPACITY, always=True)
 
 
-def _written(fx, name, default, value):
+def _written(fx, name, default, value, least=0.0):
     """The effect with this parameter in it: Avenue leaves out one that is at its default."""
     if fx.endswith("/>") and fx.count("<") == 1:
         fx = fx[:-2].rstrip() + "></RenderPass>"
@@ -89,7 +92,7 @@ def _written(fx, name, default, value):
     if '<ParamRange name="%s"' % name not in fx:
         fx = fx.replace('<Params name="Params">', '<Params name="Params"><ParamRange name="%s" T="DOUBLE" default="%s" '
                         'value="%s"><PhaseSourceStatic name="PhaseSourceStatic"/></ParamRange>' % (name, default, value), 1)
-    return _cap(fx, fx.index('<ParamRange name="%s"' % name), value)
+    return _cap(fx, fx.index('<ParamRange name="%s"' % name), value, least=least)
 
 
 def _effect(m):
@@ -98,7 +101,7 @@ def _effect(m):
 
 
 def _travel(m):
-    return _written(m.group(0), "Zoom", "0.05", ZOOM)
+    return _written(m.group(0), "Zoom", "0.05", ZOOM, least=-ZOOM)          # it runs both ways
 
 
 def patch(text):

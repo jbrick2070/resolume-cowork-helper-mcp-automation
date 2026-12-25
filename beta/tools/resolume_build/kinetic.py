@@ -35,6 +35,11 @@ PARAM_CAPS = {
     ("Goo", "Resolution"): 48.0,
     ("Trails", "Feedback"): 0.82,
 }
+# These run both ways, so their cap holds in both directions; and Avenue's own default is above it, so a design that
+# leaves the parameter out gets the cap written in.
+SIGNED = {("Infinite Zoom", "Zoom")}
+FAST_DEFAULT = {("Infinite Zoom", "Zoom")}
+FLASH_CAPS = {("Infinite Zoom", "Zoom")}         # a flash limit, not a GPU one: it holds on the composition's rack too
 # Parameters that must be at least this much, so captions stay readable.
 PARAM_FLOORS = {
     ("Text Block", "Size"): 0.5,
@@ -79,10 +84,21 @@ def _cap_params(name, params, fft, report, where):
     for (n, p), cap in PARAM_CAPS.items():
         if n != name:
             continue
+        spec = (fft or {}).get(p)
+        if (n, p) in FAST_DEFAULT and p not in params:
+            report("%s: %s/%s left out -> %s (Avenue's default is faster)" % (where, n, p, cap))
+            params[p] = cap
+        if (n, p) in SIGNED:
+            if float(params[p]) < -cap:
+                report("%s: %s/%s %s -> %s (kinetic cap)" % (where, n, p, params[p], -cap))
+                params[p] = -cap
+            for end in ("floor", "ceiling"):
+                if spec and float(spec.get(end, 0)) < -cap:
+                    report("%s: fft %s %s/%s %s -> %s (kinetic cap)" % (where, end, n, p, spec[end], -cap))
+                    spec[end] = -cap
         if p in params and float(params[p]) > cap:
             report("%s: %s/%s %s -> %s (kinetic cap)" % (where, n, p, params[p], cap))
             params[p] = cap
-        spec = (fft or {}).get(p)
         if spec and float(spec.get("ceiling", 0)) > cap:
             report("%s: fft ceiling %s/%s %s -> %s (kinetic cap)" % (where, n, p, spec["ceiling"], cap))
             spec["ceiling"] = cap
