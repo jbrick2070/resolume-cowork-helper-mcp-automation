@@ -55,7 +55,10 @@ SCOPE_LAYER = 8
 
 def crossfader_side(layer, blend, full_centre=False):
     """1 = side A, 2 = side B, 0 = neither. With full_centre an Alpha layer is on neither, so it can cover the picture,
-    unless it is "sides": then every layer keeps its side, for packs whose crossfader people already know."""
+    unless it is "sides": then every layer keeps its side, for packs whose crossfader people already know. "free" keeps all
+    layers off it: a covering layer at the bottom goes dark as soon as another layer is on a side (measured on 7.29)."""
+    if full_centre == "free":
+        return 0
     if full_centre and full_centre != "sides" and blend == "Alpha":
         return 0
     return 1 if layer in XFADE_A else 2 if layer in XFADE_B else 0

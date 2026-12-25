@@ -42,6 +42,7 @@ SPEC = {
     "the-mixers": ("the-mixers", "The Mixers - V-4, MXPro, MX-1 + JVC.avc", "the-mixers"),
     "ecdysis": ("ecdysis", "Ecdysis - Complete Metamorphosis.avc", "ecdysis"),
     "night-shift": ("night-shift", "The Night Shift.avc", "night-shift"),
+    "open-house": ("open-house", "Open House - New Year Countdown.avc", "open-house"),
     "the-mixers-still": ("the-mixers-still", "The Mixers - V-4, MXPro, MX-1 + JVC.avc", "the-mixers"),
 }
 
@@ -83,8 +84,9 @@ def build(slug, out_dir, decks_path=None, spectral=False):
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
     os.makedirs(out_dir)
-    blends = {k: v for k, v in rec["blends"].items()
-              if PACK.LAYER_BLENDS.get(k, "Add") != v}
+    # a pack that names its blends in bible.json means those; older packs only have them in the built file
+    blends = {} if bible.get("layer_blends") else {k: v for k, v in rec["blends"].items()
+                                                   if PACK.LAYER_BLENDS.get(k, "Add") != v}
     avc, preset, rep, counts = PACK.build_pack(
         bible, decks, rack, out_dir, theme, rec["preset_id"], rec["id_base"],
         row_colors=CLI.row_colors_for(bible), layer_blends=blends)

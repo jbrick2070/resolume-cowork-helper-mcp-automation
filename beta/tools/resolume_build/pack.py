@@ -196,14 +196,21 @@ def safe_name(name):
     return re.sub(r'[<>:"/\\|?*]', " -", name).strip()
 
 
+def blends_of(bible, override=None):
+    """Blend mode of each layer: the standard, then the pack's own choice, then the command line."""
+    blends = dict(LAYER_BLENDS)
+    blends.update({int(k): v for k, v in (bible.get("layer_blends") or {}).items()})
+    blends.update(override or {})
+    return blends
+
+
 def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
                macros=None, bands=None, layer_blends=None, row_colors=None,
                scene_colors=None, notes=""):
     """Build everything. Returns (avc_path, preset_path, report)."""
     lib = LIB.Library()
     rep = Report()
-    blends = dict(LAYER_BLENDS)
-    blends.update(layer_blends or {})
+    blends = blends_of(bible, layer_blends)
     comp_name = bible["comp_name"]
     preset_name = "APC 40 MK II - %s" % bible["pack_name"]
     comp = AVC.Composition(comp_name, midi_preset=preset_name,

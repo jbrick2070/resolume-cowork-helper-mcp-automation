@@ -1,16 +1,13 @@
 # Res React Telemetry — "The Measuring Room"
 
-> **STATUS: BETA — completely untested. Not on hardware, and not yet on a screen.**
-> Built 2026-08-07 from the XML up. Every claim below was verified against the *file
-> format* — it parses, the IDs are unique, the counts hold, every shortcut species and
-> generator block clones a rig-saved donor — but the composition **has not been opened
-> in Resolume even once**. No pad has been pressed, no trace has been drawn, no pedal
-> has been pressed. Its sibling [`../lexicon-ii/`](../lexicon-ii/) has since been opened
-> once; this one has not.
+> **STATUS: BETA. The current files have been on a screen, not yet under anyone's hands.**
+> Built 2026-08-07 from the XML up and checked against the file format. On 2026-12-25 the rebuild was opened
+> in Avenue 7.29 and photographed: the SNOW bed was far too bright and is now at 16 %. It has not been
+> played to music, and the rebuilt preset has not been tried on the APC40.
 >
 > On 2026-11-27 the preset was brought up to the kit's
 > [operator standard](../OPERATOR_STANDARD.md) (13 of 13 rules, built into the
-> generator). That change is as untested as the rest.
+> generator). That change has not been tried on the hardware either.
 >
 > For the brave: it's two files and about ninety seconds to find out. Everything is
 > regenerable from `tools/`.
@@ -20,8 +17,7 @@
 > column 8, text wrapping and running off the frame, rows on top of each other, uneven
 > VU columns, a hot FFT, a dead RGB knob, the Record lamp values, and a Stop button
 > this APC40 does not have. All nine are fixed in the generators and the files here
-> are the rebuild. **The rebuild itself has not been back on the rig**: its layout is
-> proved from font metrics inside the build, not yet seen on a screen.
+> are the rebuild.
 
 Five decks = **five fictional instruments, all pointed at the same room**. Whatever the
 music does, the machines report it — the FFT is not a garnish here, it is the subject:
@@ -123,7 +119,8 @@ beta/telemetry/
 ```
 
 Rebuild cycle: edit `tools/telemetry_content.py` → `python build_telemetry.py` →
-`python gen_preset_telemetry.py` → `python gen_padmap_telemetry.py`. The builds refuse
+`python gen_preset_telemetry.py` → `python gen_padmap_telemetry.py`, then, from `beta/tools`,
+`python -m resolume_build.calm_strobes <the .avc>`, which slows and dims the strobe cells. The builds refuse
 to write unless the XML parses, IDs and MIDI keys are unique, the clip and generator
 counts hold, exactly one strobe cell exists per deck, **every one of the 149 surface
 addresses is mapped**, every duplicated path is a declared mirror, and the thirteen

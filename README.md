@@ -12,7 +12,7 @@ experimental FFT-reactive compositions under `beta/`.
 <!-- gallery:start -->
 ## The compositions
 
-17 compositions; 16 of them photographed from Avenue's own output. Click a frame for its full card, or see
+21 compositions; 20 of them photographed from Avenue's own output. Click a frame for its full card, or see
 the [whole gallery](gallery/README.md).
 
 | | |
@@ -34,6 +34,10 @@ the [whole gallery](gallery/README.md).
 | <a href="gallery/README.md#the-manual---avenue-7281"><img src="gallery/the-manual/hero.jpg" alt="The Manual - Avenue 7.28.1" width="320"></a> | **The Manual - Avenue 7.28.1** · beta<br>A composition about Resolume itself: the vocabulary, the clip, parameter animation, the 62 blend modes, this rig.<br>[`beta/the-manual/`](beta/the-manual) |
 | <a href="gallery/README.md#the-surface---apc40-mkii--midi"><img src="gallery/the-surface/hero.jpg" alt="The Surface - APC40 mkII + MIDI" width="320"></a> | **The Surface - APC40 mkII + MIDI** · beta<br>The controller every pack here is played on, drawn as schematics, every number from Akai's protocol document.<br>[`beta/the-surface/`](beta/the-surface) |
 | <a href="gallery/README.md#the-mixers---v-4-mxpro-mx-1--jvc"><img src="gallery/the-mixers/hero.jpg" alt="The Mixers - V-4, MXPro, MX-1 + JVC" width="320"></a> | **The Mixers - V-4, MXPro, MX-1 + JVC** · beta<br>Three video mixers (Edirol V-4, Videonics MXPro, MX-1), a JVC S-VHS deck beside a pro edit controller, and the APC40 itself; LEFT and RIGHT walk the six decks.<br>[`beta/the-mixers/`](beta/the-mixers) |
+| <a href="gallery/README.md#open-house---new-year-countdown"><img src="gallery/open-house/hero.jpg" alt="Open House - New Year Countdown" width="320"></a> | **Open House - New Year Countdown** · beta<br>Sixty windows go dark one by one, then the whole block throws its shutters open. The last minute runs by itself, from every scene.<br>[`beta/open-house/`](beta/open-house) |
+| <a href="gallery/README.md#the-night-shift"><img src="gallery/night-shift/hero.jpg" alt="The Night Shift" width="320"></a> | **The Night Shift** · beta<br>A moth drinks from one Datura flower and carries pollen to another. Drawn by seven shaders that Astra (GPT 6.3) wrote.<br>[`beta/night-shift/`](beta/night-shift) |
+| <a href="gallery/README.md#ecdysis---complete-metamorphosis"><img src="gallery/ecdysis/hero.jpg" alt="Ecdysis - Complete Metamorphosis" width="320"></a> | **Ecdysis - Complete Metamorphosis** · beta<br>A caterpillar takes itself apart and becomes a moth. Drawn by eight shaders that Neon (Gemini 4) wrote.<br>[`beta/ecdysis/`](beta/ecdysis) |
+| <a href="gallery/README.md#path-dependence"><img src="gallery/path-dependence/hero.jpg" alt="Path Dependence" width="320"></a> | **Path Dependence** · beta<br>Pictures that remember how they got here, made with this kit's own Path plugins.<br>[`beta/path-dependence/`](beta/path-dependence) |
 
 <!-- gallery:end -->
 

@@ -68,6 +68,14 @@ COMPS = [
      "The controller every pack here is played on, drawn as schematics, every number from Akai's protocol document."),
     ("the-mixers", "The Mixers - V-4, MXPro, MX-1 + JVC", "beta/the-mixers/The Mixers - V-4, MXPro, MX-1 + JVC.avc", "beta/the-mixers",
      "Three video mixers (Edirol V-4, Videonics MXPro, MX-1), a JVC S-VHS deck beside a pro edit controller, and the APC40 itself; LEFT and RIGHT walk the six decks."),
+    ("open-house", "Open House - New Year Countdown", "beta/open-house/Open House - New Year Countdown.avc", "beta/open-house",
+     "Sixty windows go dark one by one, then the whole block throws its shutters open. The last minute runs by itself, from every scene."),
+    ("night-shift", "The Night Shift", "beta/night-shift/The Night Shift.avc", "beta/night-shift",
+     "A moth drinks from one Datura flower and carries pollen to another. Drawn by seven shaders that Astra (GPT 6.3) wrote."),
+    ("ecdysis", "Ecdysis - Complete Metamorphosis", "beta/ecdysis/Ecdysis - Complete Metamorphosis.avc", "beta/ecdysis",
+     "A caterpillar takes itself apart and becomes a moth. Drawn by eight shaders that Neon (Gemini 4) wrote."),
+    ("path-dependence", "Path Dependence", "beta/path-dependence/Path Dependence.avc", "beta/path-dependence",
+     "Pictures that remember how they got here, made with this kit's own Path plugins."),
 ]
 
 # The clip grid, as fractions of a maximised Avenue 7.28.1 window (default layout, this rig).
@@ -354,7 +362,7 @@ def shoot(slug, title, rel, folder, blurb, out_root):
 
 def write_readme(manifest, out_root):
     lines = ["# Gallery", "",
-             "Every composition in this kit, opened on Resolume Avenue 7.28.1 and photographed from its own Composition Monitor.",
+             "Every composition in this kit, opened in Resolume Avenue 7.28 or 7.29 and photographed from its own Composition Monitor.",
              "Each card shows the most interesting of the frames sampled (up to %d decks x %d columns), the part of Avenue's"
              % (MAX_DECKS, MAX_COLS),
              "clip grid it uses, and where it lives. To show each composition whole, layers were taken off the crossfader and",

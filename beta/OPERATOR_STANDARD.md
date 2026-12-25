@@ -42,7 +42,7 @@ Thirteen rules, a dot is a pass.
 | Signal Lost, Studio One, The Library And The Hand, The Manual, The Surface, The Mixers | 13 of 13 |
 | Dead Air, Dew Line | 13 of 13 |
 | Lexicon v1, Lexicon v2, Nisei v1, TestCard v1, Orbit v1, React v4.4, SPECIMEN | 13 of 13 |
-| Telemetry v1 | 13 of 13 (never opened in Resolume) |
+| Telemetry v1 | 13 of 13 (opened 25 Dec 2026, never on hardware) |
 | EarthSearch EP01 | 7 of 13 (live show; arrows, PLAY and STOP ALL stay as designed) |
 
 The instrument packs get there by construction: they are all generated from one control table.

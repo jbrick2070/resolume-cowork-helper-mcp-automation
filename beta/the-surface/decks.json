@@ -3670,7 +3670,7 @@
       {
        "effect": "Infinite Zoom",
        "params": {
-        "Zoom": 0.05,
+        "Zoom": 0.03,
         "Rotation Speed": 0.0,
         "Range": 2.0,
         "Num Slices": 4,
@@ -10034,7 +10034,7 @@
       {
        "effect": "Infinite Zoom",
        "params": {
-        "Zoom": 0.05,
+        "Zoom": 0.03,
         "Rotation Speed": 0.0,
         "Range": 2.0,
         "Num Slices": 4,
@@ -10270,8 +10270,8 @@
       {
        "effect": "Shape Mask",
        "params": {
-        "Shape": "Hexagram",
-        "Scale": 60.0,
+        "Shape": "Triangle",
+        "Scale": 70.0,
         "Rotation": 0.0,
         "Feather": 2.0
        },
@@ -10280,9 +10280,16 @@
          "band": "low",
          "gain": 8.0,
          "release": 220,
-         "floor": 60.0,
-         "ceiling": 84.0
+         "floor": 70.0,
+         "ceiling": 91.0
         }
+       }
+      },
+      {
+       "effect": "PolarKaleido",
+       "params": {
+        "Rings": 1,
+        "Parts": 5
        }
       },
       {
@@ -10297,7 +10304,7 @@
       }
      ],
      "opacity": 1.0,
-     "why": "Graphics pass: a star wipe, over and over, in the deck's own colours."
+     "why": "Graphics pass: a five-pointed star wipe, over and over, in the deck's own colours."
     },
     {
      "layer": 2,

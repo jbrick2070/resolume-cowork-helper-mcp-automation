@@ -18,7 +18,8 @@ brought into line on 2026-10-23 from the performer's own saved presets and are n
 Both generative compositions remain useful as references for the FFT prompts,
 manifests, and FFGL plugins. Their APC40 controller pairings have not been
 accepted as end-to-end verified builds. Use them for experimentation, not as
-the stable install path.
+the stable install path. On 25 December 2026 both got new pictures: a palette and backgrounds of its own for each
+deck, drawn by `tools/resolume_build/older_comps.py`. Their pads, layers and presets are as they were.
 
 `lexicon/` is a self-contained wordplay instrument — 40 pads, 40 words, a
 sentence machine built entirely from native Text Block sources. Played on the
@@ -37,7 +38,7 @@ seismograph, VU array, polygraph, Geiger counter) that all measure the room's
 audio; the FFT is the subject, not the garnish. 200 native-generator pads drawn
 in block-element raster typography, one shortcut on each of the **149 physical
 controls**, and the operator standard built into its generator (13 of 13).
-**Completely untested: it has not been opened in Resolume even once**; see
+Opened in Avenue 7.29 and photographed on 25 December 2026; **the rebuilt files have not been played on the hardware**; see
 `telemetry/README.md`.
 
 `library-hand/` is **The Library And The Hand**, a procedural pack cut from a

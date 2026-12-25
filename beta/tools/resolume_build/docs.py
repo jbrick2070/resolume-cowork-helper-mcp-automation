@@ -56,7 +56,9 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
     A("* **Pads are the five playable layers.** Bottom row = BED, then BODY, "
       "FIGURE, LIGHT, TEXT. Mix any pad with any other; the three "
       "non-pad layers (AURA, GRAIN, SCOPE) only change with a scene.")
-    if bible.get("full_centre") not in (None, False, "sides"):
+    if bible.get("full_centre") == "free":
+        A("* **The crossfader** does nothing in this pack, on purpose: no layer is on a side, so no hand can fade the picture away.")
+    elif bible.get("full_centre") not in (None, False, "sides"):
         side = lambda s: " and ".join(", ".join(k for k, v in manifest["crossfader"].items() if v == s).rsplit(", ", 1))
         A("* **The crossfader** takes the environment (%s) out on the right and %s out on the left. %s stay up. Hard right "
           "is the figure and its caption on black; centre is everything, at full brightness." % (side("A"), side("B"), side("")))
@@ -75,6 +77,10 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
       "low, mid and high anchors, SCOPE depth, and TIME (composition speed "
       "0-2x) on knob 8.")
     A("")
+    if bible.get("notes"):                                # the pack's own chapter, in Markdown
+        for line in bible["notes"]:
+            A(line)
+        A("")
     A("## FFT philosophy")
     A("")
     A(bible.get("fft_philosophy", ""))

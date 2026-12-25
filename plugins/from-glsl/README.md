@@ -26,8 +26,8 @@ void main() { fragColor = opaque( vec3( uv, Drive ) ); }
 - `Drive` is added as the first parameter. Link it to an FFT band.
 - `T` is seconds times 2 x Speed, integrated, so turning Speed never jumps.
 - `Left` is the seconds until the next 1 January, 00:00 on the PC's clock. It runs on below zero for twelve hours after.
-  A parameter named `Trim` moves midnight by up to 60 s either way (0.5 is the PC's clock), to match a DJ's or a TV's.
-  With one named `Rehearse` above 0.5, every second full minute is midnight, for practice.
+  With a parameter named `Cue` above 0, midnight comes Cue x 60 seconds after the clip was launched instead: for a DJ whose
+  clock is off, and for practice.
 - `Year` (an int) is the year that 1 January begins.
 - Memory needs a second file, `<slug>.step.glsl`: it reads `sampler2D State`, writes `next`, and runs `steps` times per
   1/60 s. `Frame` counts from 0; seed on 0.

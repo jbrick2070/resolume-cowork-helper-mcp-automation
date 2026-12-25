@@ -1,8 +1,9 @@
 #include "PathPlugin.h"
-#include "shaders.h"// written by make.py: glsl::common and one namespace `self` for this plugin
+#include "shaders.h" // written by make.py: glsl::common and one namespace `self` for this plugin
 
 #include <cmath>
 #include <ctime>
+#include <string>
 
 /// Seconds until the next local 1 January, and the year it begins. For the first 12 hours of a year it counts on below zero.
 struct NewYear
@@ -40,11 +41,16 @@ public:
 			uniforms.push_back( uniform );
 			if( uniform == "Speed" )
 				speed = int( i );
-			if( uniform == "Trim" )
-				trim = int( i );
-			if( uniform == "Rehearse" )
-				rehearse = int( i );
+			if( uniform == "Cue" )
+				cue = int( i );
 		}
+	}
+
+	/// Resolume calls this each time the clip is launched, also when the preview kept it running. Measured on 7.29.
+	FFResult Connect() override
+	{
+		launched = std::chrono::steady_clock::now();
+		return PathPlugin::Connect();
 	}
 
 protected:
@@ -75,17 +81,14 @@ protected:
 	}
 
 private:
-	/// Trim moves midnight by up to a minute either way. With Rehearse above 0.5, every second full minute on the PC's clock
-	/// is midnight. That needs no memory, so clips that start at different times still agree.
+	/// Midnight is on the PC's clock. With Cue above 0 it comes Cue x 60 seconds after the clip was launched instead.
 	void SetLeft()
 	{
 		const NewYear next;
 		year = next.year;
 		left = next.left;
-		if( rehearse >= 0 && P( rehearse ) > 0.5f )
-			left = std::remainder( left, 120.0 );
-		if( trim >= 0 )
-			left += ( P( trim ) - 0.5 ) * 120.0;
+		if( cue >= 0 && P( cue ) > 0.0f )
+			left = 60.0 * P( cue ) - std::chrono::duration< double >( std::chrono::steady_clock::now() - launched ).count();
 	}
 	void Set( ffglex::FFGLShader& shader, int w, int h, float t )
 	{
@@ -102,8 +105,9 @@ private:
 	ffglex::FFGLShader image, step;
 	Loop state;
 	std::vector< std::string > uniforms;
-	int speed = -1, trim = -1, rehearse = -1, count = 0, year = 0;
+	int speed = -1, cue = -1, count = 0, year = 0;
 	double left = 0.0;
+	std::chrono::steady_clock::time_point launched = std::chrono::steady_clock::now();
 };
 
 static CFFGLPluginInfo PluginInfo( PluginFactory< ShaderPlugin >, self::id, self::name, 2, 1, 1, 0, FF_SOURCE, self::about, self::credit );

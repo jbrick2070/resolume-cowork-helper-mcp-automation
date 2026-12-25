@@ -3,7 +3,7 @@
 """
 add_film_layer.py - put the 20 Sume/HeyGen clips under the Studio One instrument.
 
-Takes the built composition and its APC40 preset and writes a FILM edition:
+Builds the instrument from decks.json and film_beds.json, takes its APC40 preset, and writes a FILM edition:
   * a ninth layer, FILM, at the very bottom (layer 1), Alpha blend, crossfader
     side A, so BED (Add) and everything above it composite on top of the film;
   * one video clip per rendered scene in the matching deck column, 5.17 s,
@@ -18,18 +18,19 @@ Copies them to C:\\Resolume Clips\\studio_one and points the composition there
 Writes packs/studio-one/Studio One - War Of The Worlds 1938 FILM.avc
        packs/studio-one/APC 40 MK II - Studio One FILM.xml
 """
+import json
 import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, ROOT)
-from resolume_build import avc as AVC  # noqa: E402
+from resolume_build import avc as AVC, rebuild_all as REBUILD  # noqa: E402
 
-AVC_IN = os.path.join(HERE, "Studio One - War Of The Worlds 1938.avc")
 AVC_OUT = os.path.join(HERE, "Studio One - War Of The Worlds 1938 FILM.avc")
 PRESET_IN = os.path.join(HERE, "APC 40 MK II - Studio One.xml")
 PRESET_OUT = os.path.join(HERE, "APC 40 MK II - Studio One FILM.xml")
@@ -39,6 +40,7 @@ MEDIA = os.path.join(HERE, "media")              # the repo's copy
 LIBRARY = r"C:\Resolume Clips\studio_one"        # the performer's clip library: the composition points here
 ID_BASE = 1792000800000          # clear of the builder's 1792000000000.. and preset 1792000900000..
 W, H = 1920, 1080
+PAPER = ("Visitors' Card", "Script Page", "Front Page")   # drawn sheets of paper; the film shows real ones there
 PLAY_MODE_PING_PONG = 1          # Transport PlayMode: 0 Loop, 1 Ping Pong, 2 Play Once
 
 
@@ -157,8 +159,24 @@ def scene_clips():
     return out
 
 
+def base():
+    """The instrument as in decks.json, but with the quiet backgrounds of film_beds.json: the bold ones would hide the film."""
+    decks = json.load(open(os.path.join(HERE, "decks.json"), encoding="utf-8"))
+    rows = decks["decks"] if isinstance(decks, dict) else decks
+    for deck, beds in zip(rows, json.load(open(os.path.join(HERE, "film_beds.json"), encoding="utf-8"))):
+        deck["clips"] = beds + [c for c in deck["clips"] if c["layer"] != 1]
+        for c in deck["clips"]:
+            if c["name"] in PAPER:
+                c["opacity"] = 0.15
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, "decks.json")
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(decks, f)
+        return open(REBUILD.build("studio-one", os.path.join(tmp, "out"), decks_path=path)[0], encoding="utf-8").read()
+
+
 def main():
-    src = open(AVC_IN, encoding="utf-8").read()
+    src = base()
     ids = AVC._Ids(ID_BASE)
     clips = scene_clips()
     n_total = sum(len(v) for v in clips.values())
@@ -175,6 +193,11 @@ def main():
 
     # 2. the FILM layer goes in front of layer 1 (now layer 2)
     first_layer = xml.index('\t<Layer name="Layer" ')
+    # BED is no longer the bottom layer: an Add layer over the film is whole at 0.5, and at 1.0 it hides the film
+    full = '<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="1.0">'
+    bed = xml.index(full, first_layer)
+    assert bed < xml.index("</Layer>", first_layer), "BED opacity not found"
+    xml = xml[:bed] + full.replace('"1.0"', '"0.5"') + xml[bed + len(full):]
     xml = xml[:first_layer] + film_layer_xml(ids) + "\n" + xml[first_layer:]
 
     # 3. the clips: in each deck, after its <Column> elements, before its first <Clip>

@@ -1,6 +1,6 @@
 # Gallery
 
-Every composition in this kit, opened on Resolume Avenue 7.28.1 and photographed from its own Composition Monitor.
+Every composition in this kit, opened in Resolume Avenue 7.28 or 7.29 and photographed from its own Composition Monitor.
 Each card shows the most interesting of the frames sampled (up to 6 decks x 4 columns), the part of Avenue's
 clip grid it uses, and where it lives. To show each composition whole, layers were taken off the crossfader and
 solo/bypass cleared for the photographs (live state only, nothing saved); dashboard knobs are as saved.
@@ -107,3 +107,27 @@ The controller every pack here is played on, drawn as schematics, every number f
 Three video mixers (Edirol V-4, Videonics MXPro, MX-1), a JVC S-VHS deck beside a pro edit controller, and the APC40 itself; LEFT and RIGHT walk the six decks.  [`beta/the-mixers/`](../beta/the-mixers)
 
 ![The Mixers - V-4, MXPro, MX-1 + JVC](the-mixers/card.jpg)
+
+## Open House - New Year Countdown
+
+Sixty windows go dark one by one, then the whole block throws its shutters open. The last minute runs by itself, from every scene.  [`beta/open-house/`](../beta/open-house)
+
+![Open House - New Year Countdown](open-house/card.jpg)
+
+## The Night Shift
+
+A moth drinks from one Datura flower and carries pollen to another. Drawn by seven shaders that Astra (GPT 6.3) wrote.  [`beta/night-shift/`](../beta/night-shift)
+
+![The Night Shift](night-shift/card.jpg)
+
+## Ecdysis - Complete Metamorphosis
+
+A caterpillar takes itself apart and becomes a moth. Drawn by eight shaders that Neon (Gemini 4) wrote.  [`beta/ecdysis/`](../beta/ecdysis)
+
+![Ecdysis - Complete Metamorphosis](ecdysis/card.jpg)
+
+## Path Dependence
+
+Pictures that remember how they got here, made with this kit's own Path plugins.  [`beta/path-dependence/`](../beta/path-dependence)
+
+![Path Dependence](path-dependence/card.jpg)

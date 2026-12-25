@@ -1,0 +1,328 @@
+{
+ "pack_name": "Open House",
+ "comp_name": "Open House - New Year Countdown",
+ "tagline": "Sixty windows go dark one by one. Then the whole block throws its shutters open.",
+ "fft_philosophy": "Bass moves the guests, the traffic and the curtains. Mids tilt shutters and stretch landings. Highs flex aerials and open rockets. Nothing you hear changes the brightness or the count.",
+ "wildcard_rationale": "Launch single clips from two different houses. The count is the same on every BED, so nothing you mix can miss midnight.",
+ "made_from": "drawn by eight shaders written for this evening, with stock Resolume generators around them and no media files. The idea of the block is Astra's (GPT 6.3), the slow ripple of every second and the warm breath out Neon's (Gemini 4), the clock and the shaders are Claude's",
+ "needs": "copy the eight DLL files from `plugins/` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them the picture is missing.",
+ "notes": [
+  "## The count",
+  "",
+  "From sixty seconds before midnight every BED clip, in every deck, becomes the same building: exactly as many lit windows as seconds, one shutter per second, a large number between them. At zero the last light goes out, a second later all sixty swing open, and HAPPY NEW YEAR and the year stand in the sky. After four minutes the scene you had comes back. The other layers leave by themselves at sixty and return. Nothing has to be pressed.",
+  "",
+  "* It follows **this computer's clock**. Check that against the DJ or the television before the show.",
+  "* If they differ, use deck 3: press **column 8 (Count 60 now)** sixty seconds before their midnight, or **column 7 (Count 10 now)** on their ten.",
+  "* To rehearse, press column 8 at any time. Launch another column to end it; column 8 then starts at sixty again. Pressing 8 while it counts changes nothing.",
+  "* In the last minute keep BED up and VOID, ECHO and the rack effects down. The crossfader is out of action here, so it cannot take the count away.",
+  "* The year is read from the clock. Only two TEXT clips name it: deck 3 column 8 (26 > 27) and deck 4 column 8 (HELLO 27)."
+ ],
+ "full_centre": "free",
+ "layer_blends": {
+  "1": "Alpha",
+  "2": "Add",
+  "3": "Alpha",
+  "4": "Add",
+  "5": "Alpha",
+  "6": "Overlay",
+  "7": "Add",
+  "8": "Add"
+ },
+ "layer_transition_ms": {
+  "1": 900,
+  "2": 500,
+  "3": 400,
+  "4": 600,
+  "5": 250,
+  "6": 900,
+  "7": 600,
+  "8": 300
+ },
+ "decks": [
+  {
+   "name": "Street Level",
+   "slug": "street-level",
+   "theme": "Doors to 23:00. The street fills up.",
+   "world": "Cobalt shop fronts and passing headlights. Few windows are lit; more people arrive.",
+   "columns": [
+    "Shops",
+    "Duplex",
+    "Terrace",
+    "Courtyard",
+    "Towers",
+    "Hotel",
+    "Station",
+    "Skyline"
+   ],
+   "palette": [
+    {
+     "role": "night",
+     "hex": "#050b21",
+     "why": "The sky behind everything."
+    },
+    {
+     "role": "wall",
+     "hex": "#0d1c4d",
+     "why": "Brick and closed shutters."
+    },
+    {
+     "role": "lamp",
+     "hex": "#ffc76b",
+     "why": "Somebody is home."
+    },
+    {
+     "role": "paper",
+     "hex": "#f4f1e6",
+     "why": "Type, digits and paper."
+    },
+    {
+     "role": "second lamp",
+     "hex": "#66bfff",
+     "why": "The other rooms."
+    }
+   ],
+   "text_corpus": [
+    "WELCOME",
+    "COME ON IN",
+    "UP ALL NIGHT",
+    "LOOK UP",
+    "ONE LAST NIGHT",
+    "UNDER ONE ROOF",
+    "JUST ARRIVED",
+    "UP ALL NIGHT"
+   ],
+   "moments": [
+    "Start with BED 1 alone and add TRAFFIC when the room does.",
+    "Park on column 5: the clock shows how long is left."
+   ]
+  },
+  {
+   "name": "Upstairs",
+   "slug": "upstairs",
+   "theme": "23:00 to 23:55. The parties find each other.",
+   "world": "Coral staircases zigzag between the flats. This deck moves the most.",
+   "columns": [
+    "Shops",
+    "Duplex",
+    "Terrace",
+    "Courtyard",
+    "Towers",
+    "Hotel",
+    "Station",
+    "Skyline"
+   ],
+   "palette": [
+    {
+     "role": "night",
+     "hex": "#1f0612",
+     "why": "The sky behind everything."
+    },
+    {
+     "role": "wall",
+     "hex": "#55161f",
+     "why": "Brick and closed shutters."
+    },
+    {
+     "role": "lamp",
+     "hex": "#ff9e61",
+     "why": "Somebody is home."
+    },
+    {
+     "role": "paper",
+     "hex": "#fff0de",
+     "why": "Type, digits and paper."
+    },
+    {
+     "role": "second lamp",
+     "hex": "#ffdb9e",
+     "why": "The other rooms."
+    }
+   ],
+   "text_corpus": [
+    "UPSTAIRS",
+    "FEEL THE ROOM",
+    "FIND YOUR PEOPLE",
+    "ALL TOGETHER",
+    "HIGHER NOW",
+    "EVERY ROOM IS OURS",
+    "UP ALL NIGHT",
+    "ALL TOGETHER"
+   ],
+   "moments": [
+    "Alternate columns 1 and 5 for two staircases that lean apart.",
+    "Drop BED and leave the stairs on black."
+   ]
+  },
+  {
+   "name": "Lights Out",
+   "slug": "lights-out",
+   "theme": "23:55 through midnight. Hands off.",
+   "world": "Honey-coloured windows in midnight blue. The clock stands in the middle; at sixty seconds the building takes over.",
+   "columns": [
+    "Shops",
+    "Duplex",
+    "Terrace",
+    "Courtyard",
+    "Towers",
+    "Hotel",
+    "Count 10 now",
+    "Count 60 now"
+   ],
+   "palette": [
+    {
+     "role": "night",
+     "hex": "#050817",
+     "why": "The sky behind everything."
+    },
+    {
+     "role": "wall",
+     "hex": "#0c122e",
+     "why": "Brick and closed shutters."
+    },
+    {
+     "role": "lamp",
+     "hex": "#ffb342",
+     "why": "Somebody is home."
+    },
+    {
+     "role": "paper",
+     "hex": "#fff5db",
+     "why": "Type, digits and paper."
+    },
+    {
+     "role": "second lamp",
+     "hex": "#ffcc73",
+     "why": "The other rooms."
+    }
+   ],
+   "text_corpus": [
+    "ALMOST THERE",
+    "FIND YOUR PEOPLE",
+    "TEN MINUTES",
+    "GLASSES UP",
+    "ALMOST THERE",
+    "ALL TOGETHER",
+    "LOOK UP",
+    "26 > 27"
+   ],
+   "moments": [
+    "Launch column 1 at 23:55 and take your hands off. Sixty seconds before midnight the building counts by itself.",
+    "If the DJ's clock is off, use column 8 exactly sixty seconds before their midnight, or column 7 on ten."
+   ]
+  },
+  {
+   "name": "Open House",
+   "slug": "open-house",
+   "theme": "00:00 to 00:05 and as long as it lasts.",
+   "world": "Every shutter open, gold paper in the air, everybody's arms up.",
+   "columns": [
+    "Shops",
+    "Duplex",
+    "Terrace",
+    "Courtyard",
+    "Towers",
+    "Hotel",
+    "Station",
+    "Skyline"
+   ],
+   "palette": [
+    {
+     "role": "night",
+     "hex": "#1c1205",
+     "why": "The sky behind everything."
+    },
+    {
+     "role": "wall",
+     "hex": "#4d300f",
+     "why": "Brick and closed shutters."
+    },
+    {
+     "role": "lamp",
+     "hex": "#ffe08c",
+     "why": "Somebody is home."
+    },
+    {
+     "role": "paper",
+     "hex": "#fffaeb",
+     "why": "Type, digits and paper."
+    },
+    {
+     "role": "second lamp",
+     "hex": "#ffb84d",
+     "why": "The other rooms."
+    }
+   ],
+   "text_corpus": [
+    "HAPPY NEW YEAR",
+    "ALL TOGETHER",
+    "WE MADE IT",
+    "OPEN HOUSE",
+    "GLASSES UP",
+    "HUG SOMEBODY",
+    "UNDER ONE ROOF",
+    "HELLO 27"
+   ],
+   "moments": [
+    "Every column here is a full celebration. Change on phrases.",
+    "Solo FIGURE and LIGHT for a crowd under rockets on black."
+   ]
+  },
+  {
+   "name": "Rooftops",
+   "slug": "rooftops",
+   "theme": "00:05 until the lights come on.",
+   "world": "Mint aerials and violet rooflines drift past. The last guests watch the sky get lighter.",
+   "columns": [
+    "Shops",
+    "Duplex",
+    "Terrace",
+    "Courtyard",
+    "Towers",
+    "Hotel",
+    "Station",
+    "Skyline"
+   ],
+   "palette": [
+    {
+     "role": "night",
+     "hex": "#081a1f",
+     "why": "The sky behind everything."
+    },
+    {
+     "role": "wall",
+     "hex": "#261754",
+     "why": "Brick and closed shutters."
+    },
+    {
+     "role": "lamp",
+     "hex": "#8cffd6",
+     "why": "Somebody is home."
+    },
+    {
+     "role": "paper",
+     "hex": "#ecfff8",
+     "why": "Type, digits and paper."
+    },
+    {
+     "role": "second lamp",
+     "hex": "#cc9eff",
+     "why": "The other rooms."
+    }
+   ],
+   "text_corpus": [
+    "UP ON THE ROOF",
+    "ONE MORE",
+    "FIRST LIGHT",
+    "LOOK UP",
+    "WHO IS STILL UP",
+    "ALL NIGHT",
+    "UNDER ONE ROOF",
+    "FIRST LIGHT"
+   ],
+   "moments": [
+    "Let column 8 run. The aerials flex with the hats.",
+    "Take LIGHT down first, then the guests, then the building."
+   ]
+  }
+ ]
+}

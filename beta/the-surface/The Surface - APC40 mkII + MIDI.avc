@@ -14173,7 +14173,7 @@ EIGHT LATCHING TOGGLES" />
 						</Params>
 						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000001038" baseType="Effect" dwType="Effect">
 							<Params name="Params">
-								<ParamRange name="Zoom" T="DOUBLE" default="0.04999999999999999" value="0.05">
+								<ParamRange name="Zoom" T="DOUBLE" default="0.04999999999999999" value="0.03">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
 								</ParamRange>
 								<ParamRange name="Rotation Speed" T="DOUBLE" default="0.0" value="0.0">
@@ -35616,7 +35616,7 @@ AT YOUR OWN SPEED" />
 						</Params>
 						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002442" baseType="Effect" dwType="Effect">
 							<Params name="Params">
-								<ParamRange name="Zoom" T="DOUBLE" default="0.04999999999999999" value="0.05">
+								<ParamRange name="Zoom" T="DOUBLE" default="0.04999999999999999" value="0.03">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
 								</ParamRange>
 								<ParamRange name="Rotation Speed" T="DOUBLE" default="0.0" value="0.0">
@@ -36462,14 +36462,14 @@ DIRECTION - BORDER" />
 						</Params>
 						<RenderPass name="ShapeMask" type="WireEffect" uniqueTypeId="c_2e17262c-0835-4537-b17a-57a6a69e3e59" uniqueId="1795000002494" baseType="Effect" dwType="Effect">
 							<Params name="Params">
-								<ParamChoice name="Shape" T="INT32" default="0" value="6" storeChoices="0" />
+								<ParamChoice name="Shape" T="INT32" default="0" value="2" storeChoices="0" />
 								<ParamRange name="Rotation" T="DOUBLE" default="0.0" value="0.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
 								</ParamRange>
 								<ParamRange name="Feather" T="DOUBLE" default="4.0" value="2.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
 								</ParamRange>
-								<ParamRange name="Scale" T="DOUBLE" default="60.0" value="60.0">
+								<ParamRange name="Scale" T="DOUBLE" default="60.0" value="70.0">
 									<DurationSource />
 									<PhaseSourceFFT name="PhaseSourceFFT" phase="0" linkId="/audioengine/externalfft">
 										<Params name="Params">
@@ -36485,7 +36485,7 @@ DIRECTION - BORDER" />
 											</ParamRange>
 										</Params>
 									</PhaseSourceFFT>
-									<ValueRange name="startStop" min="60.0" max="84.0" />
+									<ValueRange name="startStop" min="70.0" max="91.0" />
 								</ParamRange>
 							</Params>
 						</RenderPass>
@@ -36497,11 +36497,33 @@ DIRECTION - BORDER" />
 							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002496" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
-					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002497" baseType="DryWetEffect">
+					<RenderPass storage="0" name="PolarKaleido" type="DryWetEffect" uniqueTypeId="A190" uniqueId="1795000002497" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002498" baseType="Effect" dwType="Effect">
+						<RenderPass name="PolarKaleido" type="PolarKaleido" uniqueTypeId="A190" uniqueId="1795000002498" baseType="Effect" dwType="Effect">
+							<Params name="Params">
+								<ParamRange name="Rings" T="DOUBLE" default="1.0" value="1.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+								<ParamRange name="Parts" T="DOUBLE" default="1.0" value="5.0">
+									<PhaseSourceStatic name="PhaseSourceStatic" />
+								</ParamRange>
+							</Params>
+						</RenderPass>
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="1795000002499" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002500" baseType="Mixer" />
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002501" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002502" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Zoom" T="DOUBLE" default="0.04999999999999999" value="0.05">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -36524,17 +36546,17 @@ DIRECTION - BORDER" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002499" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002500" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002503" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002504" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002501" />
+					<VideoMixerStateID uniqueId="1795000002505" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Gradient" type="Gradient" uniqueTypeId="A401" uniqueId="1795000002502" baseType="Generator">
+						<RenderPass name="Gradient" type="Gradient" uniqueTypeId="A401" uniqueId="1795000002506" baseType="Generator">
 							<Params name="Params">
 								<ParamChoice name="Method" T="INT32" default="0" value="0" storeChoices="0" />
 								<ParamColor name="Color 1" T="COLOR" default="4278190335" value="4280758716" channelmode="2" paletteEnabled="0" color="4280758716" interpolated="0" />
@@ -36547,7 +36569,7 @@ DIRECTION - BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002503" layerIndex="1" columnIndex="4">
+		<Clip name="Clip" uniqueId="1795000002507" layerIndex="1" columnIndex="4">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Background" value="Background" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -36574,7 +36596,7 @@ DIRECTION - BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002504" />
+				<VideoMixerStateID uniqueId="1795000002508" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -36596,16 +36618,16 @@ DIRECTION - BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002505" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002509" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002506" />
+					<VideoMixerStateID uniqueId="1795000002510" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SolidColor" type="SolidColor" uniqueTypeId="A403" uniqueId="1795000002507" baseType="Generator">
+						<RenderPass name="SolidColor" type="SolidColor" uniqueTypeId="A403" uniqueId="1795000002511" baseType="Generator">
 							<Params name="Params">
 								<ParamColor name="Color" T="COLOR" default="4278190335" value="4280688927" channelmode="2" paletteEnabled="0" color="4280688927" interpolated="0" />
 							</Params>
@@ -36614,7 +36636,7 @@ DIRECTION - BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002508" layerIndex="2" columnIndex="4">
+		<Clip name="Clip" uniqueId="1795000002512" layerIndex="2" columnIndex="4">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="PIP Window" value="PIP Window" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -36641,7 +36663,7 @@ DIRECTION - BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002509" />
+				<VideoMixerStateID uniqueId="1795000002513" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -36663,14 +36685,14 @@ DIRECTION - BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002510" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002514" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002511" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002515" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002512" baseType="Effect" dwType="Effect">
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002516" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Scale W" T="DOUBLE" default="100.0" value="160.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -36690,15 +36712,15 @@ DIRECTION - BORDER" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002513" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002514" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002517" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002518" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002515" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002519" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002516" baseType="Effect" dwType="Effect">
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002520" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Scale" T="DOUBLE" default="100.0" value="100.0">
 									<DurationSource />
@@ -36724,17 +36746,17 @@ DIRECTION - BORDER" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002517" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002518" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002521" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002522" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002519" />
+					<VideoMixerStateID uniqueId="1795000002523" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="ShaperGenerator" type="ShaperGenerator" uniqueTypeId="7946640550597690042" uniqueId="1795000002520" baseType="Generator">
+						<RenderPass name="ShaperGenerator" type="ShaperGenerator" uniqueTypeId="7946640550597690042" uniqueId="1795000002524" baseType="Generator">
 							<Params name="Params">
 								<ParamChoice name="Noise Type" T="INT32" default="1" value="0" storeChoices="0" />
 								<ParamRange name="Noise Amount" T="DOUBLE" default="0.0" value="0.04">
@@ -36772,7 +36794,7 @@ DIRECTION - BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002521" layerIndex="3" columnIndex="4">
+		<Clip name="Clip" uniqueId="1795000002525" layerIndex="3" columnIndex="4">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="LED Glow" value="LED Glow" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -36799,7 +36821,7 @@ DIRECTION - BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002522" />
+				<VideoMixerStateID uniqueId="1795000002526" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -36821,16 +36843,16 @@ DIRECTION - BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002523" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002527" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002524" />
+					<VideoMixerStateID uniqueId="1795000002528" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Gradient" type="Gradient" uniqueTypeId="A401" uniqueId="1795000002525" baseType="Generator">
+						<RenderPass name="Gradient" type="Gradient" uniqueTypeId="A401" uniqueId="1795000002529" baseType="Generator">
 							<Params name="Params">
 								<ParamChoice name="Method" T="INT32" default="0" value="0" storeChoices="0" />
 								<ParamColor name="Color 1" T="COLOR" default="4278190335" value="1719983165" channelmode="2" paletteEnabled="0" color="1719983165" interpolated="0" />
@@ -36846,7 +36868,7 @@ DIRECTION - BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002526" layerIndex="4" columnIndex="4">
+		<Clip name="Clip" uniqueId="1795000002530" layerIndex="4" columnIndex="4">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="PIP" value="PIP" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -36873,7 +36895,7 @@ DIRECTION - BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002527" />
+				<VideoMixerStateID uniqueId="1795000002531" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -36895,16 +36917,16 @@ DIRECTION - BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002528" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002532" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002529" />
+					<VideoMixerStateID uniqueId="1795000002533" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="BlockTextGenerator" type="BlockTextGenerator" uniqueTypeId="3600113141201236715" uniqueId="1795000002530" baseType="Generator">
+						<RenderPass name="BlockTextGenerator" type="BlockTextGenerator" uniqueTypeId="3600113141201236715" uniqueId="1795000002534" baseType="Generator">
 							<Params name="Params">
 								<ParamText name="Text" T="STRING" default="Resolume" value="PIP
 POSITION - SIZE -
@@ -36951,7 +36973,7 @@ BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002531" layerIndex="5" columnIndex="4">
+		<Clip name="Clip" uniqueId="1795000002535" layerIndex="5" columnIndex="4">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Bloom Aura" value="Bloom Aura" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -36978,7 +37000,7 @@ BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002532" />
+				<VideoMixerStateID uniqueId="1795000002536" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -37000,16 +37022,16 @@ BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002533" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002537" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002534" />
+					<VideoMixerStateID uniqueId="1795000002538" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SpectralBloom" type="WireGenerator" uniqueTypeId="c_e37bbe17-a1a8-4796-afd3-b533fa6444fd" uniqueId="1795000002535" baseType="Generator">
+						<RenderPass name="SpectralBloom" type="WireGenerator" uniqueTypeId="c_e37bbe17-a1a8-4796-afd3-b533fa6444fd" uniqueId="1795000002539" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Amount" T="DOUBLE" default="0.5" value="0.35">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -37038,7 +37060,7 @@ BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002536" layerIndex="6" columnIndex="4">
+		<Clip name="Clip" uniqueId="1795000002540" layerIndex="6" columnIndex="4">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Tracking Bars" value="Tracking Bars" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -37065,7 +37087,7 @@ BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002537" />
+				<VideoMixerStateID uniqueId="1795000002541" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -37087,14 +37109,14 @@ BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002538" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002542" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002539" baseType="DryWetEffect">
+					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002543" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002540" baseType="Effect" dwType="Effect">
+						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002544" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Rotation Speed" T="DOUBLE" default="0.0" value="0.08">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -37117,17 +37139,17 @@ BORDER" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002541" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002542" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002545" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002546" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002543" />
+					<VideoMixerStateID uniqueId="1795000002547" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002544" baseType="Generator">
+						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002548" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Waves" T="DOUBLE" default="2.0" value="3.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -37185,7 +37207,7 @@ BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002545" layerIndex="7" columnIndex="4">
+		<Clip name="Clip" uniqueId="1795000002549" layerIndex="7" columnIndex="4">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Program" value="Program" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -37212,7 +37234,7 @@ BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002546" />
+				<VideoMixerStateID uniqueId="1795000002550" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -37234,16 +37256,16 @@ BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002547" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002551" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002548" />
+					<VideoMixerStateID uniqueId="1795000002552" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002549" baseType="Generator">
+						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002553" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Waves" T="DOUBLE" default="2.0" value="1.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -37316,7 +37338,7 @@ BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002550" layerIndex="0" columnIndex="5">
+		<Clip name="Clip" uniqueId="1795000002554" layerIndex="0" columnIndex="5">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Barrel" value="Barrel" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -37343,7 +37365,7 @@ BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002551" />
+				<VideoMixerStateID uniqueId="1795000002555" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -37365,14 +37387,14 @@ BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002552" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002556" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002553" baseType="DryWetEffect">
+					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002557" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002554" baseType="Effect" dwType="Effect">
+						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002558" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Zoom" T="DOUBLE" default="0.04999999999999999" value="0.04">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -37395,28 +37417,28 @@ BORDER" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002555" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002556" baseType="Mixer" />
-						</ChoosableMixer>
-					</RenderPass>
-					<RenderPass storage="0" name="FishEye" type="DryWetEffect" uniqueTypeId="A123" uniqueId="1795000002557" baseType="DryWetEffect">
-						<Params name="Params">
-							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
-						</Params>
-						<RenderPass name="FishEye" type="FishEye" uniqueTypeId="A123" uniqueId="1795000002558" baseType="Effect" dwType="Effect" />
-						<ChoosableMixer name="Mixer">
-							<Params name="Params">
-								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
-							</Params>
 							<VideoMixerStateID uniqueId="1795000002559" />
 							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002560" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002561" baseType="DryWetEffect">
+					<RenderPass storage="0" name="FishEye" type="DryWetEffect" uniqueTypeId="A123" uniqueId="1795000002561" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002562" baseType="Effect" dwType="Effect">
+						<RenderPass name="FishEye" type="FishEye" uniqueTypeId="A123" uniqueId="1795000002562" baseType="Effect" dwType="Effect" />
+						<ChoosableMixer name="Mixer">
+							<Params name="Params">
+								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
+							</Params>
+							<VideoMixerStateID uniqueId="1795000002563" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002564" baseType="Mixer" />
+						</ChoosableMixer>
+					</RenderPass>
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002565" baseType="DryWetEffect">
+						<Params name="Params">
+							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
+						</Params>
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002566" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Scale" T="DOUBLE" default="100.0" value="100.0">
 									<DurationSource />
@@ -37442,17 +37464,17 @@ BORDER" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002563" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002564" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002567" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002568" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002565" />
+					<VideoMixerStateID uniqueId="1795000002569" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Checkered" type="Checkered" uniqueTypeId="736772465707583394" uniqueId="1795000002566" baseType="Generator">
+						<RenderPass name="Checkered" type="Checkered" uniqueTypeId="736772465707583394" uniqueId="1795000002570" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Num X" T="DOUBLE" default="32.0" value="24.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -37468,7 +37490,7 @@ BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002567" layerIndex="1" columnIndex="5">
+		<Clip name="Clip" uniqueId="1795000002571" layerIndex="1" columnIndex="5">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Split Line" value="Split Line" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -37495,7 +37517,7 @@ BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002568" />
+				<VideoMixerStateID uniqueId="1795000002572" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -37517,14 +37539,14 @@ BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002569" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002573" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002570" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002574" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002571" baseType="Effect" dwType="Effect">
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002575" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Scale" T="DOUBLE" default="100.0" value="100.0">
 									<DurationSource />
@@ -37550,17 +37572,17 @@ BORDER" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002572" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002573" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002576" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002577" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002574" />
+					<VideoMixerStateID uniqueId="1795000002578" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Lines" type="Lines" uniqueTypeId="P201" uniqueId="1795000002575" baseType="Generator">
+						<RenderPass name="Lines" type="Lines" uniqueTypeId="P201" uniqueId="1795000002579" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Fuzzyness" T="DOUBLE" default="0.5" value="0.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -37584,7 +37606,7 @@ BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002576" layerIndex="2" columnIndex="5">
+		<Clip name="Clip" uniqueId="1795000002580" layerIndex="2" columnIndex="5">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Right Half" value="Right Half" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -37611,7 +37633,7 @@ BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002577" />
+				<VideoMixerStateID uniqueId="1795000002581" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -37633,14 +37655,14 @@ BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002578" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002582" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002579" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002583" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002580" baseType="Effect" dwType="Effect">
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002584" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Scale W" T="DOUBLE" default="100.0" value="50.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -37657,17 +37679,17 @@ BORDER" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002581" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002582" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002585" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002586" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002583" />
+					<VideoMixerStateID uniqueId="1795000002587" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SolidColor" type="SolidColor" uniqueTypeId="A403" uniqueId="1795000002584" baseType="Generator">
+						<RenderPass name="SolidColor" type="SolidColor" uniqueTypeId="A403" uniqueId="1795000002588" baseType="Generator">
 							<Params name="Params">
 								<ParamColor name="Color" T="COLOR" default="4278190335" value="1719983165" channelmode="2" paletteEnabled="0" color="1719983165" interpolated="0" />
 							</Params>
@@ -37676,7 +37698,7 @@ BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002585" layerIndex="3" columnIndex="5">
+		<Clip name="Clip" uniqueId="1795000002589" layerIndex="3" columnIndex="5">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="LED Glow" value="LED Glow" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -37703,7 +37725,7 @@ BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002586" />
+				<VideoMixerStateID uniqueId="1795000002590" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -37725,16 +37747,16 @@ BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002587" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002591" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002588" />
+					<VideoMixerStateID uniqueId="1795000002592" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Gradient" type="Gradient" uniqueTypeId="A401" uniqueId="1795000002589" baseType="Generator">
+						<RenderPass name="Gradient" type="Gradient" uniqueTypeId="A401" uniqueId="1795000002593" baseType="Generator">
 							<Params name="Params">
 								<ParamChoice name="Method" T="INT32" default="0" value="0" storeChoices="0" />
 								<ParamColor name="Color 1" T="COLOR" default="4278190335" value="1719983165" channelmode="2" paletteEnabled="0" color="1719983165" interpolated="0" />
@@ -37750,7 +37772,7 @@ BORDER" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002590" layerIndex="4" columnIndex="5">
+		<Clip name="Clip" uniqueId="1795000002594" layerIndex="4" columnIndex="5">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="SPLIT SCREEN" value="SPLIT SCREEN" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -37777,7 +37799,7 @@ BORDER" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002591" />
+				<VideoMixerStateID uniqueId="1795000002595" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -37799,16 +37821,16 @@ BORDER" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002592" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002596" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002593" />
+					<VideoMixerStateID uniqueId="1795000002597" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="BlockTextGenerator" type="BlockTextGenerator" uniqueTypeId="3600113141201236715" uniqueId="1795000002594" baseType="Generator">
+						<RenderPass name="BlockTextGenerator" type="BlockTextGenerator" uniqueTypeId="3600113141201236715" uniqueId="1795000002598" baseType="Generator">
 							<Params name="Params">
 								<ParamText name="Text" T="STRING" default="Resolume" value="SPLIT SCREEN
 A LEFT - B RIGHT">
@@ -37853,7 +37875,7 @@ A LEFT - B RIGHT" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002595" layerIndex="5" columnIndex="5">
+		<Clip name="Clip" uniqueId="1795000002599" layerIndex="5" columnIndex="5">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Eclipse Aura" value="Eclipse Aura" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -37880,7 +37902,7 @@ A LEFT - B RIGHT" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002596" />
+				<VideoMixerStateID uniqueId="1795000002600" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -37902,16 +37924,16 @@ A LEFT - B RIGHT" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002597" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002601" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002598" />
+					<VideoMixerStateID uniqueId="1795000002602" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SpectralEclipse" type="WireGenerator" uniqueTypeId="c_fc5e9263-52b3-4e2f-aa26-f6356d2945f2" uniqueId="1795000002599" baseType="Generator">
+						<RenderPass name="SpectralEclipse" type="WireGenerator" uniqueTypeId="c_fc5e9263-52b3-4e2f-aa26-f6356d2945f2" uniqueId="1795000002603" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Reach" T="DOUBLE" default="0.5" value="0.45">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -37943,7 +37965,7 @@ A LEFT - B RIGHT" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002600" layerIndex="6" columnIndex="5">
+		<Clip name="Clip" uniqueId="1795000002604" layerIndex="6" columnIndex="5">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Tracking Bars" value="Tracking Bars" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -37970,7 +37992,7 @@ A LEFT - B RIGHT" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002601" />
+				<VideoMixerStateID uniqueId="1795000002605" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -37992,14 +38014,14 @@ A LEFT - B RIGHT" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002602" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002606" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002603" baseType="DryWetEffect">
+					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002607" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002604" baseType="Effect" dwType="Effect">
+						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002608" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Rotation Speed" T="DOUBLE" default="0.0" value="0.08">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -38022,17 +38044,17 @@ A LEFT - B RIGHT" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002605" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002606" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002609" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002610" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002607" />
+					<VideoMixerStateID uniqueId="1795000002611" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002608" baseType="Generator">
+						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002612" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Waves" T="DOUBLE" default="2.0" value="3.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -38090,7 +38112,7 @@ A LEFT - B RIGHT" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002609" layerIndex="7" columnIndex="5">
+		<Clip name="Clip" uniqueId="1795000002613" layerIndex="7" columnIndex="5">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Program" value="Program" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -38117,7 +38139,7 @@ A LEFT - B RIGHT" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002610" />
+				<VideoMixerStateID uniqueId="1795000002614" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -38139,16 +38161,16 @@ A LEFT - B RIGHT" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002611" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002615" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002612" />
+					<VideoMixerStateID uniqueId="1795000002616" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002613" baseType="Generator">
+						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002617" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Waves" T="DOUBLE" default="2.0" value="1.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -38221,7 +38243,7 @@ A LEFT - B RIGHT" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002614" layerIndex="0" columnIndex="6">
+		<Clip name="Clip" uniqueId="1795000002618" layerIndex="0" columnIndex="6">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Crazy" value="Crazy" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -38248,7 +38270,7 @@ A LEFT - B RIGHT" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002615" />
+				<VideoMixerStateID uniqueId="1795000002619" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -38270,14 +38292,14 @@ A LEFT - B RIGHT" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002616" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002620" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="Goo" type="DryWetEffect" uniqueTypeId="sy06" uniqueId="1795000002617" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Goo" type="DryWetEffect" uniqueTypeId="sy06" uniqueId="1795000002621" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Goo" type="Goo" uniqueTypeId="sy06" uniqueId="1795000002618" baseType="Effect" dwType="Effect">
+						<RenderPass name="Goo" type="Goo" uniqueTypeId="sy06" uniqueId="1795000002622" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Resolution" T="DOUBLE" default="32.0" value="16.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -38297,15 +38319,15 @@ A LEFT - B RIGHT" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002619" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002620" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002623" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002624" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002621" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002625" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002622" baseType="Effect" dwType="Effect">
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002626" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Scale" T="DOUBLE" default="100.0" value="100.0">
 									<DurationSource />
@@ -38331,17 +38353,17 @@ A LEFT - B RIGHT" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002623" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002624" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002627" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002628" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002625" />
+					<VideoMixerStateID uniqueId="1795000002629" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Checkered" type="Checkered" uniqueTypeId="736772465707583394" uniqueId="1795000002626" baseType="Generator">
+						<RenderPass name="Checkered" type="Checkered" uniqueTypeId="736772465707583394" uniqueId="1795000002630" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Num X" T="DOUBLE" default="32.0" value="16.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -38357,7 +38379,7 @@ A LEFT - B RIGHT" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002627" layerIndex="1" columnIndex="6">
+		<Clip name="Clip" uniqueId="1795000002631" layerIndex="1" columnIndex="6">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Colour Bars" value="Colour Bars" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -38384,7 +38406,7 @@ A LEFT - B RIGHT" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002628" />
+				<VideoMixerStateID uniqueId="1795000002632" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -38406,14 +38428,14 @@ A LEFT - B RIGHT" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002629" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002633" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002630" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002634" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002631" baseType="Effect" dwType="Effect">
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002635" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Scale" T="DOUBLE" default="100.0" value="100.0">
 									<DurationSource />
@@ -38439,17 +38461,17 @@ A LEFT - B RIGHT" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002632" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002633" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002636" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002637" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002634" />
+					<VideoMixerStateID uniqueId="1795000002638" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Checkered" type="Checkered" uniqueTypeId="736772465707583394" uniqueId="1795000002635" baseType="Generator">
+						<RenderPass name="Checkered" type="Checkered" uniqueTypeId="736772465707583394" uniqueId="1795000002639" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Num X" T="DOUBLE" default="32.0" value="8.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -38465,7 +38487,7 @@ A LEFT - B RIGHT" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002636" layerIndex="2" columnIndex="6">
+		<Clip name="Clip" uniqueId="1795000002640" layerIndex="2" columnIndex="6">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Chroma" value="Chroma" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -38492,7 +38514,7 @@ A LEFT - B RIGHT" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002637" />
+				<VideoMixerStateID uniqueId="1795000002641" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -38514,14 +38536,14 @@ A LEFT - B RIGHT" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002638" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002642" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002639" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002643" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002640" baseType="Effect" dwType="Effect">
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002644" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Position X" T="DOUBLE" default="0.0" value="0.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -38541,15 +38563,15 @@ A LEFT - B RIGHT" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002641" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002642" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002645" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002646" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002643" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002647" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002644" baseType="Effect" dwType="Effect">
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002648" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Rotation Z" T="DOUBLE" default="0.0" value="0.0">
 									<DurationSource />
@@ -38575,17 +38597,17 @@ A LEFT - B RIGHT" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002645" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002646" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002649" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002650" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002647" />
+					<VideoMixerStateID uniqueId="1795000002651" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Rings" type="Rings" uniqueTypeId="8642267115" uniqueId="1795000002648" baseType="Generator">
+						<RenderPass name="Rings" type="Rings" uniqueTypeId="8642267115" uniqueId="1795000002652" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Num Rings" T="DOUBLE" default="10.0" value="1.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -38633,7 +38655,7 @@ A LEFT - B RIGHT" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002649" layerIndex="3" columnIndex="6">
+		<Clip name="Clip" uniqueId="1795000002653" layerIndex="3" columnIndex="6">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="LED Glow" value="LED Glow" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -38660,7 +38682,7 @@ A LEFT - B RIGHT" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002650" />
+				<VideoMixerStateID uniqueId="1795000002654" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -38682,16 +38704,16 @@ A LEFT - B RIGHT" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002651" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002655" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002652" />
+					<VideoMixerStateID uniqueId="1795000002656" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Gradient" type="Gradient" uniqueTypeId="A401" uniqueId="1795000002653" baseType="Generator">
+						<RenderPass name="Gradient" type="Gradient" uniqueTypeId="A401" uniqueId="1795000002657" baseType="Generator">
 							<Params name="Params">
 								<ParamChoice name="Method" T="INT32" default="0" value="0" storeChoices="0" />
 								<ParamColor name="Color 1" T="COLOR" default="4278190335" value="1713024767" channelmode="2" paletteEnabled="0" color="1713024767" interpolated="0" />
@@ -38707,7 +38729,7 @@ A LEFT - B RIGHT" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002654" layerIndex="4" columnIndex="6">
+		<Clip name="Clip" uniqueId="1795000002658" layerIndex="4" columnIndex="6">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="COLOUR PROCESSING" value="COLOUR PROCESSING" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -38734,7 +38756,7 @@ A LEFT - B RIGHT" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002655" />
+				<VideoMixerStateID uniqueId="1795000002659" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -38756,16 +38778,16 @@ A LEFT - B RIGHT" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002656" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002660" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002657" />
+					<VideoMixerStateID uniqueId="1795000002661" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="BlockTextGenerator" type="BlockTextGenerator" uniqueTypeId="3600113141201236715" uniqueId="1795000002658" baseType="Generator">
+						<RenderPass name="BlockTextGenerator" type="BlockTextGenerator" uniqueTypeId="3600113141201236715" uniqueId="1795000002662" baseType="Generator">
 							<Params name="Params">
 								<ParamText name="Text" T="STRING" default="Resolume" value="COLOUR PROCESSING
 BRIGHTNESS - CONTRAST
@@ -38812,7 +38834,7 @@ COLOUR - TINT (MENU)" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002659" layerIndex="5" columnIndex="6">
+		<Clip name="Clip" uniqueId="1795000002663" layerIndex="5" columnIndex="6">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Drops Aura" value="Drops Aura" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -38839,7 +38861,7 @@ COLOUR - TINT (MENU)" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002660" />
+				<VideoMixerStateID uniqueId="1795000002664" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -38861,16 +38883,16 @@ COLOUR - TINT (MENU)" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002661" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002665" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002662" />
+					<VideoMixerStateID uniqueId="1795000002666" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SpectralDrops" type="WireGenerator" uniqueTypeId="c_d4fde4d5-7cfc-43a5-9969-c3bce96dc2d5" uniqueId="1795000002663" baseType="Generator">
+						<RenderPass name="SpectralDrops" type="WireGenerator" uniqueTypeId="c_d4fde4d5-7cfc-43a5-9969-c3bce96dc2d5" uniqueId="1795000002667" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Speed" T="DOUBLE" default="0.75" value="0.6">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -38902,7 +38924,7 @@ COLOUR - TINT (MENU)" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002664" layerIndex="6" columnIndex="6">
+		<Clip name="Clip" uniqueId="1795000002668" layerIndex="6" columnIndex="6">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Tracking Bars" value="Tracking Bars" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -38929,7 +38951,7 @@ COLOUR - TINT (MENU)" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002665" />
+				<VideoMixerStateID uniqueId="1795000002669" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -38951,14 +38973,14 @@ COLOUR - TINT (MENU)" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002666" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002670" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002667" baseType="DryWetEffect">
+					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002671" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002668" baseType="Effect" dwType="Effect">
+						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002672" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Rotation Speed" T="DOUBLE" default="0.0" value="0.08">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -38981,17 +39003,17 @@ COLOUR - TINT (MENU)" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002669" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002670" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002673" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002674" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002671" />
+					<VideoMixerStateID uniqueId="1795000002675" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002672" baseType="Generator">
+						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002676" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Waves" T="DOUBLE" default="2.0" value="3.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -39049,7 +39071,7 @@ COLOUR - TINT (MENU)" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002673" layerIndex="7" columnIndex="6">
+		<Clip name="Clip" uniqueId="1795000002677" layerIndex="7" columnIndex="6">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Program" value="Program" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -39076,7 +39098,7 @@ COLOUR - TINT (MENU)" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002674" />
+				<VideoMixerStateID uniqueId="1795000002678" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -39098,16 +39120,16 @@ COLOUR - TINT (MENU)" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002675" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002679" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002676" />
+					<VideoMixerStateID uniqueId="1795000002680" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002677" baseType="Generator">
+						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002681" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Waves" T="DOUBLE" default="2.0" value="1.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -39180,7 +39202,7 @@ COLOUR - TINT (MENU)" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002678" layerIndex="0" columnIndex="7">
+		<Clip name="Clip" uniqueId="1795000002682" layerIndex="0" columnIndex="7">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Zebra" value="Zebra" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -39207,7 +39229,7 @@ COLOUR - TINT (MENU)" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002679" />
+				<VideoMixerStateID uniqueId="1795000002683" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -39229,14 +39251,14 @@ COLOUR - TINT (MENU)" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002680" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002684" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="WaveWarp" type="DryWetEffect" uniqueTypeId="MWWP" uniqueId="1795000002681" baseType="DryWetEffect">
+					<RenderPass storage="0" name="WaveWarp" type="DryWetEffect" uniqueTypeId="MWWP" uniqueId="1795000002685" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="WaveWarp" type="WaveWarp" uniqueTypeId="MWWP" uniqueId="1795000002682" baseType="Effect" dwType="Effect">
+						<RenderPass name="WaveWarp" type="WaveWarp" uniqueTypeId="MWWP" uniqueId="1795000002686" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Mode" T="DOUBLE" default="0.0" value="0.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -39256,15 +39278,15 @@ COLOUR - TINT (MENU)" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002683" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002684" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002687" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002688" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002685" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002689" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002686" baseType="Effect" dwType="Effect">
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002690" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Scale" T="DOUBLE" default="100.0" value="100.0">
 									<DurationSource />
@@ -39290,17 +39312,17 @@ COLOUR - TINT (MENU)" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002687" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002688" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002691" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002692" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002689" />
+					<VideoMixerStateID uniqueId="1795000002693" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Checkered" type="Checkered" uniqueTypeId="736772465707583394" uniqueId="1795000002690" baseType="Generator">
+						<RenderPass name="Checkered" type="Checkered" uniqueTypeId="736772465707583394" uniqueId="1795000002694" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Num X" T="DOUBLE" default="32.0" value="20.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -39316,7 +39338,7 @@ COLOUR - TINT (MENU)" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002691" layerIndex="1" columnIndex="7">
+		<Clip name="Clip" uniqueId="1795000002695" layerIndex="1" columnIndex="7">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="DE-9 RS-232" value="DE-9 RS-232" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -39343,7 +39365,7 @@ COLOUR - TINT (MENU)" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002692" />
+				<VideoMixerStateID uniqueId="1795000002696" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -39365,14 +39387,14 @@ COLOUR - TINT (MENU)" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002693" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002697" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002694" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002698" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002695" baseType="Effect" dwType="Effect">
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002699" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Scale" T="DOUBLE" default="100.0" value="100.0">
 									<DurationSource />
@@ -39398,17 +39420,17 @@ COLOUR - TINT (MENU)" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002696" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002697" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002700" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002701" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002698" />
+					<VideoMixerStateID uniqueId="1795000002702" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Rings" type="Rings" uniqueTypeId="8642267115" uniqueId="1795000002699" baseType="Generator">
+						<RenderPass name="Rings" type="Rings" uniqueTypeId="8642267115" uniqueId="1795000002703" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Num Rings" T="DOUBLE" default="10.0" value="1.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -39456,7 +39478,7 @@ COLOUR - TINT (MENU)" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002700" layerIndex="2" columnIndex="7">
+		<Clip name="Clip" uniqueId="1795000002704" layerIndex="2" columnIndex="7">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Five Pins" value="Five Pins" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -39483,7 +39505,7 @@ COLOUR - TINT (MENU)" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002701" />
+				<VideoMixerStateID uniqueId="1795000002705" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -39505,14 +39527,14 @@ COLOUR - TINT (MENU)" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002702" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002706" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002703" baseType="DryWetEffect">
+					<RenderPass storage="0" name="Transform" type="DryWetEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002707" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002704" baseType="Effect" dwType="Effect">
+						<RenderPass name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002708" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Scale" T="DOUBLE" default="100.0" value="100.0">
 									<DurationSource />
@@ -39538,17 +39560,17 @@ COLOUR - TINT (MENU)" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002705" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002706" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002709" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002710" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002707" />
+					<VideoMixerStateID uniqueId="1795000002711" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Metaballs" type="Metaballs" uniqueTypeId="844752396506092017" uniqueId="1795000002708" baseType="Generator">
+						<RenderPass name="Metaballs" type="Metaballs" uniqueTypeId="844752396506092017" uniqueId="1795000002712" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Grid" T="DOUBLE" default="2.0" value="5.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -39598,7 +39620,7 @@ COLOUR - TINT (MENU)" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002709" layerIndex="3" columnIndex="7">
+		<Clip name="Clip" uniqueId="1795000002713" layerIndex="3" columnIndex="7">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Command" value="Command" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -39625,7 +39647,7 @@ COLOUR - TINT (MENU)" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002710" />
+				<VideoMixerStateID uniqueId="1795000002714" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -39647,16 +39669,16 @@ COLOUR - TINT (MENU)" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002711" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002715" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002712" />
+					<VideoMixerStateID uniqueId="1795000002716" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="StroboscopeGenerator" type="StroboscopeGenerator" uniqueTypeId="MSTR" uniqueId="1795000002713" baseType="Generator">
+						<RenderPass name="StroboscopeGenerator" type="StroboscopeGenerator" uniqueTypeId="MSTR" uniqueId="1795000002717" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Frequency" T="DOUBLE" default="0.5" value="0.2">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -39670,7 +39692,7 @@ COLOUR - TINT (MENU)" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002714" layerIndex="4" columnIndex="7">
+		<Clip name="Clip" uniqueId="1795000002718" layerIndex="4" columnIndex="7">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="RS-232 D-SUB 9" value="RS-232 D-SUB 9" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -39697,7 +39719,7 @@ COLOUR - TINT (MENU)" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002715" />
+				<VideoMixerStateID uniqueId="1795000002719" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -39719,16 +39741,16 @@ COLOUR - TINT (MENU)" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002716" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002720" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002717" />
+					<VideoMixerStateID uniqueId="1795000002721" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="BlockTextGenerator" type="BlockTextGenerator" uniqueTypeId="3600113141201236715" uniqueId="1795000002718" baseType="Generator">
+						<RenderPass name="BlockTextGenerator" type="BlockTextGenerator" uniqueTypeId="3600113141201236715" uniqueId="1795000002722" baseType="Generator">
 							<Params name="Params">
 								<ParamText name="Text" T="STRING" default="Resolume" value="RS-232 D-SUB 9
 MIDI CONTROL 5-PIN DIN
@@ -39777,7 +39799,7 @@ ON A REAL WIRE" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002719" layerIndex="5" columnIndex="7">
+		<Clip name="Clip" uniqueId="1795000002723" layerIndex="5" columnIndex="7">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Wash" value="Wash" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -39804,7 +39826,7 @@ ON A REAL WIRE" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002720" />
+				<VideoMixerStateID uniqueId="1795000002724" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -39826,16 +39848,16 @@ ON A REAL WIRE" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002721" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002725" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002722" />
+					<VideoMixerStateID uniqueId="1795000002726" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="Gradient" type="Gradient" uniqueTypeId="A401" uniqueId="1795000002723" baseType="Generator">
+						<RenderPass name="Gradient" type="Gradient" uniqueTypeId="A401" uniqueId="1795000002727" baseType="Generator">
 							<Params name="Params">
 								<ParamChoice name="Method" T="INT32" default="0" value="0" storeChoices="0" />
 								<ParamColor name="Color 1" T="COLOR" default="4278190335" value="0" channelmode="2" paletteEnabled="0" color="0" interpolated="0" />
@@ -39851,7 +39873,7 @@ ON A REAL WIRE" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002724" layerIndex="6" columnIndex="7">
+		<Clip name="Clip" uniqueId="1795000002728" layerIndex="6" columnIndex="7">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="Tracking Bars" value="Tracking Bars" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -39878,7 +39900,7 @@ ON A REAL WIRE" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002725" />
+				<VideoMixerStateID uniqueId="1795000002729" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -39900,14 +39922,14 @@ ON A REAL WIRE" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002726" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002730" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
-					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002727" baseType="DryWetEffect">
+					<RenderPass storage="0" name="InfiniteZoom" type="DryWetEffect" uniqueTypeId="P205" uniqueId="1795000002731" baseType="DryWetEffect">
 						<Params name="Params">
 							<Param name="Bypassed" altName="Bypass" T="BOOL" default="0" value="0" />
 						</Params>
-						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002728" baseType="Effect" dwType="Effect">
+						<RenderPass name="InfiniteZoom" type="InfiniteZoom" uniqueTypeId="P205" uniqueId="1795000002732" baseType="Effect" dwType="Effect">
 							<Params name="Params">
 								<ParamRange name="Rotation Speed" T="DOUBLE" default="0.0" value="0.08">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -39930,17 +39952,17 @@ ON A REAL WIRE" />
 							<Params name="Params">
 								<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="67464115" storeChoices="0" />
 							</Params>
-							<VideoMixerStateID uniqueId="1795000002729" />
-							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002730" baseType="Mixer" />
+							<VideoMixerStateID uniqueId="1795000002733" />
+							<RenderPass name="Alpha" type="Alpha" uniqueTypeId="A006" uniqueId="1795000002734" baseType="Mixer" />
 						</ChoosableMixer>
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002731" />
+					<VideoMixerStateID uniqueId="1795000002735" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002732" baseType="Generator">
+						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002736" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Waves" T="DOUBLE" default="2.0" value="3.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />
@@ -39998,7 +40020,7 @@ ON A REAL WIRE" />
 				</PrimarySource>
 			</VideoTrack>
 		</Clip>
-		<Clip name="Clip" uniqueId="1795000002733" layerIndex="7" columnIndex="7">
+		<Clip name="Clip" uniqueId="1795000002737" layerIndex="7" columnIndex="7">
 			<Params name="Params">
 				<Param name="Name" T="STRING" default="MIDI In" value="MIDI In" />
 				<ParamChoice name="TransportType" default="0" value="0" storeChoices="0" />
@@ -40025,7 +40047,7 @@ ON A REAL WIRE" />
 				</Params>
 			</Transport>
 			<ChoosableMixer name="Transition">
-				<VideoMixerStateID uniqueId="1795000002734" />
+				<VideoMixerStateID uniqueId="1795000002738" />
 			</ChoosableMixer>
 			<ClipView name="ClipView">
 				<FoldParams name="FoldParams" />
@@ -40047,16 +40069,16 @@ ON A REAL WIRE" />
 					<Param name="AScale" T="BOOL" default="1" value="1" />
 				</Params>
 				<RenderPass name="RenderPassChain">
-					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002735" baseType="Effect">
+					<RenderPass storage="0" name="Transform" type="TransformEffect" uniqueTypeId="17122039101699797593" uniqueId="1795000002739" baseType="Effect">
 						<View name="View" bCanBeDisabled="0" bCanBeRemoved="0" />
 					</RenderPass>
 				</RenderPass>
 				<ChoosableMixer name="Blend">
-					<VideoMixerStateID uniqueId="1795000002736" />
+					<VideoMixerStateID uniqueId="1795000002740" />
 				</ChoosableMixer>
 				<PrimarySource>
 					<VideoSource storage="0" name="VideoSource" width="1920" height="1080" type="GeneratorVideoSource">
-						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002737" baseType="Generator">
+						<RenderPass name="SineWave" type="SineWave" uniqueTypeId="9011349750094602" uniqueId="1795000002741" baseType="Generator">
 							<Params name="Params">
 								<ParamRange name="Waves" T="DOUBLE" default="2.0" value="1.0">
 									<PhaseSourceStatic name="PhaseSourceStatic" />

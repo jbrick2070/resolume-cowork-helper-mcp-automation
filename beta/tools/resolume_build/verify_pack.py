@@ -86,10 +86,8 @@ def main():
     check("30 bank effects bypassed", sum(1 for v in byp.values() if v) == 30,
           sum(1 for v in byp.values() if v))
     check("4 macros armed", sum(1 for v in byp.values() if v is False) == 4)
-    blends = dict(PACK.LAYER_BLENDS)
-    if a.layer_blends:
-        blends.update({int(k): v for k, v in (x.split(":", 1) for x in
-                                               a.layer_blends.split(","))})
+    blends = PACK.blends_of(bible, {int(k): v for k, v in (x.split(":", 1) for x in a.layer_blends.split(","))}
+                            if a.layer_blends else None)
     for i, L in enumerate(c["layers"], start=1):
         want_xf = ("None", "A", "B")[INST.crossfader_side(i, blends[i], bible.get("full_centre"))]
         check("layer %d %s" % (i, L["name"]["value"]),

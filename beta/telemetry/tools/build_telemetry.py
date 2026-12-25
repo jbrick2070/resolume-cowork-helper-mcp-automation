@@ -338,9 +338,9 @@ def fft_opacity(lo, hi, gain, fallback, floor):
 
 def opacity_link(link):
     return (
-'\t\t\t\t\t<ParamRange name="Opacity" T="DOUBLE" default="1" value="1">\n'
+'\t\t\t\t\t<ParamRange name="Opacity" T="DOUBLE" default="1" value="%g">\n'
 '%s\n'
-'\t\t\t\t\t</ParamRange>\n' % ps(6, link))
+'\t\t\t\t\t</ParamRange>\n' % (link[2], ps(6, link)))
 
 # ---------------------------------------------------------------- fx passes
 def transform_pass(posx=None, posy=None, scale=None, rotz=None):
@@ -639,7 +639,8 @@ def clip(deck, row, layer_i, col_i, cell, manifest):
     is_fft = recipe is not None
 
     size_phase = round((size - SIZE_MIN) / (SIZE_MAX - SIZE_MIN), 6)
-    dial4 = ('Threshold', 0.45) if is_fft else ('Opacity', 1.0)
+    # SNOW is a bed: at full brightness it is a grey wall in front of the instrument
+    dial4 = ('Threshold', 0.45) if is_fft else ('Opacity', 0.16 if kind == 'static' else 1.0)
     dials = [('Size', size_phase), ('Glow Out', glow), ('Brightness', 1.0), dial4,
              ('Amount', 0.18), ('Height', 0.0), ('Width', 0.0), ('Speed', 0.15)]
     Lx = [(i + 1, nm, ph) for i, (nm, ph) in enumerate(dials)]

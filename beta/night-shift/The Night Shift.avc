@@ -1391,7 +1391,7 @@
 		</AudioTrack>
 		<VideoTrack name="VideoTrack">
 			<Params name="Params">
-				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="1.0">
+				<ParamRange name="Opacity" T="DOUBLE" default="0.5" value="0.5">
 					<PhaseSourceStatic name="PhaseSourceStatic" />
 				</ParamRange>
 				<ParamRange name="Width" T="DOUBLE" default="1920" value="1920">
@@ -1407,11 +1407,8 @@
 				</RenderPass>
 			</RenderPass>
 			<ChoosableMixer name="Blend">
-				<Params name="Params">
-					<ParamChoice name="Blend Mode" T="UINT64" default="67464114" value="560198290202542303" storeChoices="0" />
-				</Params>
 				<VideoMixerStateID uniqueId="1798300000182" />
-				<RenderPass name="Overlay" type="Overlay" uniqueTypeId="85110912423038" uniqueId="1798300000183" baseType="Mixer" />
+				<RenderPass name="Add" type="Add" uniqueTypeId="A005" uniqueId="1798300000183" baseType="Mixer" />
 			</ChoosableMixer>
 			<ChoosableMixer name="Transition">
 				<Params name="Params">
