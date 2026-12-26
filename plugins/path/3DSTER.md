@@ -1,9 +1,9 @@
 # 3Dster
 
 **Drop in any 3D model and it plays along with your music.** A free plugin for Resolume Avenue and Arena on Windows
-(Resolume 7.4 or newer), with 38 models and 163 shaders inside.
+and on the Mac (Resolume 7.4 or newer), with 38 models and 163 shaders inside.
 
-`3Dster.dll` is the source: a model on an empty clip. `3DsterFX.dll` is the effect: the same model in front of the clip it
+`3Dster` is the source: a model on an empty clip. `3DsterFX` is the effect: the same model in front of the clip it
 sits on, with that clip mirrored in its metal and bent by its glass. Keep both files together: the effect takes the
 built-in models from the source.
 
@@ -13,9 +13,10 @@ Quick guide: [English](guide/en.md), [日本語](guide/ja.md), [中文](guide/zh
 
 ## Install
 
-[**Download the installer**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-setup.exe) (46 MB), close Resolume and open it. It finds your Resolume folder by itself.
+Download the installer [**for Windows**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-setup.exe) (46 MB) or [**for the Mac**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.dmg) (59 MB, macOS 11 or newer), close Resolume and open it. It finds your Resolume folder by itself.
 
-By hand: [download the zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip) (47 MB) and unpack it.
+By hand: download the zip [for Windows](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip) (47 MB) or [for the Mac](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.zip) (49 MB) and unpack it.
+The two files are called `3Dster.dll` and `3DsterFX.dll` on Windows, `3Dster.bundle` and `3DsterFX.bundle` on the Mac.
 
 Close Resolume. Copy both files into `Documents/Resolume Avenue/Extra Effects` (or `Resolume Arena`). Start Resolume.
 **3Dster** is under Sources, **3Dster FX** under Effects.
@@ -23,7 +24,7 @@ Close Resolume. Copy both files into `Documents/Resolume Avenue/Extra Effects` (
 - If `Extra Effects` is missing, create it. `Documents` may be inside your OneDrive folder.
 - **Another computer:** put your own model files into a folder called `models` beside the two plugin files there. A show that
   does not find a model at its old place looks for the same name in that folder.
-- **Removing it:** close Resolume and delete the two files, and the folder `%LOCALAPPDATA%\3Dster`.
+- **Removing it:** close Resolume and delete the two files, and the folder `%LOCALAPPDATA%\3Dster` (Mac: `~/Library/Caches/3Dster`).
 
 ## The first minute
 
@@ -115,11 +116,11 @@ music by itself. Then choose a **Look**, and try Explode, Shards, Copies and Ech
 | `.stl` | the shape alone, in white. Good for logos: choose Gold, Chrome or a Skin |
 
 - Text and curves have to be turned into a mesh before you export them.
-- Pictures of a model can be PNG, JPEG, TGA or PSD, and WebP or TIFF where Windows can read them. KTX2 is not read.
+- Pictures of a model can be PNG, JPEG, TGA or PSD, and WebP or TIFF where Windows can read them (on the Mac always). KTX2 is not read.
 - A scene fills the picture with everything in it: hide or delete a studio floor before you export.
 - 3Dster only looks for pictures beside the model, never at a path written in the file.
 - Files with a million triangles work. They are thinned to about 250,000 while they load, on a thread of their own, and the
-  result is kept in `%LOCALAPPDATA%\3Dster\ready` (3 GB at most), so the next time is quick. You can delete that folder at any time.
+  result is kept in `%LOCALAPPDATA%\3Dster\ready`, on the Mac in `~/Library/Caches/3Dster/ready` (3 GB at most), so the next time is quick. You can delete that folder at any time.
 - Saved the model again? Pick the file again and the new version comes in, while the clip plays.
 - A material whose name contains `screen` shows a picture: the clip in 3Dster FX, the chosen shader in 3Dster. Call it `screens`
   when every screen has UVs of its own.

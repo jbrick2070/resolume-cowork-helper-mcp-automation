@@ -2,14 +2,18 @@
 
 <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-setup.exe"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster: free, for Resolume on Windows" width="560"></a>
 
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.dmg"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-mac.png" alt="Install 3Dster: free, for Resolume on the Mac" width="560"></a>
+
 **3Dster: drop in any 3D model and it plays along with your music.** For Resolume
-Avenue and Arena 7.4 or newer, on Windows.
+Avenue and Arena 7.4 or newer, on Windows and on the Mac.
 
 ### [See the film and the pictures on the 3Dster page](https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/)
 
-1. Press the button (46 MB) and close Resolume.
-2. Open the file and press **Install**. It finds your Resolume folder by itself. The file is not signed yet, so
-   Windows may show a blue warning: press **More info**, then **Run anyway**.
+1. Press the button for your computer (Windows 46 MB, Mac 59 MB) and close Resolume.
+2. Open the file and press **Install**. It finds your Resolume folder by itself.
+   - **Windows:** the file is not signed yet, so you may see a blue warning: press **More info**, then **Run anyway**.
+   - **Mac:** double-click **Install 3Dster** in the window that opens. If macOS asks, let it use your Documents folder:
+     Resolume keeps its plugins there. For macOS 11 or newer, Apple silicon and Intel.
 3. Start Resolume and drag **3Dster** from Sources onto an empty clip.
 
 **Do you have an Akai APC40 mkII?** Tick the box in the installer. It adds the
@@ -18,7 +22,7 @@ The pack needs Avenue 7.29.
 
 <details><summary>Copy the files yourself instead</summary>
 
-Download [3Dster-1.0.0-win64.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip) and unpack it. Close Resolume. Press
+**Windows:** download [3Dster-1.0.0-win64.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip) and unpack it. Close Resolume. Press
 **Windows + R**, paste this line and press Enter. Your plugin folder opens:
 
 ```
@@ -28,14 +32,24 @@ shell:Personal\Resolume Avenue\Extra Effects
 Copy `3Dster.dll` and `3DsterFX.dll` into it. With Arena, write `Resolume Arena` in that line. Folder not
 found? Open `shell:Personal\Resolume Avenue` and make a folder called `Extra Effects`.
 
-The Plus Pack has [its own download](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-Plus-Pack-1.0.0-win64.zip); `START HERE.txt` in it says where the
-three folders go.
+**Mac:** download [3Dster-1.0.0-mac.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.zip) and unpack it. Close Resolume. In the Finder press
+**Shift + Command + G**, paste this line and press Return:
+
+```
+~/Documents/Resolume Avenue/Extra Effects
+```
+
+Copy `3Dster.bundle` and `3DsterFX.bundle` into it. With Arena, write `Resolume Arena` in that line. Folder not found? Open
+`~/Documents/Resolume Avenue` and make a folder called `Extra Effects`.
+
+For Windows the Plus Pack has [its own download](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-Plus-Pack-1.0.0-win64.zip); `START HERE.txt` in it says where the
+three folders go. On the Mac, tick the box in the installer.
 
 </details>
 
 ### Or ask your AI
 
-If your AI assistant can work with the files on your computer, paste this:
+If your AI assistant can work with the files on your computer, paste this. On Windows:
 
 ```
 Install the free Resolume plugin 3Dster on this Windows PC.
@@ -45,6 +59,18 @@ Install the free Resolume plugin 3Dster on this Windows PC.
 3. Copy 3Dster.dll and 3DsterFX.dll from the zip into the folder "Extra Effects" in my Resolume Avenue
    folder in Documents (Resolume Arena if I use that). Documents may be inside OneDrive.
    Make "Extra Effects" if it is missing.
+4. Change nothing else. Then tell me how to find 3Dster in Resolume.
+```
+
+On a Mac:
+
+```
+Install the free Resolume plugin 3Dster on this Mac.
+1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.zip
+   Its SHA-256 must be @ZIP@. If it is not, stop.
+2. If Resolume is running, ask me to close it.
+3. Unpack it with ditto and copy 3Dster.bundle and 3DsterFX.bundle into the folder "Extra Effects" in my
+   Resolume Avenue folder in Documents (Resolume Arena if I use that). Make "Extra Effects" if it is missing.
 4. Change nothing else. Then tell me how to find 3Dster in Resolume.
 ```
 
@@ -70,6 +96,7 @@ Recorded in Resolume. Drop your logo, a scan or a download onto **File**: `.glb`
 [SignPath Foundation](https://signpath.org). Until that is in place, the Windows files are not signed.
 
 - **What is signed:** only `3Dster.dll`, `3DsterFX.dll` and the installer, [built by GitHub](.github/workflows/3dster-windows.yml) from this repository.
+- **On the Mac:** the installer and both plugins are signed with the author's Apple Developer ID and checked by Apple (notarized).
 - **Who is responsible:** [jbrick2070](https://github.com/jbrick2070) writes and reviews the code and approves every release by hand.
 - **Privacy:** this program will not transfer any information to other networked systems unless specifically requested by
   the user or the person installing or operating it. 3Dster has no network code.
@@ -123,8 +150,8 @@ the [whole gallery](gallery/README.md).
 
 <!-- gallery:end -->
 
-Thirteen of the packs use this kit's own plugins (DLL files), which run on
-Windows only. Open House, The Night Shift, Ecdysis, Path Dependence and the 3Dster
+Thirteen of the packs use this kit's own plugins. 3Dster and its Plus Pack run on Windows and on the
+Mac; the other plugins are DLL files for Windows only. Open House, The Night Shift, Ecdysis, Path Dependence and the 3Dster
 Plus Pack are mostly black without them; the other eight only lose their 3D models and schematics.
 [Install a pack from `beta/`](INSTALL.md#install-a-pack-from-beta) lists what
 each pack needs.

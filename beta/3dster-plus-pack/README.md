@@ -13,7 +13,7 @@ A live instrument for **Resolume Avenue 7.29** and an **Akai APC40 mkII**: 1792 
 | `docs/DECKS.md` | the 28 worlds, scene by scene |
 | `BUILD_REPORT.txt` | what the builder repaired, if anything |
 
-**Install first:** copy `3Dster.dll` and `3DsterFX.dll` from `plugins/path/bin` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them the picture is missing. They are for 64-bit Windows only. If the `Extra Effects` folder is missing, create it.
+**Install first:** copy `3Dster.dll` and `3DsterFX.dll` from `plugins/path/bin` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them the picture is missing. They are for 64-bit Windows. On a Mac take [the 3Dster installer](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.dmg) and tick the box for the Plus Pack: it puts everything in its place. If the `Extra Effects` folder is missing, create it.
 
 ## The 28 worlds
 

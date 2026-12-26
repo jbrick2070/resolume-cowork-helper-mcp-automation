@@ -67,7 +67,7 @@ more about them.
 
 1. Download the kit: [section 1](#1-download-the-kit).
 2. **Copy the plugins, if the pack is in this table.** They are DLL files for
-   64-bit Windows; they do not work on a Mac. They are not signed, so Windows
+   64-bit Windows; on a Mac only 3Dster works, see its line. They are not signed, so Windows
    may warn about them. Copy them into
    `Documents\Resolume Avenue\Extra Effects\`. If the folder is missing,
    create it.
@@ -77,7 +77,7 @@ more about them.
    | Open House | the 8 files in `beta\open-house\plugins\` | the picture is missing |
    | The Night Shift | the 7 files in `beta\night-shift\plugins\` | most of the picture is missing |
    | Ecdysis | the 8 files in `beta\ecdysis\plugins\` | most of the picture is missing |
-   | 3Dster Plus Pack | `3Dster.dll` and `3DsterFX.dll` in `plugins\path\bin\` | the picture is missing |
+   | 3Dster Plus Pack | `3Dster.dll` and `3DsterFX.dll` in `plugins\path\bin\`. On a Mac use [the installer](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.dmg) and tick its box | the picture is missing |
    | Path Dependence | the `Path*.dll` files in `plugins\path\bin\` | most of the picture is missing |
    | Dead Air, Dew Line, The Library And The Hand, The Manual, The Mixers, Signal Lost, Studio One, The Surface | all `.dll` files in `plugins\path\bin\`, and its folders `models` and `pictures` | the 3D models and the schematics are missing; everything else plays |
    | EarthSearch EP01 | `plugins\dll\ReactPulsar.dll` | one pad, PULSAR, stays empty |
