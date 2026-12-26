@@ -45,6 +45,11 @@ p { margin: 0 0 16px }
 .b.main { background: var(--orange); color: #000 }
 .b:hover { background: #fff; border-color: #fff; color: #000 }
 .b svg { width: 26px; height: 26px; flex: none }
+.b small { display: block; font-size: 16px; font-weight: 700; margin-top: 3px }
+.get { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 14px; margin: 24px 0 18px; max-width: 700px }
+.get .b { padding: 14px 18px }
+.hero .wrap > div { min-width: 0 }
+.hero .get ~ p { margin-bottom: 10px; max-width: 640px }
 .small { font-size: 16px; color: #c9c9d2 }
 
 .frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000 }
@@ -89,7 +94,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
   .wall > *, .wall > .half { grid-column: span 3 }
   .wall > .wide { grid-column: 1 / -1 }
 }
-@media (max-width: 480px) { .b { width: 100%; justify-content: center } }
+@media (max-width: 480px) { .buttons .b { width: 100%; justify-content: center } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
 </style>
 </head>
@@ -100,12 +105,12 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
     <h1><img src="logo.jpg" width="1116" height="264" alt="3Dster"></h1>
     <p class="say">3D models that play your music</p>
     <p>Drop in any 3D model and it moves with your music.<br>A free plugin for Resolume Avenue and Arena.</p>
-    <div class="buttons">
-      <a class="b main" href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M3 17v4h18v-4"/></svg>Download for Windows</a>
-      <a class="b main" href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M3 17v4h18v-4"/></svg>Download for Mac</a>
-      <a class="b" href="#film">Watch the film</a>
+    <div class="get" id="download">
+      <a class="b main" href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M3 17v4h18v-4"/></svg><span>Download for Windows<small>Plugin + Plus Pack, 46 MB</small></span></a>
+      <a class="b main" href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M3 17v4h18v-4"/></svg><span>Download for Mac<small>Plugin + Plus Pack, 59 MB</small></span></a>
     </div>
-    <p class="small">Free and open source. For Resolume 7.4 or newer. Windows 46 MB, Mac 59 MB (Apple silicon and Intel, macOS 11 or newer). <a href="#install">How to install</a></p>
+    <p><b>Tick the Plus Pack box</b> in the installer to get the ready-made APC40 mkII show too. It is off at first.</p>
+    <p class="small">Free and open source. The plugin needs Resolume 7.4 or newer, the Plus Pack Avenue 7.29. Mac: Apple silicon and Intel, macOS 11 or newer. <a href="#install">How to install</a></p>
   </div>
   <div class="art"><img src="hero.jpg" width="700" height="1044" alt="An astronaut waves in front of an old television. A line of light runs through both: left of it they are finished, right of it glowing wireframe"></div>
 </div></header>
@@ -122,7 +127,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
     <li><b class="n" aria-hidden="true">1</b><h3>Download</h3>
       <p><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-setup.exe"><b>3Dster-1.0.0-setup.exe</b></a> for Windows (46 MB) or <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.dmg"><b>3Dster-1.0.0-mac.dmg</b></a> for the Mac (59 MB). Close Resolume.</p></li>
     <li><b class="n" aria-hidden="true">2</b><h3>Open it</h3>
-      <p>It finds your Resolume folder by itself. Press <b>Install</b>.</p>
+      <p>It finds your Resolume folder by itself. Want the Plus Pack? Tick its box. Press <b>Install</b>.</p>
       <p class="small"><b>Windows:</b> the file is not signed yet, so you may see a blue warning. Press <b>More info</b>, then <b>Run anyway</b>.</p>
       <p class="small"><b>Mac:</b> double-click <b>Install 3Dster</b> in the window that opens. If macOS asks, let it use your Documents folder: Resolume keeps its plugins there.</p></li>
     <li><b class="n" aria-hidden="true">3</b><h3>Play</h3>
@@ -134,6 +139,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
     <p><b>Windows:</b> download <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip"><b>3Dster-1.0.0-win64.zip</b></a> (47 MB) and unpack it. Close Resolume. Press <b>Windows + R</b>, paste this line and press Enter. Your plugin folder opens:</p>
     <div class="copy"><pre>shell:Personal\Resolume Avenue\Extra Effects</pre><button type="button">Copy</button></div>
     <p>With Arena, write Resolume Arena. Copy <code>3Dster.dll</code> and <code>3DsterFX.dll</code> into that folder and start Resolume.</p>
+    <p>With the Plus Pack: take <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-Plus-Pack-1.0.0-win64.zip"><b>3Dster-Plus-Pack-1.0.0-win64.zip</b></a> (54 MB) instead. <b>START HERE.txt</b> in it says where everything goes.</p>
     <p><b>Mac:</b> download <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.zip"><b>3Dster-1.0.0-mac.zip</b></a> (49 MB) and unpack it. Close Resolume. In the Finder press <b>Shift + Command + G</b>, paste this line and press Return:</p>
     <div class="copy"><pre>~/Documents/Resolume Avenue/Extra Effects</pre><button type="button">Copy</button></div>
     <p>With Arena, write Resolume Arena. Copy <code>3Dster.bundle</code> and <code>3DsterFX.bundle</code> into that folder and start Resolume.</p>
@@ -203,13 +209,13 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
 
 <section class="lit" id="plus"><div class="wrap">
   <h2>3Dster Plus Pack</h2>
-  <p class="lead">For the Akai APC40 mkII: a whole show with every shader and every model, and a job for every button. The plugin is in the same download.</p>
+  <p class="lead">For the Akai APC40 mkII: a whole show with every shader and every model, and a job for every button.</p>
   <div class="frame"><img src="resolume.jpg" width="1440" height="810" loading="lazy" alt="The 3Dster Plus Pack open in Resolume Avenue, with an astronaut in front of the moon"></div>
   <div class="buttons">
-    <a class="b main" href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-Plus-Pack-1.0.0-win64.zip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M3 17v4h18v-4"/></svg>Download the Plus Pack</a>
+    <a class="b main" href="#download">Get it with the installer</a>
     <a class="b" href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/tree/main/beta/3dster-plus-pack">What every button does</a>
   </div>
-  <p class="small">Needs Resolume Avenue 7.29. The installer above can add it too: tick the box. This download (54 MB) is for copying it yourself; <b>START HERE.txt</b> says where.</p>
+  <p class="small">Needs Resolume Avenue 7.29. It is in both installers, Windows and Mac: tick its box.</p>
 </div></section>
 
 <section id="how"><div class="wrap">
@@ -232,7 +238,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
 </div></section>
 
 <footer><div class="wrap">
-  <nav aria-label="More"><a href="#install">Install</a><a href="guide.html">Guide</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation">Source code</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/issues">Report a problem</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/blob/main/plugins/path/3DSTER.md#what-is-in-it">Credits</a></nav>
+  <nav aria-label="More"><a href="#download">Downloads</a><a href="#install">Install</a><a href="guide.html">Guide</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation">Source code</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/issues">Report a problem</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/blob/main/plugins/path/3DSTER.md#what-is-in-it">Credits</a></nav>
   <p>Free and open source under the MIT licence. The code, the shaders and some of the 3D models were made with the help of AI tools.</p>
   <p>Not an official Resolume plugin. Resolume and Akai are names of their owners. Five models come from NASA, which does not endorse this plugin.</p>
   <p>Moving, bright pictures: 3Dster is made to stay under three large flashes a second, checked with our own meter.</p>
