@@ -5,7 +5,7 @@ rebuild_all.py - rebuild the shipped packs from their own bible.json + decks.jso
 current library (7.29), with each pack's original settings recovered from its files.
 
     python -m resolume_build.rebuild_all --check [--only slug,slug]   # build to a scratch dir, diff only
-    python -m resolume_build.rebuild_all --write [--only slug,slug]   # overwrite the pack in place
+    python -m resolume_build.rebuild_all --write [--only slug,slug]   # overwrite the pack in place, guides included
 
 --check proves the recovery: a pack rebuilt with no design change must differ from the shipped
 file by nothing but what you changed on purpose. Recovered per pack: id base and preset id (from
@@ -26,10 +26,11 @@ sys.path.insert(0, ROOT)
 from resolume_build import pack as PACK            # noqa: E402
 from resolume_build import racks as RACKS          # noqa: E402
 from resolume_build import build_cli as CLI        # noqa: E402
+from resolume_build import docs as DOCS            # noqa: E402
 from resolume_build import spectral_pass as SP     # noqa: E402
 
 # slug -> (folder, avc glob, theme). Theme is the rack theme the pack was built with.
-# Motion Dive is not here: it renames its layers, so only packs/motion-dive/build_motion_dive.py can rebuild it.
+# A pack that renames its layers has a build script of its own in its folder and is not listed here.
 SPEC = {
     "studio-one": ("studio-one", "Studio One - War Of The Worlds 1938.avc", "studio"),
     "dead-air": ("dead-air", "Dead Air Listening Posts.avc", "dead-air"),
@@ -43,8 +44,13 @@ SPEC = {
     "ecdysis": ("ecdysis", "Ecdysis - Complete Metamorphosis.avc", "ecdysis"),
     "night-shift": ("night-shift", "The Night Shift.avc", "night-shift"),
     "open-house": ("open-house", "Open House - New Year Countdown.avc", "open-house"),
+    "3dster-plus-pack": ("3dster-plus-pack", "3Dster Plus Pack.avc", "3dster-plus-pack"),
     "the-mixers-still": ("the-mixers-still", "The Mixers - V-4, MXPro, MX-1 + JVC.avc", "the-mixers"),
 }
+
+
+# What a build writes beside the composition. A chapter of a pack's own goes into its bible.json under "notes".
+GUIDES = ("README.md", "BUILD_REPORT.txt", "manifest.json", "docs/DECKS.md", "docs/CONTROL_MAP.md", "docs/RUN_SHEET.md")
 
 
 def recover(folder, avc_name):
@@ -62,10 +68,9 @@ def recover(folder, avc_name):
             break
     blends = {}
     for i, layer in enumerate(root.findall("Layer"), start=1):
-        # the layer's own blend is the non-edge mixer: [fade, BLEND, fade] or [BLEND, fade]
-        ms = [rp.get("name") for rp in layer.iter("RenderPass") if rp.get("baseType") == "Mixer"]
-        if ms:
-            blends[i] = ms[1] if len(ms) >= 3 else ms[0]
+        own = layer.find("VideoTrack/ChoosableMixer[@name='Blend']/RenderPass")      # the layer's effects carry mixers of their own
+        if own is not None:
+            blends[i] = own.get("name")
     return {"id_base": uid - (ndecks + 1), "preset_id": pid, "blends": blends}
 
 
@@ -90,6 +95,7 @@ def build(slug, out_dir, decks_path=None, spectral=False):
     avc, preset, rep, counts = PACK.build_pack(
         bible, decks, rack, out_dir, theme, rec["preset_id"], rec["id_base"],
         row_colors=CLI.row_colors_for(bible), layer_blends=blends)
+    DOCS.write_docs(out_dir, bible, json.load(open(os.path.join(out_dir, "manifest.json"), encoding="utf-8")))
     return avc, preset, rep, counts, rec, blends, decks
 
 
@@ -128,8 +134,10 @@ def main():
         for l in (da + dx)[:12]:
             print("    " + l[:200])
         if a.write:
-            shutil.copy2(avc, old_avc)          # compositions only: shipped presets carry later patches
-            print("  WROTE", old_avc)
+            shutil.copy2(avc, old_avc)          # not the preset: the shipped one carries later patches
+            for f in GUIDES:
+                shutil.copy2(os.path.join(out, f), os.path.join(ROOT, "packs", folder, f))
+            print("  WROTE", old_avc, "and its guides")
             if a.spectral:
                 dj = os.path.join(ROOT, "packs", folder, "decks.json")
                 json.dump({"decks": decks}, open(dj, "w", encoding="utf-8"), indent=1, ensure_ascii=False)

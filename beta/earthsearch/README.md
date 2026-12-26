@@ -52,11 +52,18 @@ back. Most of the design is about making that impossible rather than unlikely.
 | 4 | `STARFIELD` | deep space | Screen |
 | 5 | `GRID` | wireframe navigation charts | Add |
 | 6 | `CAPTION` | system captions | Alpha |
-| 7 | `FLARE` | light accents | Add |
+| 7 | `FLARE` | light accents | Screen |
 | 8 | `SCOPE` | the live FFT readout | Add |
 
 The crossfader is the A↔B dissolve. Faders 1–2 trim each master's level
 independently; 3–7 bring in the overlays; 8 is the scope.
+
+**One pad needs a plugin.** PULSAR, the seventh pad of the top row (`FLARE`), is
+drawn by React Pulsar, which comes from this repository, not with Resolume. Copy
+[`ReactPulsar.dll`](../../plugins/dll/ReactPulsar.dll) from `plugins/dll` into
+`Documents\Resolume Avenue\Extra Effects\` (create the folder if it is missing)
+and restart Resolume. Without it that one pad stays empty. The file is for 64-bit
+Windows only.
 
 ---
 
@@ -81,9 +88,11 @@ the scope, all to zero, without touching playback.
 
 ## Audio reactivity that is actually measured
 
+**This composition listens to its own films, not to the sound input.** It uses
 Composition FFT, driven by the programme audio **embedded in the master
 itself**. No virtual cable, no second player, no routing — the analysis is
-frame-locked to the picture by construction.
+frame-locked to the picture by construction. Music on the audio input does
+nothing here.
 
 Bands and gains were measured against this episode's real soundtrack with
 `tools/calibrate_fft.ps1`, and the measurements overturned the house recipe
@@ -145,8 +154,8 @@ lossy generation. The `.mkv` archive masters and the original `.mp3` are
 untouched, and the delivered soundtrack still comes from the untouched original
 in Resolve.
 
-Media is not in this repo. Paths are in
-[`docs/BUILD_LOG.md`](docs/BUILD_LOG.md) §3.
+The two films are not in this repo, so the composition cannot be played as
+downloaded. Paths are in [`docs/BUILD_LOG.md`](docs/BUILD_LOG.md) §3.
 
 ---
 
@@ -154,18 +163,36 @@ Media is not in this repo. Paths are in
 
 ```bash
 cd tools
-python build_earthsearch.py        # the .avc
-python gen_preset_earthsearch.py   # the MIDI preset
-python make_control_map_doc.py     # the layout card
-python validate_earthsearch.py     # 45 offline checks
+python build_earthsearch.py
+python gen_preset_earthsearch.py
+python make_control_map_doc.py
+python validate_earthsearch.py
 ```
 
-Against a running Resolume (Webserver REST on 8080, OSC 7000/7001):
+In order: the `.avc`, the MIDI preset, the layout card, the offline checks. The
+`.avc` and the preset go into `earthsearch/output/`. The first command stops if it
+does not find the films; `python build_earthsearch.py --allow-missing` builds the
+composition anyway.
+
+Three jobs on the surface are newer than these scripts: those of the TEMPO knob, Cue
+Level and METRONOME
+([what changed](../OPERATOR_STANDARD.md#what-changed-in-the-older-presets)). The preset
+that the scripts write still has the old jobs. To bring it up to date, copy it over the
+one in `controllers/` and run the patch tool of
+[OPERATOR_STANDARD.md](../OPERATOR_STANDARD.md#who-follows-it) with
+`--only "EarthSearch EP01"`. The old jobs also go into the layout card,
+`docs/APC40_CONTROL_MAP.md`, so keep a copy of it first.
+
+Against a running Resolume (Webserver REST on 8080, OSC 7000/7001), still in
+`tools`:
 
 ```bash
-powershell -File tools/verify_on_rig.ps1   # 27 live checks incl. sync drift
-python tools/harvest_osc_paths.py          # ask Resolume for its OSC addresses
+powershell -File verify_on_rig.ps1 -SkipOpen
+python harvest_osc_paths.py
 ```
+
+The first runs the live checks, sync drift included, on the composition that is
+open. The second asks Resolume for its OSC addresses.
 
 ---
 

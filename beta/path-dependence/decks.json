@@ -117,22 +117,43 @@
     "params": {
      "Text": "f(p + f(p + f(p)))",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -156,7 +177,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -177,7 +199,7 @@
     "name": "Scope 3",
     "source": "Sine Wave",
     "params": {
-     "Waves": 3,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -316,49 +338,89 @@
    {
     "layer": 5,
     "column": 2,
-    "name": "NOISE THAT ASKS NO",
+    "name": "NOISE ASKS NOISE",
     "source": "Text Block",
     "params": {
      "Text": "NOISE THAT ASKS NOISE\nWHERE TO LOOK",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 2,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 10.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#8db7e8ff",
-     "Color 2": "#f3efe2ff",
-     "Fallback": 0.3
+     "Color 2": "#f3efe2ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -385,7 +447,7 @@
     "name": "Scope 5",
     "source": "Sine Wave",
     "params": {
-     "Waves": 5,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -518,6 +580,16 @@
         "ceiling": 60.0
        }
       }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Color": "#000000ff",
+       "Spread": 0.005,
+       "Strength": 32.0
+      },
+      "fft": {}
      }
     ],
     "opacity": 1.0,
@@ -557,22 +629,43 @@
     "params": {
      "Text": "OCTAVE ON OCTAVE\nEACH ONE QUIETER",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -596,7 +689,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -617,7 +711,7 @@
     "name": "Scope 8",
     "source": "Sine Wave",
     "params": {
-     "Waves": 8,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -774,49 +868,89 @@
    {
     "layer": 5,
     "column": 4,
-    "name": "a smooth random nu",
+    "name": "smooth randomness",
     "source": "Text Block",
     "params": {
      "Text": "a smooth random number\nat every point",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 4,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 14.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#e0d34aff",
-     "Color 2": "#f8f4d4ff",
-     "Fallback": 0.3
+     "Color 2": "#f8f4d4ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -843,7 +977,7 @@
     "name": "Scope 4",
     "source": "Sine Wave",
     "params": {
-     "Waves": 4,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -988,22 +1122,43 @@
     "params": {
      "Text": "height -> slope\n-> light",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -1027,7 +1182,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -1048,7 +1204,7 @@
     "name": "Scope 6",
     "source": "Sine Wave",
     "params": {
-     "Waves": 6,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -1221,44 +1377,84 @@
     "params": {
      "Text": "sort each row\nby brightness",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 6,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 18.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#eb8f86ff",
-     "Color 2": "#f7e6dcff",
-     "Fallback": 0.3
+     "Color 2": "#f7e6dcff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -1285,7 +1481,7 @@
     "name": "Scope 10",
     "source": "Sine Wave",
     "params": {
-     "Waves": 10,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -1471,22 +1667,43 @@
     "params": {
      "Text": "last frame, moved\nby this one",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -1510,7 +1727,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -1531,7 +1749,7 @@
     "name": "Scope 7",
     "source": "Sine Wave",
     "params": {
-     "Waves": 7,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -1578,7 +1796,7 @@
      "Scale": 0.45,
      "Detail": 0.5,
      "Form": 0.5,
-     "Light": 0.0,
+     "Light": 0.5,
      "Contrast": 1.0,
      "Palette": 1.0
     },
@@ -1588,7 +1806,7 @@
       "effect": "Path Relief",
       "params": {
        "Drive": 0.0,
-       "Edge": 1.0,
+       "Edge": 0.45,
        "Radius": 0.25,
        "Relief": 0.3,
        "Palette": 0.6
@@ -1683,49 +1901,89 @@
    {
     "layer": 5,
     "column": 8,
-    "name": "LINES OF EQUAL HEI",
+    "name": "EQUAL HEIGHT",
     "source": "Text Block",
     "params": {
-     "Text": "LINES OF EQUAL HEIGHT",
+     "Text": "LINES OF\nEQUAL HEIGHT",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 8,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 22.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#b9bcbbff",
-     "Color 2": "#f4f2ecff",
-     "Fallback": 0.3
+     "Color 2": "#f4f2ecff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -1752,7 +2010,7 @@
     "name": "Scope 12",
     "source": "Sine Wave",
     "params": {
-     "Waves": 12,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -1905,27 +2163,48 @@
    {
     "layer": 5,
     "column": 1,
-    "name": "THE NEAREST POINT ",
+    "name": "NEAREST POINT WINS",
     "source": "Text Block",
     "params": {
-     "Text": "THE NEAREST POINT WINS",
+     "Text": "THE NEAREST\nPOINT WINS",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -1949,7 +2228,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -1970,7 +2250,7 @@
     "name": "Scope 3",
     "source": "Sine Wave",
     "params": {
-     "Waves": 3,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -2114,44 +2394,84 @@
     "params": {
      "Text": "d2 - d1 = 0\nis a wall",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 2,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 10.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#e8893aff",
-     "Color 2": "#f6e3c2ff",
-     "Fallback": 0.3
+     "Color 2": "#f6e3c2ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -2178,7 +2498,7 @@
     "name": "Scope 5",
     "source": "Sine Wave",
     "params": {
-     "Waves": 5,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -2226,7 +2546,8 @@
      "Jitter": 0.0,
      "Rings": 0.6,
      "Scale": 0.3,
-     "Palette": 0.8
+     "Palette": 0.8,
+     "Depth": 0.5
     },
     "fft": {
      "Drive": {
@@ -2307,6 +2628,16 @@
         "ceiling": 60.0
        }
       }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Color": "#000000ff",
+       "Spread": 0.005,
+       "Strength": 32.0
+      },
+      "fft": {}
      }
     ],
     "opacity": 1.0,
@@ -2346,22 +2677,43 @@
     "params": {
      "Text": "fract(p)\none tile, repeated",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -2385,7 +2737,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -2406,7 +2759,7 @@
     "name": "Scope 8",
     "source": "Sine Wave",
     "params": {
-     "Waves": 8,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -2580,44 +2933,84 @@
     "params": {
      "Text": "jitter 0 is a grid\njitter 1 is a crowd",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 4,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 14.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#9ccfaeff",
-     "Color 2": "#f2ead0ff",
-     "Fallback": 0.3
+     "Color 2": "#f2ead0ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -2644,7 +3037,7 @@
     "name": "Scope 4",
     "source": "Sine Wave",
     "params": {
-     "Waves": 4,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -2808,22 +3201,43 @@
     "params": {
      "Text": "ONLY THE BORDERS",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -2847,7 +3261,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -2868,7 +3283,7 @@
     "name": "Scope 6",
     "source": "Sine Wave",
     "params": {
-     "Waves": 6,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -3044,44 +3459,84 @@
     "params": {
      "Text": "EVERY STONE IS\nTHE SAME STONE",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 6,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 18.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#ea8c60ff",
-     "Color 2": "#f6e4cfff",
-     "Fallback": 0.3
+     "Color 2": "#f6e4cfff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -3108,7 +3563,7 @@
     "name": "Scope 10",
     "source": "Sine Wave",
     "params": {
-     "Waves": 10,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -3278,22 +3733,43 @@
     "params": {
      "Text": "distance, again\nand again",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -3317,7 +3793,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -3338,7 +3815,7 @@
     "name": "Scope 7",
     "source": "Sine Wave",
     "params": {
-     "Waves": 7,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -3499,44 +3976,84 @@
     "params": {
      "Text": "sort each column\nby brightness",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 8,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 22.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#d4999eff",
-     "Color 2": "#f6e8deff",
-     "Fallback": 0.3
+     "Color 2": "#f6e8deff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -3563,7 +4080,7 @@
     "name": "Scope 12",
     "source": "Sine Wave",
     "params": {
-     "Waves": 12,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -3720,22 +4237,43 @@
     "params": {
      "Text": "z = z*z + c",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -3759,7 +4297,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -3780,7 +4319,7 @@
     "name": "Scope 3",
     "source": "Sine Wave",
     "params": {
-     "Waves": 3,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -3923,44 +4462,84 @@
     "params": {
      "Text": "COUNT THE STEPS\nUNTIL IT LEAVES",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 2,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 10.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#ea8c60ff",
-     "Color 2": "#f6e4cfff",
-     "Fallback": 0.3
+     "Color 2": "#f6e4cfff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -3987,7 +4566,7 @@
     "name": "Scope 5",
     "source": "Sine Wave",
     "params": {
-     "Waves": 5,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -4086,7 +4665,7 @@
      "Drive": 0.0,
      "Orbit": 0.48,
      "Offset": 0.55,
-     "Zoom": 0.6,
+     "Zoom": 0.34,
      "Bands": 0.1,
      "Palette": 1.0
     },
@@ -4117,6 +4696,16 @@
         "ceiling": 60.0
        }
       }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Color": "#000000ff",
+       "Spread": 0.005,
+       "Strength": 32.0
+      },
+      "fft": {}
      }
     ],
     "opacity": 1.0,
@@ -4156,22 +4745,43 @@
     "params": {
      "Text": "A COASTLINE\nWITHOUT A LENGTH",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -4195,7 +4805,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -4216,7 +4827,7 @@
     "name": "Scope 8",
     "source": "Sine Wave",
     "params": {
-     "Waves": 8,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -4378,44 +4989,84 @@
     "params": {
      "Text": "c walks a circle\nthe set follows",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 4,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 14.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#9ccfaeff",
-     "Color 2": "#f2ead0ff",
-     "Fallback": 0.3
+     "Color 2": "#f2ead0ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -4442,7 +5093,7 @@
     "name": "Scope 4",
     "source": "Sine Wave",
     "params": {
-     "Waves": 4,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -4600,22 +5251,43 @@
     "params": {
      "Text": "SOME NEVER LEAVE",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -4639,7 +5311,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -4660,7 +5333,7 @@
     "name": "Scope 6",
     "source": "Sine Wave",
     "params": {
-     "Waves": 6,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -4811,49 +5484,89 @@
    {
     "layer": 5,
     "column": 6,
-    "name": "steps, read as hei",
+    "name": "steps as height",
     "source": "Text Block",
     "params": {
      "Text": "steps, read as height",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 6,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 18.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#c3c29fff",
-     "Color 2": "#f5f2e6ff",
-     "Fallback": 0.3
+     "Color 2": "#f5f2e6ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -4880,7 +5593,7 @@
     "name": "Scope 10",
     "source": "Sine Wave",
     "params": {
-     "Waves": 10,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -5047,22 +5760,43 @@
     "params": {
      "Text": "zoom in\nand it is still there",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -5086,7 +5820,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -5107,7 +5842,7 @@
     "name": "Scope 7",
     "source": "Sine Wave",
     "params": {
-     "Waves": 7,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -5270,44 +6005,84 @@
     "params": {
      "Text": "abs(z) > 2\nand it is gone",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 8,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 22.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#eb8f86ff",
-     "Color 2": "#f7e6dcff",
-     "Fallback": 0.3
+     "Color 2": "#f7e6dcff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -5334,7 +6109,7 @@
     "name": "Scope 12",
     "source": "Sine Wave",
     "params": {
-     "Waves": 12,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -5495,22 +6270,43 @@
     "params": {
      "Text": "A + 2B -> 3B",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -5534,7 +6330,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -5555,7 +6352,7 @@
     "name": "Scope 3",
     "source": "Sine Wave",
     "params": {
-     "Waves": 3,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -5698,44 +6495,84 @@
     "params": {
      "Text": "FEED AND KILL",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 2,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 10.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#ea8c60ff",
-     "Color 2": "#f6e4cfff",
-     "Fallback": 0.3
+     "Color 2": "#f6e4cfff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -5762,7 +6599,7 @@
     "name": "Scope 5",
     "source": "Sine Wave",
     "params": {
-     "Waves": 5,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -5891,6 +6728,16 @@
         "ceiling": 60.0
        }
       }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Color": "#000000ff",
+       "Spread": 0.005,
+       "Strength": 32.0
+      },
+      "fft": {}
      }
     ],
     "opacity": 1.0,
@@ -5930,22 +6777,43 @@
     "params": {
      "Text": "TWO CHEMICALS\nONE SPREADS FASTER",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -5969,7 +6837,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -5990,7 +6859,7 @@
     "name": "Scope 8",
     "source": "Sine Wave",
     "params": {
-     "Waves": 8,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -6149,44 +7018,84 @@
     "params": {
      "Text": "NO FRAME WITHOUT\nTHE FRAME BEFORE",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 4,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 14.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#e8893aff",
-     "Color 2": "#f6e3c2ff",
-     "Fallback": 0.3
+     "Color 2": "#f6e3c2ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -6213,7 +7122,7 @@
     "name": "Scope 4",
     "source": "Sine Wave",
     "params": {
-     "Waves": 4,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -6358,22 +7267,43 @@
     "params": {
      "Text": "each pixel asks\nits neighbours",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -6397,7 +7327,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -6418,7 +7349,7 @@
     "name": "Scope 6",
     "source": "Sine Wave",
     "params": {
-     "Waves": 6,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -6596,44 +7527,84 @@
     "params": {
      "Text": "feedback = 1\nand it never ends",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 6,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 18.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#e8893aff",
-     "Color 2": "#f6e3c2ff",
-     "Fallback": 0.3
+     "Color 2": "#f6e3c2ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -6660,7 +7631,7 @@
     "name": "Scope 10",
     "source": "Sine Wave",
     "params": {
-     "Waves": 10,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -6845,22 +7816,43 @@
     "params": {
      "Text": "ONE RULE\nEVERY PIXEL",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -6884,7 +7876,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -6905,7 +7898,7 @@
     "name": "Scope 7",
     "source": "Sine Wave",
     "params": {
-     "Waves": 7,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -7046,49 +8039,89 @@
    {
     "layer": 5,
     "column": 8,
-    "name": "IT CANNOT BE REWOU",
+    "name": "CANNOT BE REWOUND",
     "source": "Text Block",
     "params": {
-     "Text": "IT CANNOT BE REWOUND",
+     "Text": "IT CANNOT\nBE REWOUND",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 8,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 22.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#b9bcbbff",
-     "Color 2": "#f4f2ecff",
-     "Fallback": 0.3
+     "Color 2": "#f4f2ecff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -7115,7 +8148,7 @@
     "name": "Scope 12",
     "source": "Sine Wave",
     "params": {
-     "Waves": 12,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -7177,7 +8210,7 @@
     },
     "effects": [],
     "opacity": 1.0,
-    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+    "why": "A quarter of a million walkers follow each other's trails, and a pink net of branching threads grows. The bass makes them wander."
    },
    {
     "layer": 2,
@@ -7284,22 +8317,43 @@
     "params": {
      "Text": "left, ahead, right\nturn. step.",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -7323,7 +8377,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -7344,7 +8399,7 @@
     "name": "Scope 3",
     "source": "Sine Wave",
     "params": {
-     "Waves": 3,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -7404,7 +8459,7 @@
     },
     "effects": [],
     "opacity": 1.0,
-    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+    "why": "Walkers that ignore the trail: faint blue streams that drift past and never join into a net. The bass makes them faster."
    },
    {
     "layer": 2,
@@ -7498,44 +8553,84 @@
     "params": {
      "Text": "follow = 0\nand they drift",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 2,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 10.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#8db7e8ff",
-     "Color 2": "#f3efe2ff",
-     "Fallback": 0.3
+     "Color 2": "#f3efe2ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -7562,7 +8657,7 @@
     "name": "Scope 5",
     "source": "Sine Wave",
     "params": {
-     "Waves": 5,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -7620,7 +8715,7 @@
     },
     "effects": [],
     "opacity": 1.0,
-    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+    "why": "Walkers that follow loosely: red trails lie side by side like the lines on a map. The bass makes them wander."
    },
    {
     "layer": 2,
@@ -7697,6 +8792,16 @@
         "ceiling": 60.0
        }
       }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Color": "#000000ff",
+       "Spread": 0.005,
+       "Strength": 32.0
+      },
+      "fft": {}
      }
     ],
     "opacity": 1.0,
@@ -7731,27 +8836,48 @@
    {
     "layer": 5,
     "column": 3,
-    "name": "THE TRAIL IS THE M",
+    "name": "TRAIL IS THE MAP",
     "source": "Text Block",
     "params": {
      "Text": "THE TRAIL IS THE MAP",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -7775,7 +8901,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -7796,7 +8923,7 @@
     "name": "Scope 8",
     "source": "Sine Wave",
     "params": {
-     "Waves": 8,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -7857,7 +8984,7 @@
     },
     "effects": [],
     "opacity": 1.0,
-    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+    "why": "Walkers that look further ahead: their trails close into a pale green mesh of cells. The bass shakes it loose."
    },
    {
     "layer": 2,
@@ -7968,44 +9095,84 @@
     "params": {
      "Text": "LOOK FURTHER\nAND CELLS APPEAR",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 4,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 14.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#ccc882ff",
-     "Color 2": "#f6f3e0ff",
-     "Fallback": 0.3
+     "Color 2": "#f6f3e0ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -8032,7 +9199,7 @@
     "name": "Scope 4",
     "source": "Sine Wave",
     "params": {
-     "Waves": 4,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -8094,7 +9261,7 @@
     },
     "effects": [],
     "opacity": 1.0,
-    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+    "why": "The finest trails of all: a thin orange web that is always being rewoven. The bass makes it tremble."
    },
    {
     "layer": 2,
@@ -8188,22 +9355,43 @@
     "params": {
      "Text": "250,000 WALKERS\nNO LEADER",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -8227,7 +9415,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -8248,7 +9437,7 @@
     "name": "Scope 6",
     "source": "Sine Wave",
     "params": {
-     "Waves": 6,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -8325,7 +9514,7 @@
      }
     ],
     "opacity": 1.0,
-    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+    "why": "Orange trails that smoke: each frame drifts into the next. The bass bends the smoke."
    },
    {
     "layer": 2,
@@ -8428,49 +9617,89 @@
    {
     "layer": 5,
     "column": 6,
-    "name": "trail = trail * 0.",
+    "name": "trail * 0.98",
     "source": "Text Block",
     "params": {
      "Text": "trail = trail * 0.98\neach frame",
      "Font": "Cascadia Mono",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 0.8,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.2,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 6,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 18.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#e8893aff",
-     "Color 2": "#f6e3c2ff",
-     "Fallback": 0.3
+     "Color 2": "#f6e3c2ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -8497,7 +9726,7 @@
     "name": "Scope 10",
     "source": "Sine Wave",
     "params": {
-     "Waves": 10,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -8577,7 +9806,7 @@
      }
     ],
     "opacity": 1.0,
-    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+    "why": "The trails lit from the side, like beaten metal. The bass raises the relief."
    },
    {
     "layer": 2,
@@ -8689,27 +9918,48 @@
    {
     "layer": 5,
     "column": 7,
-    "name": "THE CROWD, IN META",
+    "name": "CROWD IN METAL",
     "source": "Text Block",
     "params": {
      "Text": "THE CROWD, IN METAL",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
@@ -8733,7 +9983,8 @@
     "fft": {},
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "Avenue's own spectrum, in the scene's ink.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -8754,7 +10005,7 @@
     "name": "Scope 7",
     "source": "Sine Wave",
     "params": {
-     "Waves": 7,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,
@@ -8826,7 +10077,7 @@
      }
     ],
     "opacity": 1.0,
-    "why": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+    "why": "Fast walkers that hardly follow each other: green bands sweep past like weather. The bass makes them faster."
    },
    {
     "layer": 2,
@@ -8915,49 +10166,89 @@
    {
     "layer": 5,
     "column": 8,
-    "name": "EACH ONE READS WHA",
+    "name": "EACH ONE READS",
     "source": "Text Block",
     "params": {
      "Text": "EACH ONE READS WHAT\nTHE LAST ONE WROTE",
      "Font": "Bahnschrift",
-     "Style": "Regular",
+     "Style": "Bold",
      "Color": "#f4f2ecff",
      "Size": 1.0,
      "Alignment": "Left",
      "AlignmentVertically": "Bottom",
-     "Line Width": 1760.0,
-     "Position X": 10.0,
+     "Line Width": 1880.0,
+     "Position X": 70.0,
      "Position Y": -80.0,
      "Spacing Y": 10.0,
-     "Outline Color": "#050505ff",
-     "Outline Width": 0.3,
+     "Outline Color": "#f4f2ecff",
+     "Outline Width": 0.15,
      "Glow In": 0.0,
      "Glow Out": 0.0
     },
     "fft": {},
-    "effects": [],
+    "effects": [
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 0.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.0025,
+       "Strength": 32.0
+      }
+     },
+     {
+      "effect": "Drop Shadow",
+      "params": {
+       "Distance": 3.0,
+       "Angle": 45.0,
+       "Color": "#000000ff",
+       "Spread": 0.004,
+       "Strength": 32.0
+      }
+     }
+    ],
     "opacity": 1.0,
     "why": "The rule on screen, in as few words as it takes."
    },
    {
     "layer": 6,
     "column": 8,
-    "name": "Spectrum Ring",
-    "source": "Spectral Shape",
+    "name": "Ring Aura",
+    "source": "Rings",
     "params": {
-     "Amount": 22.0,
-     "Thickness": 0.15,
-     "Glow": 0.2,
-     "Animation": 0.2,
-     "Speed": 0.1,
+     "Num Rings": 6.0,
+     "Size": 1.05,
+     "Spacing": 0.13,
+     "Line Width": 0.025,
+     "Style": "Fill",
+     "Gap": 210.0,
+     "Rotation": 0.0,
+     "Rotation Step": 47.0,
+     "Rotation Alternate": true,
      "Color 1": "#9ccfaeff",
-     "Color 2": "#f2ead0ff",
-     "Fallback": 0.3
+     "Color 2": "#f2ead0ff"
     },
-    "fft": {},
+    "fft": {
+     "Size": {
+      "band": "low",
+      "gain": 8.0,
+      "release": 700,
+      "floor": 1.05,
+      "ceiling": 1.35
+     },
+     "Gap": {
+      "band": "mid",
+      "gain": 8.0,
+      "release": 500,
+      "floor": 210.0,
+      "ceiling": 60.0
+     }
+    },
     "effects": [],
     "opacity": 0.35,
-    "why": "Avenue's own spectrum, in the scene's ink."
+    "why": "thin rings in the scene's colours; the bass widens them, the mids close them.",
+    "blend": "Screen"
    },
    {
     "layer": 7,
@@ -8984,7 +10275,7 @@
     "name": "Scope 12",
     "source": "Sine Wave",
     "params": {
-     "Waves": 12,
+     "Waves": 1,
      "Mode": "Line",
      "Line Width": 0.03,
      "Fuzzyness": 0.05,

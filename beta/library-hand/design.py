@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+raise SystemExit("Kept here as a record of how this pack was made. It is not meant to be run from this repository.")
 """
 design.py - the creative bible and all 320 clip recipes for THE LIBRARY AND
 THE HAND, a stock-only Avenue 7.28.1 instrument cut from the GUSTO feasibility
@@ -442,16 +443,15 @@ def deck1():
           vruling(8),
           scope(8, color=ORANGE)]
     return {"name": "The Plinths", "slug": "plinths", "theme": "documented",
-            "world": ("A long wireframe hall of glass-outline plinths, each holding a small machine that "
-                      "already exists: a domed cabinet, a chrome jukebox, an aluminium rail, two industrial "
-                      "arms, a servo on a fader. The camera dollies past them at 33 1/3 rpm with one stylus "
-                      "click per revolution. Everything documented is SOLID stylus-cyan; the one thing that "
-                      "does not exist, the whole machine, is a dashed orange booth that stops drawing itself "
-                      "halfway. Register: feasibility-study captions in Cascadia Mono, bottom-left."),
+            "world": ("A long hall of plinths, each holding a machine that already exists: a domed "
+                      "cabinet, a chrome jukebox, an aluminium rail, two industrial arms, a servo on a "
+                      "fader. A soft light swells about once per turn of a record. Everything documented "
+                      "is stylus-cyan; the one thing that does not exist yet, the whole machine, is "
+                      "orange. Register: feasibility-study captions in Cascadia Mono, bottom-left."),
             "palette": [{"role": "bed", "hex": "#17171c", "why": "Lacquer. The locked black every scene stands on."},
                         {"role": "body", "hex": "#f2efe8", "why": "Paper-white wireframe for the disc and the hall; dimmed to 40% when it is context."},
                         {"role": "figure", "hex": "#3cc6d0", "why": "Stylus-cyan: a documented machine, a published spec, an attributed claim."},
-                        {"role": "light", "hex": "#f2efe8", "why": "The click is paper-white and one frame long."},
+                        {"role": "light", "hex": "#f2efe8", "why": "The click is a soft paper-white swell."},
                         {"role": "text", "hex": "#3cc6d0", "why": "Captions take the evidence colour of what they describe."},
                         {"role": "aura", "hex": "#f2792b", "why": "Cue-orange: proposal, reconstruction, estimate. Only ever a wash here."}],
             "columns": cols,
@@ -460,12 +460,15 @@ def deck1():
                             "SOUND LEISURE LP", "ROBOT DJ v1 -> v2", "juke_bots",
                             "PERFORMANCE != AUTONOMY", "DJ I, ROBOT", "NOT DOCUMENTED"],
             "moments": [
-                "Cold open: fire Scene Launch 1 with every effect off and the crossfader hard right, so only the "
-                "disc, the orange hand and the title exist; let the click run for a full phrase before anything moves.",
-                "The hall: walk UP through Glenton, Rocket and Maker Rail with Device knob 2 (TEXTURE) at a third and CRT lit "
-                "so the plinths read as a console; tap the row-5 TEXT pad on each downbeat so the dimension lines retype.",
-                "juke_bots: Scene Launch 6, then hold the row-3 FIGURE pad and turn Device knob 6 (ECHO) up "
-                "so the held disc leaves a cyan afterimage against the stylus; drop it to zero on the breakdown."],
+                "Cold open: before the set pull faders 1, 2, 4, 6 and 7, then press PLAY. Title, one "
+                "orange dot and the sound line stand on black. Push fader 1 up, then 2, then the others: "
+                "the record comes in behind the dot.",
+                "Asked for or built: Scene Launch 2 is orange, the six jobs the machine must do. Scene "
+                "Launch 3 is cyan, a machine that exists. Go back and forth between the two, one per "
+                "phrase.",
+                "Juke Bots: Scene Launch 5, then UP. The cyan disc grows with the bass. Turn Device knob 3 "
+                "up and press RADIAL CLONE: eight small copies of the picture in a ring. Press it again to "
+                "return."],
             "clips": C}
 
 
@@ -595,11 +598,11 @@ def deck2():
           scope(8, color=ORANGE, amplitude=0.12, waves=2, speed=6.0,
                 why="Motor angle can follow its command while the pad slips over the vinyl.")]
     return {"name": "The Hand", "slug": "hand", "theme": "proposal",
-            "world": ("The pressure is physical and the click runs at 45. One desk, one lamp, a hobby servo on "
-                      "a fader; then the seven-inch beside the twelve-inch at the same scale, the platter "
-                      "hatched heavy, I = 1/2 m r^2 in orange because it is a model. The proposed hand swings in "
-                      "over Deck A and hovers. Nothing in this deck has been measured: almost every figure is "
-                      "DASHED cue-orange, and the few cyan lines are a $247 subtotal and a builder's own words."),
+            "world": ("The pressure is physical and the light swells a little faster, as at 45. One desk, "
+                      "one lamp, a hobby servo on a fader; then the seven-inch against the twelve-inch, "
+                      "and I = 1/2 m r^2 in orange because it is a model. The proposed hand stands over "
+                      "Deck A. Nothing in this deck has been measured: what is only proposed is cue-orange, "
+                      "and cyan is kept for what builders published and one checked sum, $247."),
             "palette": [{"role": "bed", "hex": "#17171c", "why": "Lacquer."},
                         {"role": "body", "hex": "#f2efe8", "why": "Paper-white for the discs and the requested trajectory."},
                         {"role": "figure", "hex": "#f2792b", "why": "Cue-orange: the hand, the head, the wall, the layouts. Proposed."},
@@ -612,12 +615,13 @@ def deck2():
                             "NO LOOSE SLEEVES", "B RAIL (PROPOSED)", "MECHANISM PREVIEW",
                             "$247 BASE COMPONENTS", "STROKE / GRIP / HEAT", "DESIGN INTENT"],
             "moments": [
-                "Seven vs twelve: Scene Launch 3, then hold for two clicks with nothing lit; on the third click tap "
-                "the row-3 FIGURE pad off so only the twelve-inch remains, and let the SCOPE show the slip.",
-                "Inertia gap: Scene Launch 4 with Device knob 4 (FRACTURE) at a quarter and STUTTER lit so the ratio bars step like a "
-                "chart recorder; push the row-2 BODY fader on the drop so the bars fill the frame.",
-                "Swing-in: walk UP to column 8, hold the row-3 FIGURE pad (the coaxial head) and turn Device knob 5 "
-                "(GLOW) up until the ring whites out over the label, then pull it back: no pass is awarded."],
+                "Inertia gap: pull fader 2 down and press Scene Launch 4. One short white bar shows: the "
+                "seven-inch single. On the drop push fader 2 up: the orange bar of the twelve-inch record, "
+                "thirteen times as long.",
+                "Two separations: Scene Launch 5. The upright line is the wall, fader 2. The level lines "
+                "are the hand, fader 3, and jump with the bass. Fade one out, then the other.",
+                "Swing-in hand: pull fader 3 down and go UP to column 8. Push the fader up slowly: the "
+                "orange hand appears over Deck A and swells with every kick."],
             "clips": C}
 
 
@@ -742,10 +746,11 @@ def deck3():
     return {"name": "The Catalog", "slug": "catalog", "theme": "policy",
             "world": ("The middle zone, where a record waits under a ring light to be told what it is. "
                       "Tags, cameras, an optional black-and-white marker; then the marker's cells become a "
-                      "grid of switches and the switches become a permission table. An AI assistant asks to "
-                      "scratch a play-only copy and the local controller refuses: a paper-white stamp held for "
-                      "one full click while the hand stays up. Beneath the floor, three layers and one clock; "
-                      "at the front, a mushroom stop. The click is back at 33 1/3."),
+                      "grid of switches and the switches become a permission table. An AI assistant asks "
+                      "to scratch a play-only copy and the local controller refuses: REFUSED AT THE "
+                      "CONTROLLER in big white letters, while the hand stays up. Beneath the floor, three "
+                      "layers and one clock; at the front, a mushroom stop. The light swells at 33 1/3 "
+                      "again."),
             "palette": [{"role": "bed", "hex": "#17171c", "why": "Lacquer."},
                         {"role": "body", "hex": "#f2efe8", "why": "The disc, the marker's white cells, the stamp."},
                         {"role": "figure", "hex": "#f2792b", "why": "Every tier and lock is a proposed enforcement design: orange."},
@@ -758,13 +763,14 @@ def deck3():
                             "ARCHIVAL_LOCKED", "REFUSED AT THE CONTROLLER",
                             "IDENTIFICATION != AUTHORIZATION", "RECOVERY_AUDIT"],
             "moments": [
-                "Refused: Scene Launch 5 then walk UP to Refused on a downbeat; tap the row-5 TEXT pad so the stamp "
-                "retypes, hold it for one full click with nothing else lit, and only then press the row-3 FIGURE "
-                "pad on the next scene so the hand lowers onto COPY_2 instead.",
-                "ArUco: Scene Launch 4 with Device knob 3 (SPACE) at a third and MIRROR QUAD lit so the marker tiles into a grid; "
-                "tap NEGATIVE on the one of each bar so the cells invert with the click.",
-                "Interlocks: column 8, hold the row-2 BODY pad and turn Device knob 8 (VOID) up so the "
-                "exclusion rings close around the mushroom stop; on the drop tap RECORD for one bar of blackout."],
+                "Three tiers: press PLAY, then UP once per phrase: tag, camera, marker. Keep the effects "
+                "off, the captions are the story here.",
+                "Marker: Scene Launch 4. The black and white marker stands in the middle. Turn Device knob "
+                "1 up and press NEGATIVE: dark and light change places in the whole picture. Press it "
+                "again at the next phrase, not sooner.",
+                "Refused: Scene Launch 5, then UP on a hard stop in the music. REFUSED AT THE CONTROLLER "
+                "fills the picture; the orange hand stays parked at the top right. Leave the effects off. "
+                "When the music comes back, press UP again."],
             "clips": C}
 
 
@@ -881,15 +887,14 @@ def deck4():
           blank(7, 8, "Silence."),
           scope(8, color=CYAN, amplitude=0.0, name="Needle Lifted")]
     return {"name": "The Ledger", "slug": "ledger", "theme": "estimate",
-            "world": ("What GUSTO must earn, in the order it must spend. A six-rung ladder with precedents on "
-                      "the cyan left and targets on the orange right; a ledger with three booths at three "
-                      "scales; a road of gates whose counters all read NOT RUN. Then the cold open comes "
-                      "back exactly, disc and hand and camera, and the viewer sees what was missing: the "
-                      "test. The hand lowers, freezes one frame before contact, the needle lifts, and the "
-                      "sources scroll in silence."),
+            "world": ("What GUSTO must earn, in the order it must spend. A six-rung ladder with precedents "
+                      "on the cyan left and targets on the orange right; a ledger with three totals; a "
+                      "road of gates that have not been run. Then the disc of the cold open comes back "
+                      "with the orange hand closer to the label, and the viewer sees what was missing: the "
+                      "test. The last scene is the list of sources on a dark picture."),
             "palette": [{"role": "bed", "hex": "#17171c", "why": "Lacquer."},
                         {"role": "body", "hex": "#f2efe8", "why": "Ladder, ledger lines, the returning disc."},
-                        {"role": "figure", "hex": "#f2792b", "why": "Every total, target and timer is dashed orange."},
+                        {"role": "figure", "hex": "#f2792b", "why": "Every total, target and timer is orange."},
                         {"role": "light", "hex": "#f2efe8", "why": "The click, until the needle lifts."},
                         {"role": "text", "hex": "#f2792b", "why": "Estimates orange; the end card's sources cyan."},
                         {"role": "aura", "hex": "#3cc6d0", "why": "Only the ghost Glenton tag and the rack glow cyan."}],
@@ -899,12 +904,14 @@ def deck4():
                             "15:00 REQUIRED - 00:00 ELAPSED", "CONTINUE / REDESIGN / STOP",
                             "~$1,616 - UNDER 4 WEEKS", "THE HAND STILL NEEDS A TEST"],
             "moments": [
-                "Gates: walk UP from Gate 1A through Stage Three one column per phrase, tapping the row-5 TEXT "
-                "pad on each downbeat so the counters retype at NOT RUN; never let a bank knob pass a third.",
-                "Coda: Scene Launch 7 with every effect off, crossfader hard right, SCOPE fader at zero; "
-                "hold the row-3 FIGURE pad as the hand lowers and release it one click before the drop.",
-                "End card: walk UP to column 8 on the last beat, pull faders 1-4 to zero, and let the sources "
-                "type out over silence; RECORD for blackout when the room is done."],
+                "The ladder: press PLAY. The cyan bar is what exists (fader 2), the orange bar what is "
+                "planned (fader 3). Pull the orange one down and let the cyan one stand. Push the orange one "
+                "up again on the drop.",
+                "Coda: UP to column 7. The record of the cold open is back, and the orange hand comes down "
+                "towards the label with the bass. Crossfader slowly to the left: the hand goes, the record "
+                "stays. Back to the centre for the next scene.",
+                "End card: UP from Coda. All sources are there at once. Pull faders 6, 7 and 8: only the "
+                "words are left. RECORD ends the set."],
             "clips": C}
 
 
@@ -1013,12 +1020,13 @@ def deck5():
           blank(7, 8, "Nothing but the groove."),
           scope(8, color=PAPER, amplitude=0.02, waves=1, name="Stylus")]
     return {"name": "SL-1210MKX", "slug": "sl1210", "theme": "wildcard",
-            "world": ("The Technics SL-1210MKX (ADE, October 2026) drawn as schematics: the die-cast platter "
-                      "from above, the under-platter DIP switches, the new +-4 / +-50 % pitch slot, the "
-                      "silver S-tonearm at 22 degrees, the slipmat letting the record reverse above a forward "
-                      "platter. Internals not yet published for the MKX are labelled MK7 PLATFORM. Everything the manual documents is cyan; the one orange column is the "
-                      "scratch, because that is the job GUSTO has not yet earned. It ends in the run-out "
-                      "groove with the blemish the whole film's click was built from."),
+            "world": ("The Technics SL-1210MKX (ADE, October 2026) drawn as schematics: the die-cast "
+                      "platter from above, the under-platter DIP switches, the new +-4 / +-50 % pitch "
+                      "slot, the S-tonearm as a thin cyan line at 22 degrees, the slipmat letting the "
+                      "record reverse above a forward platter. Internals not yet published for the MKX are "
+                      "labelled MK7 PLATFORM. Everything the manual documents is cyan; the one orange "
+                      "column is the scratch, because that is the job GUSTO has not yet earned. It ends in "
+                      "the run-out groove with the blemish the whole film's click was built from."),
             "palette": [{"role": "bed", "hex": "#17171c", "why": "Lacquer."},
                         {"role": "body", "hex": "#f2efe8", "why": "The platter and the strobe rows, paper-white."},
                         {"role": "figure", "hex": "#3cc6d0", "why": "Cyan: groove, tonearm, pitch knob, documented deck functions."},
@@ -1031,12 +1039,13 @@ def deck5():
                             "SLIPMAT", "REVERSE PLAYBACK", "11.9 kg - 0.7 s START", "LOCKED GROOVE",
                             "ONE TICK EVERY 1.8 s", "NEVER MELODIC"],
             "moments": [
-                "33 to 45: Scene Launch 1, then fire Scene Launch 6 on a downbeat with Track knob 8 (TIME) "
-                "pushed from centre to three-quarters so every generator speeds up with the click.",
-                "Slipmat: column 5, hold the row-3 FIGURE pad and push Device knob 3 (SPACE) with TUNNEL lit so the "
-                "reversing orange groove pulls the platter inward; release on the breakdown.",
-                "Lock groove: walk UP to column 8, pull every fader but 2, 3 and 4, and let the blemish tick "
-                "on the highs until the room is quiet; then STOP ALL CLIPS as the needle lifts."],
+                "33 to 45: press PLAY for 33 1/3, cyan grooves that swell with the bass. For the faster "
+                "part press Scene Launch 5, then UP: 45, cyan rays behind the record.",
+                "Slipmat: Scene Launch 5. The big orange spiral is the record, running backwards, on fader "
+                "3. Push it up for a scratch and pull it down again. The stripes behind it keep moving, "
+                "like the platter under the mat.",
+                "Lock groove: UP to column 8 for the last track. The white groove turns and the small dot "
+                "grows with the hi-hats. Pull faders 1, 6 and 7, then 8 and 5, and RECORD at the end."],
             "clips": C}
 
 
@@ -1045,8 +1054,8 @@ def deck5():
 # captions still. KINETIC = False rebuilds the still version.
 KINETIC = True
 STILL_COLUMNS = set()                 # (deck from 0, column from 1) held still on purpose
-KINETIC_NOTE = (" Since the kinetic pass the room never stops: a texture on its own clock sits under every "
-                "deck, the lows push the figures a little, the highs shiver the scope, and the captions stay put.")
+KINETIC_NOTE = (" Captions and colours never follow the music, and the soft pulse on LIGHT runs on its own "
+                "clock.")
 
 
 def main():
@@ -1078,15 +1087,13 @@ def main():
             {"effect": "Invert RGB", "role": "Bank A: the marker's cells invert with the click."},
             {"effect": "Edge Detection", "role": "Bank D: any fill becomes wireframe again; the pack's safety net against solid shapes."}],
         "fft_philosophy": (
-            "The film has one sound, a stylus click once per revolution, so the composition's reactivity is "
-            "built to read as rotation and never as a light show. Sub and low (kick) drive only width and "
-            "size: the disc's line width, the ratio bars, the exclusion rings, the hand's scale, on a 300-500 "
-            "ms release, so a kick is a push on the record. Mids drive the SCOPE 1:1 as ACTUAL RECORD ANGLE, "
-            "the one honest readout, and breathe the hall's frequency and the confidence dot. Highs touch "
-            "only ruling fuzz and hatching: hi-hats become jitter on clock ticks and scan lines. Nothing "
-            "about colour ever reacts: cyan means documented and orange means proposed, and the music does "
-            "not get to change what is true. Text never moves. The click itself is a Stroboscope held on "
-            "the LIGHT layer at 33 1/3 or 45; it is a motif, not the beat."),
+            "Bass makes things bigger and thicker (the record's rings, the orange hand, the orange bar in "
+            "The Ladder, the backgrounds) and brings the hand down in Cold Open and Coda. Mids drive the "
+            "sound line near the top and a few parts: the confidence dot in What Record, the rings in NFC "
+            "Tier, the second deck in Stage Three, the knob in Pitch Fader. Highs blur thin lines (the clock "
+            "ticks, the records on edge, the comb slots, the hatching) and make the small dot in Lock Groove "
+            "grow."),
+        "full_centre": True,
         "wildcard_rationale": (
             "Four decks walk the script: the plinths that already exist, the hand that is only proposed, "
             "the catalog that decides who may touch which copy, and the ledger of what it would cost to "
@@ -1111,4 +1118,9 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    if "--start-over" not in sys.argv:
+        raise SystemExit("decks.json now also holds the Spectral and graphics passes, which this file does not know.\n"
+                         "Edit decks.json, then: python -m resolume_build.rebuild_all --only library-hand --write\n"
+                         "To throw those passes away and write decks.json from here: --start-over")
     main()

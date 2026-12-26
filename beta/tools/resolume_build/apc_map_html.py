@@ -13,7 +13,9 @@ ones resolume_build made. Nothing is triggered; the page needs no server.
     python -m resolume_build.apc_map_html --all react-kit/beta
 
 --all pairs every .avc with the preset named in its MidiShortcutPreset
-parameter and writes an index page linking every map.
+parameter and writes an index page linking every map. A composition that has
+a map keeps it under its present file name, so no pack ends up with two. Maps
+that no composition and no preset needs any more are listed, not deleted.
 
 Idea and board-as-grid presentation credit: Rieger Gergo's ROGGER
 (github.com/riegergogi2001/resolume-rogger, MIT), docs/apc40-mapping.html.
@@ -259,29 +261,29 @@ PAGE = r"""<!DOCTYPE html>
 :root{--bg:#0b0c0e;--p1:#14161a;--p2:#1b1e23;--line:#2a2e35;--t:#e9edf3;--d:#8d939c;--a:#ffb03a}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f4f2ee;--p1:#ffffff;--p2:#ece9e3;--line:#d3cfc7;--t:#16181b;--d:#5d636b;--a:#b4570a}}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--t);font:13px/1.4 "Segoe UI",system-ui,sans-serif;padding:20px 16px;max-width:1320px;margin:0 auto}
+body{background:var(--bg);color:var(--t);font:13px/1.4 "Segoe UI",system-ui,sans-serif;padding:20px 16px;max-width:1500px;margin:0 auto}
 h1{font-size:20px;letter-spacing:.08em}h1 b{color:var(--a)}
-.meta{color:var(--d);font-size:12px;margin:4px 0 14px}
+.meta{color:var(--d);font-size:14px;margin:4px 0 14px}
 .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
 select,input{background:var(--p1);color:var(--t);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font:inherit}
 .wrap{overflow-x:auto}
-.board{display:grid;grid-template-columns:92px repeat(8,minmax(62px,1fr)) 86px 16px repeat(4,minmax(58px,1fr));gap:4px;min-width:1080px}
-.z{font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--d);text-transform:uppercase;display:flex;align-items:center}
-.c{border:1px solid var(--line);border-radius:6px;background:var(--p2);min-height:40px;padding:3px 4px;font-size:10px;font-weight:600;overflow:hidden;cursor:pointer;position:relative;word-break:break-word}
-.c small{display:block;font-weight:400;color:var(--d);font-size:9px}
+.board{display:grid;grid-template-columns:92px repeat(8,minmax(62px,1fr)) 86px 16px repeat(4,minmax(58px,1fr));gap:4px;min-width:1300px}
+.z{font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--d);text-transform:uppercase;display:flex;align-items:center}
+.c{border:1px solid var(--line);border-radius:6px;background:var(--p2);min-height:40px;padding:3px 4px;font-size:12px;line-height:1.2;font-weight:700;overflow:hidden;cursor:pointer;position:relative;word-break:break-word}
+.c small{display:block;font-weight:600;color:var(--d);font-size:11px}
 .c.knob{border-radius:18px;text-align:center}
 .c.none{opacity:.25;cursor:default}
 .c.sel{outline:2px solid var(--a)}
 .c i{position:absolute;left:0;top:0;bottom:0;width:5px}
-.c.multi::after{content:attr(data-n);position:absolute;right:3px;top:2px;font-size:9px;color:var(--a)}
+.c.multi::after{content:attr(data-n);position:absolute;right:3px;bottom:2px;font-size:11px;color:var(--a)}
 .gap{grid-column:span 1}
 #info{margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--p1);min-height:64px}
-#info code{color:var(--d);font-size:11px}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+#info code{color:var(--d);font-size:13px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px;font-weight:600}
 th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--d);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.05em}
-td code{color:var(--d);font-size:11px}
-.foot{color:var(--d);font-size:11px;margin-top:18px}
+th{color:var(--d);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+td code{color:var(--d);font-size:12px;font-weight:400}
+.foot{color:var(--d);font-size:12px;margin-top:18px}
 </style></head><body>
 <h1><b>APC40 mkII</b> &middot; __H1__</h1>
 <div class="meta" id="meta"></div>
@@ -289,7 +291,7 @@ td code{color:var(--d);font-size:11px}
 <input id="q" placeholder="Search controls, paths, clips..." size="34"></div>
 <div class="wrap"><div class="board" id="board"></div></div>
 <div id="info">Click any control.</div>
-<h2 style="font-size:12px;letter-spacing:.12em;color:var(--d);margin:14px 0 6px">COMPOSITION &middot; <span id="dname"></span></h2>
+<h2 style="font-size:14px;letter-spacing:.06em;color:var(--d);margin:14px 0 6px">COMPOSITION &middot; <span id="dname"></span></h2>
 <div class="wrap"><table id="grid"></table></div>
 <table><thead><tr><th>Control</th><th>Does</th><th>Path</th></tr></thead><tbody id="rows"></tbody></table>
 <div class="foot">Read-only cheat sheet generated from the preset and composition files; nothing here talks to Resolume.
@@ -385,6 +387,28 @@ def write_html(model, out, title=None):
     return out
 
 
+def page_name(name):
+    return "APC40_MAP_%s.html" % re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_")
+
+
+def map_page(avc):
+    """The file name a composition's map gets when it has none yet."""
+    pack_dir = os.path.dirname(avc)
+    if os.path.basename(pack_dir) in ("compositions", "controllers"):
+        pack_dir = os.path.dirname(pack_dir)
+    return os.path.join(pack_dir, "docs", page_name(os.path.splitext(os.path.basename(avc))[0]))
+
+
+def old_page(page, preset, taken):
+    """The map of this preset that lies in the same folder under another name, or None."""
+    for other in sorted(glob.glob(os.path.join(glob.escape(os.path.dirname(page)), "APC40_MAP_*.html"))):
+        if other not in taken:
+            with open(other, encoding="utf-8") as f:
+                if '"preset": %s' % json.dumps(preset, ensure_ascii=False) in f.read():
+                    return other
+    return None
+
+
 def run_all(root):
     presets = {}
     for p in glob.glob(os.path.join(root, "**", "*.xml"), recursive=True):
@@ -396,8 +420,9 @@ def run_all(root):
             presets[r.get("name")] = p
     made = []
     used = set()
-    for avc in sorted(glob.glob(os.path.join(root, "**", "*.avc"),
-                                recursive=True)):
+    avcs = sorted(glob.glob(os.path.join(root, "**", "*.avc"), recursive=True))
+    taken = {map_page(avc) for avc in avcs}
+    for avc in avcs:
         try:
             info = read_avc(avc)
         except ET.ParseError:
@@ -412,19 +437,16 @@ def run_all(root):
         if not pp:
             continue
         used.add(pp)
-        pack_dir = os.path.dirname(avc)
-        if os.path.basename(pack_dir) in ("compositions", "controllers"):
-            pack_dir = os.path.dirname(pack_dir)
-        out = os.path.join(pack_dir, "docs", "APC40_MAP_%s.html"
-                           % re.sub(r"[^A-Za-z0-9]+", "_", os.path.splitext(
-                               os.path.basename(avc))[0]).strip("_"))
+        out = map_page(avc)
+        if not os.path.exists(out):
+            out = old_page(out, info["preset"], taken) or out
+            taken.add(out)
         write_html(build_model(pp, avc), out)
         made.append((info["name"], info["preset"], out))
     for name, pp in presets.items():
         if pp in used:
             continue
-        out = os.path.join(os.path.dirname(pp), "APC40_MAP_%s.html"
-                           % re.sub(r"[^A-Za-z0-9]+", "_", name).strip("_"))
+        out = os.path.join(os.path.dirname(pp), page_name(name))
         write_html(build_model(pp), out, title=name)
         made.append((None, name, out))
     idx = ["<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'>"
@@ -543,8 +565,12 @@ def main():
             print("%-40s %-44s %s" % (r[0][:40], (r[1] or "")[:44], r[3]))
         return
     if a.all:
-        for name, pre, out in run_all(a.all):
+        made = run_all(a.all)
+        for name, pre, out in made:
             print("%-34s %-40s %s" % (name, pre, out))
+        pages = {os.path.abspath(p) for p in glob.glob(os.path.join(a.all, "**", "APC40_MAP_*.html"), recursive=True)}
+        for page in sorted(pages - {os.path.abspath(out) for _, _, out in made}):
+            print("no longer needed, delete it by hand: %s" % page)
         return
     if not a.preset:
         sys.exit(__doc__)

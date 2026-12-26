@@ -20,7 +20,7 @@ declaring which product you want.
 | Visual QA twin | Mirror every physical control on screen so its state and movement can be tested | One physical input may deliberately fan out to wake, opacity, and motion |
 | Both | A performance preset plus a separate diagnostic composition/preset | Keep the two artifacts separately named and validated |
 
-The shipped 91-shortcut APC40 performance preset and the 148-control,
+The shipped 199-shortcut APC40 performance preset and the 148-control,
 203-shortcut Visual QA twin are both correct. They solve different problems.
 
 ## The mental model that prevents most failures

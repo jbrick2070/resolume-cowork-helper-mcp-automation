@@ -5,7 +5,7 @@ python render.py --decks       every deck: your clips on rows 1 to 4 as decks.js
 python render.py --only slug   one shader
 python render.py --left 30,3   every shader that reads Left, that many seconds before midnight (below zero: after)
 """
-import json, os, sys
+import json, math, os, sys
 import moderngl, numpy as np
 from PIL import Image, ImageDraw
 import shaderlib
@@ -32,7 +32,7 @@ class Shader:
 
     def use(self, pair, size, t, drive, values, state=None, frame=0, left=3600.0):
         prog, _ = pair
-        for n, v in [("Size", size), ("T", t), ("Drive", drive), ("Frame", frame), ("Left", left), ("Year", 2027)] + [
+        for n, v in [("Size", size), ("T", t), ("Drive", drive), ("Frame", frame), ("Left", left), ("Seconds", math.ceil(left)), ("Year", 2027)] + [
                 (n.replace(" ", ""), v) for n, v in values.items()]:
             if n in prog:
                 prog[n].value = v

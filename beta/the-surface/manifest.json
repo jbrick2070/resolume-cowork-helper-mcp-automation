@@ -3,12 +3,13 @@
   "pack_name": "The Surface",
   "comp_name": "The Surface - APC40 mkII + MIDI",
   "tagline": "Note 0 is bottom-left. Channel is track. Centre is everything.",
+  "full_centre": true,
   "decks": [
    {
     "name": "The Grid",
     "slug": "grid",
     "theme": "hardware",
-    "world": "The 5x8 pad grid drawn on a matte black chassis: note 0 bottom-left, rows of eight, five rows for five layers, the 128-entry RGB velocity palette, the two LED families every pack here speaks (green 21/22, amber 9/10), the Scene Launch column, and the SysEx that puts the controller into Mode 1 - a show requirement, because a power cycle forgets it.",
+    "world": "The 5x8 pad grid: note 0 bottom-left, rows of eight, five rows for five layers, the 128-entry RGB velocity palette, two of the light pairs this pack uses (green 21/22, amber 9/10), the Scene Launch column, and the SysEx that puts the controller into Mode 1. A power cycle forgets Mode 1.",
     "palette": [
      {
       "role": "bed",
@@ -38,7 +39,7 @@
      {
       "role": "aura",
       "hex": "#e03a2f",
-      "why": "MIDI red, only on the wire."
+      "why": "MIDI red: the wire in Mode 1, and two of the patterns."
      }
     ],
     "columns": [
@@ -66,16 +67,16 @@
      "CHANNEL 1"
     ],
     "moments": [
-     "Note zero: Scene Launch 1 and press the real bottom-left pad; the picture is the pad.",
-     "Palette: column 4, tap the row-3 FIGURE pad on the beat so index 9 blinks amber over the 128-cell table.",
-     "Mode 1: UP to column 8 and let the SysEx bytes ride the mids; this is the message to send after every power-up."
+     "Note Zero: Scene Launch 1. The green square is note 0, the pad at the bottom left. CLIP STOP 3 takes it out; the first pad in the third row from below brings it back.",
+     "Velocity Palette: Scene Launch 4, a wall of small squares in all colours. Press RECORD ARM 3 (DRIFT): the colours shift a little with the bass. Device knob 1 sets how much you see of it.",
+     "Mode 1: UP to scene 8. The thin red lines swing with the mids. The caption is the message that puts the controller into Mode 1; the pack does not send it."
     ]
    },
    {
     "name": "The Strips",
     "slug": "strips",
     "theme": "hardware",
-    "world": "Eight track strips, each a copy of the last: the per-track buttons keep one note and change only the MIDI channel. Clip Stop 52 ejects, Select 51 selects, Activator 50 is on-air, Solo 49, Record Arm 48 and Crossfade A/B 66 are the first two effect banks in every pack here. Below them the eight faders on CC7, the master on CC14 and the crossfader on CC15 whose centre is everything.",
+    "world": "Eight track strips, each a copy of the last: the per-track buttons keep one note and change only the MIDI channel. Clip Stop 52 ejects, Select 51 selects, Activator 50 is on-air, Solo 49, Record Arm 48 and Crossfade A/B 66 are the first two effect banks in every pack here. Below them the eight faders on CC7, the master on CC14 and the crossfader on CC15 whose centre is everything. The faders on the screen are drawings: they follow the bass, not your hand.",
     "palette": [
      {
       "role": "bed",
@@ -133,16 +134,16 @@
      "CENTRE = EVERYTHING"
     ],
     "moments": [
-     "Channel = track: Scene Launch 1, then press Clip Stop on strip 3 - the one lit button (layer 3) vanishes, because note 52 on channel 3 ejects layer 3; Scene Launch 1 brings it back.",
-     "Rec Arm: column 5, tap the real Record Arm buttons - they are FX bank 1, and the amber row is them.",
-     "Crossfader: column 8, sweep the real crossfader; the scene's layers split A from B (the green cap sits on FIGURE, side B, and goes dark at hard A). The cap's own travel is the lows, not CC15."
+     "Clip Stop: Scene Launch 2. Press CLIP STOP 3: it ejects layer 3, and the green disc on the screen goes out. Scene Launch 2 brings it back.",
+     "Rec Arm: Scene Launch 5. The eight amber rings stand for RECORD ARM 1 to 8, the COLOUR effects. Press 5 (POSTERIZE) or 6 (NEGATIVE) and fade it with Device knob 1.",
+     "Crossfader: UP to scene 8. The green bar moves with the bass, not with your hand. The real crossfader takes it out at hard left; hard right keeps the bar and takes the pattern out."
     ]
    },
    {
     "name": "Knobs + Transport",
     "slug": "knobs",
     "theme": "hardware",
-    "world": "The right-hand block and the top row: eight Device knobs with LED rings on CC16-23 (the dashboard links), eight Track knobs on CC48-55 (the live FFT), Cue Level on CC47 (the relative effects master), the relative Tempo encoder on CC13 (the global FFT gain), PLAY STOP RECORD on notes 91-93, Tap and Metronome (the two reset buttons), Nudge, and the footswitch on CC64 that is a momentary blackout in every pack here.",
+    "world": "The right-hand block and the top row: eight Device knobs with LED rings on CC16-23 (the dashboard links), eight Track knobs on CC48-55 (the live FFT and TIME), Cue Level on CC47 (the relative effects master), the relative Tempo encoder on CC13 (the global FFT gain), PLAY and RECORD on notes 91 and 93, Tap and Metronome (the two reset buttons), Nudge, and the footswitch on CC64 that is a momentary blackout in every pack here. The rings and lines on the screen are drawings: they follow the music, not the knobs.",
     "palette": [
      {
       "role": "bed",
@@ -181,7 +182,7 @@
      "Track CC48-55",
      "Cue Level CC47",
      "Tempo CC13",
-     "Play Stop Rec",
+     "Play + Record",
      "Tap + Nudge",
      "Footswitch CC64"
     ],
@@ -193,24 +194,23 @@
      "TEMPO CC13",
      "RELATIVE",
      "PLAY n91",
-     "STOP n92",
      "RECORD n93",
+     "SESSION n102",
      "TAP n99",
      "NUDGE n100 / n101",
      "FOOTSWITCH CC64"
     ],
     "moments": [
-     "Rings: column 2, turn Device knob 1 slowly; the amber ring on screen is the ring under your hand.",
-     "Cue level: column 4, sweep CUE LEVEL anticlockwise to CLEAN and back; the amber line is the four bank links moving together.",
-     "Gain: column 5, turn the TEMPO encoder; the red ticks are CC13 and the FFT gain moves with them.",
-     "Footswitch: column 8, stamp the pedal on the one; the red bar is CC64 going 0x7F."
+     "Tempo: Scene Launch 5. Turn the TEMPO knob up: the thin red lines swing wider and the whole picture follows the music more strongly, because TEMPO is the FFT gain. METRONOME puts it back to the middle.",
+     "Cue Level: Scene Launch 4. Press DEVICE < (KALEIDO). CUE LEVEL anticlockwise fades the effect out, clockwise brings it back. It moves all four banks at once.",
+     "Blackout: UP to scene 6. The red disc stands for RECORD. Press the real RECORD and the picture goes black; press it again and it returns. The footswitch makes black only while it is down."
     ]
    },
    {
     "name": "The Wire",
     "slug": "wire",
     "theme": "protocol",
-    "world": "MIDI itself, from the 1983 spec to tonight's preset: the DIN-5 with its 5 mA current loop, 31,250 baud and ten bits a byte, the status byte with its high bit set, note on and note off (Piano listens for the off), control change with 128 steps, the class-compliant USB that powers the whole surface, and the 2^56 (note) and 2^57 (CC) markers Resolume files a raw message under. Red is the wire; green is a message arriving.",
+    "world": "MIDI itself, from the 1983 spec to the preset of this pack: the DIN-5 with its 5 mA current loop, 31,250 baud and ten bits a byte, the status byte with its high bit set, note on and note off (this pack has no Piano clips, so a pad stays on when you let go), control change with 128 steps, the class-compliant USB that powers the whole surface, and the 2^56 (note) and 2^57 (CC) markers Resolume files a raw message under. Red is the wire; green is a message arriving.",
     "palette": [
      {
       "role": "bed",
@@ -268,16 +268,16 @@
      "MIDI MONITOR"
     ],
     "moments": [
-     "Baud: Scene Launch 2 and the bit stream rides the mids; on the five-pin wire every byte is ten bits (the APC rides USB, which packs them four bytes at a time).",
-     "Note on/off: column 4, hold a pad - the green pad lives while you hold it, the flash is the note off.",
-     "Monitor: column 8 with Preferences > MIDI open on the second screen; the scrolling line is what the monitor shows."
+     "31,250 Baud: Scene Launch 2. The drawing is one Note On, bit by bit. Light runs along the signal, brighter with the bass. Track fader 3 fades the drawing.",
+     "Note On / Off: Scene Launch 4. CLIP STOP 2 takes the green square out. The fourth pad in the second row from below lights it again, and it stays when you let go.",
+     "Control Change: Scene Launch 5. The white upright line runs with the bass. Track fader 2 fades it: that is CC7 on channel 2, from 0 to 127."
     ]
    },
    {
     "name": "SE-500 Mixer",
     "slug": "se500",
     "theme": "wildcard",
-    "world": "A four-input analog SD video mixer drawn in the same chassis grammar: BNC composite and S-Video inputs with illuminated select buttons, a main and a sub source bus, the T-bar you pull at your own speed, wipes, picture-in-picture, split screen, colour processing, and - the reason it belongs in this pack - RS-232 on a 9-pin D-sub and MIDI control on a five-pin DIN: the APC40's language on the older wire (the APC itself is USB-only).",
+    "world": "The Datavideo SE-500, a four-input analog SD video mixer: BNC composite and S-Video inputs with illuminated select buttons, a main and a sub source bus, the T-bar you pull at your own speed, wipes, picture-in-picture, split screen, colour processing, and - the reason it belongs in this pack - RS-232 on a 9-pin D-sub and MIDI control on a five-pin DIN: the APC40's language on the older wire (the APC itself is USB-only).",
     "palette": [
      {
       "role": "bed",
@@ -335,9 +335,9 @@
      "THE APC'S LANGUAGE"
     ],
     "moments": [
-     "T-bar: Scene Launch 3 and ride the real crossfader slowly end to end; the amber T-bar is your hand.",
-     "Wipe to PIP: UP from Wipe to PIP on a downbeat with Device knob 3 (SPACE) at a quarter and MIRROR QUAD lit so the window tiles.",
-     "The older wire: column 8, tap any APC button on the beat; the red pins flash - the same note-on, on five pins instead of USB."
+     "T-Bar: Scene Launch 3. The amber bar moves with the bass. The real crossfader takes it out at hard left and brings it back in the centre.",
+     "Wipe to PIP: Scene Launch 4, then UP. The broad green bar becomes a small window at the top right. Press DEVICE LOCK (GRID CLONE): nine small copies of the whole picture. Press it again to return.",
+     "MIDI + RS-232: UP to scene 8. Track fader 3 fades the five pins, track fader 2 the round socket around them."
     ]
    }
   ],
@@ -363,7 +363,7 @@
     "role": "Bank D: the pad grid of grids."
    }
   ],
-  "fft_philosophy": "The controller is the subject and the music is what it controls, so the reactivity stays mechanical: lows swell pads and widen fader caps, mids turn knob gaps and move playheads and T-bars, highs only jitter the serial bits and the DIN pins. Colour never reacts: green is a lit pad or a message arriving, amber is the second LED family and the T-bar, red is the wire and nothing else. Text never moves. Every note, CC and byte on screen is the real one. Since the kinetic pass the room never stops: a texture on its own clock sits under every deck, the lows push the figures a little, the highs shiver the scope, and the captions stay put.",
+  "fft_philosophy": "Bass pushes almost every background pattern, swells the pads, the rows of buttons and the PIP window, raises the eight fader caps, and moves the crossfader bar, the T-bar, the upright line in Control Change and the amber line in Cue Level. Mids swell most of the single round buttons, open the knob rings, swing the thin lines and the SCOPE line, and slide the Wipe edge. Highs only move a faint texture in the SE-500 deck and split the colours of the SCOPE a little. Captions never react, and colours only if you light DRIFT.",
   "wildcard_rationale": "Four decks are the APC40 mkII and its wire: the grid, the strips, the knobs and transport, and MIDI itself. The fifth is a video mixer of the same era of hands-on control, the Datavideo SE-500, chosen because it speaks the APC's MIDI over the older five-pin wire and because its T-bar is the crossfader's older sibling.",
   "layer_effects": {
    "2": [
@@ -445,8 +445,7 @@
    "6": 100,
    "7": 150,
    "8": 100
-  },
-  "full_centre": "sides"
+  }
  },
  "rack": {
   "banks": [
@@ -642,7 +641,7 @@
       "label": "ZOOM",
       "effect": "Infinite Zoom",
       "params": {
-       "Zoom": 0.05,
+       "Zoom": 0.01,
        "Range": 3.0,
        "Num Slices": 10.0,
        "Alpha": 0.5
@@ -842,8 +841,18 @@
   "decks": 5,
   "clips": 320,
   "comp_effects": 34,
-  "fft_nodes": 268,
-  "bytes": 1822542
+  "fft_nodes": 334,
+  "bytes": 2365011
+ },
+ "crossfader": {
+  "BED": "A",
+  "BODY": "A",
+  "FIGURE": "B",
+  "LIGHT": "B",
+  "TEXT": "",
+  "AURA": "A",
+  "GRAIN": "",
+  "SCOPE": ""
  },
  "preset": 164,
  "repairs": 0,
@@ -855,11 +864,11 @@
    "BED",
    1,
    "Note Zero",
-   "Pad Grid",
-   "Checkered",
+   "Pads",
+   "Gradient",
    "",
-   "",
-   "The 5x8 clip-launch grid, 40 RGB pads, bottom-left is note 0."
+   "Shape Mask, Grid Cloner, Goo",
+   "A wall of pads that swell with the bass, in the deck's own colours."
   ],
   [
    0,
@@ -868,11 +877,11 @@
    "BED",
    2,
    "Row Of Eight",
-   "Pad Grid",
+   "Barrel",
    "Checkered",
    "",
-   "",
-   "The 5x8 clip-launch grid, 40 RGB pads, bottom-left is note 0."
+   "Infinite Zoom, Fish Eye, Transform",
+   "Chequers over a ball, in the deck's own colours."
   ],
   [
    0,
@@ -881,11 +890,11 @@
    "BED",
    3,
    "Five Rows",
-   "Pad Grid",
+   "Tunnel",
    "Checkered",
    "",
-   "",
-   "The 5x8 clip-launch grid, 40 RGB pads, bottom-left is note 0."
+   "Tunnel, Transform",
+   "A flight down a chequered tunnel, in the deck's own colours."
   ],
   [
    0,
@@ -893,12 +902,12 @@
    1,
    "BED",
    4,
-   "Velocity Palet",
-   "Chassis",
-   "Solid Color",
+   "Velocity Palette",
+   "Crazy",
+   "Checkered",
    "",
-   "",
-   "Matte black chassis."
+   "Goo, Transform",
+   "Tiles sliding out of square, in the deck's own colours."
   ],
   [
    0,
@@ -907,11 +916,11 @@
    "BED",
    5,
    "Green 21",
-   "Pad Grid",
-   "Checkered",
+   "Ribbons",
+   "Spiral",
    "",
-   "",
-   "The 5x8 clip-launch grid, 40 RGB pads, bottom-left is note 0."
+   "Transform",
+   "Wide spiral ribbons turning, in the deck's own colours."
   ],
   [
    0,
@@ -920,11 +929,11 @@
    "BED",
    6,
    "Amber 9",
-   "Pad Grid",
+   "Whirl",
    "Checkered",
    "",
-   "",
-   "The 5x8 clip-launch grid, 40 RGB pads, bottom-left is note 0."
+   "Infinite Zoom, Twisted",
+   "Chequers wrung by the bass, in the deck's own colours."
   ],
   [
    0,
@@ -933,11 +942,11 @@
    "BED",
    7,
    "Scene Launch",
-   "Chassis",
-   "Solid Color",
-   "",
-   "",
-   "Matte black chassis."
+   "Ink",
+   "Sine Wave",
+   "Amplitude>low",
+   "Bendoscope, Transform",
+   "Waves folded into an ink blot, in the deck's own colours."
   ],
   [
    0,
@@ -946,11 +955,11 @@
    "BED",
    8,
    "Mode 1",
-   "Chassis",
-   "Solid Color",
+   "Zebra",
+   "Checkered",
    "",
-   "",
-   "Matte black chassis."
+   "Wave Warp, Transform",
+   "Bands bent like a zebra's coat, in the deck's own colours."
   ],
   [
    0,
@@ -959,11 +968,11 @@
    "BODY",
    1,
    "Note Zero",
-   "Pad n0",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
-   "Bottom-left pad: note 0. note = row_from_bottom x 8 + column."
+   "Forty Pads",
+   "Solid Color",
+   "",
+   "Shape Mask, Shape Mask, Grid Cloner, Transform",
+   "Five rows of eight; the lit one is note 0."
   ],
   [
    0,
@@ -973,9 +982,9 @@
    2,
    "Row Of Eight",
    "Row 1: n0-n7",
-   "Metaballs",
-   "Size>low",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "A row of pads lit together."
   ],
   [
@@ -985,11 +994,11 @@
    "BODY",
    3,
    "Five Rows",
-   "Row 1",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "A row of pads lit together."
+   "Five Rows",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
+   "The whole grid: five rows of eight."
   ],
   [
    0,
@@ -997,12 +1006,12 @@
    2,
    "BODY",
    4,
-   "Velocity Palet",
+   "Velocity Palette",
    "128 Velocities",
-   "Checkered",
+   "Gradient",
    "",
-   "Transform",
-   "The 128-entry RGB velocity palette: 0-3 greys, then hues in fours."
+   "Meta Shape, Transform",
+   "Every velocity is a colour: the pads as a palette."
   ],
   [
    0,
@@ -1012,9 +1021,9 @@
    5,
    "Green 21",
    "Connected 21",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "One pad lit in its RGB velocity colour."
   ],
   [
@@ -1025,9 +1034,9 @@
    6,
    "Amber 9",
    "Connected 9",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "One pad lit in its RGB velocity colour."
   ],
   [
@@ -1038,9 +1047,9 @@
    7,
    "Scene Launch",
    "Scene 1-5",
-   "Metaballs",
-   "Size>low",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "Scene Launch 1-5, notes 82-86, the right column."
   ],
   [
@@ -1063,11 +1072,11 @@
    "FIGURE",
    1,
    "Note Zero",
-   "Blank",
-   "Blank",
+   "Pad n0",
+   "Solid Color",
    "",
-   "",
-   "One pad."
+   "Shape Mask, Grid Cloner, Transform",
+   "Note 0: bottom left, seen from the chair."
   ],
   [
    0,
@@ -1090,9 +1099,9 @@
    3,
    "Five Rows",
    "Row 5: n32-n39",
-   "Metaballs",
-   "Size>low",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "Top row: n32-n39, the TEXT layer in every pack here."
   ],
   [
@@ -1101,12 +1110,12 @@
    3,
    "FIGURE",
    4,
-   "Velocity Palet",
-   "Index 9",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
-   "Index 9: amber on. 10 is its dim."
+   "Velocity Palette",
+   "Blank",
+   "Blank",
+   "",
+   "",
+   "The palette needs nothing in front of it."
   ],
   [
    0,
@@ -1116,9 +1125,9 @@
    5,
    "Green 21",
    "Disconnected 22",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "Resolume sends 21 for Connected and 22 for Disconnected on this family."
   ],
   [
@@ -1129,10 +1138,10 @@
    6,
    "Amber 9",
    "Disconnected 10",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
-   "One pad lit in its RGB velocity colour."
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
+   "The other clips of the row in dim amber. Resolume sends 10 for Disconnected."
   ],
   [
    0,
@@ -1170,8 +1179,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    0,
@@ -1180,11 +1189,11 @@
    "LIGHT",
    2,
    "Row Of Eight",
-   "LED Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    0,
@@ -1196,8 +1205,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    0,
@@ -1205,12 +1214,12 @@
    4,
    "LIGHT",
    4,
-   "Velocity Palet",
-   "LED Glow",
-   "Gradient",
+   "Velocity Palette",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    0,
@@ -1222,8 +1231,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    0,
@@ -1235,8 +1244,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    0,
@@ -1245,11 +1254,11 @@
    "LIGHT",
    7,
    "Scene Launch",
-   "LED Glow",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    0,
@@ -1274,7 +1283,7 @@
    "NOTE 0 - CHANNEL 1",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Note-on status 0x90 on channel 1."
   ],
   [
@@ -1287,7 +1296,7 @@
    "ROW 1 = BED LAYER",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The bottom row addresses layer 1's eight clips."
   ],
   [
@@ -1300,7 +1309,7 @@
    "5 ROWS x 8 = 40 PA",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -1309,11 +1318,11 @@
    5,
    "TEXT",
    4,
-   "Velocity Palet",
+   "Velocity Palette",
    "VELOCITY = COLOUR",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -1326,7 +1335,7 @@
    "GREEN FAMILY",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -1339,7 +1348,7 @@
    "AMBER FAMILY",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -1352,7 +1361,7 @@
    "SCENE LAUNCH n82-n",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -1365,7 +1374,7 @@
    "F0 47 7F 29 60 00 ",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Akai APC40 Mk2 Communications Protocol v1.2: 0x40 generic, 0x41 Live, 0x42 alternate."
   ],
   [
@@ -1388,11 +1397,11 @@
    "AURA",
    2,
    "Row Of Eight",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1401,11 +1410,11 @@
    "AURA",
    3,
    "Five Rows",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1413,12 +1422,12 @@
    6,
    "AURA",
    4,
-   "Velocity Palet",
-   "Blank",
-   "Blank",
+   "Velocity Palette",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1453,11 +1462,11 @@
    "AURA",
    7,
    "Scene Launch",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    0,
@@ -1517,7 +1526,7 @@
    7,
    "GRAIN",
    4,
-   "Velocity Palet",
+   "Velocity Palette",
    "Moving Floor",
    "Line Scape",
    "Height>low",
@@ -1587,7 +1596,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1600,7 +1609,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1613,7 +1622,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1621,12 +1630,12 @@
    8,
    "SCOPE",
    4,
-   "Velocity Palet",
+   "Velocity Palette",
    "MIDI Activity",
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1639,7 +1648,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1652,7 +1661,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1665,7 +1674,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1678,7 +1687,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A red wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -1686,12 +1695,12 @@
    1,
    "BED",
    1,
-   "Channel = Trac",
-   "Track Columns",
-   "Lines",
-   "",
-   "",
-   "Silkscreen rules across the panel."
+   "Channel = Track",
+   "Strands",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform",
+   "Thick strands hanging and swaying, in the deck's own colours."
   ],
   [
    1,
@@ -1700,11 +1709,11 @@
    "BED",
    2,
    "Clip Stop 52",
-   "Track Columns",
-   "Lines",
+   "Pads",
+   "Gradient",
    "",
-   "",
-   "Silkscreen rules across the panel."
+   "Shape Mask, Grid Cloner, Goo",
+   "A wall of pads that swell with the bass, in the deck's own colours."
   ],
   [
    1,
@@ -1713,11 +1722,11 @@
    "BED",
    3,
    "Select 51",
-   "Track Columns",
-   "Lines",
+   "Ribbons",
+   "Spiral",
    "",
-   "",
-   "Silkscreen rules across the panel."
+   "Transform",
+   "Wide spiral ribbons turning, in the deck's own colours."
   ],
   [
    1,
@@ -1726,11 +1735,11 @@
    "BED",
    4,
    "Activator 50",
-   "Track Columns",
-   "Lines",
+   "Ripple",
+   "Checkered",
    "",
-   "",
-   "Silkscreen rules across the panel."
+   "PolarKaleido, Infinite Zoom, Transform",
+   "Rings going out from the middle, in the deck's own colours."
   ],
   [
    1,
@@ -1739,11 +1748,11 @@
    "BED",
    5,
    "Rec Arm 48",
-   "Track Columns",
-   "Lines",
-   "",
-   "",
-   "Silkscreen rules across the panel."
+   "Blobs",
+   "Metaballs",
+   "Size>low",
+   "Transform",
+   "Drops joining and parting, in the deck's own colours."
   ],
   [
    1,
@@ -1752,11 +1761,11 @@
    "BED",
    6,
    "A/B 66",
-   "Track Columns",
-   "Lines",
+   "Diamond",
+   "Checkered",
    "",
-   "",
-   "Silkscreen rules across the panel."
+   "Shape Mask, Infinite Zoom",
+   "A diamond wipe, over and over, in the deck's own colours."
   ],
   [
    1,
@@ -1765,11 +1774,11 @@
    "BED",
    7,
    "Faders CC7",
-   "Chassis",
-   "Solid Color",
+   "Op",
+   "Checkered",
    "",
-   "",
-   "Matte black chassis."
+   "Bendoscope, Wave Warp",
+   "Op art: chequers fanned out from the middle, waving, in the deck's own colours."
   ],
   [
    1,
@@ -1777,12 +1786,12 @@
    1,
    "BED",
    8,
-   "Crossfader CC1",
-   "Chassis",
-   "Solid Color",
-   "",
-   "",
-   "Matte black chassis."
+   "Crossfader CC15",
+   "Waves",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform",
+   "Thick waves that rise with the bass, in the deck's own colours."
   ],
   [
    1,
@@ -1790,11 +1799,11 @@
    2,
    "BODY",
    1,
-   "Channel = Trac",
+   "Channel = Track",
    "Eight Strips",
-   "Metaballs",
-   "Size>low",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "A row of pads lit together."
   ],
   [
@@ -1805,9 +1814,9 @@
    2,
    "Clip Stop 52",
    "Clip Stop Row",
-   "Metaballs",
-   "Size>low",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "A row of pads lit together."
   ],
   [
@@ -1818,9 +1827,9 @@
    3,
    "Select 51",
    "Select Row",
-   "Metaballs",
-   "Size>low",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "A row of pads lit together."
   ],
   [
@@ -1830,11 +1839,11 @@
    "BODY",
    4,
    "Activator 50",
-   "Activators Lit",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Activator LEDs lit = layer on air (bypass off)."
+   "Ch 1-5 Lit",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
+   "Five layers are on."
   ],
   [
    1,
@@ -1844,9 +1853,9 @@
    5,
    "Rec Arm 48",
    "Rec Arm Row",
-   "Metaballs",
-   "Size>low",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Shape Mask, Grid Cloner, Transform",
    "Record Arm, note 48 on channels 1-8: FX bank 1, eight latching toggles."
   ],
   [
@@ -1857,9 +1866,9 @@
    6,
    "A/B 66",
    "A/B Row",
-   "Metaballs",
-   "Size>low",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "Crossfade A/B, note 66: FX bank 2 here."
   ],
   [
@@ -1870,9 +1879,9 @@
    7,
    "Faders CC7",
    "Eight Faders",
-   "Lines",
-   "Width>low",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform, Grid Cloner, Transform",
    "Eight channel faders, CC7 on channels 1-8."
   ],
   [
@@ -1881,12 +1890,12 @@
    2,
    "BODY",
    8,
-   "Crossfader CC1",
+   "Crossfader CC15",
    "Crossfader Slot",
    "Lines",
    "",
    "Transform",
-   "A 45 mm fader: a slot and a cap."
+   "The slot of the crossfader."
   ],
   [
    1,
@@ -1894,7 +1903,7 @@
    3,
    "FIGURE",
    1,
-   "Channel = Trac",
+   "Channel = Track",
    "Track 1",
    "Shaper",
    "Scale>mid",
@@ -1934,11 +1943,11 @@
    "FIGURE",
    4,
    "Activator 50",
-   "n50 ch6 Off",
-   "Shaper",
-   "Scale>mid",
-   "Transform, Transform",
-   "One activator dark: layer 6 muted."
+   "Ch 7-8 Lit",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
+   "Channel 6 is dark: layer 6 is muted."
   ],
   [
    1,
@@ -1973,11 +1982,11 @@
    "FIGURE",
    7,
    "Faders CC7",
-   "Fader 2 Cap",
-   "Lines",
-   "Width>low",
-   "Transform",
-   "Fader 2: CC7 on channel 2, layer 2's master."
+   "Eight Fader Caps",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform, Grid Cloner, Transform",
+   "CC7 on channels 1 to 8: the layers' masters."
   ],
   [
    1,
@@ -1985,7 +1994,7 @@
    3,
    "FIGURE",
    8,
-   "Crossfader CC1",
+   "Crossfader CC15",
    "Crossfader Cap",
    "Lines",
    "Position>low",
@@ -1998,12 +2007,12 @@
    4,
    "LIGHT",
    1,
-   "Channel = Trac",
-   "LED Glow",
-   "Gradient",
+   "Channel = Track",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    1,
@@ -2016,7 +2025,7 @@
    "Stroboscope",
    "",
    "",
-   "A note-on flash."
+   "Green light that slowly comes and goes, for a note arriving."
   ],
   [
    1,
@@ -2025,11 +2034,11 @@
    "LIGHT",
    3,
    "Select 51",
-   "LED Glow",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    1,
@@ -2041,8 +2050,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    1,
@@ -2051,11 +2060,11 @@
    "LIGHT",
    5,
    "Rec Arm 48",
-   "LED Glow",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    1,
@@ -2064,11 +2073,11 @@
    "LIGHT",
    6,
    "A/B 66",
-   "LED Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    1,
@@ -2080,8 +2089,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    1,
@@ -2089,12 +2098,12 @@
    4,
    "LIGHT",
    8,
-   "Crossfader CC1",
-   "LED Glow",
-   "Gradient",
+   "Crossfader CC15",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    1,
@@ -2102,11 +2111,11 @@
    5,
    "TEXT",
    1,
-   "Channel = Trac",
+   "Channel = Track",
    "PER-TRACK BUTTONS",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2119,7 +2128,7 @@
    "CLIP STOP n52 ch1-",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2132,7 +2141,7 @@
    "TRACK SELECT n51",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2145,7 +2154,7 @@
    "ACTIVATOR n50 = MU",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2158,7 +2167,7 @@
    "RECORD ARM n48 ch1",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2171,7 +2180,7 @@
    "CROSSFADE A/B n66",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2184,7 +2193,7 @@
    "TRACK FADERS CC7 c",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2193,11 +2202,11 @@
    5,
    "TEXT",
    8,
-   "Crossfader CC1",
+   "Crossfader CC15",
    "CROSSFADER CC15",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2206,12 +2215,12 @@
    6,
    "AURA",
    1,
-   "Channel = Trac",
-   "Blank",
-   "Blank",
+   "Channel = Track",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2220,11 +2229,11 @@
    "AURA",
    2,
    "Clip Stop 52",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2233,11 +2242,11 @@
    "AURA",
    3,
    "Select 51",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    1,
@@ -2246,11 +2255,11 @@
    "AURA",
    4,
    "Activator 50",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2259,11 +2268,11 @@
    "AURA",
    5,
    "Rec Arm 48",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2272,11 +2281,11 @@
    "AURA",
    6,
    "A/B 66",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2297,12 +2306,12 @@
    6,
    "AURA",
    8,
-   "Crossfader CC1",
-   "Blank",
-   "Blank",
+   "Crossfader CC15",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    1,
@@ -2310,7 +2319,7 @@
    7,
    "GRAIN",
    1,
-   "Channel = Trac",
+   "Channel = Track",
    "Signal Tunnel",
    "Tunnelines",
    "Zoom>low",
@@ -2401,7 +2410,7 @@
    7,
    "GRAIN",
    8,
-   "Crossfader CC1",
+   "Crossfader CC15",
    "Signal Tunnel",
    "Tunnelines",
    "Zoom>low",
@@ -2414,12 +2423,12 @@
    8,
    "SCOPE",
    1,
-   "Channel = Trac",
+   "Channel = Track",
    "MIDI Activity",
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2432,7 +2441,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2445,7 +2454,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2458,7 +2467,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2471,7 +2480,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2484,7 +2493,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2497,7 +2506,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2505,12 +2514,12 @@
    8,
    "SCOPE",
    8,
-   "Crossfader CC1",
+   "Crossfader CC15",
    "MIDI Activity",
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -2519,11 +2528,11 @@
    "BED",
    1,
    "Device CC16-23",
-   "Chassis",
-   "Solid Color",
+   "Grooves",
+   "Rings",
    "",
-   "",
-   "Matte black chassis."
+   "Goo, Transform, 3Dster FX",
+   "Grooves of a warped record, every ring open at one point, in the deck's own colours. In front of it: a knob, many times over, in 3D, moved by the bass."
   ],
   [
    2,
@@ -2532,11 +2541,11 @@
    "BED",
    2,
    "LED Rings",
-   "Chassis",
-   "Solid Color",
-   "",
-   "",
-   "Matte black chassis."
+   "Agate",
+   "Sine Wave",
+   "Amplitude>low",
+   "PolarKaleido, Transform",
+   "The bands of an agate, bent by the bass, in the deck's own colours."
   ],
   [
    2,
@@ -2545,11 +2554,11 @@
    "BED",
    3,
    "Track CC48-55",
-   "Chassis",
-   "Solid Color",
+   "Dartboard",
+   "Checkered",
    "",
-   "",
-   "Matte black chassis."
+   "PolarKaleido, Infinite Zoom, Transform",
+   "A dartboard that keeps coming, in the deck's own colours."
   ],
   [
    2,
@@ -2558,11 +2567,11 @@
    "BED",
    4,
    "Cue Level CC47",
-   "Chassis",
-   "Solid Color",
+   "Pinwheel",
+   "Gradient",
    "",
-   "",
-   "Matte black chassis."
+   "PolarKaleido, Twisted, Goo, Transform",
+   "A shaded pinwheel, wrung by the bass, in the deck's own colours."
   ],
   [
    2,
@@ -2571,11 +2580,11 @@
    "BED",
    5,
    "Tempo CC13",
-   "Chassis",
-   "Solid Color",
+   "Whirl",
+   "Checkered",
    "",
-   "",
-   "Matte black chassis."
+   "Infinite Zoom, Twisted",
+   "Chequers wrung by the bass, in the deck's own colours."
   ],
   [
    2,
@@ -2583,12 +2592,12 @@
    1,
    "BED",
    6,
-   "Play Stop Rec",
-   "Chassis",
-   "Solid Color",
+   "Play + Record",
+   "Triangle",
+   "Gradient",
    "",
-   "",
-   "Matte black chassis."
+   "Shape Mask, Infinite Zoom",
+   "A triangle wipe, over and over, in the deck's own colours."
   ],
   [
    2,
@@ -2597,11 +2606,11 @@
    "BED",
    7,
    "Tap + Nudge",
-   "Chassis",
-   "Solid Color",
+   "Mandala",
+   "Sine Wave",
    "",
-   "",
-   "Matte black chassis."
+   "PolarKaleido, Transform",
+   "Waves folded into a rosette, in the deck's own colours."
   ],
   [
    2,
@@ -2609,12 +2618,12 @@
    1,
    "BED",
    8,
-   "Footswitch CC6",
-   "Chassis",
-   "Solid Color",
+   "Footswitch CC64",
+   "Tunnel",
+   "Checkered",
    "",
-   "",
-   "Matte black chassis."
+   "Tunnel, Transform",
+   "A flight down a chequered tunnel, in the deck's own colours."
   ],
   [
    2,
@@ -2624,10 +2633,10 @@
    1,
    "Device CC16-23",
    "Knob Rows",
-   "Lines",
+   "Solid Color",
    "",
-   "Transform",
-   "Silkscreen rules across the panel."
+   "Shape Mask, Shape Mask, Grid Cloner, Transform, Shape Mask",
+   "Eight Device knobs in two rows of four."
   ],
   [
    2,
@@ -2653,7 +2662,7 @@
    "Lines",
    "",
    "Transform",
-   "Silkscreen rules across the panel."
+   "One silkscreen line across the panel."
   ],
   [
    2,
@@ -2687,11 +2696,11 @@
    2,
    "BODY",
    6,
-   "Play Stop Rec",
+   "Play + Record",
    "PLAY n91",
-   "Shaper",
-   "Scale>mid",
-   "Transform, Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "PLAY: OPEN THE SHOW - column 1 + re-arm the SCOPE."
   ],
   [
@@ -2713,7 +2722,7 @@
    2,
    "BODY",
    8,
-   "Footswitch CC6",
+   "Footswitch CC64",
    "1/4 Inch Jack",
    "Rings",
    "Line Width>low",
@@ -2727,11 +2736,11 @@
    "FIGURE",
    1,
    "Device CC16-23",
-   "Device Knob 1",
-   "Rings",
-   "Gap>mid",
-   "Transform, Transform",
-   "Device Control knobs 1-8, CC16-23: dashboard links 1-8, the four bank wets and four macros."
+   "Eight Knobs",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, as a wire model; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    2,
@@ -2754,9 +2763,9 @@
    3,
    "Track CC48-55",
    "Eight Track Knobs",
-   "Metaballs",
-   "Size>mid",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Shape Mask, Grid Cloner, Transform",
    "Track Control knobs 1-8 along the top, CC48-55: LOW/MID/HIGH depth and release, SCOPE, TIME."
   ],
   [
@@ -2770,7 +2779,7 @@
    "Lines",
    "Position>low",
    "Transform",
-   "A 45 mm fader: a slot and a cap."
+   "The amber line sweeps with the bass."
   ],
   [
    2,
@@ -2783,7 +2792,7 @@
    "Sine Wave",
    "Amplitude>mid",
    "Transform",
-   "31,250 baud serial: bytes on the wire."
+   "Four thin red lines, one for each tick of the encoder. The mids move them up and down."
   ],
   [
    2,
@@ -2791,12 +2800,12 @@
    3,
    "FIGURE",
    6,
-   "Play Stop Rec",
-   "STOP n92",
-   "Shaper",
-   "Scale>mid",
-   "Transform, Transform",
-   "STOP: CLEAR THE GRID - eject layers 1-5. RECORD n93: BLACKOUT."
+   "Play + Record",
+   "RECORD n93",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
+   "RECORD: BLACKOUT, and again to come back."
   ],
   [
    2,
@@ -2817,7 +2826,7 @@
    3,
    "FIGURE",
    8,
-   "Footswitch CC6",
+   "Footswitch CC64",
    "CC64 Down",
    "Lines",
    "Width>low",
@@ -2834,8 +2843,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    2,
@@ -2844,11 +2853,11 @@
    "LIGHT",
    2,
    "LED Rings",
-   "LED Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    2,
@@ -2860,8 +2869,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    2,
@@ -2870,11 +2879,11 @@
    "LIGHT",
    4,
    "Cue Level CC47",
-   "LED Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    2,
@@ -2887,7 +2896,7 @@
    "Stroboscope",
    "",
    "",
-   "A note-on flash."
+   "Amber light that slowly comes and goes, for the beat."
   ],
   [
    2,
@@ -2895,12 +2904,12 @@
    4,
    "LIGHT",
    6,
-   "Play Stop Rec",
+   "Play + Record",
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    2,
@@ -2913,7 +2922,7 @@
    "Stroboscope",
    "",
    "",
-   "A note-on flash."
+   "Amber light that slowly comes and goes, for a tap."
   ],
   [
    2,
@@ -2921,12 +2930,12 @@
    4,
    "LIGHT",
    8,
-   "Footswitch CC6",
+   "Footswitch CC64",
    "Note On",
    "Stroboscope",
    "",
    "",
-   "A note-on flash."
+   "Red light that slowly comes and goes, for the pedal."
   ],
   [
    2,
@@ -2938,7 +2947,7 @@
    "DEVICE KNOBS CC16-",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2951,7 +2960,7 @@
    "LED RINGS",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2964,7 +2973,7 @@
    "TRACK KNOBS CC48-5",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2977,7 +2986,7 @@
    "CUE LEVEL CC47 -",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2990,7 +2999,7 @@
    "TEMPO CC13 - RELAT",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -2999,11 +3008,11 @@
    5,
    "TEXT",
    6,
-   "Play Stop Rec",
-   "PLAY n91 - STOP n9",
+   "Play + Record",
+   "Play + Record",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -3016,7 +3025,7 @@
    "TAP n99 = TIME HOM",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -3025,11 +3034,11 @@
    5,
    "TEXT",
    8,
-   "Footswitch CC6",
+   "Footswitch CC64",
    "FOOTSWITCH CC64",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -3039,11 +3048,11 @@
    "AURA",
    1,
    "Device CC16-23",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3052,11 +3061,11 @@
    "AURA",
    2,
    "LED Rings",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    2,
@@ -3065,11 +3074,11 @@
    "AURA",
    3,
    "Track CC48-55",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3078,11 +3087,11 @@
    "AURA",
    4,
    "Cue Level CC47",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3091,11 +3100,11 @@
    "AURA",
    5,
    "Tempo CC13",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3103,12 +3112,12 @@
    6,
    "AURA",
    6,
-   "Play Stop Rec",
-   "Blank",
-   "Blank",
+   "Play + Record",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    2,
@@ -3117,11 +3126,11 @@
    "AURA",
    7,
    "Tap + Nudge",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3129,12 +3138,12 @@
    6,
    "AURA",
    8,
-   "Footswitch CC6",
-   "Blank",
-   "Blank",
+   "Footswitch CC64",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3207,7 +3216,7 @@
    7,
    "GRAIN",
    6,
-   "Play Stop Rec",
+   "Play + Record",
    "Slow Spiral",
    "Spiral",
    "Zoom>low",
@@ -3233,7 +3242,7 @@
    7,
    "GRAIN",
    8,
-   "Footswitch CC6",
+   "Footswitch CC64",
    "Slow Spiral",
    "Spiral",
    "Zoom>low",
@@ -3251,7 +3260,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3264,7 +3273,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3277,7 +3286,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3290,7 +3299,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3303,7 +3312,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3311,12 +3320,12 @@
    8,
    "SCOPE",
    6,
-   "Play Stop Rec",
+   "Play + Record",
    "MIDI Activity",
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3329,7 +3338,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3337,12 +3346,12 @@
    8,
    "SCOPE",
    8,
-   "Footswitch CC6",
+   "Footswitch CC64",
    "MIDI Activity",
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A red wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -3351,11 +3360,11 @@
    "BED",
    1,
    "DIN-5",
-   "Chassis",
-   "Solid Color",
-   "",
-   "",
-   "Matte black chassis."
+   "Splash",
+   "Metaballs",
+   "Size>low",
+   "PolarKaleido, Transform",
+   "Drops thrown out from the middle, in the deck's own colours."
   ],
   [
    3,
@@ -3364,11 +3373,11 @@
    "BED",
    2,
    "31,250 Baud",
-   "Chassis",
-   "Solid Color",
-   "",
-   "",
-   "Matte black chassis."
+   "Waves",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform",
+   "Thick waves that rise with the bass, in the deck's own colours."
   ],
   [
    3,
@@ -3377,11 +3386,11 @@
    "BED",
    3,
    "Status Byte",
-   "Chassis",
-   "Solid Color",
+   "Rays",
+   "Checkered",
    "",
-   "",
-   "Matte black chassis."
+   "Tunnel, Transform",
+   "Rays twisting towards the middle, in the deck's own colours."
   ],
   [
    3,
@@ -3390,11 +3399,11 @@
    "BED",
    4,
    "Note On / Off",
-   "Pad Grid",
-   "Checkered",
+   "Hexes",
+   "Gradient",
    "",
-   "",
-   "The 5x8 clip-launch grid, 40 RGB pads, bottom-left is note 0."
+   "Meta Shape, Goo",
+   "A comb of hexagons that swell with the bass, in the deck's own colours."
   ],
   [
    3,
@@ -3403,11 +3412,11 @@
    "BED",
    5,
    "Control Change",
-   "Chassis",
-   "Solid Color",
+   "Hills",
+   "Sine Wave",
    "",
-   "",
-   "Matte black chassis."
+   "Transform",
+   "Rows of hills passing, in the deck's own colours."
   ],
   [
    3,
@@ -3416,11 +3425,11 @@
    "BED",
    6,
    "USB-B",
-   "Chassis",
-   "Solid Color",
+   "Tunnel",
+   "Checkered",
    "",
-   "",
-   "Matte black chassis."
+   "Tunnel, Transform, 3Dster FX",
+   "A flight down a chequered tunnel, in the deck's own colours. In front of it: a controller, in 3D, moved by the bass."
   ],
   [
    3,
@@ -3429,11 +3438,11 @@
    "BED",
    7,
    "Resolume Key",
-   "Chassis",
-   "Solid Color",
+   "Dartboard",
+   "Checkered",
    "",
-   "",
-   "Matte black chassis."
+   "PolarKaleido, Infinite Zoom, Transform",
+   "A dartboard that keeps coming, in the deck's own colours."
   ],
   [
    3,
@@ -3442,11 +3451,11 @@
    "BED",
    8,
    "Monitor",
-   "Chassis",
-   "Solid Color",
+   "Flower",
+   "Spiral",
    "",
-   "",
-   "Matte black chassis."
+   "PolarKaleido, Transform",
+   "A spiral folded into a flower, in the deck's own colours."
   ],
   [
    3,
@@ -3455,11 +3464,11 @@
    "BODY",
    1,
    "DIN-5",
-   "DIN-5",
-   "Rings",
-   "Line Width>low",
-   "Transform",
-   "A 5-pin DIN socket: pins 4 and 5 carry the current loop."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    3,
@@ -3468,11 +3477,11 @@
    "BODY",
    2,
    "31,250 Baud",
-   "Bit Stream",
-   "Sine Wave",
-   "Amplitude>mid",
-   "Transform",
-   "31,250 baud serial: bytes on the wire."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    3,
@@ -3485,7 +3494,7 @@
    "Checkered",
    "",
    "Transform, Transform",
-   "A status byte: high bit set, 1001 nnnn."
+   "Eight squares for the eight bits of a status byte."
   ],
   [
    3,
@@ -3495,9 +3504,9 @@
    4,
    "Note On / Off",
    "Note On",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
    "One pad lit in its RGB velocity colour."
   ],
   [
@@ -3511,7 +3520,7 @@
    "Lines",
    "Position>low",
    "Transform",
-   "A 45 mm fader: a slot and a cap."
+   "The fader: one upright white line that the bass moves from side to side."
   ],
   [
    3,
@@ -3521,9 +3530,9 @@
    6,
    "USB-B",
    "USB-B",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
+   "Lines",
+   "Width>low",
+   "Kaleidoscope, Transform, Shape Mask",
    "USB type B: bus powered, no supply needed, class compliant."
   ],
   [
@@ -3550,7 +3559,7 @@
    "Lines",
    "",
    "Transform",
-   "Silkscreen rules across the panel."
+   "Silkscreen rules across the panel, in grey."
   ],
   [
    3,
@@ -3559,11 +3568,11 @@
    "FIGURE",
    1,
    "DIN-5",
-   "Five Pins",
-   "Metaballs",
-   "Size>high",
-   "Transform",
-   "Five pins in a 180-degree arc."
+   "Current Loop",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "Both ends of a MIDI cable, after the MIDI 1.0 specification. The light runs out through pin 4 and back through pin 5."
   ],
   [
    3,
@@ -3572,11 +3581,11 @@
    "FIGURE",
    2,
    "31,250 Baud",
-   "Start Stop Bits",
-   "Lines",
-   "Fuzzyness>high",
-   "Transform",
-   "Ten bits per byte: start, eight data, stop."
+   "Three Bytes",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "A Note On as the cable carries it, bit by bit, and its first byte large. The light runs along the signal."
   ],
   [
    3,
@@ -3599,9 +3608,9 @@
    4,
    "Note On / Off",
    "Note Off",
-   "Stroboscope",
+   "Solid Color",
    "",
-   "Transform",
+   "Shape Mask, Shape Mask, Grid Cloner, Transform",
    "Note off: 0x80, or 0x90 with velocity 0. The pad goes dark."
   ],
   [
@@ -3624,11 +3633,11 @@
    "FIGURE",
    6,
    "USB-B",
-   "USB Packets",
-   "Sine Wave",
-   "Amplitude>mid",
-   "Transform",
-   "Class-compliant USB MIDI: no driver, bus powered."
+   "The Controller",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    3,
@@ -3663,11 +3672,11 @@
    "LIGHT",
    1,
    "DIN-5",
-   "LED Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    3,
@@ -3676,11 +3685,11 @@
    "LIGHT",
    2,
    "31,250 Baud",
-   "LED Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    3,
@@ -3689,11 +3698,11 @@
    "LIGHT",
    3,
    "Status Byte",
-   "LED Glow",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    3,
@@ -3705,8 +3714,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    3,
@@ -3715,11 +3724,11 @@
    "LIGHT",
    5,
    "Control Change",
-   "LED Glow",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    3,
@@ -3731,8 +3740,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    3,
@@ -3741,11 +3750,11 @@
    "LIGHT",
    7,
    "Resolume Key",
-   "LED Glow",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    3,
@@ -3758,7 +3767,7 @@
    "Stroboscope",
    "",
    "",
-   "A note-on flash."
+   "Green light that slowly comes and goes, for a note arriving."
   ],
   [
    3,
@@ -3767,11 +3776,11 @@
    "TEXT",
    1,
    "DIN-5",
-   "DIN-5 - 180 DEGREE",
+   "Caption",
    "Text Block",
    "",
-   "",
-   "The 1983 MIDI 1.0 spec."
+   "Drop Shadow, Drop Shadow",
+   "The words under the drawing."
   ],
   [
    3,
@@ -3780,11 +3789,11 @@
    "TEXT",
    2,
    "31,250 Baud",
-   "31,250 BAUD",
+   "Caption",
    "Text Block",
    "",
-   "",
-   "Asynchronous serial, no parity."
+   "Drop Shadow, Drop Shadow",
+   "The words under the drawing."
   ],
   [
    3,
@@ -3796,7 +3805,7 @@
    "STATUS 1001 nnnn =",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -3809,7 +3818,7 @@
    "NOTE ON 0x90 nn vv",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Trigger style Piano listens to the note off."
   ],
   [
@@ -3822,7 +3831,7 @@
    "CONTROL CHANGE 0xB",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -3835,7 +3844,7 @@
    "USB-B - BUS POWERE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -3848,7 +3857,7 @@
    "KEY = MARKER",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Rig-proven across every preset in this workspace."
   ],
   [
@@ -3861,7 +3870,7 @@
    "PREFERENCES > MIDI",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The output drives the LEDs."
   ],
   [
@@ -3871,11 +3880,11 @@
    "AURA",
    1,
    "DIN-5",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    3,
@@ -3884,11 +3893,11 @@
    "AURA",
    2,
    "31,250 Baud",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    3,
@@ -3897,11 +3906,11 @@
    "AURA",
    3,
    "Status Byte",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    3,
@@ -3923,11 +3932,11 @@
    "AURA",
    5,
    "Control Change",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    3,
@@ -3936,11 +3945,11 @@
    "AURA",
    6,
    "USB-B",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    3,
@@ -3949,11 +3958,11 @@
    "AURA",
    7,
    "Resolume Key",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    3,
@@ -3962,11 +3971,11 @@
    "AURA",
    8,
    "Monitor",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    3,
@@ -4083,7 +4092,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A red wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4096,7 +4105,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A red wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4109,7 +4118,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A red wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4122,7 +4131,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4135,7 +4144,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4148,7 +4157,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4161,7 +4170,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4174,7 +4183,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4183,11 +4192,11 @@
    "BED",
    1,
    "Four Inputs",
-   "Chassis",
-   "Solid Color",
+   "Pinwheel",
+   "Gradient",
    "",
-   "",
-   "The SE-500's slate-blue body, drawn in the pack's black."
+   "PolarKaleido, Twisted, Goo, Transform",
+   "A shaded pinwheel, wrung by the bass, in the deck's own colours."
   ],
   [
    4,
@@ -4196,11 +4205,11 @@
    "BED",
    2,
    "Main / Sub",
-   "Chassis",
-   "Solid Color",
-   "",
-   "",
-   "The SE-500's slate-blue body, drawn in the pack's black."
+   "Portal",
+   "Tunnelines",
+   "Zoom>low",
+   "Trails, Kaleidoscope, 3Dster FX",
+   "A glowing tunnel, folded, in the deck's own colours. In front of it: a television, many times over, in 3D, moved by the bass."
   ],
   [
    4,
@@ -4209,11 +4218,11 @@
    "BED",
    3,
    "T-Bar",
-   "Chassis",
-   "Solid Color",
+   "Hills",
+   "Sine Wave",
    "",
-   "",
-   "The SE-500's slate-blue body, drawn in the pack's black."
+   "Transform",
+   "Rows of hills passing, in the deck's own colours."
   ],
   [
    4,
@@ -4222,11 +4231,11 @@
    "BED",
    4,
    "Wipe",
-   "Chassis",
-   "Solid Color",
+   "Diamond",
+   "Checkered",
    "",
-   "",
-   "The SE-500's slate-blue body, drawn in the pack's black."
+   "Shape Mask, Infinite Zoom",
+   "A diamond wipe, over and over, in the deck's own colours."
   ],
   [
    4,
@@ -4235,11 +4244,11 @@
    "BED",
    5,
    "PIP",
-   "Chassis",
-   "Solid Color",
+   "Star",
+   "Gradient",
    "",
-   "",
-   "The SE-500's slate-blue body, drawn in the pack's black."
+   "Shape Mask, PolarKaleido, Infinite Zoom",
+   "A five-pointed star wipe, over and over, in the deck's own colours."
   ],
   [
    4,
@@ -4248,11 +4257,11 @@
    "BED",
    6,
    "Split Screen",
-   "Chassis",
-   "Solid Color",
+   "Barrel",
+   "Checkered",
    "",
-   "",
-   "The SE-500's slate-blue body, drawn in the pack's black."
+   "Infinite Zoom, Fish Eye, Transform",
+   "Chequers over a ball, in the deck's own colours."
   ],
   [
    4,
@@ -4261,11 +4270,11 @@
    "BED",
    7,
    "Colour Proc",
-   "Chassis",
-   "Solid Color",
+   "Crazy",
+   "Checkered",
    "",
-   "",
-   "The SE-500's slate-blue body, drawn in the pack's black."
+   "Goo, Transform, 3Dster FX",
+   "Tiles sliding out of square, in the deck's own colours. In front of it: a television, in 3D, moved by the bass."
   ],
   [
    4,
@@ -4274,11 +4283,11 @@
    "BED",
    8,
    "MIDI + RS-232",
-   "Chassis",
-   "Solid Color",
+   "Op",
+   "Checkered",
    "",
-   "",
-   "The SE-500's slate-blue body, drawn in the pack's black."
+   "Bendoscope, Wave Warp",
+   "Op art: chequers fanned out from the middle, waving, in the deck's own colours."
   ],
   [
    4,
@@ -4288,9 +4297,9 @@
    1,
    "Four Inputs",
    "Four BNCs",
-   "Metaballs",
-   "Size>low",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Shape Mask, Grid Cloner, Transform",
    "Four composite inputs on BNC; S-Video on mini-DIN beside each."
   ],
   [
@@ -4301,9 +4310,9 @@
    2,
    "Main / Sub",
    "Sub Source",
-   "Metaballs",
-   "Size>low",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform, Shape Mask",
    "Sub source: the input the next transition, split or PIP will use."
   ],
   [
@@ -4317,7 +4326,7 @@
    "Lines",
    "",
    "Transform",
-   "A 45 mm fader: a slot and a cap."
+   "The slot of the T-bar."
   ],
   [
    4,
@@ -4356,7 +4365,7 @@
    "Lines",
    "",
    "Transform",
-   "A 45 mm fader: a slot and a cap."
+   "The line between the two halves."
   ],
   [
    4,
@@ -4368,7 +4377,7 @@
    "Colour Bars",
    "Checkered",
    "",
-   "Transform",
+   "Transform, Shape Mask",
    "Colour processing: bars to set levels by."
   ],
   [
@@ -4378,7 +4387,7 @@
    "BODY",
    8,
    "MIDI + RS-232",
-   "DE-9 RS-232",
+   "DIN-5 Socket",
    "Rings",
    "Line Width>low",
    "Transform",
@@ -4395,7 +4404,7 @@
    "Shaper",
    "Scale>mid",
    "Transform, Transform",
-   "Illuminated selection buttons, one per input (red on the SE-500; green is the pack's lit colour)."
+   "The lit button of input 1 (red on the SE-500, green here)."
   ],
   [
    4,
@@ -4404,11 +4413,11 @@
    "FIGURE",
    2,
    "Main / Sub",
-   "Main Source",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Main source selected: what is on the output (the SE-500 lights it red; green is the pack's lit colour). Two composite program outs plus S-Video, component via the breakout cable, and a separate quad-preview out."
+   "Quad Preview",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, as a wire model; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    4,
@@ -4444,9 +4453,9 @@
    5,
    "PIP",
    "PIP Window",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
+   "Checkered",
+   "",
+   "Transform",
    "Picture-in-picture: input B in a window, top-right."
   ],
   [
@@ -4469,11 +4478,11 @@
    "FIGURE",
    7,
    "Colour Proc",
-   "Chroma",
-   "Rings",
-   "Gap>mid",
-   "Transform, Transform",
-   "Colour processing, per input, from the on-screen menu (hold Background, steer with the arrows and +/-): brightness, contrast, colour, tint. The knob is the pack's glyph, not the SE-500's control."
+   "Colour Set",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    4,
@@ -4483,9 +4492,9 @@
    8,
    "MIDI + RS-232",
    "Five Pins",
-   "Metaballs",
-   "Size>high",
-   "Transform",
+   "Solid Color",
+   "",
+   "Shape Mask, Radial Cloner, Transform",
    "Five pins in a 180-degree arc."
   ],
   [
@@ -4495,11 +4504,11 @@
    "LIGHT",
    1,
    "Four Inputs",
-   "LED Glow",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    4,
@@ -4511,8 +4520,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    4,
@@ -4521,11 +4530,11 @@
    "LIGHT",
    3,
    "T-Bar",
-   "LED Glow",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    4,
@@ -4534,11 +4543,11 @@
    "LIGHT",
    4,
    "Wipe",
-   "LED Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    4,
@@ -4550,8 +4559,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    4,
@@ -4563,8 +4572,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    4,
@@ -4576,8 +4585,8 @@
    "LED Glow",
    "Gradient",
    "",
-   "",
-   "LED bleed through the pad's rubber."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    4,
@@ -4590,7 +4599,7 @@
    "Stroboscope",
    "",
    "",
-   "A note-on flash."
+   "Red light that slowly comes and goes, for a command arriving."
   ],
   [
    4,
@@ -4602,7 +4611,7 @@
    "DATAVIDEO SE-500",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -4615,7 +4624,7 @@
    "MAIN / SUB SOURCE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -4628,7 +4637,7 @@
    "T-BAR",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -4641,7 +4650,7 @@
    "WIPE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -4654,7 +4663,7 @@
    "PIP",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -4667,7 +4676,7 @@
    "SPLIT SCREEN",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -4680,7 +4689,7 @@
    "COLOUR PROCESSING",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -4693,7 +4702,7 @@
    "RS-232 D-SUB 9",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Silkscreen caption and protocol value."
   ],
   [
@@ -4703,11 +4712,11 @@
    "AURA",
    1,
    "Four Inputs",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4716,11 +4725,11 @@
    "AURA",
    2,
    "Main / Sub",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4729,11 +4738,11 @@
    "AURA",
    3,
    "T-Bar",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4742,11 +4751,11 @@
    "AURA",
    4,
    "Wipe",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    4,
@@ -4755,11 +4764,11 @@
    "AURA",
    5,
    "PIP",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4768,11 +4777,11 @@
    "AURA",
    6,
    "Split Screen",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4781,11 +4790,11 @@
    "AURA",
    7,
    "Colour Proc",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4915,7 +4924,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4928,7 +4937,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4941,7 +4950,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4954,7 +4963,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4967,7 +4976,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4980,7 +4989,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4993,7 +5002,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A green wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -5006,7 +5015,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "MIDI activity along the bottom: the monitor in Preferences > MIDI."
+   "A red wave along the top, standing for MIDI activity. The mids make it swing wider, the bass makes it thicker."
   ]
  ]
 }

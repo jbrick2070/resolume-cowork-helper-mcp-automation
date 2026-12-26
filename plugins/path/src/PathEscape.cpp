@@ -30,7 +30,7 @@ protected:
 	}
 
 private:
-	ffglex::FFGLShader julia;
+	Shader julia;
 };
 
 PATH_PLUGIN( PathEscape, "PESC", "Path Escape", FF_SOURCE, "Julia sets along the edge of the Mandelbrot set" )

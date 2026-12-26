@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+raise SystemExit("Kept here as a record of how this pack was made. It is not meant to be run from this repository.")
 """
 add_film_layer.py - put the 20 Sume/HeyGen clips under the Studio One instrument.
 
@@ -159,14 +160,16 @@ def scene_clips():
     return out
 
 
-def base():
-    """The instrument as in decks.json, but with the quiet backgrounds of film_beds.json: the bold ones would hide the film."""
+def base(films):
+    """The instrument as in decks.json, but in the scenes that have a film with the quiet backgrounds of film_beds.json: the bold
+    ones would hide it, and the film shows the real thing where a 3D model stands otherwise. `films` is what scene_clips() found."""
     decks = json.load(open(os.path.join(HERE, "decks.json"), encoding="utf-8"))
     rows = decks["decks"] if isinstance(decks, dict) else decks
-    for deck, beds in zip(rows, json.load(open(os.path.join(HERE, "film_beds.json"), encoding="utf-8"))):
-        deck["clips"] = beds + [c for c in deck["clips"] if c["layer"] != 1]
+    for n, (deck, beds) in enumerate(zip(rows, json.load(open(os.path.join(HERE, "film_beds.json"), encoding="utf-8")))):
+        filmed = {col + 1 for col, *_ in films.get(n, [])}
+        deck["clips"] = [c for c in beds if c["column"] in filmed] + [c for c in deck["clips"] if c["layer"] != 1 or c["column"] not in filmed]
         for c in deck["clips"]:
-            if c["name"] in PAPER:
+            if c["column"] in filmed and c["name"] in PAPER:
                 c["opacity"] = 0.15
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "decks.json")
@@ -176,9 +179,9 @@ def base():
 
 
 def main():
-    src = base()
-    ids = AVC._Ids(ID_BASE)
     clips = scene_clips()
+    src = base(clips)
+    ids = AVC._Ids(ID_BASE)
     n_total = sum(len(v) for v in clips.values())
 
     # 1. shift every existing layer and clip up one index

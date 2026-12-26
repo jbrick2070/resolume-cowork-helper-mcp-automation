@@ -14,11 +14,16 @@ struct Plugin
 	{
 		std::string name;
 		float initial, max;
+		bool isFile = false;///< Holds a file name: written as File=name in a look, not driven by a number.
+		bool isButton = false;
+		std::vector< std::string > menu;///< The lines of a menu.
+		bool isSound = false;///< Takes the spectrum of the music, not a number.
 	};
 	std::string name, id;
 	bool isSource = false;
 	bool combined = false;///< Path One: every other plugin in one, picked from a menu.
 	std::vector< Param > params;
+	FFUInt32 sound = 0, bins = 0;///< The parameter that takes the spectrum of the music, and its size. None: 0 bins.
 
 	static std::unique_ptr< Plugin > Load( const std::wstring& file, std::string& error );
 	FFMixed Call( FFUInt32 function, FFMixed value, FFInstanceID instance = nullptr ) const { return entry( function, value, instance ); }
@@ -30,6 +35,7 @@ private:
 struct Bands
 {
 	float bass = 0, mid = 0, high = 0, level = 0;
+	const std::vector< float >* notes = nullptr;///< The spectrum of real music, evenly spread up to half its sample rate.
 	float operator[]( int i ) const { return i == 0 ? bass : i == 1 ? mid : i == 2 ? high : i == 3 ? level : 0.0f; }
 };
 extern const char* const kBandNames[ 4 ];
@@ -53,9 +59,14 @@ public:
 
 	const Plugin& plugin;
 	std::vector< Value > values;
+	std::map< size_t, std::string > files;
 	bool bypass = false, failed = false;
+	void SetFile( const std::string& name );//Gives every File parameter another name, as a performer would.
+	FFInstanceID Instance() const { return instance; }
 
 private:
+	void Play( const Bands& bands );///< Hands over the music, as Resolume does.
+	std::vector< float > sent;///< What the plugin was last told.
 	FFInstanceID instance = nullptr;
 	int width, height;
 };

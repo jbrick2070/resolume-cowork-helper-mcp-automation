@@ -115,7 +115,7 @@ def main():
         rig.deck_select(di + 1)
         # A deck switch is not instantaneous: poll until the column names are
         # this deck's before reading anything from it.
-        want_cols = [str(c)[:14] for c in bible["decks"][di]["columns"]]
+        want_cols = [str(c)[:PACK.MAX_COLUMN] for c in bible["decks"][di]["columns"]]
         for _ in range(40):
             time.sleep(0.5)
             cc = rig.composition()

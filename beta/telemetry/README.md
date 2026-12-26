@@ -2,8 +2,8 @@
 
 > **STATUS: BETA. The current files have been on a screen, not yet under anyone's hands.**
 > Built 2026-08-07 from the XML up and checked against the file format. On 2026-12-25 the rebuild was opened
-> in Avenue 7.29 and photographed: the SNOW bed was far too bright and is now at 16 %. It has not been
-> played to music, and the rebuilt preset has not been tried on the APC40.
+> in Avenue 7.29 and photographed: the SNOW bed was far too bright and is now at 16 %, and the words now
+> have a dark edge. It has not been played to music, and the rebuilt preset has not been tried on the APC40.
 >
 > On 2026-11-27 the preset was brought up to the kit's
 > [operator standard](../OPERATOR_STANDARD.md) (13 of 13 rules, built into the
@@ -119,10 +119,13 @@ beta/telemetry/
 ```
 
 Rebuild cycle: edit `tools/telemetry_content.py` → `python build_telemetry.py` →
-`python gen_preset_telemetry.py` → `python gen_padmap_telemetry.py`, then, from `beta/tools`,
-`python -m resolume_build.calm_strobes <the .avc>`, which slows and dims the strobe cells. The builds refuse
-to write unless the XML parses, IDs and MIDI keys are unique, the clip and generator
-counts hold, exactly one strobe cell exists per deck, **every one of the 149 surface
+`python gen_preset_telemetry.py` → `python gen_padmap_telemetry.py`, then, in `beta/tools`,
+`python -m resolume_build.older_comps telemetry "../telemetry/compositions/Res React Telemetry.avc"`,
+which gives the words their dark edge, makes the small ones bigger, and slows and dims the strobe
+cells. It needs Pillow and Windows.
+
+The builds refuse to write unless the XML parses, IDs and MIDI keys are unique, the clip and
+generator counts hold, exactly one strobe cell exists per deck, **every one of the 149 surface
 addresses is mapped**, every duplicated path is a declared mirror, and the thirteen
 operator-standard rules hold.
 
@@ -130,14 +133,18 @@ operator-standard rules hold.
 calibrated on the rig frames: every line fits inside a 3% frame margin (so nothing
 wraps or is cut off), every cell stays inside its row's band, no two of TRACE / NEEDLE /
 STAMP / READOUT touch in any column of any deck, and the three VU columns are the same
-size. `docs/_grid_manifest.tsv` lists each cell's computed box.
+size. `docs/_grid_manifest.tsv` lists each cell's computed box, before the last step makes the
+small words bigger.
 
 ## First test — what to check
 
 1. Copy the `.avc` to `Documents\Resolume Avenue\Compositions\` and the `.xml` to
    `Documents\Resolume Avenue\Shortcuts\MIDI\`.
-2. Preferences > MIDI: select the preset for **input AND output** (output lights the pads).
-3. General Prefs: turn ON **"Update clip panels on external triggers"**, or the track
+2. Start Resolume with the APC40 connected. Preferences > MIDI: enable `APC40 mkII` as MIDI
+   **input AND output** (output lights the pads). Then Shortcuts menu > Edit MIDI: choose
+   `APC 40 MK II - Telemetry v1` in the list of presets if it is not chosen already, and
+   press Escape to leave.
+3. Preferences > General: turn ON **"Update panels on external triggers"**, or the track
    knobs feel dead — they follow the last-launched clip.
 4. Audio: set Avenue's **audio input device** — the whole point is external FFT
    reacting to the room.
@@ -162,5 +169,5 @@ size. `docs/_grid_manifest.tsv` lists each cell's computed box.
      back, and do all six buttons around the grid arrows do something?
 6. Sizes are no longer guessed: the build fits every cell from font metrics and stops
    if one would wrap, leave the margin or reach its neighbour. To move or resize a
-   row, change its `posY` / `band` in `LAYERS` in `build_telemetry.py` and rebuild —
-   one line, one command; the build says so if the new numbers collide.
+   row, change its `posY` / `band` in `LAYERS` in `build_telemetry.py` and run the
+   rebuild cycle again; the build says so if the new numbers collide.

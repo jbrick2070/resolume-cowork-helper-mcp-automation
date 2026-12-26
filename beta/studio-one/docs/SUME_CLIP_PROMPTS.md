@@ -104,9 +104,9 @@ as this sheet, reworded to avoid period dates, which make some video models pill
 **The clips are not stored in the repository** (about 2.4 GB). Download them from the
 [release](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/tag/studio-one-film-clips-v1) and extract both zips into `C:\Resolume Clips\`, or into any folder and
 run `relink_film.py` on it. To rebuild them yourself, render each scene from the prompts here (or
-`render/`), put the files in `media/` as `S1_<deck>_<scene>_<slug>.mov` or `.mp4`, and run
-`python packs/studio-one/add_film_layer.py`: it copies them to the library folder and rewrites the
-composition. `verify_pack.py` asserts 8 layers, so run it against the original composition, not
+`render/`), give the files the names of the clips on the release page (`S1_<deck>_<scene>_<slug>.mov`),
+put them in one folder and run `relink_film.py` on it. `add_film_layer.py` is kept as a record of how
+the FILM layer was made. `verify_pack.py` asserts 8 layers, so run it against the original composition, not
 the FILM one.
 
 ## Delivery

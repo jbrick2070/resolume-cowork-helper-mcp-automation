@@ -5,6 +5,12 @@
 Built 31 July 2026 by Jeffrey A. Brick with an AI agent, on Resolume Avenue 7.27.1,
 Windows 11, an Akai APC40 mkII, and an RTX 5080 laptop.
 
+> **This is a record of 31 July 2026, and the pack has changed since.** The preset has grown
+> from 98 to 208 shortcuts, the Field row now moves behind the words as a wall, a tunnel or a
+> ring, and the words have a dark edge. The control table in section 6 and the commands in
+> section 13 were corrected on 25 December 2026. Where the rest of this page and the
+> [README](../README.md) differ, the README is right.
+
 ---
 
 ## 0. What this document is
@@ -143,9 +149,9 @@ zero external references.** Every one of the forty cells is a *Text Block*, a te
 built into Resolume itself. Even the background layer is text: rows of repeating typographic
 characters used as texture.
 
-The consequences are practical. The whole instrument is a single file of roughly 755 KB —
-smaller than one second of video — most of which is the forty embedded pad thumbnails. It
-opens on any machine with Resolume installed. Nothing to relink, nothing to transcode,
+The consequences are practical. The whole instrument is a single file of under 1 MB —
+smaller than one second of video — about half of which is the forty embedded pad thumbnails.
+It needs nothing besides Resolume. Nothing to relink, nothing to transcode,
 nothing to forget in the van. And because the content is text rather than pixels, the words
 can be changed by editing a list and re-running a script.
 
@@ -155,13 +161,13 @@ can be changed by editing a list and re-running a script.
 
 Five layers, eight columns, forty clips, one deck.
 
-| # | Layer | Blend mode | Vertical position | Colour | Role |
-|---|---|---|---|---|---|
-| 1 | Field | Alpha | centre, size 2.2 | slate `#7C8A9C` | typographic ground |
-| 2 | Subject | Screen | 270 px above centre | warm white `#FFF4E0` | who |
-| 3 | Verb | Screen | 50 px above centre | amber `#FFB020` | does what |
-| 4 | Object | Screen | 140 px below centre | cyan `#46E0FF` | to what |
-| 5 | Mark | Add | 330 px below centre | magenta `#FF3CC8` | punctuation |
+| # | Layer | Vertical position | Colour | Role |
+|---|---|---|---|---|
+| 1 | Field | centre, size up to 2.2 | slate `#7C8A9C` | typographic ground |
+| 2 | Subject | 270 px above centre | warm white `#FFF4E0` | who |
+| 3 | Verb | 50 px above centre | amber `#FFB020` | does what |
+| 4 | Object | 140 px below centre | cyan `#46E0FF` | to what |
+| 5 | Mark | 330 px below centre | magenta `#FF3CC8` | punctuation |
 
 The colour assignment does double duty. On screen it separates the grammatical roles so the
 sentence reads as a structured object rather than a paragraph. On the controller, each row
@@ -188,8 +194,9 @@ a performance instrument — not a warning label, an absence.
 
 ## 6. The controller
 
-Ninety-eight shortcuts. Every physical control on the APC40 mkII is assigned; nothing on the
-surface is dead.
+208 shortcuts (98 in July). Every physical control on the APC40 mkII is assigned. Two of them
+change nothing in the picture: the crossfader and SHIFT, because no layer is on a crossfader
+side.
 
 ### The grid
 
@@ -214,19 +221,25 @@ reading order**: the top row of pads is the top line of the sentence.
 |---|---|---|
 | Track Select 1–8 | note 51, ch 1–8 | fire an entire pre-composed sentence (column 1–8) |
 | Scene Launch 1–5 | notes 82–86 | drop one grammar slot out of the sentence, aligned row-for-row |
-| Clip Stop 1–6 | note 52, ch 1–6 | global effect toggles: Hue, Shift RGB, LoRez, Invert, Mirror, All-off |
-| Activator 1–5 | note 48, ch 1–5 | mute a grammar slot |
-| Solo 1–5 | note 49, ch 1–5 | isolate a grammar slot |
-| Faders 1–5 | CC 7, ch 1–5 | how present each slot is |
+| Clip Stop 1–5 | note 52, ch 1–5 | global effect toggles: Hue, Shift RGB, LoRez, Invert, Mirror |
+| Clip Stop 6–8 | note 52, ch 6–8 | blackout · half speed · normal speed |
+| Record Arm 1–5 | note 48, ch 1–5 | mute a grammar slot: Field, Subject, Verb, Object, Mark |
+| Solo 1–5 | note 49, ch 1–5 | isolate a grammar slot, in the same order |
+| Activator 1–5 | note 50, ch 1–5 | next word in a slot, in the same order |
+| Faders 1–5 | CC 7, ch 1–5 | how present each slot is, in the same order |
 | Master fader | CC 14 | overall output level |
-| Crossfader | CC 15 | crossfader phase |
+| Crossfader | CC 15 | changes nothing: no layer is on a side |
 | Device knobs 1–4 | CC 16–19 | hue · colour-channel shift · pixel size · bit reduction |
 | Device knobs 5–8 | CC 20–23 | glow on Subject · Verb · Object · Mark |
 | Track knobs 1–8 | CC 48–55 | the selected clip's own eight dials (see section 7) |
-| Big encoder | CC 47 | playback position of the selected clip |
-| Tap / Resync | notes 99 / 91 | tempo |
-| Stop All | note 81 | clear everything |
-| Bank ‹ › | notes 96 / 97 | previous / next column |
+| Cue Level | CC 47 | composition speed |
+| Tap Tempo / Metronome | notes 99 / 90 | tap tempo / tempo resync |
+| Stop All Clips | note 81 | clear everything |
+| Right / Left, Up / Down | notes 96 / 97, 94 / 95 | next / previous column |
+
+The table does not list every control. The whole surface is on
+[the control map](APC40_MAP_Res_React_Lexicon.html): download that page and open it in a
+browser.
 
 The design principle behind the surface is that every control should mean something in the
 instrument's own terms. The faders are not "layer opacity" — they are *how present each part
@@ -238,11 +251,12 @@ they sit physically beside the row they empty.
 
 ## 7. Eight dials on every pad
 
-The eight rotary knobs on the right of the APC40 are wired to the *selected clip's* own
+The eight track knobs along the top of the APC40 are wired to the *selected clip's* own
 dashboard — Resolume's term for a small bank of eight assignable dials that belongs to an
-individual clip. Combined with a Resolume preference called *"Update clip panels on external
-triggers,"* the selection follows the last pad pressed. The practical result: **every pad
-brings its own eight knobs with it.** Press a word, and the knobs are now that word's knobs.
+individual clip. Combined with a Resolume setting called *"Update panels on external
+triggers"* (Preferences > General), the selection follows the last pad pressed. The practical
+result: **every pad brings its own eight knobs with it.** Press a word, and the knobs are now
+that word's knobs.
 
 The same eight functions sit in the same eight positions on all forty pads, so muscle memory
 carries across the whole grid:
@@ -250,7 +264,7 @@ carries across the whole grid:
 | Dial | Controls | Range |
 |---|---|---|
 | 1 SIZE | text size | 0.5 – 10 |
-| 2 GLOW | glow around the letterforms | 0 – 1 |
+| 2 GLOW | width of the dark halo round the words (the light is BLOOM) | 0 – 1 |
 | 3 BLOOM | bloom intensity | 0 – 1 |
 | 4 HALO | bloom radius | 0 – 1 |
 | 5 THRESH | bloom threshold | 0 – 1 |
@@ -410,10 +424,10 @@ clip names, no shared media, no shared plugins.
 
 **Not proven.** **The APC40 mkII has not been in the loop.** No pad has been physically
 pressed. No LED colour has been confirmed on the hardware. No knob throw has been felt by a
-human hand. The entire controller mapping — all ninety-eight shortcuts — is *designed and
-serialized*, not *controller-verified*. It is a strong design based on a working preset from
-the same rig, but the distinction matters and is stated plainly wherever the project is
-documented.
+human hand. The entire controller mapping — ninety-eight shortcuts then, 208 now — is
+*designed and serialized*, not *controller-verified*. It is a strong design based on a
+working preset from the same rig, but the distinction matters and is stated plainly wherever
+the project is documented.
 
 For that reason the instrument ships in a folder named `beta/` inside its repository, and
 does not join the stable release until it survives a real set.
@@ -461,8 +475,8 @@ can ruin a set, however well documented.
 one small file, so it cannot break by being moved.
 
 **Editable by design.** The words live in a plain list inside a generator script. Changing
-the vocabulary is editing a list and running one command — not rebuilding a composition by
-hand.
+the vocabulary is editing a list and running three scripts (section 13) — not rebuilding a
+composition by hand.
 
 **Honest labelling.** The gap between "played through software" and "played on hardware" is
 stated in the repository README, the project README, and the commit message. Three places,
@@ -472,18 +486,24 @@ same words, so nobody discovers it the hard way.
 
 ## 13. Changing it
 
-The instrument regenerates from two commands. The word lists live at the top of the build
-script as five lists of eight entries; edit them, then:
+The instrument regenerates from three scripts. The word lists live at the top of
+`tools/build_lexicon.py` as five lists of eight entries; edit them, then run in
+`beta/lexicon/`:
 
 ```
-python build_lexicon.py
-python inject_thumbs.py "Res React Lexicon.avc" "Res React Lexicon.avc" BGRA
+python tools/build_lexicon.py
+python tools/inject_thumbs.py "Res React Lexicon.avc" "Res React Lexicon.avc" BGRA
+cd ../tools
+python -m resolume_build.type_walls "../lexicon/Res React Lexicon.avc"
 ```
 
 The first rebuilds the composition — layers, columns, all forty clips, all 320 parameter
 links, the audio routing. The second writes the forty pad images back into it. Both validate
-before writing and neither touches any other file. A third script regenerates the controller
-preset independently, so the mapping can be revised without rebuilding the composition.
+before writing and neither touches any other file. The third, added in December, makes the
+Field row move and gives the words their dark edge. A fourth script, `gen_preset.py`, writes
+the first 98 shortcuts of the controller preset, so the mapping can be revised without
+rebuilding the composition; the [README](../README.md#first-test--what-to-check) says how the
+other 110 are added.
 
 This is the real deliverable in the long run. The Lexicon as shipped is one vocabulary; the
 machine that produces it will make any vocabulary — a different language, a specific show, a
@@ -530,7 +550,8 @@ inside the composition file.
 not sound or images; the software assigns meaning to them.
 
 **Shortcut preset** — the XML file mapping each physical control to a software function.
-Applied for input *and* output, output being what lights the pads.
+It is chosen in Resolume under Shortcuts > Edit MIDI. The controller itself is enabled for
+MIDI input *and* output, output being what lights the pads.
 
 **Text Block** — Resolume's built-in text generator. Every one of the forty clips in this
 composition is one.
@@ -553,11 +574,11 @@ output into an unclearable loop. Deliberately absent here.
 | Platform | Resolume Avenue 7.27.1, Windows 11, RTX 5080 laptop |
 | Controller | Akai APC40 mkII |
 | Composition | 5 layers × 8 columns = 40 clips, one deck |
-| File size | ~755 KB, most of it the 40 embedded pad images |
+| File size | under 1 MB, about half of it the 40 embedded pad images |
 | Content | 100% native text — 0 video files, 0 plugins, 0 external dependencies |
 | Vocabulary | 8 subjects, 8 verbs, 8 objects, 8 punctuation marks, 8 typographic grounds |
 | Combinations | 512 grammatical sentences; 4,096 lines; over 8 grounds |
-| Controller map | 98 shortcuts — every physical control assigned |
+| Controller map | 208 shortcuts (98 in July) — every physical control assigned |
 | Per-pad dials | 8 dials on each of 40 pads = 320 parameter links |
 | Audio | External FFT on 2 of 5 rows: Field on bass, Mark on highs |
 | Build method | Offline XML generation from harvested donor fragments, validated before writing |

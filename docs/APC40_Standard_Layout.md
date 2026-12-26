@@ -73,7 +73,7 @@ The exhaustive per-control detail, with MIDI numbers and provenance, is in
 `APC40_Control_Map.xlsx`. Summary:
 
 - **Track Control knobs (CC48–55)** → selected-clip dashboard links 1–8. *PROVEN.* Rides the
-  on-screen clip via the "Update clip panels on external triggers" preference.
+  on-screen clip via the "Update panels on external triggers" preference.
 - **Device Control knobs (CC16–23)** → layer dashboard links 1–8 (Tier B), hardware-banked
   across layers by Track Select. Output-following by construction.
 - **Clip grid** → §3.

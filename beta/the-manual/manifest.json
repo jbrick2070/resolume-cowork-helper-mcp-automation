@@ -3,12 +3,13 @@
   "pack_name": "The Manual",
   "comp_name": "The Manual - Avenue 7.28.1",
   "tagline": "Composition > Deck > Group > Layer > Clip. Click the cogwheel.",
+  "full_centre": true,
   "decks": [
    {
     "name": "Vocabulary",
     "slug": "vocabulary",
     "theme": "manual",
-    "world": "Basic Vocabulary, drawn: the composition framed in blue, the deck as a button under the grid, the layer strips with X B S and V A M, a group bracket, a clip's green thumbnail and its name handle, a column lit top to bottom, and the render order from source to output. Charcoal panels, grid lines, light-grey labels, Resolume blue for whatever is selected and green for whatever is playing.",
+    "world": "Basic Vocabulary, one word per scene: composition, deck, layer, group, clip, column, source and effects, render order. The caption names the word and a small drawing stands beside it: the deck's clips with the playing one in green, eight layer strips, a clip's green thumbnail and its name handle, a column lit top to bottom. Moving patterns run behind. Blue marks whatever is selected, green whatever is playing.",
     "palette": [
      {
       "role": "bed",
@@ -66,9 +67,9 @@
      "RENDER ORDER"
     ],
     "moments": [
-     "Hierarchy: walk UP from Composition to Column one per bar with nothing lit; the blue frame shrinks to a tab, a strip, a bracket, a cell, a column.",
-     "Clip: on column 5 tap the row-2 BODY pad on the beat so the green thumbnail retriggers.",
-     "Render order: column 8, Device knob 6 (ECHO) at a third so the green pass leaves a trace down the pipeline rows."
+     "Hierarchy: Scene Launch 1, then UP once per phrase, seven times. Each scene brings the next word of the manual and a new pattern, and the bass moves the pattern.",
+     "Clip: Scene Launch 5. Track fader 2 fades the green box, the clip's thumbnail. Track fader 3 fades the blue bar under it, the name you click to select the clip.",
+     "Render Order: UP to scene 8. The drawing takes three clips from source to output, and its light is brighter with the bass."
     ]
    },
    {
@@ -133,16 +134,16 @@
      "ALPHA"
     ],
     "moments": [
-     "Piano: Scene Launch 1, right-click the row-2 BODY clip > Trigger style > Piano, then play the pad like a key - the green cell exists only while you hold it. That is Piano.",
-     "Beat snap: Composition > Beat Snap > 1 Bar, then Scene Launch 2 and tap Scene Launch 3 off the beat; Avenue waits for the bar. Watch the amber metronome.",
-     "Fader start: column 5, turn Layer > Fader Start on for layer 3, then ride fader 3 down and up on the phrase; the green restart line jumps each time."
+     "Trigger Style: Scene Launch 1. Three green boxes for Normal, Toggle and Piano. All pads here are Normal: one press starts the clip and it stays. CLIP STOP 2 clears the boxes; the first pad in the second row from below brings them back.",
+     "Fader Start: Scene Launch 5. The blue line moves up and down with the bass, the green one left and right with the mids. Track fader 2 fades the blue line, track fader 3 the green one.",
+     "Ignore Column: press PLAY, then walk the scenes with UP and DOWN. The SCOPE, the wavy line at the top, runs on without a break, because its layer ignores the scene buttons. Scene 6 names this setting."
     ]
    },
    {
     "name": "Parameters",
     "slug": "parameters",
     "theme": "manual",
-    "world": "Parameter Animation, the cogwheel's menu: Timeline with in and out points, BPM Sync in beats with Tap, Resync and Nudge, External FFT on this rig's CABLE Output with L M H bands, Gain and Fall, the Envelope's eight curves, the Dashboard's dials with In, Out, Invert and Dial Range, and Clip Position. This is the chapter every pack in this repo is built on.",
+    "world": "Parameter Animation, the cogwheel's menu: Timeline with in and out points, BPM Sync in beats with Tap, Resync and Nudge, External FFT on this rig's CABLE Output with L M H bands, Gain and Fall, the Envelope's eight curves, the Dashboard's dials with In, Out, Invert and Dial Range, and Clip Position. The dials and curves on the screen are drawings: they follow the music, not the knobs. This is the chapter every pack in this repo is built on.",
     "palette": [
      {
       "role": "bed",
@@ -200,16 +201,16 @@
      "CROSSFADER PHASE"
     ],
     "moments": [
-     "FFT: Scene Launch 4 and turn Track knob 3 (MID DEPTH) up until the whole picture blooms on the mids; the spectrum in column 4 already rides the signal on its own. This scene is the pack explaining its own reactivity.",
-     "Envelope: column 6, Device knob 2 (TEXTURE) at a quarter with GOUACHE lit so the elastic curve smears as it overshoots.",
-     "Dashboard: column 7, turn Device knobs 1-4 and watch the dials - they are the real links."
+     "External FFT: Scene Launch 4. The bass lights up the drawing. Turn the TEMPO knob up and it reacts more, because TEMPO is the FFT gain. METRONOME puts it back to the middle.",
+     "Glow: in the same scene turn Device knob 5 (GLOW) up. The bright parts glow with the mids. Track knob 3 sets how strongly, Track knob 4 how slowly the glow falls back.",
+     "Dashboard: UP to scene 7. Light one effect in each of the four banks. Device knobs 1 to 4 fade the banks in and out, one knob per bank. BANK LOCK takes all of them out."
     ]
    },
    {
     "name": "Blend Modes",
     "slug": "blend-modes",
     "theme": "manual",
-    "world": "Sixty-two blend modes harvested from this rig, grouped as the Blend Modes chapter groups them: General, Darken, Lighten, Contrast, Comparative, Composite and the Transitions, plus the ten '50' modes the harvest lists (the chapter documents only 50 Mask, under Composite). Each scene is two discs, A and B, overlapping, in the colours the mode would make of them. The pack itself uses Add on most layers, Screen on FIGURE, Alpha on TEXT and Overlay on AURA.",
+    "world": "Sixty-two blend modes harvested from this rig, grouped as the Blend Modes chapter groups them: General, Darken, Lighten, Contrast, Comparative, Composite and the Transitions, plus the ten '50' modes the harvest lists (the chapter documents only 50 Mask, under Composite). Scenes 1 to 6 show two overlapping discs, A on the left and B on the right; scene 7 shows one disc, scene 8 a ring and a broad bar. The caption names the modes; the picture itself always uses the pack's own: Add on most layers, Screen on FIGURE, Alpha on TEXT, and Overlay or 50 Add on AURA.",
     "palette": [
      {
       "role": "bed",
@@ -267,16 +268,16 @@
      "62 BLEND MODES"
     ],
     "moments": [
-     "A over B: on any column, ride faders 2 and 3 against each other; the discs overlap at centre.",
-     "Lighten: Scene Launch 2 with Device knob 5 (GLOW) up so Screen actually screens.",
-     "Transitions: column 8, Track knob 8 (TIME) past three-quarters so the wipe and push race."
+     "A over B: Scene Launch 1. Track fader 2 is the left disc, track fader 3 the right one; move one up and the other down. Bass swells the left disc, mids the right one.",
+     "Overlay: Scene Launch 4 and the real crossfader. Hard left keeps the blue disc A and the pattern, hard right disc B and the light. The caption and the SCOPE line stay at both ends.",
+     "Add + Screen: Scene Launch 2, then turn Device knob 5 (GLOW) up. Both discs glow, more with the mids."
     ]
    },
    {
     "name": "This Rig",
     "slug": "this-rig",
     "theme": "wildcard",
-    "world": "The Nerds chapter as it is set on this machine: Audio input CABLE Output for the External FFT, the APC40 mkII as MIDI in and out so the pads light, the REST API on 8080 that read every clip of every pack back, OSC on 7000 and 7001, DMA Textures on Autodetect (the manual recommends Force ON), the Defaults (Add, Timeline, Loop), the harvest itself - 22 sources, 115 effects, 1,094 parameters, 62 blend modes off 7.28.1.26535 - and Shortcut mode, where the interface turns blue.",
+    "world": "The Nerds chapter as it was set on the computer this pack was made on: Audio input CABLE Output for the External FFT, the APC40 mkII as MIDI in and out so the pads light, the REST API on 8080 that read every clip of every pack back, OSC on 7000 and 7001, DMA Textures on Autodetect (the manual recommends Force ON), the Defaults (Add, Timeline, Loop), the harvest - what was read out of Avenue 7.28.1.26535: 22 sources, 115 effects, 1,094 parameters and 62 blend modes - and Shortcut mode, where the interface turns blue. Your own settings can differ.",
     "palette": [
      {
       "role": "bed",
@@ -334,9 +335,9 @@
      "CTRL-SHIFT-K"
     ],
     "moments": [
-     "Audio in: Scene Launch 1 - if the input meter is flat, Preferences > Audio is not set to CABLE Output. The composition explains its own silence.",
-     "MIDI: column 2, press any pad; the pack's LED feedback is what Preferences > MIDI output is for.",
-     "Shortcut mode: UP to column 8 on the last bar, every fader up, and let the interface go blue; BLACKOUT to leave."
+     "Audio In: Scene Launch 1. The green line jumps with the mids. If it only drifts, no music is coming in: choose the input in Preferences > Audio.",
+     "MIDI: Scene Launch 2, then press any pad. The pads of running clips are bright, the others dim. If they all stay dark, choose APC40 mkII as MIDI output in Preferences > MIDI.",
+     "Shortcut Mode: UP to scene 8 for the last picture, blue boxes with CTRL - SHIFT - K in the middle. RECORD makes it black; press RECORD again to return."
     ]
    }
   ],
@@ -362,7 +363,7 @@
     "role": "Bank D: a deck's grid of grids."
    }
   ],
-  "fft_philosophy": "This pack is about the thing that makes it move, so the FFT is explicit. Deck 3 draws the spectrum, the L M H bands, Gain and Fall; Deck 5 draws the input device the whole repo depends on. Elsewhere the rule is the usual one: lows drive size and width (selection outlines, the playing cell, discs), mids drive playheads, dials and the spectrum, highs touch only the band in-point and dither. Colour never reacts: blue is selected, green is playing, amber is BPM, grey is everything else. Text never moves. Since the kinetic pass the room never stops: a texture on its own clock sits under every deck, the lows push the figures a little, the highs shiver the scope, and the captions stay put.",
+  "fft_philosophy": "Bass pushes almost every background pattern, swells the clip boxes, the pads, disc A and the single curves in decks 2 and 3, and moves the blue line in Fader Start and the broad bar in Transitions. Mids run most of the thin upright lines, raise the jagged line in Audio In, open the dials, and swell disc B and the SCOPE line. Highs do little: a faint texture in some scenes and a small colour split on the SCOPE. Captions never react, and colours only if you light DRIFT.",
   "wildcard_rationale": "Four decks are the manual: vocabulary, the clip, parameters, blend modes. The fifth is this rig's own Preferences as they are set tonight - the audio input, the controller, the REST port, the harvest counts - so the composition documents the machine that played it.",
   "layer_effects": {
    "2": [
@@ -444,8 +445,7 @@
    "6": 100,
    "7": 150,
    "8": 100
-  },
-  "full_centre": "sides"
+  }
  },
  "rack": {
   "banks": [
@@ -641,7 +641,7 @@
       "label": "ZOOM",
       "effect": "Infinite Zoom",
       "params": {
-       "Zoom": 0.05,
+       "Zoom": 0.01,
        "Range": 3.0,
        "Num Slices": 10.0,
        "Alpha": 0.5
@@ -841,8 +841,18 @@
   "decks": 5,
   "clips": 320,
   "comp_effects": 34,
-  "fft_nodes": 262,
-  "bytes": 1839925
+  "fft_nodes": 333,
+  "bytes": 2311849
+ },
+ "crossfader": {
+  "BED": "A",
+  "BODY": "A",
+  "FIGURE": "B",
+  "LIGHT": "B",
+  "TEXT": "",
+  "AURA": "A",
+  "GRAIN": "",
+  "SCOPE": ""
  },
  "preset": 164,
  "repairs": 0,
@@ -854,11 +864,11 @@
    "BED",
    1,
    "Composition",
-   "Panel",
-   "Solid Color",
+   "Tunnel",
+   "Checkered",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Tunnel, Transform",
+   "A flight down a chequered tunnel, in the deck's own colours."
   ],
   [
    0,
@@ -867,11 +877,11 @@
    "BED",
    2,
    "Deck",
-   "Clip Grid",
-   "Checkered",
+   "Hexes",
+   "Gradient",
    "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Meta Shape, Goo",
+   "A comb of hexagons that swell with the bass, in the deck's own colours."
   ],
   [
    0,
@@ -880,11 +890,11 @@
    "BED",
    3,
    "Layer",
-   "Clip Grid",
-   "Checkered",
+   "Hills",
+   "Sine Wave",
    "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Transform",
+   "Rows of hills passing, in the deck's own colours."
   ],
   [
    0,
@@ -893,11 +903,11 @@
    "BED",
    4,
    "Group",
-   "Clip Grid",
+   "Barrel",
    "Checkered",
    "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Infinite Zoom, Fish Eye, Transform",
+   "Chequers over a ball, in the deck's own colours."
   ],
   [
    0,
@@ -906,11 +916,11 @@
    "BED",
    5,
    "Clip",
-   "Clip Grid",
-   "Checkered",
+   "Ribbons",
+   "Spiral",
    "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Transform",
+   "Wide spiral ribbons turning, in the deck's own colours."
   ],
   [
    0,
@@ -919,11 +929,11 @@
    "BED",
    6,
    "Column",
-   "Clip Grid",
-   "Checkered",
-   "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Strands",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform",
+   "Thick strands hanging and swaying, in the deck's own colours."
   ],
   [
    0,
@@ -932,11 +942,11 @@
    "BED",
    7,
    "Source + FX",
-   "Panel",
-   "Solid Color",
+   "Flower",
+   "Spiral",
    "",
-   "",
-   "The interface's charcoal panel."
+   "PolarKaleido, Transform",
+   "A spiral folded into a flower, in the deck's own colours."
   ],
   [
    0,
@@ -945,11 +955,11 @@
    "BED",
    8,
    "Render Order",
-   "Panel",
-   "Solid Color",
-   "",
-   "",
-   "The interface's charcoal panel."
+   "Well",
+   "Tunnelines",
+   "Zoom>low",
+   "Transform",
+   "A deep well, in the deck's own colours."
   ],
   [
    0,
@@ -959,10 +969,10 @@
    1,
    "Composition",
    "Comp Frame",
-   "Rings",
-   "Line Width>low",
-   "Transform",
-   "The whole output framed in blue: the Composition."
+   "Solid Color",
+   "",
+   "Shape Mask, Shape Mask, Transform, Transform",
+   "The whole output, framed: the Composition."
   ],
   [
    0,
@@ -971,11 +981,11 @@
    "BODY",
    2,
    "Deck",
-   "Deck Tab",
-   "Rings",
-   "Line Width>low",
-   "Transform, Transform",
-   "A deck button along the bottom, under the clip layers: a DJ's record bag."
+   "Clips",
+   "Solid Color",
+   "",
+   "Grid Cloner, Transform",
+   "A collection of clips."
   ],
   [
    0,
@@ -997,11 +1007,11 @@
    "BODY",
    4,
    "Group",
-   "Group Bracket",
-   "Rings",
-   "Line Width>low",
-   "Transform, Transform",
-   "A bracket round three layers: a Group (Arena only), with its own blend, opacity and effects."
+   "Group Frame",
+   "Solid Color",
+   "",
+   "Shape Mask, Shape Mask, Transform, Transform",
+   "One frame round several layers: a Group (Arena only), with its own blend, opacity and effects."
   ],
   [
    0,
@@ -1011,9 +1021,9 @@
    5,
    "Clip",
    "Clip Thumbnail",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
+   "Solid Color",
+   "",
+   "Grid Cloner, Transform",
    "One cell lit green: the clip that is playing."
   ],
   [
@@ -1049,11 +1059,11 @@
    "BODY",
    8,
    "Render Order",
-   "Pipeline Rows",
-   "Lines",
+   "Dark Sheet",
+   "Solid Color",
    "",
-   "Transform",
-   "Rows of a panel: one parameter per line."
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    0,
@@ -1076,9 +1086,9 @@
    2,
    "Deck",
    "Playing Clip",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
+   "Solid Color",
+   "",
+   "Grid Cloner, Transform",
    "One cell lit green: the clip that is playing."
   ],
   [
@@ -1092,7 +1102,7 @@
    "Lines",
    "Width>low",
    "Transform",
-   "One layer row lit: layer 1, the bottom."
+   "One layer row lit."
   ],
   [
    0,
@@ -1114,11 +1124,11 @@
    "FIGURE",
    5,
    "Clip",
-   "Clip Selected",
-   "Rings",
-   "Line Width>low",
-   "Transform, Transform",
-   "Click the thumbnail to trigger; click the name handle to select without triggering."
+   "Name Handle",
+   "Solid Color",
+   "",
+   "Transform, Grid Cloner, Transform",
+   "Click here to select it."
   ],
   [
    0,
@@ -1153,11 +1163,11 @@
    "FIGURE",
    8,
    "Render Order",
-   "Render Pass",
-   "Lines",
-   "Position>mid",
-   "Transform",
-   "A green sweep along the timeline (Resolume's own pointer is blue)."
+   "Render Chain",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "Three clips on their way to the screen: effects, layer, blend, composition. The light runs with the pictures."
   ],
   [
    0,
@@ -1166,11 +1176,11 @@
    "LIGHT",
    1,
    "Composition",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    0,
@@ -1179,11 +1189,11 @@
    "LIGHT",
    2,
    "Deck",
-   "Highlight",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    0,
@@ -1192,11 +1202,11 @@
    "LIGHT",
    3,
    "Layer",
-   "Highlight",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    0,
@@ -1205,11 +1215,11 @@
    "LIGHT",
    4,
    "Group",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    0,
@@ -1218,11 +1228,11 @@
    "LIGHT",
    5,
    "Clip",
-   "Highlight",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    0,
@@ -1235,7 +1245,7 @@
    "Stroboscope",
    "",
    "",
-   "The column lighting as it triggers."
+   "Blue light that slowly comes and goes: a column being triggered."
   ],
   [
    0,
@@ -1244,11 +1254,11 @@
    "LIGHT",
    7,
    "Source + FX",
-   "Highlight",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    0,
@@ -1257,11 +1267,11 @@
    "LIGHT",
    8,
    "Render Order",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    0,
@@ -1273,7 +1283,7 @@
    "COMPOSITION",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Composition > Settings: Name, Size, FrameRate, Bit Depth."
   ],
   [
@@ -1286,7 +1296,7 @@
    "DECK",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -1299,7 +1309,7 @@
    "LAYER",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -1312,7 +1322,7 @@
    "GROUP (ARENA ONLY)",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -1325,7 +1335,7 @@
    "CLIP",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -1338,7 +1348,7 @@
    "COLUMN",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -1351,7 +1361,7 @@
    "CLIP = SOURCE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -1361,11 +1371,11 @@
    "TEXT",
    8,
    "Render Order",
-   "SOURCE > CLIP FX >",
+   "Caption",
    "Text Block",
    "",
-   "",
-   "A panel label, exactly as the manual names it."
+   "Drop Shadow, Drop Shadow",
+   "The words under the drawing."
   ],
   [
    0,
@@ -1374,11 +1384,11 @@
    "AURA",
    1,
    "Composition",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1452,11 +1462,11 @@
    "AURA",
    7,
    "Source + FX",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1465,11 +1475,11 @@
    "AURA",
    8,
    "Render Order",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1586,7 +1596,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1599,7 +1609,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1612,7 +1622,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1625,7 +1635,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1638,7 +1648,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1651,7 +1661,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1664,7 +1674,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1677,7 +1687,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -1686,11 +1696,11 @@
    "BED",
    1,
    "Trigger Style",
-   "Panel",
-   "Solid Color",
+   "Triangle",
+   "Gradient",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Shape Mask, Infinite Zoom",
+   "A triangle wipe, over and over, in the deck's own colours."
   ],
   [
    1,
@@ -1699,11 +1709,11 @@
    "BED",
    2,
    "Beat Snap",
-   "Four Bars",
-   "Checkered",
+   "Pads",
+   "Gradient",
    "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Shape Mask, Grid Cloner, Goo",
+   "A wall of pads that swell with the bass, in the deck's own colours."
   ],
   [
    1,
@@ -1712,11 +1722,11 @@
    "BED",
    3,
    "Clip Target",
-   "Clip Grid",
+   "Starburst",
    "Checkered",
    "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Infinite Zoom, Suckr",
+   "Chequers pulled into a star, in the deck's own colours."
   ],
   [
    1,
@@ -1725,11 +1735,11 @@
    "BED",
    4,
    "Resize",
-   "Panel",
-   "Solid Color",
+   "Diamond",
+   "Checkered",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Shape Mask, Infinite Zoom",
+   "A diamond wipe, over and over, in the deck's own colours."
   ],
   [
    1,
@@ -1738,11 +1748,11 @@
    "BED",
    5,
    "Fader Start",
-   "Panel",
-   "Solid Color",
+   "Ripple",
+   "Checkered",
    "",
-   "",
-   "The interface's charcoal panel."
+   "PolarKaleido, Infinite Zoom, Transform",
+   "Rings going out from the middle, in the deck's own colours."
   ],
   [
    1,
@@ -1751,11 +1761,11 @@
    "BED",
    6,
    "Ignore Column",
-   "Clip Grid",
-   "Checkered",
-   "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Ink",
+   "Sine Wave",
+   "Amplitude>low",
+   "Bendoscope, Transform",
+   "Waves folded into an ink blot, in the deck's own colours."
   ],
   [
    1,
@@ -1764,11 +1774,11 @@
    "BED",
    7,
    "Auto Pilot",
-   "Clip Grid",
+   "Dartboard",
    "Checkered",
    "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "PolarKaleido, Infinite Zoom, Transform",
+   "A dartboard that keeps coming, in the deck's own colours."
   ],
   [
    1,
@@ -1777,11 +1787,11 @@
    "BED",
    8,
    "Transition",
-   "Panel",
-   "Solid Color",
+   "Whirl",
+   "Checkered",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Infinite Zoom, Twisted",
+   "Chequers wrung by the bass, in the deck's own colours."
   ],
   [
    1,
@@ -1791,10 +1801,10 @@
    1,
    "Trigger Style",
    "Playing Clip",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
-   "One cell lit green: the clip that is playing."
+   "Solid Color",
+   "",
+   "Grid Cloner, Transform",
+   "Three cells lit green, one for each trigger style."
   ],
   [
    1,
@@ -1807,7 +1817,7 @@
    "Lines",
    "",
    "Transform",
-   "A fader: one line whose position is the value."
+   "One blue upright line: the bar the clip waits for."
   ],
   [
    1,
@@ -1833,7 +1843,7 @@
    "Rings",
    "",
    "Transform",
-   "The blue selection outline around the chosen thing."
+   "A grey ring for the edge of the composition."
   ],
   [
    1,
@@ -1846,7 +1856,7 @@
    "Lines",
    "Position>low",
    "Transform",
-   "The layer's V fader rising..."
+   "The layer's V fader: the line rises with the bass."
   ],
   [
    1,
@@ -1859,7 +1869,7 @@
    "Lines",
    "",
    "Transform",
-   "A fader: one line whose position is the value."
+   "One column lit from top to bottom."
   ],
   [
    1,
@@ -1869,10 +1879,10 @@
    7,
    "Auto Pilot",
    "Playing Clip",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
-   "One cell lit green: the clip that is playing."
+   "Solid Color",
+   "",
+   "Grid Cloner, Transform",
+   "Six cells lit green: the row of clips that Auto Pilot plays through."
   ],
   [
    1,
@@ -1894,11 +1904,11 @@
    "FIGURE",
    1,
    "Trigger Style",
-   "Selection",
-   "Rings",
-   "Line Width>low",
-   "Transform, Transform",
-   "The blue selection outline around the chosen thing."
+   "Three Styles",
+   "Solid Color",
+   "",
+   "Transform, Grid Cloner, Transform",
+   "NORMAL, TOGGLE, PIANO."
   ],
   [
    1,
@@ -1911,7 +1921,7 @@
    "Lines",
    "Position>mid",
    "Transform",
-   "A green sweep along the timeline (Resolume's own pointer is blue)."
+   "A green line that the mids push to and fro: the clip waiting for its beat."
   ],
   [
    1,
@@ -1937,7 +1947,7 @@
    "Rings",
    "Size>low",
    "Transform, Transform",
-   "Fill crops, Fit letterboxes, Stretch distorts, Original is pixel size."
+   "A blue ring for the clip, resized by the bass. Fill crops, Fit letterboxes, Stretch distorts, Original is pixel size."
   ],
   [
    1,
@@ -1960,9 +1970,9 @@
    6,
    "Ignore Column",
    "Keeps Playing",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
+   "Solid Color",
+   "",
+   "Grid Cloner, Transform",
    "The layer with Ignore Column Trigger keeps its clip."
   ],
   [
@@ -2002,7 +2012,7 @@
    "Stroboscope",
    "",
    "",
-   "Piano: the clip plays while the key is held."
+   "Green light that slowly comes and goes, like a key held down and let go."
   ],
   [
    1,
@@ -2015,7 +2025,7 @@
    "Stroboscope",
    "",
    "",
-   "The BPM panel's beat indicator: a blue square stepping round a square, one corner per beat, outlined every 16 beats."
+   "Amber light that slowly comes and goes, for the metronome."
   ],
   [
    1,
@@ -2024,11 +2034,11 @@
    "LIGHT",
    3,
    "Clip Target",
-   "Highlight",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    1,
@@ -2037,11 +2047,11 @@
    "LIGHT",
    4,
    "Resize",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    1,
@@ -2050,11 +2060,11 @@
    "LIGHT",
    5,
    "Fader Start",
-   "Highlight",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    1,
@@ -2063,11 +2073,11 @@
    "LIGHT",
    6,
    "Ignore Column",
-   "Blank",
-   "Blank",
+   "LED Glow",
+   "Gradient",
    "",
-   "",
-   "No flash: this layer ignores the column."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    1,
@@ -2076,11 +2086,11 @@
    "LIGHT",
    7,
    "Auto Pilot",
-   "Highlight",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    1,
@@ -2089,11 +2099,11 @@
    "LIGHT",
    8,
    "Transition",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    1,
@@ -2105,7 +2115,7 @@
    "TRIGGER STYLE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Right-click a clip > Trigger style."
   ],
   [
@@ -2118,7 +2128,7 @@
    "BEAT SNAP",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -2131,7 +2141,7 @@
    "CLIP TARGET",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -2144,7 +2154,7 @@
    "RESIZE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -2157,7 +2167,7 @@
    "FADER START",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -2170,7 +2180,7 @@
    "IGNORE COLUMN TRIG",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -2183,7 +2193,7 @@
    "AUTO PILOT",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -2196,7 +2206,7 @@
    "TRANSITION",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -2245,11 +2255,11 @@
    "AURA",
    4,
    "Resize",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2258,11 +2268,11 @@
    "AURA",
    5,
    "Fader Start",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2297,11 +2307,11 @@
    "AURA",
    8,
    "Transition",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    1,
@@ -2418,7 +2428,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2431,7 +2441,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2444,7 +2454,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2457,7 +2467,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2470,7 +2480,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2483,7 +2493,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2496,7 +2506,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -2509,7 +2519,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "A timeline's animated value along the bottom."
+   "A blue wave along the top, standing for a value on a timeline. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -2518,11 +2528,11 @@
    "BED",
    1,
    "Cogwheel",
-   "Panel",
-   "Solid Color",
+   "Grooves",
+   "Rings",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Goo, Transform",
+   "Grooves of a warped record, every ring open at one point, in the deck's own colours."
   ],
   [
    2,
@@ -2531,11 +2541,11 @@
    "BED",
    2,
    "Timeline",
-   "Panel",
-   "Solid Color",
+   "Zebra",
+   "Checkered",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Wave Warp, Transform",
+   "Bands bent like a zebra's coat, in the deck's own colours."
   ],
   [
    2,
@@ -2544,11 +2554,11 @@
    "BED",
    3,
    "BPM Sync",
-   "Sixteen Beats",
-   "Checkered",
-   "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Waves",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform",
+   "Thick waves that rise with the bass, in the deck's own colours."
   ],
   [
    2,
@@ -2557,11 +2567,11 @@
    "BED",
    4,
    "External FFT",
-   "Panel",
-   "Solid Color",
+   "Hills",
+   "Sine Wave",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Transform",
+   "Rows of hills passing, in the deck's own colours."
   ],
   [
    2,
@@ -2570,11 +2580,11 @@
    "BED",
    5,
    "Gain + Fall",
-   "Panel",
-   "Solid Color",
-   "",
-   "",
-   "The interface's charcoal panel."
+   "Agate",
+   "Sine Wave",
+   "Amplitude>low",
+   "PolarKaleido, Transform",
+   "The bands of an agate, bent by the bass, in the deck's own colours."
   ],
   [
    2,
@@ -2583,11 +2593,11 @@
    "BED",
    6,
    "Envelope",
-   "Panel",
-   "Solid Color",
+   "Mandala",
+   "Sine Wave",
    "",
-   "",
-   "The interface's charcoal panel."
+   "PolarKaleido, Transform",
+   "Waves folded into a rosette, in the deck's own colours."
   ],
   [
    2,
@@ -2596,11 +2606,11 @@
    "BED",
    7,
    "Dashboard",
-   "Panel",
-   "Solid Color",
+   "Pinwheel",
+   "Gradient",
    "",
-   "",
-   "The interface's charcoal panel."
+   "PolarKaleido, Twisted, Goo, Transform",
+   "A shaded pinwheel, wrung by the bass, in the deck's own colours."
   ],
   [
    2,
@@ -2609,11 +2619,11 @@
    "BED",
    8,
    "Clip Position",
-   "Panel",
-   "Solid Color",
+   "Rays",
+   "Checkered",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Tunnel, Transform",
+   "Rays twisting towards the middle, in the deck's own colours."
   ],
   [
    2,
@@ -2639,7 +2649,7 @@
    "Lines",
    "",
    "Transform",
-   "Rows of a panel: one parameter per line."
+   "One grey line across the middle: the timeline."
   ],
   [
    2,
@@ -2652,7 +2662,7 @@
    "Lines",
    "",
    "Transform",
-   "A fader: one line whose position is the value."
+   "One amber upright line on the left: the first beat."
   ],
   [
    2,
@@ -2661,11 +2671,11 @@
    "BODY",
    4,
    "External FFT",
-   "FFT Spectrum",
-   "Line Scape",
-   "Height>mid",
-   "Transform",
-   "The spectrum display under an FFT-driven parameter."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    2,
@@ -2678,7 +2688,7 @@
    "Rings",
    "Gap>mid",
    "Transform, Transform",
-   "A dashboard dial."
+   "Gain: how far the music pushes the value. The mids open the blue dial."
   ],
   [
    2,
@@ -2765,11 +2775,11 @@
    "FIGURE",
    4,
    "External FFT",
-   "Band In Point",
-   "Lines",
-   "Position>high",
-   "Transform",
-   "In/out points under the spectrum fine-tune the frequency range."
+   "External FFT",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "How a parameter hears music: one band of the spectrum, made stronger, turns a knob between two ends."
   ],
   [
    2,
@@ -2782,7 +2792,7 @@
    "Rings",
    "Gap>mid",
    "Transform, Transform",
-   "Fall: how quickly the value drops back from a peak."
+   "Fall: how quickly the value drops back from a peak. The mids open the grey dial."
   ],
   [
    2,
@@ -2830,11 +2840,11 @@
    "LIGHT",
    1,
    "Cogwheel",
-   "Highlight",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    2,
@@ -2843,11 +2853,11 @@
    "LIGHT",
    2,
    "Timeline",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    2,
@@ -2860,7 +2870,7 @@
    "Stroboscope",
    "",
    "",
-   "The blue square circles a larger square and hits top-left on every first beat."
+   "Amber light that slowly comes and goes, for the first beat of the bar."
   ],
   [
    2,
@@ -2869,11 +2879,11 @@
    "LIGHT",
    4,
    "External FFT",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    2,
@@ -2882,11 +2892,11 @@
    "LIGHT",
    5,
    "Gain + Fall",
-   "Highlight",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    2,
@@ -2895,11 +2905,11 @@
    "LIGHT",
    6,
    "Envelope",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    2,
@@ -2908,11 +2918,11 @@
    "LIGHT",
    7,
    "Dashboard",
-   "Highlight",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    2,
@@ -2921,11 +2931,11 @@
    "LIGHT",
    8,
    "Clip Position",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    2,
@@ -2937,7 +2947,7 @@
    "THE COGWHEEL",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Click the grey cogwheel next to a parameter name."
   ],
   [
@@ -2950,7 +2960,7 @@
    "TIMELINE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -2963,7 +2973,7 @@
    "BPM SYNC",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -2973,11 +2983,11 @@
    "TEXT",
    4,
    "External FFT",
-   "EXTERNAL FFT",
+   "Caption",
    "Text Block",
    "",
-   "",
-   "The audio input device chosen in Preferences > Audio: this rig's VB-Cable."
+   "Drop Shadow, Drop Shadow",
+   "The words under the drawing."
   ],
   [
    2,
@@ -2989,7 +2999,7 @@
    "GAIN - FALL",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3002,7 +3012,7 @@
    "ENVELOPE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3015,7 +3025,7 @@
    "DASHBOARD",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3028,7 +3038,7 @@
    "CLIP POSITION",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3038,11 +3048,11 @@
    "AURA",
    1,
    "Cogwheel",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3077,11 +3087,11 @@
    "AURA",
    4,
    "External FFT",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    2,
@@ -3090,11 +3100,11 @@
    "AURA",
    5,
    "Gain + Fall",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3103,11 +3113,11 @@
    "AURA",
    6,
    "Envelope",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3116,11 +3126,11 @@
    "AURA",
    7,
    "Dashboard",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3129,11 +3139,11 @@
    "AURA",
    8,
    "Clip Position",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    2,
@@ -3250,7 +3260,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3263,7 +3273,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "A timeline's animated value along the bottom."
+   "A blue wave along the top, standing for a value on a timeline. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3276,7 +3286,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "A timeline's animated value along the bottom."
+   "A amber wave along the top, standing for a value on a timeline. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3289,7 +3299,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the FFT signal. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3302,7 +3312,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for a value driven by the music. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3315,7 +3325,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "A timeline's animated value along the bottom."
+   "A blue wave along the top, standing for a value on a timeline. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3328,7 +3338,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    2,
@@ -3341,7 +3351,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "A timeline's animated value along the bottom."
+   "A green wave along the top, standing for a value on a timeline. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -3350,11 +3360,11 @@
    "BED",
    1,
    "Alpha",
-   "Panel",
-   "Solid Color",
-   "",
-   "",
-   "The interface's charcoal panel."
+   "Blobs",
+   "Metaballs",
+   "Size>low",
+   "Transform",
+   "Drops joining and parting, in the deck's own colours."
   ],
   [
    3,
@@ -3363,11 +3373,11 @@
    "BED",
    2,
    "Add + Screen",
-   "Panel",
-   "Solid Color",
-   "",
-   "",
-   "The interface's charcoal panel."
+   "Waves",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform",
+   "Thick waves that rise with the bass, in the deck's own colours."
   ],
   [
    3,
@@ -3375,12 +3385,12 @@
    1,
    "BED",
    3,
-   "Multiply + Bur",
-   "Panel",
-   "Solid Color",
+   "Multiply + Burn",
+   "Ribbons",
+   "Spiral",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Transform",
+   "Wide spiral ribbons turning, in the deck's own colours."
   ],
   [
    3,
@@ -3389,11 +3399,11 @@
    "BED",
    4,
    "Overlay",
-   "Panel",
-   "Solid Color",
+   "Crazy",
+   "Checkered",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Goo, Transform",
+   "Tiles sliding out of square, in the deck's own colours."
   ],
   [
    3,
@@ -3402,11 +3412,11 @@
    "BED",
    5,
    "Difference",
-   "Panel",
-   "Solid Color",
-   "",
-   "",
-   "The interface's charcoal panel."
+   "Splash",
+   "Metaballs",
+   "Size>low",
+   "PolarKaleido, Transform",
+   "Drops thrown out from the middle, in the deck's own colours."
   ],
   [
    3,
@@ -3415,11 +3425,11 @@
    "BED",
    6,
    "Luma Key",
-   "Luma Checker",
-   "Checkered",
+   "Pads",
+   "Gradient",
    "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Shape Mask, Grid Cloner, Goo",
+   "A wall of pads that swell with the bass, in the deck's own colours."
   ],
   [
    3,
@@ -3428,11 +3438,11 @@
    "BED",
    7,
    "50 Mask",
-   "Panel",
-   "Solid Color",
+   "Silk",
+   "Abstract Field",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Tint, Kuwahara, Transform",
+   "A painted cloud, in the deck's own colours."
   ],
   [
    3,
@@ -3441,11 +3451,11 @@
    "BED",
    8,
    "Transitions",
-   "Panel",
-   "Solid Color",
+   "Op",
+   "Checkered",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Bendoscope, Wave Warp",
+   "Op art: chequers fanned out from the middle, waving, in the deck's own colours."
   ],
   [
    3,
@@ -3479,7 +3489,7 @@
    2,
    "BODY",
    3,
-   "Multiply + Bur",
+   "Multiply + Burn",
    "Layer A",
    "Shaper",
    "Scale>low",
@@ -3583,7 +3593,7 @@
    3,
    "FIGURE",
    3,
-   "Multiply + Bur",
+   "Multiply + Burn",
    "Layer B",
    "Shaper",
    "Scale>mid",
@@ -3662,11 +3672,11 @@
    "LIGHT",
    1,
    "Alpha",
-   "Highlight",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    3,
@@ -3675,11 +3685,11 @@
    "LIGHT",
    2,
    "Add + Screen",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    3,
@@ -3687,12 +3697,12 @@
    4,
    "LIGHT",
    3,
-   "Multiply + Bur",
-   "Blank",
-   "Blank",
+   "Multiply + Burn",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "No highlight: darken modes."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    3,
@@ -3701,11 +3711,11 @@
    "LIGHT",
    4,
    "Overlay",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    3,
@@ -3714,11 +3724,11 @@
    "LIGHT",
    5,
    "Difference",
-   "Highlight",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    3,
@@ -3727,11 +3737,11 @@
    "LIGHT",
    6,
    "Luma Key",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    3,
@@ -3740,11 +3750,11 @@
    "LIGHT",
    7,
    "50 Mask",
-   "Highlight",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    3,
@@ -3753,11 +3763,11 @@
    "LIGHT",
    8,
    "Transitions",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    3,
@@ -3769,7 +3779,7 @@
    "ALPHA (DEFAULT",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3782,7 +3792,7 @@
    "LIGHTEN MODES",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3791,11 +3801,11 @@
    5,
    "TEXT",
    3,
-   "Multiply + Bur",
+   "Multiply + Burn",
    "DARKEN MODES",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3808,7 +3818,7 @@
    "CONTRAST MODES",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3821,7 +3831,7 @@
    "COMPARATIVE MODES",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3834,7 +3844,7 @@
    "COMPOSITE MODES",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3847,7 +3857,7 @@
    "50 BLENDS",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3860,7 +3870,7 @@
    "TRANSITION MODES",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -3870,11 +3880,11 @@
    "AURA",
    1,
    "Alpha",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    3,
@@ -3895,12 +3905,12 @@
    6,
    "AURA",
    3,
-   "Multiply + Bur",
-   "Blank",
-   "Blank",
+   "Multiply + Burn",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    3,
@@ -3909,11 +3919,11 @@
    "AURA",
    4,
    "Overlay",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    3,
@@ -3922,11 +3932,11 @@
    "AURA",
    5,
    "Difference",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    3,
@@ -3935,11 +3945,11 @@
    "AURA",
    6,
    "Luma Key",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    3,
@@ -3948,11 +3958,11 @@
    "AURA",
    7,
    "50 Mask",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    3,
@@ -3961,11 +3971,11 @@
    "AURA",
    8,
    "Transitions",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    3,
@@ -3999,7 +4009,7 @@
    7,
    "GRAIN",
    3,
-   "Multiply + Bur",
+   "Multiply + Burn",
    "Scan Lines",
    "Sine Wave",
    "Amplitude>mid",
@@ -4082,7 +4092,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4095,7 +4105,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4103,12 +4113,12 @@
    8,
    "SCOPE",
    3,
-   "Multiply + Bur",
+   "Multiply + Burn",
    "Output Level",
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4121,7 +4131,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4134,7 +4144,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4147,7 +4157,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4160,7 +4170,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    3,
@@ -4173,7 +4183,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "A timeline's animated value along the bottom."
+   "A blue wave along the top, standing for a value on a timeline. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4182,11 +4192,11 @@
    "BED",
    1,
    "Audio In",
-   "Panel",
-   "Solid Color",
+   "Scrolls",
+   "Spiral",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Mirror Quad, Transform, 3Dster FX",
+   "Four mirrored scrolls, in the deck's own colours. In front of it: a microphone, in 3D, moved by the bass."
   ],
   [
    4,
@@ -4195,11 +4205,11 @@
    "BED",
    2,
    "MIDI",
-   "APC Pads",
-   "Checkered",
+   "Dots",
+   "Gradient",
    "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Meta Shape, Goo, 3Dster FX",
+   "A wall of lamps that swell with the bass, in the deck's own colours. In front of it: a controller, in 3D, moved by the bass."
   ],
   [
    4,
@@ -4208,11 +4218,11 @@
    "BED",
    3,
    "Webserver",
-   "Panel",
-   "Solid Color",
-   "",
-   "",
-   "The interface's charcoal panel."
+   "Portal",
+   "Tunnelines",
+   "Zoom>low",
+   "Trails, Kaleidoscope",
+   "A glowing tunnel, folded, in the deck's own colours."
   ],
   [
    4,
@@ -4221,11 +4231,11 @@
    "BED",
    4,
    "OSC",
-   "Panel",
-   "Solid Color",
+   "Tunnel",
+   "Checkered",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Tunnel, Transform",
+   "A flight down a chequered tunnel, in the deck's own colours."
   ],
   [
    4,
@@ -4234,11 +4244,11 @@
    "BED",
    5,
    "Video",
-   "Panel",
-   "Solid Color",
+   "Facets",
+   "Abstract Field",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Tint, Triangulate, Transform, 3Dster FX",
+   "A cloud cut into facets, in the deck's own colours. In front of it: a television, in 3D, moved by the bass."
   ],
   [
    4,
@@ -4247,11 +4257,11 @@
    "BED",
    6,
    "Defaults",
-   "Panel",
-   "Solid Color",
+   "Triangle",
+   "Gradient",
    "",
-   "",
-   "The interface's charcoal panel."
+   "Shape Mask, Infinite Zoom",
+   "A triangle wipe, over and over, in the deck's own colours."
   ],
   [
    4,
@@ -4260,11 +4270,11 @@
    "BED",
    7,
    "The Harvest",
-   "Source Grid",
-   "Checkered",
+   "Hexes",
+   "Gradient",
    "",
-   "",
-   "The deck's clip grid: columns across, layers down."
+   "Meta Shape, Goo",
+   "A comb of hexagons that swell with the bass, in the deck's own colours."
   ],
   [
    4,
@@ -4289,8 +4299,8 @@
    "Input Meter",
    "Line Scape",
    "Height>mid",
-   "Transform",
-   "The spectrum display under an FFT-driven parameter."
+   "Transform, Shape Mask",
+   "The input meter as a jagged green line. The mids make it higher."
   ],
   [
    4,
@@ -4300,10 +4310,10 @@
    2,
    "MIDI",
    "Pad Lit",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
-   "One cell lit green: the clip that is playing."
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform, Shape Mask",
+   "One pad lit blue at the edge of the controller. It swells with the bass."
   ],
   [
    4,
@@ -4316,7 +4326,7 @@
    "Lines",
    "",
    "Transform",
-   "Rows of a panel: one parameter per line."
+   "Fourteen dark lines for the rows of the answer."
   ],
   [
    4,
@@ -4329,7 +4339,7 @@
    "Lines",
    "",
    "Transform",
-   "A fader: one line whose position is the value."
+   "One blue line: the port that listens."
   ],
   [
    4,
@@ -4341,8 +4351,8 @@
    "Texture",
    "Rings",
    "",
-   "Transform",
-   "The blue selection outline around the chosen thing."
+   "Transform, Shape Mask",
+   "A grey ring behind the television."
   ],
   [
    4,
@@ -4365,10 +4375,10 @@
    7,
    "The Harvest",
    "Harvest Cell",
-   "Shaper",
-   "Scale>low",
-   "Transform, Transform",
-   "One cell lit green: the clip that is playing."
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
+   "One cell lit blue among the green shelves. It swells with the bass."
   ],
   [
    4,
@@ -4377,11 +4387,11 @@
    "BODY",
    8,
    "Shortcut Mode",
-   "Mapped Control",
-   "Rings",
-   "Line Width>low",
-   "Transform",
-   "The blue selection outline around the chosen thing."
+   "Mapped Controls",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
+   "Everything that can be mapped turns blue."
   ],
   [
    4,
@@ -4390,11 +4400,11 @@
    "FIGURE",
    1,
    "Audio In",
-   "Device Row",
-   "Rings",
+   "Audio In",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
    "",
-   "Transform, Transform",
-   "Preferences > Audio > Audio Input Device: CABLE Output (VB-Audio Virtual Cable)."
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    4,
@@ -4403,11 +4413,11 @@
    "FIGURE",
    2,
    "MIDI",
-   "Controller",
-   "Rings",
+   "In And Out",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
    "",
-   "Transform, Transform",
-   "The blue selection outline around the chosen thing."
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    4,
@@ -4433,7 +4443,7 @@
    "Lines",
    "",
    "Transform",
-   "A fader: one line whose position is the value."
+   "One grey line: the port that answers."
   ],
   [
    4,
@@ -4442,11 +4452,11 @@
    "FIGURE",
    5,
    "Video",
-   "DMA On",
-   "Checkered",
+   "Output",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
    "",
-   "Transform",
-   "DMA Textures: this rig sits on Autodetect; the manual recommends Force ON."
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    4,
@@ -4459,7 +4469,7 @@
    "Lines",
    "",
    "Transform",
-   "A fader: one line whose position is the value."
+   "One amber upright line on the right: how far a tempo nudge reaches."
   ],
   [
    4,
@@ -4468,11 +4478,11 @@
    "FIGURE",
    7,
    "The Harvest",
-   "Library",
-   "Rings",
-   "Line Width>low",
-   "Transform, Transform",
-   "The blue selection outline around the chosen thing."
+   "The Shelves",
+   "Solid Color",
+   "",
+   "Shape Mask, Shape Mask, Grid Cloner, Transform",
+   "Every source and effect in its place."
   ],
   [
    4,
@@ -4481,11 +4491,11 @@
    "FIGURE",
    8,
    "Shortcut Mode",
-   "Shortcut Options",
-   "Rings",
-   "Rotation>low",
-   "Transform, Transform",
-   "Toggle, Piano, Range, Value, Mouse: the Shortcuts tab, bottom-right."
+   "Chosen Control",
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
+   "The one you clicked, waiting for its key."
   ],
   [
    4,
@@ -4494,11 +4504,11 @@
    "LIGHT",
    1,
    "Audio In",
-   "Highlight",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    4,
@@ -4511,7 +4521,7 @@
    "Stroboscope",
    "",
    "",
-   "The BPM panel's beat indicator: a blue square stepping round a square, one corner per beat, outlined every 16 beats."
+   "Blue light that slowly comes and goes: messages from the controller."
   ],
   [
    4,
@@ -4520,11 +4530,11 @@
    "LIGHT",
    3,
    "Webserver",
-   "Highlight",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    4,
@@ -4537,7 +4547,7 @@
    "Stroboscope",
    "",
    "",
-   "The BPM panel's beat indicator: a blue square stepping round a square, one corner per beat, outlined every 16 beats."
+   "Blue light that slowly comes and goes: a message arriving."
   ],
   [
    4,
@@ -4546,11 +4556,11 @@
    "LIGHT",
    5,
    "Video",
-   "Highlight",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    4,
@@ -4559,11 +4569,11 @@
    "LIGHT",
    6,
    "Defaults",
-   "Highlight",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    4,
@@ -4572,11 +4582,11 @@
    "LIGHT",
    7,
    "The Harvest",
-   "Highlight",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "A soft highlight on the selected panel."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    4,
@@ -4589,7 +4599,7 @@
    "Stroboscope",
    "",
    "",
-   "The BPM panel's beat indicator: a blue square stepping round a square, one corner per beat, outlined every 16 beats."
+   "Blue light that slowly comes and goes: the program waits for a key."
   ],
   [
    4,
@@ -4601,7 +4611,7 @@
    "PREFERENCES > AUDI",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -4614,7 +4624,7 @@
    "PREFERENCES > MIDI",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -4627,7 +4637,7 @@
    "PREFERENCES >",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -4640,7 +4650,7 @@
    "PREFERENCES > OSC",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -4653,7 +4663,7 @@
    "PREFERENCES > VIDE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -4666,7 +4676,7 @@
    "PREFERENCES > DEFA",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A panel label, exactly as the manual names it."
   ],
   [
@@ -4679,7 +4689,7 @@
    "THE HARVEST -",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "What harvest_7281.py read off this running application through REST."
   ],
   [
@@ -4692,7 +4702,7 @@
    "CTRL - SHIFT - K",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Shortcuts > Edit Keyboard, or CTRL-SHIFT-K; Escape leaves."
   ],
   [
@@ -4702,11 +4712,11 @@
    "AURA",
    1,
    "Audio In",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4728,11 +4738,11 @@
    "AURA",
    3,
    "Webserver",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4741,11 +4751,11 @@
    "AURA",
    4,
    "OSC",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4754,11 +4764,11 @@
    "AURA",
    5,
    "Video",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    4,
@@ -4767,11 +4777,11 @@
    "AURA",
    6,
    "Defaults",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4914,7 +4924,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the sound that comes in. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4927,7 +4937,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4940,7 +4950,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4953,7 +4963,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4966,7 +4976,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4979,7 +4989,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -4992,7 +5002,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    4,
@@ -5005,7 +5015,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The composition's output level along the bottom."
+   "A green wave along the top, standing for the output level. The mids make it swing wider, the bass makes it thicker."
   ]
  ]
 }

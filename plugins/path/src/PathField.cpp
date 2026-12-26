@@ -44,7 +44,7 @@ protected:
 	}
 
 private:
-	ffglex::FFGLShader surface, ink;
+	Shader surface, ink;
 	Loop field;
 };
 

@@ -2,13 +2,13 @@
  "pack_name": "The Surface",
  "comp_name": "The Surface - APC40 mkII + MIDI",
  "tagline": "Note 0 is bottom-left. Channel is track. Centre is everything.",
- "full_centre": "sides",
+ "full_centre": true,
  "decks": [
   {
    "name": "The Grid",
    "slug": "grid",
    "theme": "hardware",
-   "world": "The 5x8 pad grid drawn on a matte black chassis: note 0 bottom-left, rows of eight, five rows for five layers, the 128-entry RGB velocity palette, the two LED families every pack here speaks (green 21/22, amber 9/10), the Scene Launch column, and the SysEx that puts the controller into Mode 1 - a show requirement, because a power cycle forgets it.",
+   "world": "The 5x8 pad grid: note 0 bottom-left, rows of eight, five rows for five layers, the 128-entry RGB velocity palette, two of the light pairs this pack uses (green 21/22, amber 9/10), the Scene Launch column, and the SysEx that puts the controller into Mode 1. A power cycle forgets Mode 1.",
    "palette": [
     {
      "role": "bed",
@@ -38,7 +38,7 @@
     {
      "role": "aura",
      "hex": "#e03a2f",
-     "why": "MIDI red, only on the wire."
+     "why": "MIDI red: the wire in Mode 1, and two of the patterns."
     }
    ],
    "columns": [
@@ -66,16 +66,16 @@
     "CHANNEL 1"
    ],
    "moments": [
-    "Note zero: Scene Launch 1 and press the real bottom-left pad; the picture is the pad.",
-    "Palette: column 4, tap the row-3 FIGURE pad on the beat so index 9 blinks amber over the 128-cell table.",
-    "Mode 1: UP to column 8 and let the SysEx bytes ride the mids; this is the message to send after every power-up."
+    "Note Zero: Scene Launch 1. The green square is note 0, the pad at the bottom left. CLIP STOP 3 takes it out; the first pad in the third row from below brings it back.",
+    "Velocity Palette: Scene Launch 4, a wall of small squares in all colours. Press RECORD ARM 3 (DRIFT): the colours shift a little with the bass. Device knob 1 sets how much you see of it.",
+    "Mode 1: UP to scene 8. The thin red lines swing with the mids. The caption is the message that puts the controller into Mode 1; the pack does not send it."
    ]
   },
   {
    "name": "The Strips",
    "slug": "strips",
    "theme": "hardware",
-   "world": "Eight track strips, each a copy of the last: the per-track buttons keep one note and change only the MIDI channel. Clip Stop 52 ejects, Select 51 selects, Activator 50 is on-air, Solo 49, Record Arm 48 and Crossfade A/B 66 are the first two effect banks in every pack here. Below them the eight faders on CC7, the master on CC14 and the crossfader on CC15 whose centre is everything.",
+   "world": "Eight track strips, each a copy of the last: the per-track buttons keep one note and change only the MIDI channel. Clip Stop 52 ejects, Select 51 selects, Activator 50 is on-air, Solo 49, Record Arm 48 and Crossfade A/B 66 are the first two effect banks in every pack here. Below them the eight faders on CC7, the master on CC14 and the crossfader on CC15 whose centre is everything. The faders on the screen are drawings: they follow the bass, not your hand.",
    "palette": [
     {
      "role": "bed",
@@ -133,16 +133,16 @@
     "CENTRE = EVERYTHING"
    ],
    "moments": [
-    "Channel = track: Scene Launch 1, then press Clip Stop on strip 3 - the one lit button (layer 3) vanishes, because note 52 on channel 3 ejects layer 3; Scene Launch 1 brings it back.",
-    "Rec Arm: column 5, tap the real Record Arm buttons - they are FX bank 1, and the amber row is them.",
-    "Crossfader: column 8, sweep the real crossfader; the scene's layers split A from B (the green cap sits on FIGURE, side B, and goes dark at hard A). The cap's own travel is the lows, not CC15."
+    "Clip Stop: Scene Launch 2. Press CLIP STOP 3: it ejects layer 3, and the green disc on the screen goes out. Scene Launch 2 brings it back.",
+    "Rec Arm: Scene Launch 5. The eight amber rings stand for RECORD ARM 1 to 8, the COLOUR effects. Press 5 (POSTERIZE) or 6 (NEGATIVE) and fade it with Device knob 1.",
+    "Crossfader: UP to scene 8. The green bar moves with the bass, not with your hand. The real crossfader takes it out at hard left; hard right keeps the bar and takes the pattern out."
    ]
   },
   {
    "name": "Knobs + Transport",
    "slug": "knobs",
    "theme": "hardware",
-   "world": "The right-hand block and the top row: eight Device knobs with LED rings on CC16-23 (the dashboard links), eight Track knobs on CC48-55 (the live FFT), Cue Level on CC47 (the relative effects master), the relative Tempo encoder on CC13 (the global FFT gain), PLAY STOP RECORD on notes 91-93, Tap and Metronome (the two reset buttons), Nudge, and the footswitch on CC64 that is a momentary blackout in every pack here.",
+   "world": "The right-hand block and the top row: eight Device knobs with LED rings on CC16-23 (the dashboard links), eight Track knobs on CC48-55 (the live FFT and TIME), Cue Level on CC47 (the relative effects master), the relative Tempo encoder on CC13 (the global FFT gain), PLAY and RECORD on notes 91 and 93, Tap and Metronome (the two reset buttons), Nudge, and the footswitch on CC64 that is a momentary blackout in every pack here. The rings and lines on the screen are drawings: they follow the music, not the knobs.",
    "palette": [
     {
      "role": "bed",
@@ -181,7 +181,7 @@
     "Track CC48-55",
     "Cue Level CC47",
     "Tempo CC13",
-    "Play Stop Rec",
+    "Play + Record",
     "Tap + Nudge",
     "Footswitch CC64"
    ],
@@ -193,24 +193,23 @@
     "TEMPO CC13",
     "RELATIVE",
     "PLAY n91",
-    "STOP n92",
     "RECORD n93",
+    "SESSION n102",
     "TAP n99",
     "NUDGE n100 / n101",
     "FOOTSWITCH CC64"
    ],
    "moments": [
-    "Rings: column 2, turn Device knob 1 slowly; the amber ring on screen is the ring under your hand.",
-    "Cue level: column 4, sweep CUE LEVEL anticlockwise to CLEAN and back; the amber line is the four bank links moving together.",
-    "Gain: column 5, turn the TEMPO encoder; the red ticks are CC13 and the FFT gain moves with them.",
-    "Footswitch: column 8, stamp the pedal on the one; the red bar is CC64 going 0x7F."
+    "Tempo: Scene Launch 5. Turn the TEMPO knob up: the thin red lines swing wider and the whole picture follows the music more strongly, because TEMPO is the FFT gain. METRONOME puts it back to the middle.",
+    "Cue Level: Scene Launch 4. Press DEVICE < (KALEIDO). CUE LEVEL anticlockwise fades the effect out, clockwise brings it back. It moves all four banks at once.",
+    "Blackout: UP to scene 6. The red disc stands for RECORD. Press the real RECORD and the picture goes black; press it again and it returns. The footswitch makes black only while it is down."
    ]
   },
   {
    "name": "The Wire",
    "slug": "wire",
    "theme": "protocol",
-   "world": "MIDI itself, from the 1983 spec to tonight's preset: the DIN-5 with its 5 mA current loop, 31,250 baud and ten bits a byte, the status byte with its high bit set, note on and note off (Piano listens for the off), control change with 128 steps, the class-compliant USB that powers the whole surface, and the 2^56 (note) and 2^57 (CC) markers Resolume files a raw message under. Red is the wire; green is a message arriving.",
+   "world": "MIDI itself, from the 1983 spec to the preset of this pack: the DIN-5 with its 5 mA current loop, 31,250 baud and ten bits a byte, the status byte with its high bit set, note on and note off (this pack has no Piano clips, so a pad stays on when you let go), control change with 128 steps, the class-compliant USB that powers the whole surface, and the 2^56 (note) and 2^57 (CC) markers Resolume files a raw message under. Red is the wire; green is a message arriving.",
    "palette": [
     {
      "role": "bed",
@@ -268,16 +267,16 @@
     "MIDI MONITOR"
    ],
    "moments": [
-    "Baud: Scene Launch 2 and the bit stream rides the mids; on the five-pin wire every byte is ten bits (the APC rides USB, which packs them four bytes at a time).",
-    "Note on/off: column 4, hold a pad - the green pad lives while you hold it, the flash is the note off.",
-    "Monitor: column 8 with Preferences > MIDI open on the second screen; the scrolling line is what the monitor shows."
+    "31,250 Baud: Scene Launch 2. The drawing is one Note On, bit by bit. Light runs along the signal, brighter with the bass. Track fader 3 fades the drawing.",
+    "Note On / Off: Scene Launch 4. CLIP STOP 2 takes the green square out. The fourth pad in the second row from below lights it again, and it stays when you let go.",
+    "Control Change: Scene Launch 5. The white upright line runs with the bass. Track fader 2 fades it: that is CC7 on channel 2, from 0 to 127."
    ]
   },
   {
    "name": "SE-500 Mixer",
    "slug": "se500",
    "theme": "wildcard",
-   "world": "A four-input analog SD video mixer drawn in the same chassis grammar: BNC composite and S-Video inputs with illuminated select buttons, a main and a sub source bus, the T-bar you pull at your own speed, wipes, picture-in-picture, split screen, colour processing, and - the reason it belongs in this pack - RS-232 on a 9-pin D-sub and MIDI control on a five-pin DIN: the APC40's language on the older wire (the APC itself is USB-only).",
+   "world": "The Datavideo SE-500, a four-input analog SD video mixer: BNC composite and S-Video inputs with illuminated select buttons, a main and a sub source bus, the T-bar you pull at your own speed, wipes, picture-in-picture, split screen, colour processing, and - the reason it belongs in this pack - RS-232 on a 9-pin D-sub and MIDI control on a five-pin DIN: the APC40's language on the older wire (the APC itself is USB-only).",
    "palette": [
     {
      "role": "bed",
@@ -335,9 +334,9 @@
     "THE APC'S LANGUAGE"
    ],
    "moments": [
-    "T-bar: Scene Launch 3 and ride the real crossfader slowly end to end; the amber T-bar is your hand.",
-    "Wipe to PIP: UP from Wipe to PIP on a downbeat with Device knob 3 (SPACE) at a quarter and MIRROR QUAD lit so the window tiles.",
-    "The older wire: column 8, tap any APC button on the beat; the red pins flash - the same note-on, on five pins instead of USB."
+    "T-Bar: Scene Launch 3. The amber bar moves with the bass. The real crossfader takes it out at hard left and brings it back in the centre.",
+    "Wipe to PIP: Scene Launch 4, then UP. The broad green bar becomes a small window at the top right. Press DEVICE LOCK (GRID CLONE): nine small copies of the whole picture. Press it again to return.",
+    "MIDI + RS-232: UP to scene 8. Track fader 3 fades the five pins, track fader 2 the round socket around them."
    ]
   }
  ],
@@ -363,7 +362,7 @@
    "role": "Bank D: the pad grid of grids."
   }
  ],
- "fft_philosophy": "The controller is the subject and the music is what it controls, so the reactivity stays mechanical: lows swell pads and widen fader caps, mids turn knob gaps and move playheads and T-bars, highs only jitter the serial bits and the DIN pins. Colour never reacts: green is a lit pad or a message arriving, amber is the second LED family and the T-bar, red is the wire and nothing else. Text never moves. Every note, CC and byte on screen is the real one. Since the kinetic pass the room never stops: a texture on its own clock sits under every deck, the lows push the figures a little, the highs shiver the scope, and the captions stay put.",
+ "fft_philosophy": "Bass pushes almost every background pattern, swells the pads, the rows of buttons and the PIP window, raises the eight fader caps, and moves the crossfader bar, the T-bar, the upright line in Control Change and the amber line in Cue Level. Mids swell most of the single round buttons, open the knob rings, swing the thin lines and the SCOPE line, and slide the Wipe edge. Highs only move a faint texture in the SE-500 deck and split the colours of the SCOPE a little. Captions never react, and colours only if you light DRIFT.",
  "wildcard_rationale": "Four decks are the APC40 mkII and its wire: the grid, the strips, the knobs and transport, and MIDI itself. The fifth is a video mixer of the same era of hands-on control, the Datavideo SE-500, chosen because it speaks the APC's MIDI over the older five-pin wire and because its T-bar is the crossfader's older sibling.",
  "layer_effects": {
   "2": [

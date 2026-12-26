@@ -7,11 +7,49 @@ the bible and the build manifest so they cannot drift from the files.
 import json
 import os
 
+from .pack import safe_name
+
+
+def crossfader_text(full_centre, sides):
+    """What the crossfader does. sides: {layer name: "A" (left), "B" (right) or "" (no side)}, from the build manifest."""
+    if full_centre == "free":
+        return ("**The crossfader** does nothing in this pack, on purpose: no layer is on a side, so the crossfader "
+                "cannot fade the picture away.")
+
+    def on(side):
+        return " and ".join(", ".join(k for k, v in sides.items() if v == side).rsplit(", ", 1)) or "nothing"
+    return "**The crossfader:** hard left takes out %s, hard right takes out %s. %s are on no side and stay up. %s" % (
+        on("B"), on("A"), on(""), "The centre shows everything at full brightness." if full_centre else
+        "The centre shows both sides, each at about half brightness.")
+
+
+def plugin_step(out_dir, bible):
+    """How to install the plugins of a pack that needs some, else "". If the bible does not say it, the finished composition
+    does: each of our own plugins in it has an FFGLPlugin element."""
+    text = bible.get("needs", "")
+    avc = os.path.join(out_dir, safe_name(bible["comp_name"]) + ".avc")
+    if not text and os.path.exists(avc):
+        found = open(avc, "rb").read()
+        if any(b'"%s"' % name in found for name in (b"3Dster", b"3Dster FX", b"Path Picture")):
+            text = ("copy the `.dll` files and the folders `models` and `pictures` from `plugins/path/bin` at the top of this repository "
+                    "(from the pack folder: `../../plugins/path/bin`) into `Documents/Resolume Avenue/Extra Effects`, and restart Avenue. "
+                    "Without them the 3D models and the schematics are missing; everything else plays.")
+        elif b"<FFGLPlugin " in found:
+            text = "copy the DLL files from `plugins/` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue."
+    if text and "Windows" not in text:
+        text += " They are for 64-bit Windows only. If the `Extra Effects` folder is missing, create it."
+    return text
+
 
 def write_docs(out_dir, bible, manifest, extra_notes=None):
     pack = bible["pack_name"]
-    comp = bible["comp_name"]
+    comp = safe_name(bible["comp_name"])                  # the name of the file, as pack.py writes it
     preset = "APC 40 MK II - %s" % pack
+    needs = plugin_step(out_dir, bible)
+    made_from = bible.get("made_from", "stock Resolume generators, 3D models and schematics drawn by our own plugins" if "schematics" in needs else
+                          "stock Resolume generators and this pack's own plugins, no media files" if needs else
+                          "all stock Resolume generators, no media files and no third-party plugins")
+    free = bible.get("full_centre") == "free"
     decks = bible["decks"]
     counts = manifest["counts"]
     nd = len(decks)
@@ -24,20 +62,20 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
     A("")
     A("A live instrument for **Resolume Avenue 7.29** and an **Akai APC40 mkII**: "
       "%d clips, %s. %d parameters follow the music through Resolume's external FFT."
-      % (counts["clips"], bible.get("made_from", "all stock Resolume generators, no media files and no "
-                                                 "third-party plugins"), counts["fft_nodes"]))
+      % (counts["clips"], made_from, counts["fft_nodes"]))
     A("")
     A("| | |")
     A("|---|---|")
-    A("| `%s.avc` | the composition: %d decks x 8 layers x 8 scenes |" % (comp.replace(":", " -"), nd))
-    A("| `%s.xml` | the APC40 mkII preset - every control has a job |" % preset)
+    A("| `%s.avc` | the composition: %d decks x 8 layers x 8 scenes |" % (comp, nd))
+    A("| `%s.xml` | the APC40 mkII preset - every control has a job%s |" % (
+        preset, " except the crossfader" if free else ""))
     A("| `docs/RUN_SHEET.md` | plug in, set the audio input, press PLAY |")
     A("| `docs/CONTROL_MAP.md` | every button, pad, knob and fader |")
     A("| `docs/DECKS.md` | the %s worlds, scene by scene |" % nword)
     A("| `BUILD_REPORT.txt` | what the builder repaired, if anything |")
     A("")
-    if bible.get("needs"):
-        A("**Install first:** %s" % bible["needs"])
+    if needs:
+        A("**Install first:** %s" % needs)
         A("")
     A("## The %s worlds" % nword)
     A("")
@@ -51,21 +89,13 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
     A("")
     A("* **Decks are worlds.** LEFT / RIGHT walk the %s deck tabs." % nword)
     A("* **Columns are scenes.** Scene Launch 1-5 fire scenes 1-5; UP / "
-      "DOWN walk all eight. A scene fires all eight layers at once, "
-      "composed as one picture.")
+      "DOWN walk all eight. A scene fires seven layers at once, "
+      "composed as one picture; the SCOPE starts with PLAY or SHIFT and "
+      "then keeps running.")
     A("* **Pads are the five playable layers.** Bottom row = BED, then BODY, "
-      "FIGURE, LIGHT, TEXT. Mix any pad with any other; the three "
-      "non-pad layers (AURA, GRAIN, SCOPE) only change with a scene.")
-    if bible.get("full_centre") == "free":
-        A("* **The crossfader** does nothing in this pack, on purpose: no layer is on a side, so no hand can fade the picture away.")
-    elif bible.get("full_centre") not in (None, False, "sides"):
-        side = lambda s: " and ".join(", ".join(k for k, v in manifest["crossfader"].items() if v == s).rsplit(", ", 1))
-        A("* **The crossfader** takes the environment (%s) out on the right and %s out on the left. %s stay up. Hard right "
-          "is the figure and its caption on black; centre is everything, at full brightness." % (side("A"), side("B"), side("")))
-    else:
-        A("* **The crossfader** is environment <-> figures: hard left shows only "
-          "BED, BODY and AURA; hard right only FIGURE, LIGHT and TEXT; centre "
-          "is everything%s." % (", at full brightness" if bible.get("full_centre") else ""))
+      "FIGURE, LIGHT, TEXT. Mix any pad with any other; AURA and GRAIN "
+      "only change with a scene.")
+    A("* " + crossfader_text(bible.get("full_centre"), manifest["crossfader"]))
     rack = manifest["rack"]
     A("* **The rack** is %d effects in four banks on the button rows "
       "(RECORD ARM, CROSSFADE A/B, the DEVICE row, and PAN/SENDS/USER/"
@@ -73,9 +103,9 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
       "four always-armed macros on knobs 5-8: %s. BANK LOCK is CLEAN - every "
       "link to zero." % (sum(len(b["effects"]) for b in rack["banks"]),
                          ", ".join(m["label"] for m in rack["macros"])))
-    A("* **FFT** lives on the Track Control knobs: depth and release for the "
-      "low, mid and high anchors, SCOPE depth, and TIME (composition speed "
-      "0-2x) on knob 8.")
+    A("* **FFT** lives on the Track knobs: depth and release of ECHO (lows, "
+      "knobs 1-2), GLOW (mids, 3-4) and FRINGE (highs, 5-6), and the depth of "
+      "the SCOPE (7). Knob 8 is TIME, the composition speed (0-2x).")
     A("")
     if bible.get("notes"):                                # the pack's own chapter, in Markdown
         for line in bible["notes"]:
@@ -87,8 +117,8 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
     A("")
     A("## Where the names come from")
     A("")
-    A("Parameter names, ranges and choices were read from Avenue's own REST API (`harvest/`). "
-      "Shape Shifter 3D is left out because it crashes Avenue on save.")
+    A("The names, ranges and choices of Avenue's own sources and effects were read from the REST API of Avenue 7.29; "
+      "the lists are in `beta/tools/harvest/`. Shape Shifter 3D is left out because it crashed Avenue 7.28.1 on save.")
     if bible.get("rig_check"):
         A("")
         A(bible["rig_check"])
@@ -108,41 +138,48 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
     B("")
     B("## Before the first frame")
     B("")
-    B("1. Install: `%s.xml` -> `Documents\\Resolume Avenue\\Shortcuts\\MIDI\\`; "
-      "`%s.avc` -> `Documents\\Resolume Avenue\\Compositions\\` (this rig's "
-      "Documents is under OneDrive)." % (preset, comp))
-    B("2. **Audio in.** Preferences -> Audio -> Input device: `CABLE Output "
-      "(VB-Audio Virtual Cable)`. Play your music into `CABLE Input`. The "
-      "composition uses External FFT; with no input device every reactive "
-      "parameter sits at its floor and the picture looks static.")
-    B("3. Preferences -> MIDI: `APC40 mkII` as input AND output (output "
-      "drives the pad colours).")
-    B("4. Open the composition. It selects its own MIDI preset.")
-    B("5. Park the CROSSFADER in the centre and all eight faders up.")
+    steps = ["**Install.** Copy `%s.xml` into `Documents\\Resolume Avenue\\Shortcuts\\MIDI\\` and `%s.avc` into "
+             "`Documents\\Resolume Avenue\\Compositions\\`. If Windows keeps your Documents in OneDrive, use that folder."
+             % (preset, comp)]
+    if needs:
+        steps.append("**Plugins.** " + needs[0].upper() + needs[1:])
+    steps += ["**Audio in.** Preferences > Audio: choose the input your music comes in on: line-in, microphone or a "
+              "virtual cable such as VB-Audio. The composition listens to it through the external FFT; without an input "
+              "nothing follows the music.",
+              "**Controller.** Preferences > MIDI: `APC40 mkII` as input AND output (the output lights the pads).",
+              "Open the composition. It selects its own MIDI preset.",
+              "All eight faders up. The CROSSFADER does nothing in this pack." if free else
+              "All eight faders up, the CROSSFADER in the centre."]
+    for i, step in enumerate(steps, start=1):
+        B("%d. %s" % (i, step))
     B("")
     B("## Opening")
     B("")
-    B("* **PLAY** fires scene 1 of the current deck and arms the SCOPE.")
-    B("* Watch the SCOPE (layer 8, fader 8): if it is flat, the audio input "
-      "is not set.")
-    B("* Track knobs 1-6 are depth / release for the three bands; turn depth "
-      "up until the SCOPE breathes with the music, not with every hi-hat.")
-    B("* **FFT GAIN is the TEMPO knob**, on every composition: Avenue's "
-      "global audio gain. Turn it up when the picture is too calm for the "
-      "room, down when it slams. METRONOME puts it back to the middle.")
+    B("* **PLAY** fires scene 1 of the current deck and starts the SCOPE, "
+      "the line on layer 8 (fader 8).")
+    B("* **Sound check:** Track knob 7 up until the SCOPE breathes with the "
+      "music. If it does not follow the music, the audio input is not set.")
+    B("* Track knobs 1-6 shape ECHO (1 depth, 2 release), GLOW (3, 4) and "
+      "FRINGE (5, 6) once Device knobs 5-7 are up.")
+    B("* **FFT GAIN is the TEMPO knob:** Avenue's global audio gain. Turn it "
+      "up when the picture is too calm for the room, down when it slams. "
+      "METRONOME puts it back to the middle.")
     B("* **TIME is Track knob 8**: composition speed, 0 to 2x with 1x at "
       "the centre. TAP TEMPO puts it back to exactly 1x.")
     B("")
     B("## Playing")
     B("")
-    B("* Scenes with Scene Launch 1-5 and UP/DOWN; worlds with LEFT/RIGHT.")
-    B("* Pads mash the five playable layers across any scene.")
+    B("* Scenes with Scene Launch 1-5 and UP/DOWN (UP is the next scene); "
+      "worlds with LEFT/RIGHT.")
+    B("* Pads mix the five playable layers across all eight scenes.")
     B("* Effects: lit button = active. Device knobs 1-4 are the four banks' "
       "wetness, 5-8 the macros. CUE LEVEL nudges all four banks together "
       "(anticlockwise toward the clean picture).")
-    B("* **STOP** clears the pad layers only (beds and scope survive). "
-      "**STOP ALL CLIPS** ejects everything. **RECORD** is blackout "
+    B("* **STOP ALL CLIPS** ejects everything. **RECORD** is blackout "
       "(press again to return). The footswitch is a momentary blackout.")
+    B("* **STOP** clears the five pad layers, BED included; AURA, GRAIN and "
+      "SCOPE stay. Your APC40 mkII may not have this button: CLIP STOP 1-5 "
+      "clear the same layers one by one.")
     B("* **BANK LOCK = CLEAN.** Every effect dry, every macro off, picture "
       "untouched. Avenue has no soft-takeover: after CLEAN the physical "
       "knobs are where you left them, so the next knob you touch jumps. "

@@ -132,7 +132,7 @@ class ParamSpec(object):
         self.valuetype = live.get("valuetype")
         self.kind = {"ParamRange": "range", "ParamChoice": "choice",
                      "ParamBoolean": "bool", "ParamColor": "color",
-                     "ParamText": "text"}.get(self.valuetype, "other")
+                     "ParamText": "text", "ParamFile": "file"}.get(self.valuetype, "other")
         self.min = live.get("min")
         self.max = live.get("max")
         self.options = live.get("options")
@@ -164,6 +164,8 @@ class ParamSpec(object):
                                      % (self.name, value))
                 return value
             opts_l = [o.lower() for o in self.options]
+            if str(value).lower() not in opts_l:  # "Microphone" finds "Sound: Microphone"
+                opts_l = [o.split(": ")[-1] for o in opts_l]
             if str(value).lower() not in opts_l:
                 raise ValueError("%s=%r not in %s" % (self.name, value,
                                                       self.options))
@@ -174,7 +176,7 @@ class ParamSpec(object):
             return bool(value)
         if self.kind == "color":
             return color_u32(value)
-        if self.kind == "text":
+        if self.kind in ("text", "file"):
             return str(value)
         raise ValueError("%s: parameter kind %s cannot be set from a file"
                          % (self.name, self.valuetype))
@@ -238,6 +240,15 @@ class Item(object):
         return out
 
 
+def plugin_param(v):
+    """A number is a knob from 0 to 1, a list a menu that opens on its first line, a text the name of a file."""
+    if isinstance(v, list):
+        return {"valuetype": "ParamChoice", "options": v, "value": v[0]}
+    if isinstance(v, str):
+        return {"valuetype": "ParamFile", "value": v}
+    return {"valuetype": "ParamRange", "min": 0.0, "max": 1.0, "value": float(v)}
+
+
 def plugin_entries(path=PLUGINS_JSON):
     """({source name: entry}, {effect name: entry}) in the harvest's shape."""
     sources, effects = {}, {}
@@ -245,8 +256,10 @@ def plugin_entries(path=PLUGINS_JSON):
         plugins = json.load(f)
     for p in plugins:
         entry = {"xml_name": p["name"], "uniqueTypeId": p["id"], "ffgl": p["id"],
-                 "params_live": {n: {"valuetype": "ParamRange", "min": 0.0, "max": 1.0, "value": float(v)}
-                                 for n, v in p["params"].items()}}
+                 "params_live": {n: plugin_param(v) for n, v in p["params"].items()}}
+        if "Listen To" in p["params"]:                       # its field for the sound, which the plugin hands over as numbers and Avenue draws as this menu
+            # in the order of the numbers in the file (0, 1, 2; tried out in 7.29), which is not the order of the menu on the screen (Local, Composition, External)
+            entry["params_live"]["Sound From"] = {"valuetype": "ParamChoice", "options": ["Composition", "External", "Local"], "value": "Composition"}
         if p["kind"] == "source":
             sources[p["name"]] = dict(entry, xml_type="FFGLGenerator", source_type="GeneratorVideoSource")
         else:

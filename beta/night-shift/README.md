@@ -13,7 +13,7 @@ A live instrument for **Resolume Avenue 7.29** and an **Akai APC40 mkII**: 320 c
 | `docs/DECKS.md` | the five worlds, scene by scene |
 | `BUILD_REPORT.txt` | what the builder repaired, if anything |
 
-**Install first:** copy the seven DLL files from `plugins/` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them most of the picture is missing.
+**Install first:** copy the seven DLL files from `plugins/` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them most of the picture is missing. They are for 64-bit Windows only. If the `Extra Effects` folder is missing, create it.
 
 ## The five worlds
 
@@ -40,16 +40,16 @@ Scenes: After bloom -> Fruit set -> Cross section -> Long section -> Ripening ->
 ## How it plays
 
 * **Decks are worlds.** LEFT / RIGHT walk the five deck tabs.
-* **Columns are scenes.** Scene Launch 1-5 fire scenes 1-5; UP / DOWN walk all eight. A scene fires all eight layers at once, composed as one picture.
-* **Pads are the five playable layers.** Bottom row = BED, then BODY, FIGURE, LIGHT, TEXT. Mix any pad with any other; the three non-pad layers (AURA, GRAIN, SCOPE) only change with a scene.
-* **The crossfader** takes the environment (BED, BODY and AURA) out on the right and FIGURE and LIGHT out on the left. TEXT, GRAIN and SCOPE stay up. Hard right is the figure and its caption on black; centre is everything, at full brightness.
+* **Columns are scenes.** Scene Launch 1-5 fire scenes 1-5; UP / DOWN walk all eight. A scene fires seven layers at once, composed as one picture; the SCOPE starts with PLAY or SHIFT and then keeps running.
+* **Pads are the five playable layers.** Bottom row = BED, then BODY, FIGURE, LIGHT, TEXT. Mix any pad with any other; AURA and GRAIN only change with a scene.
+* **The crossfader:** hard left takes out FIGURE and LIGHT, hard right takes out BED, BODY and AURA. TEXT, GRAIN and SCOPE are on no side and stay up. The centre shows everything at full brightness.
 * **The rack** is 30 effects in four banks on the button rows (RECORD ARM, CROSSFADE A/B, the DEVICE row, and PAN/SENDS/USER/NUDGE/SESSION REC), each bank's wetness on Device knobs 1-4, plus four always-armed macros on knobs 5-8: GLOW, ECHO, FRINGE, VOID. BANK LOCK is CLEAN - every link to zero.
-* **FFT** lives on the Track Control knobs: depth and release for the low, mid and high anchors, SCOPE depth, and TIME (composition speed 0-2x) on knob 8.
+* **FFT** lives on the Track knobs: depth and release of ECHO (lows, knobs 1-2), GLOW (mids, 3-4) and FRINGE (highs, 5-6), and the depth of the SCOPE (7). Knob 8 is TIME, the composition speed (0-2x).
 
 ## FFT philosophy
 
-Bass gives weight to petals, wings and fruit. Mids drive tracer injection, cytoplasmic flow and the small wave at upper right. Highs pick out brief light accents. Keep the scope armed between cuts.
+Bass moves decks 1, 3 and 5: it opens the flowers a little, widens the wingbeat and spreads the split fruit. Mids feed the scent in deck 2, make the pollen tubes in deck 4 grow faster and move the small wave at upper right. Highs brighten the LIGHT layer in eight scenes. BED, captions, AURA and GRAIN do not follow the music.
 
 ## Where the names come from
 
-Parameter names, ranges and choices were read from Avenue's own REST API (`harvest/`). Shape Shifter 3D is left out because it crashes Avenue on save.
+The names, ranges and choices of Avenue's own sources and effects were read from the REST API of Avenue 7.29; the lists are in `beta/tools/harvest/`. Shape Shifter 3D is left out because it crashed Avenue 7.28.1 on save.

@@ -29,7 +29,7 @@
 ## Signature moments, deck by deck
 
 **Street Level**
-- Start with BED 1 alone and add TRAFFIC when the room does.
+- Start with BED 1 alone, then raise BODY, the traffic, when the room fills up.
 - Park on column 5: the clock shows how long is left.
 
 **Upstairs**

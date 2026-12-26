@@ -38,23 +38,23 @@
 | Pad R4C7 Beam | PAD row 4 col 7 n30 | `/composition/layers/4/clips/7/connect` | LIGHT layer, column 7 |
 | Pad R4C8 Side Wash | PAD row 4 col 8 n31 | `/composition/layers/4/clips/8/connect` | LIGHT layer, column 8 |
 | Pad R5C1 f(p + f(p + f(p))) | PAD row 5 col 1 n32 | `/composition/layers/5/clips/1/connect` | TEXT layer, column 1 |
-| Pad R5C2 NOISE THAT ASKS NO | PAD row 5 col 2 n33 | `/composition/layers/5/clips/2/connect` | TEXT layer, column 2 |
+| Pad R5C2 NOISE ASKS NOISE | PAD row 5 col 2 n33 | `/composition/layers/5/clips/2/connect` | TEXT layer, column 2 |
 | Pad R5C3 OCTAVE ON OCTAVE | PAD row 5 col 3 n34 | `/composition/layers/5/clips/3/connect` | TEXT layer, column 3 |
-| Pad R5C4 a smooth random nu | PAD row 5 col 4 n35 | `/composition/layers/5/clips/4/connect` | TEXT layer, column 4 |
+| Pad R5C4 smooth randomness | PAD row 5 col 4 n35 | `/composition/layers/5/clips/4/connect` | TEXT layer, column 4 |
 | Pad R5C5 height -> slope | PAD row 5 col 5 n36 | `/composition/layers/5/clips/5/connect` | TEXT layer, column 5 |
 | Pad R5C6 sort each row | PAD row 5 col 6 n37 | `/composition/layers/5/clips/6/connect` | TEXT layer, column 6 |
 | Pad R5C7 last frame, moved | PAD row 5 col 7 n38 | `/composition/layers/5/clips/7/connect` | TEXT layer, column 7 |
-| Pad R5C8 LINES OF EQUAL HEI | PAD row 5 col 8 n39 | `/composition/layers/5/clips/8/connect` | TEXT layer, column 8 |
+| Pad R5C8 EQUAL HEIGHT | PAD row 5 col 8 n39 | `/composition/layers/5/clips/8/connect` | TEXT layer, column 8 |
 
 ## Scenes
 
 | control | physical | path | note |
 |---|---|---|---|
-| SCENE 1 | SCENE LAUNCH 1 n82 | `/composition/columns/1/connect` | fires every layer's clip in column 1 |
-| SCENE 2 | SCENE LAUNCH 2 n83 | `/composition/columns/2/connect` | fires every layer's clip in column 2 |
-| SCENE 3 | SCENE LAUNCH 3 n84 | `/composition/columns/3/connect` | fires every layer's clip in column 3 |
-| SCENE 4 | SCENE LAUNCH 4 n85 | `/composition/columns/4/connect` | fires every layer's clip in column 4 |
-| SCENE 5 | SCENE LAUNCH 5 n86 | `/composition/columns/5/connect` | fires every layer's clip in column 5 |
+| SCENE 1 | SCENE LAUNCH 1 n82 | `/composition/columns/1/connect` | fires column 1 on every layer but SCOPE |
+| SCENE 2 | SCENE LAUNCH 2 n83 | `/composition/columns/2/connect` | fires column 2 on every layer but SCOPE |
+| SCENE 3 | SCENE LAUNCH 3 n84 | `/composition/columns/3/connect` | fires column 3 on every layer but SCOPE |
+| SCENE 4 | SCENE LAUNCH 4 n85 | `/composition/columns/4/connect` | fires column 4 on every layer but SCOPE |
+| SCENE 5 | SCENE LAUNCH 5 n86 | `/composition/columns/5/connect` | fires column 5 on every layer but SCOPE |
 | NEXT SCENE | UP n94 | `/composition/connectnextcolumn` |  |
 | PREVIOUS SCENE | DOWN n95 | `/composition/connectprevcolumn` |  |
 
@@ -318,11 +318,11 @@
 
 | control | physical | path | note |
 |---|---|---|---|
-| CLEAR THE GRID (BED) | STOP n92 | `/composition/layers/1/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (BODY) | STOP n92 | `/composition/layers/2/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (FIGURE) | STOP n92 | `/composition/layers/3/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (LIGHT) | STOP n92 | `/composition/layers/4/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (TEXT) | STOP n92 | `/composition/layers/5/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
+| CLEAR THE GRID (BED) | STOP n92 | `/composition/layers/1/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (BODY) | STOP n92 | `/composition/layers/2/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (FIGURE) | STOP n92 | `/composition/layers/3/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (LIGHT) | STOP n92 | `/composition/layers/4/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (TEXT) | STOP n92 | `/composition/layers/5/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
 
 ## Safety - stop all
 
@@ -391,7 +391,7 @@
 | control | physical | path | note |
 |---|---|---|---|
 | Master fader | MASTER fader CC14 | `/composition/master` |  |
-| CROSSFADE environment <-> figures | CROSSFADER CC15 | `/composition/crossfader/phase` | left: BED BODY AURA only. right: FIGURE LIGHT TEXT only. centre: everything |
+| CROSSFADER | CROSSFADER CC15 | `/composition/crossfader/phase` | left takes out LIGHT. right takes out BED BODY AURA. FIGURE TEXT GRAIN SCOPE stay up. centre: everything |
 
 ## Banks and macros
 
@@ -416,7 +416,7 @@
 | Track knob 4 - MID RELEASE (Bloom) | TRACK knob 4 CC51 | `/composition/video/effects/bloom/effect/amount/behaviour/fallback` |  |
 | Track knob 5 - HIGH DEPTH (ShiftRGB) | TRACK knob 5 CC52 | `/composition/video/effects/shiftrgb/effect/distance/behaviour/gain` |  |
 | Track knob 6 - HIGH RELEASE (ShiftRGB) | TRACK knob 6 CC53 | `/composition/video/effects/shiftrgb/effect/distance/behaviour/fallback` |  |
-| Track knob 7 - SCOPE DEPTH | TRACK knob 7 CC54 | `/composition/layers/8/clips/1/video/source/amplitude/behaviour/gain` |  |
+| Track knob 7 - SCOPE DEPTH | TRACK knob 7 CC54 | `/composition/layers/8/clips/1/video/source/sinewave/amplitude/behaviour/gain` |  |
 | Track knob 8 - TIME (speed 0..2x) | TRACK knob 8 CC55 | `/composition/speed` | every generator breathes faster or slower |
 
 ## FX master
@@ -438,4 +438,4 @@
 
 | control | physical | path | note |
 |---|---|---|---|
-| FFT GAIN (global input gain) | TEMPO knob CC13 | `/audiodevicemanager/params/fftinputgain` | turn up when the picture is too calm, down when it slams; the same knob on every composition |
+| FFT GAIN (global input gain) | TEMPO knob CC13 | `/audiodevicemanager/params/fftinputgain` | turn up when the picture is too calm, down when it slams; the same knob in every pack |

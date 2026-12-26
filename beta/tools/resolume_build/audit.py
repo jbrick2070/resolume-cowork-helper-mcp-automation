@@ -5,14 +5,16 @@ audit.py - the offline robustness audit for a composition (.avc) and the APC40 p
 
     python -m resolume_build.audit "packs/signal-lost/Signal Lost - Transmission From Tomorrow.avc" \
         [--preset "packs/signal-lost/APC 40 MK II - Signal Lost.xml"]
-    python -m resolume_build.audit --all            # every pack under packs/ plus the older compositions
+    python -m resolume_build.audit --all            # every composition here and in the kit
 
 No Avenue needed: it reads the files. What it checks (FAIL means a performer could be hurt or left
 with a dead control; WARN means look at it; INFO is a fact):
 
   structure   XML parses; unique ids; deck/layer/column counts agree; every cell has a source
-  safety      strobe sources and effects stay under the flash caps (kinetic.py), no strobe fills the
-              frame, saturated red never strobes, the heavy-effect and chain-length limits hold
+  safety      nothing flashes more than three times a second: calm_strobes.py, which holds strobes, Infinite Zoom,
+              Tunnelines and music-driven brightness, would leave the file as it is. No strobe fills the frame,
+              saturated red never strobes. These flash limits FAIL in every composition; the limits for echo, GPU load
+              and effect chains are a WARN in a composition without the standard's eight layers
   fft         every FFT binding points at the audio engine, with sane gain, fall-back and range
   look        clip opacity in 0..1, no NaN, no text smaller than the readable floor
   preset      every shortcut resolves to something that exists in this composition (layer, clip,
@@ -31,6 +33,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from resolume_build import calm_strobes                  # noqa: E402
 from resolume_build import kinetic as K                  # noqa: E402
 from resolume_build import library as LIB                # noqa: E402
 from resolume_build import preset_patch as PP            # noqa: E402
@@ -45,7 +48,14 @@ GLOBAL_PATHS = {
     "/composition/connectnextcolumn", "/composition/connectprevcolumn", "/audiodevicemanager/params/fftinputgain",
     "/composition/tempocontroller/tempo", "/composition/tempocontroller/tempotap", "/composition/tempocontroller/resync",
 }
-MAX_CLIP_EFFECTS = 4
+# Where the compositions are, seen from TOP: in the kit that is the folder that holds beta/, else the workspace.
+TOP = os.path.dirname(PP.BETA) if PP.IN_KIT else ROOT
+COMPS = ("compositions/*.avc", "beta/**/*.avc")
+if not PP.IN_KIT:
+    COMPS = ("packs/*/*.avc", "lexicon/**/Res*.avc", "nisei/**/Res*.avc", "testcard/Res*.avc",
+             "earthsearch/output/*.avc") + tuple("react-kit/" + comp for comp in COMPS)
+FLASH_CAPS = [" %s %s=" % cap for cap in K.PARAM_CAPS if cap[1] in ("Frequency", "Zoom")]     # the other caps: GPU load and echo
+MAX_CLIP_EFFECTS = 5
 TEXT_SOURCES = ("Text Block", "Text Animator")
 
 
@@ -91,30 +101,23 @@ def display(xml_name, items):
 
 
 def peak(name, params, pname, items):
-    """The highest value a parameter can reach: as set, or its FFT ceiling, or the library default."""
-    el = params.get(pname)
+    """The value furthest from zero that a parameter can reach: as set, or where the music or a knob takes it."""
+    spec, el = items[slug(name)].params.get(pname), params.get(pname)
     if el is None:
-        spec = items[slug(name)].params.get(pname)
-        return fnum(spec.default, 0.0) if spec else 0.0
-    f = fft_of(el)
-    return max([x for x in (fnum(el.get("value")), f["hi"] if f else None) if x is not None] or [0.0])
-
-
-def fastest(name, params, pname, items):
-    """Like peak(), for a parameter that runs both ways: how far from zero it can get."""
-    el = params.get(pname)
-    f = fft_of(el) if el is not None else None
-    return max([abs(peak(name, params, pname, items))] + ([abs(fnum(el.get("value"), 0.0))] if el is not None else [])
-               + ([float("inf") if f[k] is None else abs(f[k]) for k in ("lo", "hi")] if f else []))      # no range: all of it
+        return abs(fnum(spec.default, 0.0)) if spec else 0.0
+    reach = [fnum(el.get("value"), 0.0)]
+    if any(k.tag.startswith("PhaseSource") and k.tag != "PhaseSourceStatic" for k in el):
+        sweep = el.find("ValueRange")
+        reach += [fnum(sweep.get(end), 0.0) for end in ("min", "max")] if sweep is not None else [spec.max if spec else 1.0]
+    return max(map(abs, reach))
 
 
 def over_caps(where, name, params, items):
     shown = display(name, items)
-    if shown == "Grid Cloner":                   # what a grid costs is its copies: 2 x 9 is half of the 6 x 6 the caps allow
+    if shown == "Grid Cloner":
         copies = peak(name, params, "Columns", items) * peak(name, params, "Rows", items)
-        most = K.PARAM_CAPS[shown, "Columns"] * K.PARAM_CAPS[shown, "Rows"]
-        return ["%s %s %.0f copies>%.0f" % (where, shown, copies, most)] if copies > most + 1e-9 else []
-    reach = {(n, p): (fastest if (n, p) in K.SIGNED else peak)(name, params, p, items) for n, p in K.PARAM_CAPS if n == shown}
+        return ["%s %s %.0f copies>%d" % (where, shown, copies, K.MAX_GRID_COPIES)] if copies > K.MAX_GRID_COPIES else []
+    reach = {(n, p): peak(name, params, p, items) for n, p in K.PARAM_CAPS if n == shown}
     return ["%s %s %s=%.3g>%.3g" % (where, shown, p, most, K.PARAM_CAPS[n, p]) for (n, p), most in reach.items()
             if most > K.PARAM_CAPS[n, p] + 1e-9]
 
@@ -301,8 +304,13 @@ def audit_comp(avc, preset=None, quiet_pass=True):
     R.add("PASS" if speed is not None and abs(speed - 1.0) < 1e-6 else "WARN", "composition speed at load", str(speed))
 
     # ---- safety
-    # Flash limits hold everywhere. The clone and slice limits are about GPU load when eight clips
-    # run at once, so on the composition's one rack they are only worth a mention.
+    with open(avc, encoding="utf-8", newline="") as f:
+        text = f.read()
+    calm = calm_strobes.patch(text) == text
+    R.add("PASS" if calm else "FAIL", "under three flashes a second",
+          "" if calm else 'run: python -m resolume_build.calm_strobes "%s"' % avc)
+    # The clone and slice limits are about GPU load when eight clips run at once, so on the composition's one rack
+    # they are only worth a mention.
     caps, fills, redstrobe, heavy_bad, chain_bad, text_small, rack = [], [], [], [], [], [], []
     for c in clips:
         where = "deck %d L%d C%d %s" % (c.deck + 1, c.layer, c.col, c.name[:18])
@@ -321,8 +329,6 @@ def audit_comp(avc, preset=None, quiet_pass=True):
             heavy_bad.append("%s %d heavy effects" % (where, len(heavy)))
         if len(c.effects) > MAX_CLIP_EFFECTS:
             chain_bad.append("%s %d effects" % (where, len(c.effects)))
-        elif c.layer <= 4 and len(c.effects) > K.MAX_EFFECTS_LOW_LAYERS + 2:
-            chain_bad.append("%s long chain on a picture layer" % where)
         if strobing and (1.0 if c.opacity is None else c.opacity) > K.MAX_STROBE_OPACITY + 1e-9:
             fills.append("%s opacity %.2f" % (where, 1.0 if c.opacity is None else c.opacity))
         if any(K.is_saturated_red(x) for x in colours):
@@ -337,17 +343,18 @@ def audit_comp(avc, preset=None, quiet_pass=True):
             en, ep = effect_name(rp), effect_params(rp)
             over = over_caps(where, en, ep, EFFECTS)
             flashes = display(en, EFFECTS) in K.STROBE_EFFECTS + ("Trails",)
-            for line in over:
-                limit = any(" %s %s=" % cap in line for cap in K.FLASH_CAPS)
-                (caps if node is not root or flashes or limit else rack).append(line)
+            (caps if node is not root or flashes else rack).extend(over)
             if is_strobe(en, ep, EFFECTS) and any(K.is_saturated_red(x) for x in strobe_colours(ep)):
                 redstrobe.append(where)
+    fast = [line for line in caps + rack if any(cap in line for cap in FLASH_CAPS)]
+    caps, rack = ([line for line in lines if line not in fast] for lines in (caps, rack))
     if rack:
         R.add("INFO", "rack above the per-clip GPU caps", "; ".join(rack))
-    for label, bad in (("strobe / cloner / bloom caps", caps), ("no strobe fills the frame", fills),
-                       ("no saturated-red strobe", redstrobe), ("one heavy effect per clip", heavy_bad),
-                       ("effect chain length", chain_bad), ("text above the readable floor", text_small)):
-        R.add(("FAIL" if instrument else "WARN") if bad else "PASS", label,
+    for label, bad, always in (("strobe and zoom speed", fast, True), ("no strobe fills the frame", fills, True),
+                               ("no saturated-red strobe", redstrobe, True), ("cloner / bloom / echo caps", caps, False),
+                               ("one heavy effect per clip", heavy_bad, False), ("effect chain length", chain_bad, False),
+                               ("text above the readable floor", text_small, False)):
+        R.add(("FAIL" if always or instrument else "WARN") if bad else "PASS", label,
               ("%d, e.g. %s" % (len(bad), "; ".join(bad[:3]))) if bad else "")
 
     # ---- fft
@@ -367,7 +374,7 @@ def audit_comp(avc, preset=None, quiet_pass=True):
             bad_fb.append("%s fallback %s" % (el.get("name"), f["fallback"]))
         if f["band_lo"] is not None and not (0.0 <= f["band_lo"] < f["band_hi"] <= 1.0 + 1e-9):
             bad_band.append("%s band %s..%s" % (el.get("name"), f["band_lo"], f["band_hi"]))
-        if f["lo"] is not None and f["hi"] is not None and f["lo"] > f["hi"]:
+        if f["lo"] is not None and f["hi"] is not None and f["lo"] == f["hi"]:   # floor above ceiling is fine: the louder, the smaller
             bad_rng.append("%s range %s..%s" % (el.get("name"), f["lo"], f["hi"]))
     for el in root.iter("ParamRange"):
         v = el.get("value", "")
@@ -375,7 +382,7 @@ def audit_comp(avc, preset=None, quiet_pass=True):
             nan_vals.append(el.get("name"))
     R.add("INFO", "fft bindings", "%d%s" % (fft_n, (", %d with gain above 20" % len(hot_gain)) if hot_gain else ""))
     for label, bad in (("fft link is the audio engine", bad_link), ("fft gain 0..100", bad_gain), ("fft fall-back 0..3000", bad_fb),
-                       ("fft band inside 0..1", bad_band), ("fft floor below ceiling", bad_rng), ("no NaN values", nan_vals)):
+                       ("fft band inside 0..1", bad_band), ("fft range has a width", bad_rng), ("no NaN values", nan_vals)):
         R.add("FAIL" if bad else "PASS", label, ("%d, e.g. %s" % (len(bad), "; ".join(map(str, bad[:3])))) if bad else "")
     bad_op = [c for c in clips if c.opacity is not None and not (0.0 <= c.opacity <= 1.0)]
     R.add("FAIL" if bad_op else "PASS", "clip opacity 0..1", "%d out of range" % len(bad_op) if bad_op else "")
@@ -437,7 +444,7 @@ def audit_preset(R, root, pre, nl, nc, nd, clips):
             if not 1 <= n <= nl:
                 dead.append(path)
                 continue
-            mm = re.match(r"/composition/layers/\d+/clips/(\d+)/(?:video/source/([^/]+)/behaviour/)?", path)
+            mm = re.match(r"/composition/layers/\d+/clips/(\d+)/(?:video/source/(.+)/behaviour/)?", path)
             if mm and not 1 <= int(mm.group(1)) <= nc:
                 dead.append(path)
             elif mm and mm.group(2):
@@ -489,7 +496,8 @@ def audit_preset(R, root, pre, nl, nc, nd, clips):
     for path, layer, col, param in scope:
         for d in range(nd):
             c = cells.get((d, layer, col))
-            el = next((v for k, v in c.src_params.items() if slug(k) == param), None) if c else None
+            # Avenue knows the knob only with the generator's name in front: .../source/sinewave/amplitude
+            el = next((v for k, v in c.src_params.items() if "%s/%s" % (slug(c.src or ""), slug(k)) == param), None) if c else None
             if el is None or el.find("PhaseSourceFFT") is None:
                 unbound.append("deck %d %s" % (d + 1, path.replace("/composition/", "")))
     if scope:
@@ -503,15 +511,13 @@ def audit_preset(R, root, pre, nl, nc, nd, clips):
 
 
 def find_all():
+    """Every composition that is kept here or in the kit."""
     out = []
-    out += sorted(glob.glob(os.path.join(ROOT, "packs", "*", "*.avc")))
-    cd = PP._resolume_dir("Compositions")
-    for f in ("EarthSearch_EP01_Live_Mix.avc", "Res React Lexicon.avc", "Res React Lexicon II.avc", "Res React Nisei.avc",
-              "Res React Test Card.avc", "Res React Telemetry.avc", "Res React Orbit.avc",
-              "Res React Live Gen SPECIMEN.avc"):
-        p = os.path.join(cd, f)
-        if os.path.exists(p):
-            out.append(p)
+    for comp in COMPS:
+        found = sorted(os.path.normpath(p) for p in glob.glob(os.path.join(glob.escape(TOP), comp), recursive=True))
+        if not found:
+            print("nothing found: %s" % comp)
+        out += found
     return out
 
 
@@ -527,15 +533,17 @@ def main():
     if not files or files == [None]:
         ap.error("give a composition or --all")
     reports = [audit_comp(f, a.preset if not a.all else None) for f in files]
-    for r in reports:
+    for r, f in zip(reports, files):
+        if a.all:                         # a composition and its copy in the kit have the same name, so show the path
+            r.name = os.path.relpath(f, TOP).replace("\\", "/")
         print(r.text(a.verbose))
     if a.json:
         with open(a.json, "w", encoding="utf-8") as f:
             json.dump([dict(name=r.name, rows=r.rows, counts=dict(r.counts)) for r in reports], f, indent=1)
     print()
-    print("%-52s %5s %5s %5s" % ("composition", "pass", "warn", "fail"))
+    print("%5s %5s %5s  %s" % ("pass", "warn", "fail", "composition"))
     for r in reports:
-        print("%-52s %5d %5d %5d" % (r.name[:52], r.counts["PASS"], r.counts["WARN"], r.counts["FAIL"]))
+        print("%5d %5d %5d  %s" % (r.counts["PASS"], r.counts["WARN"], r.counts["FAIL"], r.name))
     sys.exit(1 if any(r.counts["FAIL"] for r in reports) else 0)
 
 

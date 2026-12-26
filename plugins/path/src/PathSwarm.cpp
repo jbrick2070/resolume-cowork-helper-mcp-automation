@@ -19,7 +19,7 @@ protected:
 	bool Compile() override
 	{
 		glGenVertexArrays( 1, &noVertices );
-		shaders.push_back( &draw );
+		sharedShaders.push_back( &draw );
 		return Build( step, glsl::swarm_step ) && Build( fade, glsl::swarm_fade ) && Build( ink, glsl::swarm_ink )
 			   && draw.Compile( glsl::swarm_draw_vertex, glsl::swarm_draw );
 	}
@@ -99,7 +99,7 @@ protected:
 	}
 
 private:
-	ffglex::FFGLShader step, fade, draw, ink;
+	Shader step, fade, draw, ink;
 	Loop agents, trail;
 	GLuint noVertices = 0;
 	unsigned int tick = 0;

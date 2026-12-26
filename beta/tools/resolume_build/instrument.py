@@ -24,7 +24,8 @@ THE SURFACE, in one place
   Device row n58-65   FX bank 3 (8)
   PAN SENDS USER      FX bank 4 (6)      NUDGE- NUDGE+ SESSION REC
   PLAY                OPEN THE SHOW: column 1 + re-arm the SCOPE
-  STOP                CLEAR THE GRID: eject layers 1-5 (beds survive)
+  STOP                CLEAR THE GRID: eject layers 1-5, BED included (note 92;
+                      not every APC40 mkII has this button)
   STOP ALL CLIPS      eject everything (disconnect all)
   RECORD              BLACKOUT toggle (reversible)
   BANK LOCK           CLEAN: all eight dashboard links to zero (FX off)
@@ -33,8 +34,9 @@ THE SURFACE, in one place
   TAP TEMPO           TIME home (composition speed back to 1x)
   MASTER              select composition
   Faders ch1-8        layer master level     MASTER fader  composition master
-  CROSSFADER          environment (A: BED BODY AURA) <-> figures (B: FIGURE
-                      LIGHT TEXT). Centre = everything.
+  CROSSFADER          left takes out side B (FIGURE LIGHT TEXT), right takes out
+                      side A (BED BODY AURA). Centre = everything. A pack can keep
+                      layers off both sides: see crossfader_side()
   Device knobs 1-8    dashboard links 1-8: four bank dry/wets, four macros
   Track knobs 1-8     live FFT: LOW/MID/HIGH depth + release, SCOPE depth,
                       TIME (composition speed 0..2x)
@@ -54,14 +56,22 @@ SCOPE_LAYER = 8
 
 
 def crossfader_side(layer, blend, full_centre=False):
-    """1 = side A, 2 = side B, 0 = neither. With full_centre an Alpha layer is on neither, so it can cover the picture,
-    unless it is "sides": then every layer keeps its side, for packs whose crossfader people already know. "free" keeps all
-    layers off it: a covering layer at the bottom goes dark as soon as another layer is on a side (measured on 7.29)."""
+    """1 = side A, 2 = side B, 0 = neither. With full_centre the crossfader mixes with Lighten, which keeps the brighter of the
+    two sides, so an Alpha layer is on neither: on a side it can never darken the picture on the other one, and a caption loses
+    its black edge and its shadow (measured on 7.29). "free" keeps all layers off it: a covering layer at the bottom goes dark
+    as soon as another layer is on a side."""
     if full_centre == "free":
         return 0
-    if full_centre and full_centre != "sides" and blend == "Alpha":
+    if full_centre and blend == "Alpha":
         return 0
     return 1 if layer in XFADE_A else 2 if layer in XFADE_B else 0
+
+
+def floors(sides):
+    """The layers that need a black floor, from a list with the side of every layer (see crossfader_side): the lowest one of each
+    side, if the side has a second. Avenue mixes each side on its own and starts from nothing, so where the lowest layer is
+    transparent, whatever the others draw there comes out at a fifth of its brightness (measured on 7.29)."""
+    return {sides.index(s) + 1 for s in (1, 2) if sides.count(s) > 1}
 
 
 BANK_SEATS = [
@@ -90,7 +100,9 @@ class InstrumentSpec(object):
     dashboard       eight link labels (1-4 are the banks, 5-8 macros)
     fft_anchor      {"low": (xml_name, param), "mid": ..., "high": ...}
     scope_anchor    (xml_name_of_scope_generator_param_path)  e.g.
-                    "/composition/layers/8/clips/1/video/source/amplitude"
+                    "/composition/layers/8/clips/1/video/source/sinewave/amplitude"
+    crossfader      eight sides, one per layer: 1 = A (left), 2 = B (right),
+                    0 = neither. See crossfader_side()
     preset_name, preset_id, id_base
     """
 
@@ -101,6 +113,8 @@ class InstrumentSpec(object):
         self.dashboard = kw["dashboard"]
         self.fft_anchor = kw["fft_anchor"]
         self.scope_anchor = kw.get("scope_anchor")
+        self.alone = kw.get("alone") or [SCOPE_LAYER]        # layers the scene buttons do not start
+        self.crossfader = kw.get("crossfader") or [crossfader_side(n, "Alpha") for n in range(1, 9)]
         self.preset_name = kw["preset_name"]
         self.preset_id = kw["preset_id"]
         self.id_base = kw["id_base"]
@@ -145,7 +159,7 @@ def build_apc_map(S, deck_clip_names=None):
         fam = A.LED_RGB[S.scene_colors[i - 1]]
         P.add("SCENE %d" % i, "note", "/composition/columns/%d/connect" % i,
               "action11", note=n, group="Scenes",
-              note_text="fires every layer's clip in column %d" % i,
+              note_text="fires column %d on every layer but %s" % (i, " and ".join(names[n - 1] for n in S.alone)),
               led={"Off": fam["dim"], "On": fam["on"]})
     # UP walks forward (to the right), DOWN walks back: the performer's choice, 2026-10-23
     P.add("NEXT SCENE", "note", "/composition/connectnextcolumn",
@@ -199,7 +213,8 @@ def build_apc_map(S, deck_clip_names=None):
         P.add("CLEAR THE GRID (%s)" % names[ln - 1], "note",
               "/composition/layers/%d/clear" % ln, "action11", note=92,
               group="Safety - clear grid",
-              note_text="ejects the five pad layers; AURA/GRAIN/SCOPE stay",
+              note_text="ejects the five pad layers, %s included; %s stay. Not every APC40 mkII has this button" % (
+                  names[0], " ".join(names[GRID_ROWS:])),
               led={"Off": 0, "On": 127})
     P.add("EJECT EVERYTHING", "note", "/composition/disconnectall", "action1",
           note=81, group="Safety - stop all", led={"Off": 0, "On": 127},
@@ -240,11 +255,12 @@ def build_apc_map(S, deck_clip_names=None):
               group="Layer level", init="1")
     P.add("Master fader", "cc", "/composition/master", "cc1", cc=14,
           group="Master", init="1")
-    P.add("CROSSFADE environment <-> figures", "cc",
+    none, a, b = (" ".join(n for n, side in zip(names, S.crossfader) if side == s) or "nothing" for s in (0, 1, 2))
+    P.add("CROSSFADER", "cc",
           "/composition/crossfader/phase", "cc1", cc=15, group="Master",
           init="0.5",
-          note_text="left: BED BODY AURA only. right: FIGURE LIGHT TEXT only. "
-                    "centre: everything")
+          note_text="left takes out %s. right takes out %s. %s stay up. centre: everything" % (b, a, none)
+                    if any(S.crossfader) else "does nothing in this pack: no layer is on a side")
 
     # ---- knobs ----------------------------------------------------------
     for i in range(1, 9):
@@ -295,7 +311,7 @@ def build_apc_map(S, deck_clip_names=None):
     P.add("FFT GAIN (global input gain)", "cc", FFT_GAIN, "relative", cc=13,
           group="FFT gain (global)", num_steps=128,
           note_text="turn up when the picture is too calm, down when it "
-                    "slams; the same knob on every composition")
+                    "slams; the same knob in every pack")
     return P
 
 

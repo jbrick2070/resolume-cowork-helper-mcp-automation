@@ -39,7 +39,7 @@ BG, INK, DIM, GOOD = (16, 17, 21), (236, 236, 242), (140, 142, 152), (61, 220, 1
 
 
 def font(size):
-    for name in ("segoeui.ttf", "arial.ttf", "DejaVuSans.ttf"):
+    for name in ("segoeuib.ttf", "arialbd.ttf", "DejaVuSans-Bold.ttf"):
         try:
             return ImageFont.truetype(name, size)
         except OSError:

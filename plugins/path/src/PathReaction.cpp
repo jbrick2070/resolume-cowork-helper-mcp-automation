@@ -26,13 +26,15 @@ protected:
 		Into( dish );
 		glClearBufferfv( GL_COLOR, 0, food );
 		dish.Swap();
-		for( int i = 0; i < 24; ++i )
-			Step( 30, true );
+		young = 24;
 		return true;
 	}
 	void Free() override { dish.Release(); }
 	void Draw() override
 	{
+		//A new dish is grown before anybody has time to wait for it, but not all in one frame: that would be a dropped one.
+		for( int i = 0; i < 4 && young > 0; ++i, --young )
+			Step( 30, true );
 		const bool beat = P( DRIVE ) > lastDrive + 0.12f;
 		lastDrive = P( DRIVE );
 		const int passes = StepsAt60() * ( 2 + int( 18.0f * P( SPEED ) ) );
@@ -93,9 +95,10 @@ private:
 		}
 	}
 
-	ffglex::FFGLShader step, ink;
+	Shader step, ink;
 	Loop dish;
 	float lastDrive = 0.0f;
+	int young = 0;///< Rounds of growing a new dish still needs.
 };
 
 PATH_PLUGIN( PathReaction, "PRXN", "Path Reaction", FF_SOURCE, "Reaction-diffusion that is reseeded by the music" )

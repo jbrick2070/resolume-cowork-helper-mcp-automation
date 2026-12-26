@@ -2,44 +2,70 @@
 
 **An AI agent can build your Resolume compositions and customized controller
 shortcut layouts.** The stable release is a complete APC40 mkII visual twin:
-148 native Text Animator witnesses driven by a verified 203-shortcut MIDI
-preset. The repository also includes reusable prompts, control maps, and
-experimental FFT-reactive compositions under `beta/`.
+148 native Text Animator clips ("witnesses"), one for each control, driven by
+a verified 203-shortcut MIDI preset. The repository also includes 21
+experimental compositions that follow the music (`beta/`), FFGL plugins,
+reusable prompts and control maps.
 
-> Tested on Resolume Avenue 7.27 + Resolume MCP 7.26, Windows 11.
+> Tested on Windows 11. The visual twin: Resolume Avenue 7.27.1 and Resolume
+> MCP 7.26. The newer packs in `beta/`: opened and photographed in Avenue 7.29.0.
 > Version drift is real; pin your expectations here.
+
+## 3Dster
+
+[![3Dster: 3D models that play your music](gallery/3dster/cover.jpg)](plugins/path/3DSTER.md)
+
+A free plugin for Resolume Avenue and Arena on Windows. Drop in any 3D model and
+it plays along with your music. [38 models](gallery/3dster/models.jpg) and
+[163 shaders](gallery/3dster/shaders.jpg) are inside, and it opens your own
+`.glb`, `.gltf`, `.fbx`, `.obj` and `.stl` files.
+
+**Install:** close Resolume, copy
+[`3Dster.dll`](plugins/path/bin/3Dster.dll) and
+[`3DsterFX.dll`](plugins/path/bin/3DsterFX.dll) into
+`Documents\Resolume Avenue\Extra Effects`, start Resolume. The
+[guide](plugins/path/3DSTER.md) comes in 13 languages. The
+[3Dster Plus Pack](beta/3dster-plus-pack) plays all of it from an APC40 mkII.
 
 <!-- gallery:start -->
 ## The compositions
 
-21 compositions; 20 of them photographed from Avenue's own output. Click a frame for its full card, or see
+23 compositions; 21 of them photographed from Avenue's own output. Click a frame for its full card, or see
 the [whole gallery](gallery/README.md).
 
 | | |
 |---|---|
 | <a href="gallery/README.md#apc40-visual-qa-148"><img src="gallery/visual-qa-148/hero.jpg" alt="APC40 Visual QA 148" width="320"></a> | **APC40 Visual QA 148** · stable<br>The stable release: every physical control of the APC40 mkII mirrored on screen by 148 native Text Animator witnesses.<br>[`compositions/`](compositions) |
-| <a href="gallery/README.md#electric-zentropa"><img src="gallery/electric-zentropa/hero.jpg" alt="Electric Zentropa" width="320"></a> | **Electric Zentropa** · stable<br>The performance interface, built only from native Resolume sources (Lost Buttons edition; True Button Toggles shares the interface).<br>[`compositions/`](compositions) |
-| <a href="gallery/README.md#res-react-live-gen"><img src="gallery/res-react-live-gen/hero.jpg" alt="Res React Live Gen" width="320"></a> | **Res React Live Gen** · beta<br>An audio-reactive generative instrument: FFT-driven stock generators across six decks.<br>[`beta/compositions/`](beta/compositions) |
-| <a href="gallery/README.md#res-react-orbit-gen"><img src="gallery/res-react-orbit-gen/hero.jpg" alt="Res React Orbit Gen" width="320"></a> | **Res React Orbit Gen** · beta<br>Orbit: five FFT-reactive decks specified cell by cell in the manifests.<br>[`beta/compositions/`](beta/compositions) |
+| <a href="gallery/README.md#electric-zentropa"><img src="gallery/electric-zentropa/hero.jpg" alt="Electric Zentropa" width="320"></a> | **Electric Zentropa** · clips not included<br>An on-screen APC40 mkII made of animated video clips, in two editions: Lost Buttons and True Button Toggles. Both need 270 video clips that are not in this repository; without them the on-screen controls stay empty. [Which edition?](#electric-zentropa)<br>[`compositions/`](compositions) |
+| <a href="gallery/README.md#res-react-live-gen"><img src="gallery/res-react-live-gen/hero.jpg" alt="Res React Live Gen" width="320"></a> | **Res React Live Gen** · beta<br>An audio-reactive generative instrument: FFT-driven generators across six decks.<br>[`beta/compositions/`](beta/compositions) |
+| <a href="gallery/README.md#res-react-orbit-gen"><img src="gallery/res-react-orbit-gen/hero.jpg" alt="Res React Orbit Gen" width="320"></a> | **Res React Orbit Gen** · beta<br>Orbit: five FFT-reactive decks about space: Physics, Planets, Stellar, Galactic and Cosmic.<br>[`beta/compositions/`](beta/compositions) |
 | <a href="gallery/README.md#res-react-lexicon"><img src="gallery/lexicon/hero.jpg" alt="Res React Lexicon" width="320"></a> | **Res React Lexicon** · beta<br>The controller as a sentence machine: five pad rows are the five slots of a sentence, 512 grammatical sentences.<br>[`beta/lexicon/`](beta/lexicon) |
 | <a href="gallery/README.md#res-react-lexicon-ii---eighties-ism"><img src="gallery/lexicon-ii/hero.jpg" alt="Res React Lexicon II - Eighties-ism" width="320"></a> | **Res React Lexicon II - Eighties-ism** · beta<br>The sequel: 200 pads of found broadcast-age text across five decks.<br>[`beta/lexicon-ii/`](beta/lexicon-ii) |
-| <a href="gallery/README.md#res-react-test-card"><img src="gallery/testcard/hero.jpg" alt="Res React Test Card" width="320"></a> | **Res React Test Card** · beta<br>Pure signal: every pad a typographic test pattern, all of them moving under live WaveWarp.<br>[`beta/testcard/`](beta/testcard) |
+| <a href="gallery/README.md#res-react-test-card"><img src="gallery/testcard/hero.jpg" alt="Res React Test Card" width="320"></a> | **Res React Test Card** · beta<br>Pure signal: every pad a typographic test pattern. The bottom row moves by itself; the other rows start almost still, so their words can be read.<br>[`beta/testcard/`](beta/testcard) |
 | <a href="gallery/README.md#res-react-nisei"><img src="gallery/nisei/hero.jpg" alt="Res React Nisei" width="320"></a> | **Res React Nisei** · beta<br>Archival testimony, poetry, documents and places from the Japanese American experience, for Nisei Week.<br>[`beta/nisei/`](beta/nisei) |
-| *no frame: its two 27-minute video masters live outside the repo and were not on this machine, so Avenue showed black* | **EarthSearch EP01 Live Mix** · beta<br>Not a clip launcher: two 27-minute masters that never stop, and a surface that shapes them.<br>[`beta/earthsearch/`](beta/earthsearch) |
+| *no picture yet* | **Res React Telemetry** · beta<br>Five fictional instruments that all measure the room: a heart monitor, a seismograph, VU meters, a polygraph and a Geiger counter. Opened in Avenue 7.29, not yet played to music.<br>[`beta/telemetry/`](beta/telemetry) |
+| *no picture: its two 27-minute films are not included* | **EarthSearch EP01 Live Mix** · beta<br>Not a clip launcher: two 27-minute masters that never stop, and a surface that shapes them.<br>[`beta/earthsearch/`](beta/earthsearch) |
 | <a href="gallery/README.md#dead-air---listening-posts"><img src="gallery/dead-air/hero.jpg" alt="Dead Air - Listening Posts" width="320"></a> | **Dead Air - Listening Posts** · beta<br>Five rooms where someone is listening to the dark, and the dark, occasionally, replies.<br>[`beta/dead-air/`](beta/dead-air) |
 | <a href="gallery/README.md#dew-line---the-spinningwork"><img src="gallery/dew-line/hero.jpg" alt="Dew Line - The Spinningwork" width="320"></a> | **Dew Line - The Spinningwork** · beta<br>A spider builds an early-warning station out of silk and casts her shadow on every star the net catches.<br>[`beta/dew-line/`](beta/dew-line) |
 | <a href="gallery/README.md#the-library-and-the-hand---gusto"><img src="gallery/library-hand/hero.jpg" alt="The Library And The Hand - GUSTO" width="320"></a> | **The Library And The Hand - GUSTO** · beta<br>GUSTO, a proposed robot that fetches, flips, mixes and scratches real vinyl; stylus-cyan is documented, cue-orange proposed.<br>[`beta/library-hand/`](beta/library-hand) |
 | <a href="gallery/README.md#studio-one---war-of-the-worlds-1938"><img src="gallery/studio-one/hero.jpg" alt="Studio One - War Of The Worlds 1938" width="320"></a> | **Studio One - War Of The Worlds 1938** · beta<br>For the broadcast's 88th anniversary: CBS Studio One, Grovers Mill, the Visitors, New York, the Morning After.<br>[`beta/studio-one/`](beta/studio-one) |
 | <a href="gallery/README.md#signal-lost---transmission-from-tomorrow"><img src="gallery/signal-lost/hero.jpg" alt="Signal Lost - Transmission From Tomorrow" width="320"></a> | **Signal Lost - Transmission From Tomorrow** · beta<br>The OldTimeRadio pipeline as a show, including a VJ journey through the workflow one node per scene.<br>[`beta/signal-lost/`](beta/signal-lost) |
 | <a href="gallery/README.md#the-manual---avenue-7281"><img src="gallery/the-manual/hero.jpg" alt="The Manual - Avenue 7.28.1" width="320"></a> | **The Manual - Avenue 7.28.1** · beta<br>A composition about Resolume itself: the vocabulary, the clip, parameter animation, the 62 blend modes, this rig.<br>[`beta/the-manual/`](beta/the-manual) |
-| <a href="gallery/README.md#the-surface---apc40-mkii--midi"><img src="gallery/the-surface/hero.jpg" alt="The Surface - APC40 mkII + MIDI" width="320"></a> | **The Surface - APC40 mkII + MIDI** · beta<br>The controller every pack here is played on, drawn as schematics, every number from Akai's protocol document.<br>[`beta/the-surface/`](beta/the-surface) |
+| <a href="gallery/README.md#the-surface---apc40-mkii--midi"><img src="gallery/the-surface/hero.jpg" alt="The Surface - APC40 mkII + MIDI" width="320"></a> | **The Surface - APC40 mkII + MIDI** · beta<br>The controller every pack here is played on, drawn as schematics; its numbers come from Akai's protocol document.<br>[`beta/the-surface/`](beta/the-surface) |
 | <a href="gallery/README.md#the-mixers---v-4-mxpro-mx-1--jvc"><img src="gallery/the-mixers/hero.jpg" alt="The Mixers - V-4, MXPro, MX-1 + JVC" width="320"></a> | **The Mixers - V-4, MXPro, MX-1 + JVC** · beta<br>Three video mixers (Edirol V-4, Videonics MXPro, MX-1), a JVC S-VHS deck beside a pro edit controller, and the APC40 itself; LEFT and RIGHT walk the six decks.<br>[`beta/the-mixers/`](beta/the-mixers) |
 | <a href="gallery/README.md#open-house---new-year-countdown"><img src="gallery/open-house/hero.jpg" alt="Open House - New Year Countdown" width="320"></a> | **Open House - New Year Countdown** · beta<br>Sixty windows go dark one by one, then the whole block throws its shutters open. The last minute runs by itself, from every scene.<br>[`beta/open-house/`](beta/open-house) |
 | <a href="gallery/README.md#the-night-shift"><img src="gallery/night-shift/hero.jpg" alt="The Night Shift" width="320"></a> | **The Night Shift** · beta<br>A moth drinks from one Datura flower and carries pollen to another. Drawn by seven shaders that Astra (GPT 6.3) wrote.<br>[`beta/night-shift/`](beta/night-shift) |
-| <a href="gallery/README.md#ecdysis---complete-metamorphosis"><img src="gallery/ecdysis/hero.jpg" alt="Ecdysis - Complete Metamorphosis" width="320"></a> | **Ecdysis - Complete Metamorphosis** · beta<br>A caterpillar takes itself apart and becomes a moth. Drawn by eight shaders that Neon (Gemini 4) wrote.<br>[`beta/ecdysis/`](beta/ecdysis) |
+| <a href="gallery/README.md#ecdysis---complete-metamorphosis"><img src="gallery/ecdysis/hero.jpg" alt="Ecdysis - Complete Metamorphosis" width="320"></a> | **Ecdysis - Complete Metamorphosis** · beta<br>A caterpillar takes itself apart and becomes a Painted Lady butterfly. Drawn by eight shaders that Neon (Gemini 4) wrote.<br>[`beta/ecdysis/`](beta/ecdysis) |
 | <a href="gallery/README.md#path-dependence"><img src="gallery/path-dependence/hero.jpg" alt="Path Dependence" width="320"></a> | **Path Dependence** · beta<br>Pictures that remember how they got here, made with this kit's own Path plugins.<br>[`beta/path-dependence/`](beta/path-dependence) |
+| <a href="gallery/README.md#3dster-plus-pack"><img src="gallery/3dster-plus-pack/hero.jpg" alt="3Dster Plus Pack" width="320"></a> | **3Dster Plus Pack** · beta<br>All 163 shaders and all 38 objects of the 3Dster plugin, one scene each: 28 decks in the order of its Shader menu.<br>[`beta/3dster-plus-pack/`](beta/3dster-plus-pack) |
 
 <!-- gallery:end -->
+
+Thirteen of the packs use this kit's own plugins (DLL files), which run on
+Windows only. Open House, The Night Shift, Ecdysis, Path Dependence and the 3Dster
+Plus Pack are mostly black without them; the other eight only lose their 3D models and schematics.
+[Install a pack from `beta/`](INSTALL.md#install-a-pack-from-beta) lists what
+each pack needs.
 
 ## What this is
 
@@ -49,25 +75,56 @@ Four things, in Resolume's own terms:
    every physical control without external media. Its matching preset makes
    buttons toggle, faders travel, knobs rotate, and hardware LEDs follow the
    APC40 mkII's actual color capabilities.
-2. **The Electric Zentropa performance suites.** A gorgeous, ready-to-play interface built entirely from native Resolume sources. Choose between **Lost Buttons** for bulletproof on-screen UI reliability, or **True Button Toggles** to bring the controller's physical grid to life with full RGB LED colors.
-3. **Experimental performance instruments.** The earlier audio-reactive and
-   Orbit compositions, their controller presets, FFT manifests, and custom
-   FFGL plugins remain available under `beta/` and the supporting folders.
-   They are useful building material, but their controller pairings are not
-   part of the verified stable release.
-4. **The prompts and protocols that made both.** Nine copy-paste prompts
+2. **Electric Zentropa.** A second on-screen APC40 mkII, made of animated
+   video clips, with a controller preset for each of its two editions. The
+   clips are not included: read [its section](#electric-zentropa) first.
+3. **Experimental performance instruments.** Twenty compositions under
+   `beta/`, each with its own controller preset: from the first
+   audio-reactive and Orbit sets to Open House, a New Year countdown. They
+   are useful building material, but their controller pairings are not part
+   of the verified stable release. The Orbit manifests are in `manifests/`.
+   The FFGL plugins are in `plugins/`; those of Open House, The Night Shift
+   and Ecdysis are in the packs' own folders.
+4. **The prompts and protocols behind them.** Ten copy-paste prompts
    so an agent does the same against YOUR composition and YOUR hardware,
    plus the crash-tested rules for letting an agent drive Avenue at all.
 
-No external clip files are required by the stable visual twin.
+No external clip files are required by the stable visual twin. Its labels use a
+free font that does not come with Windows:
+[Barlow Condensed](INSTALL.md#2-install-the-composition).
 
 ## Repo tree
 
 ```
 apc40mkii-kit/
-  manifests/    orbit_gen_O1..O5.json - the five decks as machine-readable
-                specs: per cell source, FFT band/gain/fallback/floor, mood
-                notes, user slots, native fallbacks for custom sources
+  compositions/ APC40_Visual_QA_148.avc - verified 148-control APC40 twin
+                two Electric Zentropa editions (their 270 clips are not included)
+  controllers/  APC 40 MK II - Visual QA.xml - verified 203-shortcut preset
+                the Electric Zentropa presets
+  beta/         20 more compositions, each with its own preset
+                OPERATOR_STANDARD.md - the controls that most packs share
+                compositions/ controllers/ - Res React Live Gen and Orbit Gen
+                lexicon/ lexicon-ii/ testcard/ nisei/ telemetry/
+                  - instruments made of text
+                dead-air/ dew-line/ library-hand/ studio-one/ signal-lost/
+                the-manual/ the-surface/ the-mixers/
+                  - packs whose 3D models and schematics need the DLL
+                    files in plugins/path/ (Windows only)
+                open-house/ night-shift/ ecdysis/ path-dependence/
+                  - packs that need DLL files (Windows only)
+                earthsearch/ - needs two long films that are not included
+                apc-colour-lab/ - try pad colors on an emulated APC40
+                streamdeck-animated-v3/ - working files of Electric Zentropa
+                tools/ - the scripts that build and check the packs
+  plugins/      dll/ - the five React plugins, ready to copy
+                path/ - 3Dster, which plays any 3D model with your music, the
+                  other Path plugins, and an app that runs them without Resolume
+                from-glsl/ - turns a shader into a Resolume source
+  gallery/      a picture card for every photographed composition
+  manifests/    orbit_gen_O1..O5.json - the five Orbit decks of July 2026 as
+                machine-readable specs: per cell source, FFT
+                band/gain/fallback/floor, mood notes, user slots, native
+                fallbacks for custom sources
   prompts/      01-first-contact      - verify the agent<->Resolume loop (5 min)
                 02-fft-starter-comp   - build a 4-layer reactive instrument
                 03-apc40-layout       - agent WRITES your controller preset
@@ -80,10 +137,6 @@ apc40mkii-kit/
                                         its banks/colors and maps to it
                 10-apc40-v2-overnight - unattended V2 chassis + FFT build on top
                                         of the frozen 148-control visual twin
-  compositions/ APC40_Visual_QA_148.avc - verified 148-control APC40 twin
-  controllers/  APC 40 MK II - Visual QA.xml - verified 203-shortcut preset
-  beta/         older audio-reactive + Orbit compositions and controller presets
-                lexicon/ - the wordplay instrument: 40 pads = 40 words (untested)
   docs/         CONTROL_LOGIC.md          - THE control law: safety rails + knob design
                 CONTROLLER_VISUAL_TWIN_PLAYBOOK.md - reusable build guide + lessons learned
                 APC40_Standard_Layout.md  - beta performance-layout design
@@ -97,38 +150,41 @@ apc40mkii-kit/
 
 ## Just want to play? -> [INSTALL.md](INSTALL.md)
 
-One page, four copy-paste steps: composition, plugins, controller preset,
-audio. No AI, no coding, ~10 minutes to a lit grid.
+One page: download the kit, install the visual twin, or install a pack from
+`beta/` with its plugins, controller preset and audio input. No AI, no coding.
 
 ## Installing the APC40 mkII shortcuts (never done this before? read this)
 
 The preset is just an XML file you copy into one folder, then pick from a
 menu. Step by step:
 
-1. Download `controllers/APC 40 MK II - Visual QA.xml`.
+1. Open [`controllers/APC 40 MK II - Visual QA.xml`](controllers/APC%2040%20MK%20II%20-%20Visual%20QA.xml)
+   on GitHub and press its download button. If you downloaded the whole kit,
+   you already have the file.
 2. Close Resolume if it is running.
 3. Open File Explorer (Finder on Mac) and go to your Documents folder,
    then into `Resolume Avenue` > `Shortcuts` > `MIDI`. Notes: if you run
    Arena the folder says `Resolume Arena`; if Windows keeps your Documents
    in OneDrive, it is OneDrive's Documents folder; if `Shortcuts\MIDI`
-   does not exist yet, start Resolume once, press Ctrl+M then Escape, and
-   the folder appears.
+   does not exist yet, create it.
 4. Copy the XML file into that `MIDI` folder. That is the whole install.
 5. Plug in the APC40 mkII BEFORE starting Resolume, then start Resolume
    and open `compositions/APC40_Visual_QA_148.avc`.
 6. In Resolume: Avenue (or Arena) menu > Preferences > MIDI. You will see
    "APC40 mkII" listed as a device. Turn it ON as an input AND as an
    output - both checkboxes. Output is what makes the pads light up.
-7. Still in that MIDI preferences panel, choose
-   `APC 40 MK II - Visual QA`.
-8. Close Preferences and trigger column 1 once if the labels are dark.
+   Close Preferences.
+7. Open the Shortcuts menu > Edit MIDI. The Shortcuts panel has a list of
+   presets: choose `APC 40 MK II - Visual QA` if it is not chosen already.
+   Press Escape to leave.
+8. Trigger column 1 once if the labels are dark.
    Buttons toggle their matching witnesses; faders move vertically; knobs
    rotate; the crossfader moves horizontally.
 
 If something misbehaves: no lights means output was not enabled (step 6);
 wrong clips launching means another app (like Ableton) grabbed the
 controller first - close it and power-cycle the APC; the preset missing
-from the dropdown means the XML landed in the wrong folder (step 3).
+from the list means the XML landed in the wrong folder (step 3).
 Full troubleshooting: `controllers/INSTALL.md`. The stable control inventory
 is in `docs/APC40_Visual_QA_Control_Map.xlsx` and
 `docs/APC40_native_addresses.md`.
@@ -176,15 +232,19 @@ zero AI involved; the prompts document how to repeat the method.
 
 ## Beta performance experiments
 
-Three Pulse cells reference sources that are not stock Avenue: Fable Pulsar
-(a custom FFGL source - CP1919 pulsar ridgelines, stateless, 7 scalar
-params) and two Wire patches (Golden Flicker Reel, Geometry Pattern Maker).
-Every such cell is marked `custom_source` with a native `fallback` - the set
-plays without them. The audio-reactive and Orbit `.avc` files and their controller
-presets are retained under `beta/`; they are not claimed as end-to-end
-controller-verified builds. Prompt 06 documents the plugin build path.
+Nine cells in the five Orbit manifests name sources that are not stock
+Avenue: one uses React Pulsar, this kit's own FFGL source in `plugins/`
+(CP1919 pulsar ridgelines, stateless, 7 scalar params), and eight use two
+Wire patches that are not included (Golden Flicker Reel, Geometry Pattern
+Maker, four cells each). Every such cell is marked `custom_source` with a
+native `fallback` - the set plays without them, and the shipped Orbit
+composition uses none of the three. That composition got new pictures on
+25 December 2026; the manifests describe the version of July. The
+audio-reactive and Orbit `.avc` files and their controller presets are retained
+under `beta/`; they are not claimed as end-to-end controller-verified builds.
+Prompt 06 documents the plugin build path.
 
-### Coming next: Res React Lexicon — the controller as a sentence machine
+### Res React Lexicon — the controller as a sentence machine
 
 What if every pad were a word?
 
@@ -205,11 +265,11 @@ typographic grounds. Every combination parses. Track Select fires a whole senten
 scene buttons drop a single grammar slot out of it; the faders are how present each slot
 is. Every one of the 40 pads carries its own eight dials, and dial 1 runs Text Block Size
 across 0.5-10 — a small turn takes one word from a line of text to the entire screen.
-Field rides the bass and Mark rides the highs, while the three word rows stay deliberately
-static, because the sentence has to stay readable.
+Field rides the bass and Mark rides the highs, while the three word rows do not follow the
+music, because the sentence has to stay readable.
 
-It is **100% native Text Block**. Zero video files, zero FFGL, zero Wire, nothing to
-install — 5 layers, 8 columns, 40 clips, 98 shortcuts, one composition that opens anywhere.
+All 40 clips are **native Text Block** with effects that come with Avenue. No video files, no
+plugins, nothing to install — 5 layers, 8 columns, 208 shortcuts.
 
 **Not verified yet.** It was built and played through the API on Avenue 7.27.1, but the
 hardware has not been in the loop — no pad physically pressed, no LED colour confirmed on
@@ -249,7 +309,7 @@ live calibration, extreme-state QA, process hygiene, and rollback. Then give
 the [any-controller execution prompt](docs/ANY_CONTROLLER_VISUAL_TWIN_PROMPT.md)
 to an agent.
 
-Choose the product deliberately: the beta 91-shortcut performance design
+Choose the product deliberately: the beta 199-shortcut performance design
 launches and controls a show; the stable 148-control, 203-shortcut Visual QA
 preset mirrors the physical surface for diagnosis. A visual twin may
 intentionally fan one raw CC into wake, opacity, and motion records. That is
@@ -275,30 +335,48 @@ The stability protocol in `docs/` is not optional reading - every rule in it
 was paid for with a real crash. Saves always require the human's explicit
 confirmation; the prompts are written that way on purpose.
 
-As-is, PRs welcome, no support promised. Kit text, manifests, prompts:
-MIT (see LICENSE). Placard facts carry their citations inline - corrections
-are the most welcome PR of all.
+As-is, PRs welcome, no support promised. Everything made for this kit is under
+the MIT license (see [LICENSE](LICENSE)): text, manifests, prompts,
+compositions, controller presets, shaders, code and the plugin DLL files. The
+DLL files also contain parts of the FFGL SDK and of GLEW, which have their own
+licenses: see the [plugin page](plugins/README.md). Words that a pack quotes
+from other people are not ours to license. Placard facts carry their citations
+inline - corrections are the most welcome PR of all.
 
 
 ## Electric Zentropa
 
-In the stable release folders (`compositions/` and `controllers/`), you will find two matched editions of the Electric Zentropa UI:
+An on-screen APC40 mkII made of animated video clips: touch a control on the
+hardware and its picture reacts. There are two editions, each with a
+composition in `compositions/` and a preset in `controllers/`.
 
-1. **Lost Buttons** (`APC40MKII_Electric_Zentropa_Lost_Buttons`)
-   This edition maps all physical Note buttons to `connectnextclip` for rock-solid on-screen UI reliability, intentionally sacrificing physical button LED toggle states in exchange for bulletproof performance. 
+**The clips are not included.** Both compositions need the same 270 video
+files, which are not in this repository. Without them the on-screen controls
+stay empty. If you want an on-screen APC40 that needs no clips, use the
+stable visual twin.
 
-2. **True Button Toggles** (`APC40MKII_Electric_Zentropa_True_Button_Toggles`)
-   This edition retains Resolume's native toggle mapping. It features the fully engineered LED feedback with precise colors matching the on-screen grid, at the cost of potential desyncs with the on-screen UI during heavy usage.
+Which edition to choose:
 
-In both editions, all Continuous Controllers (Faders and Knobs) retain their pristine absolute/relative behaviors.
+1. **Lost Buttons** (`APC40MKII_Electric_Zentropa_Lost_Buttons`), if the
+   picture matters most. Every press of a button switches its picture
+   (`connectnextclip`), but the button lamps on the APC40 do not show on and
+   off.
+2. **True Button Toggles** (`APC40MKII_Electric_Zentropa_True_Button_Toggles`),
+   if the lamps matter most. Every button is a Resolume toggle and its lamp
+   shows on and off, except the eight crossfader A/B buttons, whose lamps do
+   not change. In heavy use the picture can get out of step.
+
+Faders and knobs are mapped the same way in both.
+
+The first picture shows Electric Zentropa with its clips. The second shows the
+controls as text labels with their MIDI addresses.
 
 ![Electric Zentropa performance interface](docs/Electric_Zentropa_Interface.png)
 ![Electric Zentropa animated controller mapping](docs/Electric_Zentropa_Animated_Mapping.jpg)
 
 ### Electric Zentropa in Motion
 
-These compressed 720p H.264 demos retain their AAC stereo audio, so you can
-see and hear the controller surface react in performance.
+Three 720p videos with sound.
 
 **Demo 1 - Performance interface**
 
@@ -314,7 +392,21 @@ https://github.com/user-attachments/assets/cd932d0e-1d80-4dd5-ad71-44f53244eb99
 
 ### Installing the Presets
 
-Each edition is an identically named `.avc` + `.xml` pair. Copy the XML from `controllers/` into the Resolume Avenue `Shortcuts/MIDI` folder, restart Avenue so it registers the preset, and then open the matching `.avc` composition. Enable the APC40 mkII as both MIDI input and output, and select the corresponding preset from the shortcuts dropdown.
+The steps are the same as for
+[the visual twin](#installing-the-apc40-mkii-shortcuts-never-done-this-before-read-this),
+with the edition's own `.avc` and `.xml`.
+The `.avc` and the `.xml` of an edition have the same file name, but the preset
+has another name inside the file. Look for both names in the list; we have not
+tested which one Avenue shows.
+
+| Edition | Name inside the preset file |
+|---|---|
+| Lost Buttons | `APC 40 MK II - Visual QA` |
+| True Button Toggles | `APC40MKII_ELECTRIC_ZENTROPA_BUTTONPULSE_FFT_v2` |
+
+The Lost Buttons preset has the same inside name as the preset of the visual
+twin, so keep only one of those two files in the `MIDI` folder. The Lost Buttons
+composition asks for another preset when it opens: choose this one by hand.
 
 ## Dedication
 

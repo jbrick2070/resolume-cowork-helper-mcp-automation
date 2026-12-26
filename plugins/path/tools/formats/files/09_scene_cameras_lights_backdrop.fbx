@@ -1,0 +1,110 @@
+; FBX 7.4.0 project file
+FBXHeaderExtension:  {
+    FBXHeaderVersion: 1003
+    FBXVersion: 7400
+}
+GlobalSettings:  {
+    Version: 1000
+    Properties70:  {
+        P: "UpAxis", "int", "Integer", "", 1
+        P: "UpAxisSign", "int", "Integer", "", 1
+        P: "FrontAxis", "int", "Integer", "", 2
+        P: "FrontAxisSign", "int", "Integer", "", 1
+        P: "CoordAxis", "int", "Integer", "", 0
+        P: "CoordAxisSign", "int", "Integer", "", 1
+        P: "OriginalUpAxis", "int", "Integer", "", 1
+        P: "OriginalUpAxisSign", "int", "Integer", "", 1
+        P: "UnitScaleFactor", "double", "Number", "", 1.0
+    }
+}
+Objects:  {
+    Geometry: 100, "Geometry::HeroCube", "Mesh" {
+        Vertices: *24 {
+            a: -1,-1,-1,1,-1,-1,1,1,-1,-1,1,-1,-1,-1,1,1,-1,1,1,1,1,-1,1,1
+        }
+        PolygonVertexIndex: *24 {
+            a: 4,5,6,-8,1,0,3,-3,5,1,2,-7,0,4,7,-4,7,6,2,-4,0,1,5,-5
+        }
+    }
+    Geometry: 101, "Geometry::HiddenHelper", "Mesh" {
+        Vertices: *24 {
+            a: -3,-3,-3,3,-3,-3,3,3,-3,-3,3,-3,-3,-3,3,3,-3,3,3,3,3,-3,3,3
+        }
+        PolygonVertexIndex: *24 {
+            a: 4,5,6,-8,1,0,3,-3,5,1,2,-7,0,4,7,-4,7,6,2,-4,0,1,5,-5
+        }
+    }
+    Geometry: 102, "Geometry::StudioFloor", "Mesh" {
+        Vertices: *12 {
+            a: -250,-1,-250,250,-1,-250,250,-1,250,-250,-1,250
+        }
+        PolygonVertexIndex: *4 {
+            a: 0,3,2,-2
+        }
+    }
+    NodeAttribute: 110, "NodeAttribute::MainCam", "Camera" {
+        TypeFlags: "Camera"
+    }
+    NodeAttribute: 111, "NodeAttribute::KeyLight", "Light" {
+        TypeFlags: "Light"
+    }
+    Model: 200, "Model::HeroCube", "Mesh" {
+        Version: 232
+        Properties70:  {
+            P: "Visibility", "Visibility", "", "A", 1
+        }
+    }
+    Model: 201, "Model::HiddenHelper", "Mesh" {
+        Version: 232
+        Properties70:  {
+            P: "Visibility", "Visibility", "", "A", 0
+            P: "Lcl Translation", "Lcl Translation", "", "A", 10, 0, 0
+        }
+    }
+    Model: 202, "Model::StudioFloor", "Mesh" {
+        Version: 232
+        Properties70:  {
+            P: "Visibility", "Visibility", "", "A", 1
+        }
+    }
+    Model: 210, "Model::MainCam", "Camera" {
+        Version: 232
+        Properties70:  {
+            P: "Lcl Translation", "Lcl Translation", "", "A", 0, 5, 15
+        }
+    }
+    Model: 211, "Model::KeyLight", "Light" {
+        Version: 232
+        Properties70:  {
+            P: "Lcl Translation", "Lcl Translation", "", "A", 10, 20, 10
+        }
+    }
+    Material: 300, "Material::HeroRed", "" {
+        Version: 102
+        ShadingModel: "lambert"
+        Properties70:  {
+            P: "DiffuseColor", "Color", "", "A", 0.95, 0.15, 0.15
+        }
+    }
+    Material: 301, "Material::FloorGray", "" {
+        Version: 102
+        ShadingModel: "lambert"
+        Properties70:  {
+            P: "DiffuseColor", "Color", "", "A", 0.25, 0.25, 0.25
+        }
+    }
+}
+Connections:  {
+    C: "OO", 200, 0
+    C: "OO", 201, 0
+    C: "OO", 202, 0
+    C: "OO", 210, 0
+    C: "OO", 211, 0
+    C: "OO", 100, 200
+    C: "OO", 300, 200
+    C: "OO", 101, 201
+    C: "OO", 102, 202
+    C: "OO", 301, 202
+    C: "OO", 110, 210
+    C: "OO", 111, 211
+}

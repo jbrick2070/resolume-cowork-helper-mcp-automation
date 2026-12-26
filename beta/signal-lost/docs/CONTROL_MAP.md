@@ -5,41 +5,41 @@
 
 | control | physical | path | note |
 |---|---|---|---|
-| Pad R1C1 Bakelite | PAD row 1 col 1 n0 | `/composition/layers/1/clips/1/connect` | BED layer, column 1 |
-| Pad R1C2 Bakelite | PAD row 1 col 2 n1 | `/composition/layers/1/clips/2/connect` | BED layer, column 2 |
-| Pad R1C3 Bakelite | PAD row 1 col 3 n2 | `/composition/layers/1/clips/3/connect` | BED layer, column 3 |
-| Pad R1C4 Script Ruling | PAD row 1 col 4 n3 | `/composition/layers/1/clips/4/connect` | BED layer, column 4 |
-| Pad R1C5 Bakelite | PAD row 1 col 5 n4 | `/composition/layers/1/clips/5/connect` | BED layer, column 5 |
-| Pad R1C6 Bakelite | PAD row 1 col 6 n5 | `/composition/layers/1/clips/6/connect` | BED layer, column 6 |
-| Pad R1C7 Script Ruling | PAD row 1 col 7 n6 | `/composition/layers/1/clips/7/connect` | BED layer, column 7 |
-| Pad R1C8 Bakelite | PAD row 1 col 8 n7 | `/composition/layers/1/clips/8/connect` | BED layer, column 8 |
+| Pad R1C1 Silk | PAD row 1 col 1 n0 | `/composition/layers/1/clips/1/connect` | BED layer, column 1 |
+| Pad R1C2 Zebra | PAD row 1 col 2 n1 | `/composition/layers/1/clips/2/connect` | BED layer, column 2 |
+| Pad R1C3 Rays | PAD row 1 col 3 n2 | `/composition/layers/1/clips/3/connect` | BED layer, column 3 |
+| Pad R1C4 Crazy | PAD row 1 col 4 n3 | `/composition/layers/1/clips/4/connect` | BED layer, column 4 |
+| Pad R1C5 Waves | PAD row 1 col 5 n4 | `/composition/layers/1/clips/5/connect` | BED layer, column 5 |
+| Pad R1C6 Ripple | PAD row 1 col 6 n5 | `/composition/layers/1/clips/6/connect` | BED layer, column 6 |
+| Pad R1C7 Strands | PAD row 1 col 7 n6 | `/composition/layers/1/clips/7/connect` | BED layer, column 7 |
+| Pad R1C8 Whirl | PAD row 1 col 8 n7 | `/composition/layers/1/clips/8/connect` | BED layer, column 8 |
 | Pad R2C1 Cold Filaments | PAD row 2 col 1 n8 | `/composition/layers/2/clips/1/connect` | BODY layer, column 1 |
-| Pad R2C2 Tuning Dial | PAD row 2 col 2 n9 | `/composition/layers/2/clips/2/connect` | BODY layer, column 2 |
-| Pad R2C3 Tuning Dial | PAD row 2 col 3 n10 | `/composition/layers/2/clips/3/connect` | BODY layer, column 3 |
+| Pad R2C2 Dark Sheet | PAD row 2 col 2 n9 | `/composition/layers/2/clips/2/connect` | BODY layer, column 2 |
+| Pad R2C3 Dark Sheet | PAD row 2 col 3 n10 | `/composition/layers/2/clips/3/connect` | BODY layer, column 3 |
 | Pad R2C4 Feed Lines | PAD row 2 col 4 n11 | `/composition/layers/2/clips/4/connect` | BODY layer, column 4 |
 | Pad R2C5 Magic Eye Wide | PAD row 2 col 5 n12 | `/composition/layers/2/clips/5/connect` | BODY layer, column 5 |
 | Pad R2C6 Tuning Dial | PAD row 2 col 6 n13 | `/composition/layers/2/clips/6/connect` | BODY layer, column 6 |
 | Pad R2C7 Act Card Hatch | PAD row 2 col 7 n14 | `/composition/layers/2/clips/7/connect` | BODY layer, column 7 |
 | Pad R2C8 Tuning Dial | PAD row 2 col 8 n15 | `/composition/layers/2/clips/8/connect` | BODY layer, column 8 |
-| Pad R3C1 Dark Dial | PAD row 3 col 1 n16 | `/composition/layers/3/clips/1/connect` | FIGURE layer, column 1 |
-| Pad R3C2 Station Band | PAD row 3 col 2 n17 | `/composition/layers/3/clips/2/connect` | FIGURE layer, column 2 |
-| Pad R3C3 Dial Needle | PAD row 3 col 3 n18 | `/composition/layers/3/clips/3/connect` | FIGURE layer, column 3 |
-| Pad R3C4 RSS Reader | PAD row 3 col 4 n19 | `/composition/layers/3/clips/4/connect` | FIGURE layer, column 4 |
-| Pad R3C5 Theme Swell | PAD row 3 col 5 n20 | `/composition/layers/3/clips/5/connect` | FIGURE layer, column 5 |
-| Pad R3C6 Magic Eye | PAD row 3 col 6 n21 | `/composition/layers/3/clips/6/connect` | FIGURE layer, column 6 |
+| Pad R3C1 Table Radio | PAD row 3 col 1 n16 | `/composition/layers/3/clips/1/connect` | FIGURE layer, column 1 |
+| Pad R3C2 Superhet Receiver | PAD row 3 col 2 n17 | `/composition/layers/3/clips/2/connect` | FIGURE layer, column 2 |
+| Pad R3C3 Transmitter | PAD row 3 col 3 n18 | `/composition/layers/3/clips/3/connect` | FIGURE layer, column 3 |
+| Pad R3C4 Headline Machine | PAD row 3 col 4 n19 | `/composition/layers/3/clips/4/connect` | FIGURE layer, column 4 |
+| Pad R3C5 Theme Record | PAD row 3 col 5 n20 | `/composition/layers/3/clips/5/connect` | FIGURE layer, column 5 |
+| Pad R3C6 Announcer | PAD row 3 col 6 n21 | `/composition/layers/3/clips/6/connect` | FIGURE layer, column 6 |
 | Pad R3C7 Act Card | PAD row 3 col 7 n22 | `/composition/layers/3/clips/7/connect` | FIGURE layer, column 7 |
-| Pad R3C8 Dial Needle | PAD row 3 col 8 n23 | `/composition/layers/3/clips/8/connect` | FIGURE layer, column 8 |
+| Pad R3C8 Station Mast | PAD row 3 col 8 n23 | `/composition/layers/3/clips/8/connect` | FIGURE layer, column 8 |
 | Pad R4C1 Filament Glow | PAD row 4 col 1 n24 | `/composition/layers/4/clips/1/connect` | LIGHT layer, column 1 |
 | Pad R4C2 Dial Glow | PAD row 4 col 2 n25 | `/composition/layers/4/clips/2/connect` | LIGHT layer, column 2 |
 | Pad R4C3 Dial Glow | PAD row 4 col 3 n26 | `/composition/layers/4/clips/3/connect` | LIGHT layer, column 3 |
-| Pad R4C4 Dial Glow | PAD row 4 col 4 n27 | `/composition/layers/4/clips/4/connect` | LIGHT layer, column 4 |
+| Pad R4C4 LED Glow | PAD row 4 col 4 n27 | `/composition/layers/4/clips/4/connect` | LIGHT layer, column 4 |
 | Pad R4C5 Eye Glow | PAD row 4 col 5 n28 | `/composition/layers/4/clips/5/connect` | LIGHT layer, column 5 |
 | Pad R4C6 ON AIR | PAD row 4 col 6 n29 | `/composition/layers/4/clips/6/connect` | LIGHT layer, column 6 |
-| Pad R4C7 Dial Glow | PAD row 4 col 7 n30 | `/composition/layers/4/clips/7/connect` | LIGHT layer, column 7 |
-| Pad R4C8 Dial Glow | PAD row 4 col 8 n31 | `/composition/layers/4/clips/8/connect` | LIGHT layer, column 8 |
+| Pad R4C7 Sweep Light | PAD row 4 col 7 n30 | `/composition/layers/4/clips/7/connect` | LIGHT layer, column 7 |
+| Pad R4C8 LED Glow | PAD row 4 col 8 n31 | `/composition/layers/4/clips/8/connect` | LIGHT layer, column 8 |
 | Pad R5C1 [WARM UP] | PAD row 5 col 1 n32 | `/composition/layers/5/clips/1/connect` | TEXT layer, column 1 |
-| Pad R5C2 [TUNING] | PAD row 5 col 2 n33 | `/composition/layers/5/clips/2/connect` | TEXT layer, column 2 |
-| Pad R5C3 SIGNAL LOST | PAD row 5 col 3 n34 | `/composition/layers/5/clips/3/connect` | TEXT layer, column 3 |
+| Pad R5C2 Caption | PAD row 5 col 2 n33 | `/composition/layers/5/clips/2/connect` | TEXT layer, column 2 |
+| Pad R5C3 Caption | PAD row 5 col 3 n34 | `/composition/layers/5/clips/3/connect` | TEXT layer, column 3 |
 | Pad R5C4 News Ticker | PAD row 5 col 4 n35 | `/composition/layers/5/clips/4/connect` | TEXT layer, column 4 |
 | Pad R5C5 [MUSIC: THEME] | PAD row 5 col 5 n36 | `/composition/layers/5/clips/5/connect` | TEXT layer, column 5 |
 | Pad R5C6 ANNOUNCER: GOOD | PAD row 5 col 6 n37 | `/composition/layers/5/clips/6/connect` | TEXT layer, column 6 |
@@ -50,11 +50,11 @@
 
 | control | physical | path | note |
 |---|---|---|---|
-| SCENE 1 | SCENE LAUNCH 1 n82 | `/composition/columns/1/connect` | fires every layer's clip in column 1 |
-| SCENE 2 | SCENE LAUNCH 2 n83 | `/composition/columns/2/connect` | fires every layer's clip in column 2 |
-| SCENE 3 | SCENE LAUNCH 3 n84 | `/composition/columns/3/connect` | fires every layer's clip in column 3 |
-| SCENE 4 | SCENE LAUNCH 4 n85 | `/composition/columns/4/connect` | fires every layer's clip in column 4 |
-| SCENE 5 | SCENE LAUNCH 5 n86 | `/composition/columns/5/connect` | fires every layer's clip in column 5 |
+| SCENE 1 | SCENE LAUNCH 1 n82 | `/composition/columns/1/connect` | fires column 1 on every layer but SCOPE |
+| SCENE 2 | SCENE LAUNCH 2 n83 | `/composition/columns/2/connect` | fires column 2 on every layer but SCOPE |
+| SCENE 3 | SCENE LAUNCH 3 n84 | `/composition/columns/3/connect` | fires column 3 on every layer but SCOPE |
+| SCENE 4 | SCENE LAUNCH 4 n85 | `/composition/columns/4/connect` | fires column 4 on every layer but SCOPE |
+| SCENE 5 | SCENE LAUNCH 5 n86 | `/composition/columns/5/connect` | fires column 5 on every layer but SCOPE |
 | NEXT SCENE | UP n94 | `/composition/connectnextcolumn` |  |
 | PREVIOUS SCENE | DOWN n95 | `/composition/connectprevcolumn` |  |
 
@@ -318,11 +318,11 @@
 
 | control | physical | path | note |
 |---|---|---|---|
-| CLEAR THE GRID (BED) | STOP n92 | `/composition/layers/1/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (BODY) | STOP n92 | `/composition/layers/2/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (FIGURE) | STOP n92 | `/composition/layers/3/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (LIGHT) | STOP n92 | `/composition/layers/4/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
-| CLEAR THE GRID (TEXT) | STOP n92 | `/composition/layers/5/clear` | ejects the five pad layers; AURA/GRAIN/SCOPE stay |
+| CLEAR THE GRID (BED) | STOP n92 | `/composition/layers/1/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (BODY) | STOP n92 | `/composition/layers/2/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (FIGURE) | STOP n92 | `/composition/layers/3/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (LIGHT) | STOP n92 | `/composition/layers/4/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
+| CLEAR THE GRID (TEXT) | STOP n92 | `/composition/layers/5/clear` | ejects the five pad layers, BED included; AURA GRAIN SCOPE stay. Not every APC40 mkII has this button |
 
 ## Safety - stop all
 
@@ -391,7 +391,7 @@
 | control | physical | path | note |
 |---|---|---|---|
 | Master fader | MASTER fader CC14 | `/composition/master` |  |
-| CROSSFADE environment <-> figures | CROSSFADER CC15 | `/composition/crossfader/phase` | left: BED BODY AURA only. right: FIGURE LIGHT TEXT only. centre: everything |
+| CROSSFADER | CROSSFADER CC15 | `/composition/crossfader/phase` | left takes out FIGURE LIGHT. right takes out BED BODY AURA. TEXT GRAIN SCOPE stay up. centre: everything |
 
 ## Banks and macros
 
@@ -416,7 +416,7 @@
 | Track knob 4 - MID RELEASE (Bloom) | TRACK knob 4 CC51 | `/composition/video/effects/bloom/effect/amount/behaviour/fallback` |  |
 | Track knob 5 - HIGH DEPTH (ShiftRGB) | TRACK knob 5 CC52 | `/composition/video/effects/shiftrgb/effect/distance/behaviour/gain` |  |
 | Track knob 6 - HIGH RELEASE (ShiftRGB) | TRACK knob 6 CC53 | `/composition/video/effects/shiftrgb/effect/distance/behaviour/fallback` |  |
-| Track knob 7 - SCOPE DEPTH | TRACK knob 7 CC54 | `/composition/layers/8/clips/1/video/source/amplitude/behaviour/gain` |  |
+| Track knob 7 - SCOPE DEPTH | TRACK knob 7 CC54 | `/composition/layers/8/clips/1/video/source/sinewave/amplitude/behaviour/gain` |  |
 | Track knob 8 - TIME (speed 0..2x) | TRACK knob 8 CC55 | `/composition/speed` | every generator breathes faster or slower |
 
 ## FX master
@@ -438,4 +438,4 @@
 
 | control | physical | path | note |
 |---|---|---|---|
-| FFT GAIN (global input gain) | TEMPO knob CC13 | `/audiodevicemanager/params/fftinputgain` | turn up when the picture is too calm, down when it slams; the same knob on every composition |
+| FFT GAIN (global input gain) | TEMPO knob CC13 | `/audiodevicemanager/params/fftinputgain` | turn up when the picture is too calm, down when it slams; the same knob in every pack |

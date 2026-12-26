@@ -1,0 +1,22 @@
+mtllib 05_inverted_alpha_and_cutout.mtl
+# Left quad: opaque green image + separate circle cutout map_d
+v -1.2 -0.5 0.0
+v -0.2 -0.5 0.0
+v -0.2  0.5 0.0
+v -1.2  0.5 0.0
+# Right quad: orange material with broken d 0 / Tr 1 (should stay visible, not vanish)
+v  0.2 -0.5 0.0
+v  1.2 -0.5 0.0
+v  1.2  0.5 0.0
+v  0.2  0.5 0.0
+vt 0.0 0.0
+vt 1.0 0.0
+vt 1.0 1.0
+vt 0.0 1.0
+vn 0.0 0.0 1.0
+usemtl CutoutDecal
+f 1/1/1 2/2/1 3/3/1
+f 1/1/1 3/3/1 4/4/1
+usemtl InvertedTrOpaque
+f 5/1/1 6/2/1 7/3/1
+f 5/1/1 7/3/1 8/4/1

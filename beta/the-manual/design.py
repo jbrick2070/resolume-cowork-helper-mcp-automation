@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+raise SystemExit("Kept here as a record of how this pack was made. It is not meant to be run from this repository.")
 """
 design.py - THE MANUAL, a stock-only Avenue 7.28.1 instrument about Avenue
 itself: its vocabulary, its clip menus, its parameter animation, its 62 blend
@@ -250,11 +251,11 @@ def deck1():
           label(8, "SOURCE > CLIP FX > LAYER\n> GROUP > COMP FX\n> OUTPUT", font=VAL, size=0.8),
           blank(6, 8), noise(8), vu(8)]
     return {"name": "Vocabulary", "slug": "vocabulary", "theme": "manual",
-            "world": ("Basic Vocabulary, drawn: the composition framed in blue, the deck as a button under the grid, the "
-                      "layer strips with X B S and V A M, a group bracket, a clip's green thumbnail and "
-                      "its name handle, a column lit top to bottom, and the render order from source to "
-                      "output. Charcoal panels, grid lines, light-grey labels, Resolume blue for whatever "
-                      "is selected and green for whatever is playing."),
+            "world": ("Basic Vocabulary, one word per scene: composition, deck, layer, group, clip, column, source "
+                      "and effects, render order. The caption names the word and a small drawing stands beside it: "
+                      "the deck's clips with the playing one in green, eight layer strips, a clip's green thumbnail "
+                      "and its name handle, a column lit top to bottom. Moving patterns run behind. Blue marks "
+                      "whatever is selected, green whatever is playing."),
             "palette": [{"role": "bed", "hex": "#1e1f24", "why": "The panel charcoal."},
                         {"role": "body", "hex": "#4a8fe7", "why": "Selection blue."},
                         {"role": "figure", "hex": "#6fcf6f", "why": "Playing green."},
@@ -266,11 +267,12 @@ def deck1():
                             "SOURCE + TRANSFORM + EFFECTS", "1920 x 1080 - 60 FPS", "X - B - S",
                             "V - A - M", "NAME HANDLE", "RENDER ORDER"],
             "moments": [
-                "Hierarchy: walk UP from Composition to Column one per bar with nothing lit; the blue frame "
-                "shrinks to a tab, a strip, a bracket, a cell, a column.",
-                "Clip: on column 5 tap the row-2 BODY pad on the beat so the green thumbnail retriggers.",
-                "Render order: column 8, Device knob 6 (ECHO) at a third so the green pass leaves a "
-                "trace down the pipeline rows."],
+                "Hierarchy: Scene Launch 1, then UP once per phrase, seven times. Each scene brings the next word of "
+                "the manual and a new pattern, and the bass moves the pattern.",
+                "Clip: Scene Launch 5. Track fader 2 fades the green box, the clip's thumbnail. Track fader 3 fades "
+                "the blue bar under it, the name you click to select the clip.",
+                "Render Order: UP to scene 8 and turn Device knob 6 (ECHO) half up. The green line runs with the "
+                "mids and leaves a trace behind it."],
             "clips": C}
 
 
@@ -352,12 +354,14 @@ def deck2():
                             "FILL - FIT - STRETCH", "FADER START", "IGNORE COLUMN TRIGGER", "AUTO PILOT",
                             "LAYER DETERMINED", "TRANSITION", "ALPHA"],
             "moments": [
-                "Piano: Scene Launch 1, right-click the row-2 BODY clip > Trigger style > Piano, then play the pad "
-                "like a key - the green cell exists only while you hold it. That is Piano.",
-                "Beat snap: Composition > Beat Snap > 1 Bar, then Scene Launch 2 and tap Scene Launch 3 off the "
-                "beat; Avenue waits for the bar. Watch the amber metronome.",
-                "Fader start: column 5, turn Layer > Fader Start on for layer 3, then ride fader 3 down and up on "
-                "the phrase; the green restart line jumps each time."],
+                "Trigger Style: Scene Launch 1. Three green boxes for Normal, Toggle and Piano. All pads here are "
+                "Normal: one press starts the clip and it stays. CLIP STOP 2 clears the boxes; the first pad in the "
+                "second row from below brings them back.",
+                "Fader Start: Scene Launch 5. The blue line moves up and down with the bass, the green one left and "
+                "right with the mids. Track fader 2 fades the blue line, track fader 3 the green one.",
+                "Ignore Column: press PLAY, then walk the scenes with UP and DOWN. The SCOPE, the wavy line at the "
+                "top, runs on without a break, because its layer ignores the scene buttons. Scene 6 names this "
+                "setting."],
             "clips": C}
 
 
@@ -417,11 +421,11 @@ def deck3():
           label(8, "CLIP POSITION\nSYNCED TO THE PLAYHEAD\nCLIPS ONLY"),
           blank(6, 8), noise(8), tl(8, color=GREEN)]
     return {"name": "Parameters", "slug": "parameters", "theme": "manual",
-            "world": ("Parameter Animation, the cogwheel's menu: Timeline with in and out points, BPM "
-                      "Sync in beats with Tap, Resync and Nudge, External FFT on this rig's CABLE Output "
-                      "with L M H bands, Gain and Fall, the Envelope's eight curves, the Dashboard's dials "
-                      "with In, Out, Invert and Dial Range, and Clip Position. This is the chapter every "
-                      "pack in this repo is built on."),
+            "world": ("Parameter Animation, the cogwheel's menu: Timeline with in and out points, BPM Sync in beats "
+                      "with Tap, Resync and Nudge, External FFT on this rig's CABLE Output with L M H bands, Gain "
+                      "and Fall, the Envelope's eight curves, the Dashboard's dials with In, Out, Invert and Dial "
+                      "Range, and Clip Position. The dials and curves on the screen are drawings: they follow the "
+                      "music, not the knobs. This is the chapter every pack in this repo is built on."),
             "palette": [{"role": "bed", "hex": "#1e1f24", "why": "Panel."},
                         {"role": "body", "hex": "#4a8fe7", "why": "Curves, spectrum, dials."},
                         {"role": "figure", "hex": "#6fcf6f", "why": "Playheads."},
@@ -433,11 +437,12 @@ def deck3():
                             "GAIN - FALL", "ENVELOPE", "ELASTIC", "BOUNCE", "DASHBOARD", "CLIP POSITION",
                             "CROSSFADER PHASE"],
             "moments": [
-                "FFT: Scene Launch 4 and turn Track knob 3 (MID DEPTH) up until the whole picture blooms on the "
-                "mids; the spectrum in column 4 already rides the signal on its own. This scene is the pack "
-                "explaining its own reactivity.",
-                "Envelope: column 6, Device knob 2 (TEXTURE) at a quarter with GOUACHE lit so the elastic curve smears as it overshoots.",
-                "Dashboard: column 7, turn Device knobs 1-4 and watch the dials - they are the real links."],
+                "External FFT: Scene Launch 4. The blue curves rise with the mids. Turn the TEMPO knob up and they "
+                "rise higher, because TEMPO is the FFT gain. METRONOME puts it back to the middle.",
+                "Glow: in the same scene turn Device knob 5 (GLOW) up. The bright parts glow with the mids. Track "
+                "knob 3 sets how strongly, Track knob 4 how slowly the glow falls back.",
+                "Dashboard: UP to scene 7. Light one effect in each of the four banks. Device knobs 1 to 4 fade the "
+                "banks in and out, one knob per bank. BANK LOCK takes all of them out."],
             "clips": C}
 
 
@@ -503,11 +508,13 @@ def deck4():
           label(8, "TRANSITION MODES\nWIPE ELLIPSE - DISSOLVE\nPUSH - ZOOM - TO BLACK", size=0.8),
           blank(6, 8), noise(8), tl(8)]
     return {"name": "Blend Modes", "slug": "blend-modes", "theme": "manual",
-            "world": ("Sixty-two blend modes harvested from this rig, grouped as the Blend Modes chapter "
-                      "groups them: General, Darken, Lighten, Contrast, Comparative, Composite and the "
-                      "Transitions, plus the ten '50' modes the harvest lists (the chapter documents only 50 Mask, under Composite). Each scene is two discs, A and B, overlapping, in "
-                      "the colours the mode would make of them. The pack itself uses Add on most layers, "
-                      "Screen on FIGURE, Alpha on TEXT and Overlay on AURA."),
+            "world": ("Sixty-two blend modes harvested from this rig, grouped as the Blend Modes chapter groups "
+                      "them: General, Darken, Lighten, Contrast, Comparative, Composite and the Transitions, plus "
+                      "the ten '50' modes the harvest lists (the chapter documents only 50 Mask, under Composite). "
+                      "Scenes 1 to 6 show two overlapping discs, A on the left and B on the right; scene 7 shows one "
+                      "disc, scene 8 a ring and a broad bar. The caption names the modes; the picture itself always "
+                      "uses the pack's own: Add on most layers, Screen on FIGURE, Alpha on TEXT, and Overlay or "
+                      "50 Add on AURA."),
             "palette": [{"role": "bed", "hex": "#1e1f24", "why": "Panel."},
                         {"role": "body", "hex": "#cfd0d6", "why": "Layer A."},
                         {"role": "figure", "hex": "#4a8fe7", "why": "Layer B."},
@@ -518,9 +525,12 @@ def deck4():
             "text_corpus": ["ALPHA", "ADD", "SCREEN", "MULTIPLY", "OVERLAY", "DIFFERENCE", "LUMA KEY",
                             "LUMA IS ALPHA", "50 MASK", "WIPE ELLIPSE", "PUSH UP", "62 BLEND MODES"],
             "moments": [
-                "A over B: on any column, ride faders 2 and 3 against each other; the discs overlap at centre.",
-                "Lighten: Scene Launch 2 with Device knob 5 (GLOW) up so Screen actually screens.",
-                "Transitions: column 8, Track knob 8 (TIME) past three-quarters so the wipe and push race."],
+                "A over B: Scene Launch 1. Track fader 2 is the left disc, track fader 3 the right one; move one up "
+                "and the other down. Bass swells the left disc, mids the right one.",
+                "Overlay: Scene Launch 4 and the real crossfader. Hard left keeps the blue disc A and the pattern, "
+                "hard right keeps only the white disc B. The caption and the SCOPE line stay at both ends.",
+                "Add + Screen: Scene Launch 2, then turn Device knob 5 (GLOW) up. Both discs glow, more with the "
+                "mids."],
             "clips": C}
 
 
@@ -583,13 +593,12 @@ def deck5():
                 why="Shortcuts > Edit Keyboard, or CTRL-SHIFT-K; Escape leaves."),
           wash(8, BLUE_DIM, kind="Radial", opacity=0.1), noise(8), vu(8)]
     return {"name": "This Rig", "slug": "this-rig", "theme": "wildcard",
-            "world": ("The Nerds chapter as it is set on this machine: Audio input CABLE Output for the "
-                      "External FFT, the APC40 mkII as MIDI in and out so the pads light, the REST API on "
-                      "8080 that read every clip of every pack back, OSC on 7000 and 7001, DMA Textures "
-                      "on Autodetect (the manual recommends Force ON), the Defaults (Add, Timeline, Loop), "
-                      "the harvest itself - 22 sources, 115 "
-                      "effects, 1,094 parameters, 62 blend modes off 7.28.1.26535 - and Shortcut mode, "
-                      "where the interface turns blue."),
+            "world": ("The Nerds chapter as it was set on the computer this pack was made on: Audio input CABLE "
+                      "Output for the External FFT, the APC40 mkII as MIDI in and out so the pads light, the REST "
+                      "API on 8080 that read every clip of every pack back, OSC on 7000 and 7001, DMA Textures on "
+                      "Autodetect (the manual recommends Force ON), the Defaults (Add, Timeline, Loop), the harvest "
+                      "- what was read out of Avenue 7.28.1.26535: 22 sources, 115 effects, 1,094 parameters and 62 "
+                      "blend modes - and Shortcut mode, where the interface turns blue. Your own settings can differ."),
             "palette": [{"role": "bed", "hex": "#1e1f24", "why": "Panel; the last scene turns Shortcut-mode blue."},
                         {"role": "body", "hex": "#4a8fe7", "why": "Blue."},
                         {"role": "figure", "hex": "#6fcf6f", "why": "Green for live signal and the library."},
@@ -602,12 +611,12 @@ def deck5():
                             "22 SOURCES", "115 EFFECTS", "1,094 PARAMETERS", "62 BLEND MODES",
                             "7.28.1.26535", "CTRL-SHIFT-K"],
             "moments": [
-                "Audio in: Scene Launch 1 - if the input meter is flat, Preferences > Audio is not set to "
-                "CABLE Output. The composition explains its own silence.",
-                "MIDI: column 2, press any pad; the pack's LED feedback is what Preferences > MIDI output "
-                "is for.",
-                "Shortcut mode: UP to column 8 on the last bar, every fader up, and let the interface go "
-                "blue; BLACKOUT to leave."],
+                "Audio In: Scene Launch 1. The green curves jump with the mids. If they only drift, no music is "
+                "coming in: choose the input in Preferences > Audio.",
+                "MIDI: Scene Launch 2, then press any pad. The pads of running clips are bright, the others dim. If "
+                "they all stay dark, choose APC40 mkII as MIDI output in Preferences > MIDI.",
+                "Shortcut Mode: UP to scene 8 for the last picture, plain blue with CTRL - SHIFT - K in the middle. "
+                "RECORD makes it black; press RECORD again to return."],
             "clips": C}
 
 
@@ -616,8 +625,7 @@ def deck5():
 # captions still. KINETIC = False rebuilds the still version.
 KINETIC = True
 STILL_COLUMNS = set()                 # (deck from 0, column from 1) held still on purpose
-KINETIC_NOTE = (" Since the kinetic pass the room never stops: a texture on its own clock sits under every "
-                "deck, the lows push the figures a little, the highs shiver the scope, and the captions stay put.")
+KINETIC_NOTE = ""                     # the FFT text in main() says it itself
 
 
 def main():
@@ -645,12 +653,13 @@ def main():
             {"effect": "CRT", "role": "Bank C: the manual as a screen."},
             {"effect": "Grid Cloner", "role": "Bank D: a deck's grid of grids."}],
         "fft_philosophy": (
-            "This pack is about the thing that makes it move, so the FFT is explicit. Deck 3 draws the "
-            "spectrum, the L M H bands, Gain and Fall; Deck 5 draws the input device the whole repo "
-            "depends on. Elsewhere the rule is the usual one: lows drive size and width (selection "
-            "outlines, the playing cell, discs), mids drive playheads, dials and the spectrum, highs touch "
-            "only the band in-point and dither. Colour never reacts: blue is selected, green is playing, "
-            "amber is BPM, grey is everything else. Text never moves."),
+            "Bass pushes almost every background pattern, swells the clip boxes, the pads, disc A and the single "
+            "curves in decks 2 and 3, and moves the blue line in Fader Start and the broad bar in Transitions. "
+            "Mids run most of the thin upright lines, "
+            "raise the curves in External FFT and Audio In, open the dials, and swell disc B and the SCOPE line. "
+            "Highs do little: the upright line in External FFT, a faint texture in some scenes and a small colour "
+            "split on the SCOPE. Captions never react, and colours only if you light DRIFT."),
+        "full_centre": True,
         "wildcard_rationale": (
             "Four decks are the manual: vocabulary, the clip, parameters, blend modes. The fifth is this "
             "rig's own Preferences as they are set tonight - the audio input, the controller, the REST "
@@ -673,4 +682,9 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    if "--start-over" not in sys.argv:
+        raise SystemExit("decks.json now also holds the Spectral and graphics passes, which this file does not know.\n"
+                         "Edit decks.json, then: python -m resolume_build.rebuild_all --only the-manual --write\n"
+                         "To throw those passes away and write decks.json from here: --start-over")
     main()

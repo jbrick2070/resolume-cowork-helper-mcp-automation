@@ -25,8 +25,10 @@ seismic needles, VU bars, click fields: drawn in type, no media, no plugins.
 ## 2. Structure
 
 - 5 decks × 5 layers × 8 columns = **200 clips**.
-- Layers, bottom→top: **PAPER** (Alpha, the bed) / **TRACE** (Screen) / **NEEDLE**
-  (Screen) / **STAMP** (Add, the hot verdicts) / **READOUT** (Screen, captions).
+- Layers, bottom→top: **PAPER** (the bed) / **TRACE** / **NEEDLE** / **STAMP** (the hot
+  verdicts) / **READOUT** (captions). TRACE and NEEDLE are Screen layers and STAMP an Add
+  layer, but every word cell on them blends with Alpha, so its dark edge can cover what
+  lies behind the letters.
 - Columns 1–5 escalate each instrument (RESTING → DEFIB, CALM → THE BIG ONE,
   -20 dB → RED…); columns 6–8 are the service bay: CAL cards, utility states, SNOW.
 - Fixed service coordinates shared by every deck (so one hardware button works on all
@@ -55,20 +57,22 @@ cells ride the audio; per-deck personalities, table in `build_telemetry.py`:
 
 | Deck | PAPER | TRACE | NEEDLE | STAMP |
 |---|---|---|---|---|
-| EKG | bass 0dB/1500ms/.55 | **bass 0–.25, +6dB, 150ms/.12** | static | highs 9/200/.45 |
-| RICHTER | bass 0/1800/.55 | bass 3/1200/.30 | mids 6/600/.25 | highs 9/200/.45 |
-| VU | bass 0/1500/.60 | **bass 3/400/.15** | **mids 6/400/.15** | **highs 9/400/.15** |
-| POLYGRAPH | bass 0/1500/.55 | mids 6/800/.25 | mids 6/600/.20 | highs 9/200/.45 |
-| GEIGER | bass 0/1500/.55 | mids 6/500/.20 | static | **highs +9dB/100ms/.12** |
+| EKG | bass 0dB/1500ms/.55 | **bass 0–.25, +6dB, 150ms/.12** | static | highs 41/1000/.45 |
+| RICHTER | bass 0/1800/.55 | bass 3/1200/.30 | mids 23/1000/.45 | highs 41/1000/.45 |
+| VU | bass 0/1500/.60 | bass 3/800/.45 | mids 23/1000/.45 | highs 41/1000/.45 |
+| POLYGRAPH | bass 0/1500/.55 | mids 23/1000/.25 | mids 23/1000/.45 | highs 41/1000/.45 |
+| GEIGER | bass 0/1500/.55 | mids 23/1000/.20 | static | highs 41/1000/.45 |
 
-- **The gains carry a tilt** (changed after the rig test). As first built every band
-  ran at +6, with +9 on the two snap cells. With Avenue's global FFT gain at 24 and one
-  bass-heavy track, the bass cells sat pinned or within a few hundredths of full, the
-  mids moved well and the treble stamps never left their floor. Music carries less
-  energy the higher you go, so the gain now rises with the band: bass beds 0 dB, bass
-  +3, mids +6 (unchanged), highs +9; the EKG heartbeat, the one snap cell on the bass,
-  is +6. Bands, fallbacks and floors are unchanged. One track is thin evidence: the
-  tempo knob (global FFT gain) remains the live trim.
+Each entry is gain in dB / release in ms / lowest opacity. A cell that is a word never goes
+below .45, whatever its row says, so it can be read between the beats.
+
+- **The gains carry a tilt.** Music carries less energy the higher you go. Measured in
+  Avenue 7.29 with loud music, the mids need about 17 dB more than the bass and the highs
+  about 32 dB more before they fill the same range, so the gain rises with the band: bass
+  beds 0 dB, bass +3, mids +23, highs +41; the EKG heartbeat, the one snap cell on the
+  bass, is +6. The tempo knob (global FFT gain) remains the live trim.
+- **Nothing here flashes more than three times a second.** The mids and highs fall back
+  within a second, and never below .45 on the large cells.
 
 - READOUT stays static everywhere — captions must be legible no matter what the music
   does (the Lexicon word-row rule).
@@ -76,8 +80,8 @@ cells ride the audio; per-deck personalities, table in `build_telemetry.py`:
   `Position X` (−520 / 0 / +520) — the deck IS a 3-band analyzer. All fifteen meter
   cells share one cap, band and width budget, so BASS, MID and HIGH are the same size
   in every column and a louder reading is simply more segments.
-- One strobe per deck (PILOT, L4C8): narrowed bass 0–0.25, gain +3, fallback 100 ms,
-  floor 0 — the recipe-card strobe law, and the build asserts exactly five exist. It
+- One pilot lamp per deck (PILOT, L4C8): narrowed bass 0–0.25, gain +3, fallback 800 ms,
+  opacity 0 to .45, and the build asserts exactly five exist. It
   is a lamp about 230 × 130 px in the STAMP row, not a full-frame flash.
 - Service cells are hand-driven (`fft='none'`) so the trim faders and readability hold.
 - Sweep floors everywhere else keep every instrument visible with no audio.

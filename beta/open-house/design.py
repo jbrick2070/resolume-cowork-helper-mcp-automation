@@ -1,4 +1,4 @@
-# Kept here as a record of how this pack was made. It is not meant to be run from this repository.
+raise SystemExit("Kept here as a record of how this pack was made. It is not meant to be run from this repository.")
 """The forty scenes of Open House. Writes bible.json and decks.json.
 
 BED is always the shader Block, so the last minute runs by itself from every scene. BODY, FIGURE and LIGHT are shaders too:
@@ -90,7 +90,7 @@ DECKS = [
      [G(.6, .45, .95, .7, 1.), G(.1, .5, .8, 1., .9), G(.8, .40, .9, .5, 1.), G(.45, .5, 1., .8, .9), G(1., .35, .85, .4, 1.), G(.3, .55, .9, .9, .9), G(.7, .45, 1., .6, 1.), G(.55, .40, .95, .7, 1.)],
      [P(.7, .8, .6, .6), P(.3, 1., .4, .6), P(1., .4, .5, .6), P(.5, .9, .8, .6), P(1., .5, .6, .7), P(.4, 1., .5, .6), P(.8, .6, .4, .6), P(1., .7, .5, .6)],
      ["HAPPY NEW YEAR", "ALL TOGETHER", "WE MADE IT", "OPEN HOUSE", "GLASSES UP", "HUG SOMEBODY", "UNDER ONE ROOF", "HELLO 27"]),
-    ("Rooftops", "Later, until the lights come on.", "Mint aerials and violet rooflines drift past. The last guests watch the sky get lighter.",
+    ("Rooftops", "Later, until the lights come on.", "Mint aerials stand on violet rooflines. The last guests are up on the roof.",
      4, 0.45, "#081a1f #261754 #8cffd6 #ecfff8 #cc9eff",
      [V(.25, .1, .4, .5, .6, .2), S(.6, .5, .3, .5, .55, .25), T(.35, .5, .7, .6, .3), V(.5, .7, .5, .65, .5, .25), S(.35, .2, .5, .4, .45, .25), T(.25, .7, .9, .4, .3), S(.8, .7, .4, .6, .5, .25), T(.50, .4, .8, .5, .25)],
      [A(.45, .5, .5, .5, .5), G(.2, .45, .3, .3, .5), A(.30, .2, .7, 1., .9), A(.25, .8, .6, .8, .1), A(.55, .4, .8, .3, .6), G(.5, .35, .4, .3, .6), A(.35, .9, .5, .6, .4), A(.50, .6, 1., 1., .5)],
@@ -105,7 +105,7 @@ def main():
     bible = dict(
         pack_name="Open House", comp_name="Open House - New Year Countdown",
         tagline="Sixty windows go dark one by one. Then the whole block throws its shutters open.",
-        fft_philosophy="Bass moves the guests, the traffic and the curtains. Mids tilt shutters and stretch landings. Highs flex aerials and open rockets. "
+        fft_philosophy="Bass moves the guests, the traffic and the awnings. Mids tilt shutters and stretch landings. Highs flex aerials and open rockets. "
                        "Nothing you hear changes the brightness or the count.",
         wildcard_rationale="Launch single clips from two different houses. The count is the same on every BED, so nothing you mix can miss midnight.",
         made_from="drawn by eight shaders written for this evening, with stock Resolume generators around them and no media files. The idea of the block is "
@@ -135,7 +135,7 @@ def main():
             palette=[dict(role=r, hex=h, why=w) for r, h, w in zip(("night", "wall", "lamp", "paper", "second lamp"), (dark, wall, lamp, paper, second),
                      ("The sky behind everything.", "Brick and closed shutters.", "Somebody is home.", "Type, digits and paper.", "The other rooms."))],
             text_corpus=texts, moments=[
-                ["Start with BED 1 alone and add TRAFFIC when the room does.", "Park on column 5: the clock shows how long is left."],
+                ["Start with BED 1 alone, then raise BODY, the traffic, when the room fills up.", "Park on column 5: the clock shows how long is left."],
                 ["Alternate columns 2 and 5 for two staircases that lean apart.", "Drop BED and leave the stairs on black."],
                 ["Launch scene 1 at 23:55 and take your hands off. Sixty seconds before midnight the building counts by itself.",
                  "If the DJ's clock is off, press Scene Launch 5 exactly sixty seconds before their midnight, or Scene Launch 4 on ten. Then stay on that scene until this computer has passed midnight too, and use Scene Launch, not UP or DOWN."],

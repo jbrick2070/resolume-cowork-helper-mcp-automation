@@ -4,8 +4,8 @@
   "comp_name": "Path Dependence",
   "tagline": "Five ways to make a picture from a rule. Two of them remember.",
   "made_from": "drawn by this repository's own Path plugins (five generators, three effects) with stock Resolume generators around them, and no media files",
-  "needs": "copy the `Path*.dll` files from `plugins/path/bin` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them the BED and BODY layers are empty.",
-  "fft_philosophy": "Bass drives the BED through each plugin's Drive and opens the lens. Mids drive the BODY lines and the scope in the corner.",
+  "needs": "copy the `Path*.dll` files into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. They are in `plugins/path/bin` at the top of this repository (from the pack folder: `../../plugins/path/bin`). Without them most of the picture and the ECHO, RELIEF and SORT effects are missing.",
+  "fft_philosophy": "Bass drives the BED in almost every scene: the noise twists, the cells light up, the fractals brighten, new spots are sown, the walkers run faster. It also opens the lens and the rings and widens the beam of light. Mids move the thin BODY lines and the small wave at lower right; in Marbled Paper, Loosening Grid and Wire they move the BED too. Nothing is tied to the highs except FRINGE (Device knob 7); AURA listens to the music by itself.",
   "wildcard_rationale": "MEMORY and SWARM never play the same way twice: they start from nothing when a scene has been off for ten seconds, and grow from there.",
   "full_centre": true,
   "layer_transition_ms": {
@@ -66,8 +66,8 @@
      "LINES OF EQUAL HEIGHT"
     ],
     "moments": [
-     "Start on Magma with only fader 1 up. Bring BODY in on the first chorus: the cell walls are the next deck.",
-     "Wind Sort into Undertow on a breakdown: the same noise, first sorted, then smeared."
+     "Open on Magma (scene 1) with only fader 1 up. At the first chorus raise fader 2: thin cell walls appear, the rule of the next deck.",
+     "Breakdown: scene 6, Wind Sort, then UP to Undertow. The noise is first sorted into crimson rows, then turns blue and smears."
     ]
    },
    {
@@ -118,8 +118,8 @@
      "sort each column by brightness"
     ],
     "moments": [
-     "Courtyard into Loosening Grid on a build: the grid is square until the level rises.",
-     "Hold the Path Echo macro half up on Leaded Glass and the walls leave a corridor behind them."
+     "Build: Scene Launch 3, then 4. Courtyard is a square grid. In Loosening Grid the squares slide out of line and turn into crooked cells as the mids get louder.",
+     "On Leaded Glass (scene 1) take fader 5 down and press PAN (SORT). On the drop turn Device knob 4 up: the blue glass runs out into long threads, longer with the bass. BANK LOCK brings the clean picture back."
     ]
    },
    {
@@ -153,7 +153,7 @@
      "Seahorse",
      "Coral Lace",
      "Dendrite",
-     "Verdigris Whee",
+     "Verdigris Wheel",
      "Hung Threads",
      "Cast Iron",
      "Deep Zoom",
@@ -170,8 +170,8 @@
      "abs(z) > 2 and it is gone"
     ],
     "moments": [
-     "Seahorse to Deep Zoom is a climb. Take the TIME knob down first and the climb lasts a verse.",
-     "Lens on, BED fader down: a set the size of a coin on black."
+     "Drop: BED 7, Deep Zoom. The fractal fills the whole picture in lilac and white, the brightest BED of the deck. BED 1, Seahorse, takes you back outside.",
+     "Crossfader slowly to the right in scene 1, 3, 4, 6 or 7: the fractal fades out and the lens stays, a small window into it. Fader 5 takes the caption away too."
     ]
    },
    {
@@ -222,15 +222,15 @@
      "IT CANNOT BE REWOUND"
     ],
     "moments": [
-     "Launch Spores early and leave it: it needs about ten seconds to fill the frame.",
-     "Let Labyrinth fill, then turn the FFT gain up: each kick drops new seeds into the maze."
+     "Fire Spores (scene 1) early. It begins with a few patches and needs ten to fifteen seconds to fill the frame. After more than ten seconds in other scenes of this deck it starts again from nothing.",
+     "Let Labyrinth (scene 3) fill first, about seven seconds. Then each strong bass hit punches small dark holes into the maze, and they close again. No holes? Turn the TEMPO knob up."
     ]
    },
    {
     "name": "Swarm",
     "slug": "swarm",
     "theme": "particles",
-    "world": "A quarter of a million walkers. Each follows the trail, and the trail is where they walked.",
+    "world": "Up to a quarter of a million walkers. Each follows the trail, and the trail is where they walked.",
     "palette": [
      {
       "role": "bed",
@@ -274,8 +274,8 @@
      "EACH ONE READS WHAT THE LAST ONE WROTE"
     ],
     "moments": [
-     "Mycelium at the end of a set: pull every other fader and let the trail settle.",
-     "Contours to Weather loosens the crowd without a cut."
+     "End on Mycelium (scene 1) with faders 2 to 8 down. It starts as a fine net; after about ten seconds a few thick cords stand out.",
+     "BED 3, Contours, then BED 8, Weather: the red parallel lines give way to a loose green drift."
     ]
    }
   ]
@@ -474,7 +474,7 @@
       "label": "ZOOM",
       "effect": "Infinite Zoom",
       "params": {
-       "Zoom": 0.05,
+       "Zoom": 0.01,
        "Range": 3.0,
        "Num Slices": 10.0,
        "Alpha": 0.5
@@ -685,8 +685,8 @@
   "decks": 5,
   "clips": 320,
   "comp_effects": 34,
-  "fft_nodes": 212,
-  "bytes": 1731964
+  "fft_nodes": 252,
+  "bytes": 1908099
  },
  "crossfader": {
   "BED": "A",
@@ -945,7 +945,7 @@
    "Lens Square",
    "Path Field",
    "Drive>mid",
-   "Shape Mask",
+   "Shape Mask, Drop Shadow",
    "Marbled Paper again, closer, through a lens that opens on the bass."
   ],
   [
@@ -1127,7 +1127,7 @@
    "f(p + f(p + f(p)))",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -1137,10 +1137,10 @@
    "TEXT",
    2,
    "Slate Bed",
-   "NOISE THAT ASKS NO",
+   "NOISE ASKS NOISE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -1153,7 +1153,7 @@
    "OCTAVE ON OCTAVE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -1163,10 +1163,10 @@
    "TEXT",
    4,
    "Lichen",
-   "a smooth random nu",
+   "smooth randomness",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -1179,7 +1179,7 @@
    "height -> slope",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -1192,7 +1192,7 @@
    "sort each row",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -1205,7 +1205,7 @@
    "last frame, moved",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -1215,10 +1215,10 @@
    "TEXT",
    8,
    "Survey",
-   "LINES OF EQUAL HEI",
+   "EQUAL HEIGHT",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -1241,11 +1241,11 @@
    "AURA",
    2,
    "Slate Bed",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    0,
@@ -1267,11 +1267,11 @@
    "AURA",
    4,
    "Lichen",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    0,
@@ -1293,11 +1293,11 @@
    "AURA",
    6,
    "Wind Sort",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    0,
@@ -1319,11 +1319,11 @@
    "AURA",
    8,
    "Survey",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    0,
@@ -1777,7 +1777,7 @@
    "Lens Square",
    "Path Cells",
    "Drive>low",
-   "Shape Mask",
+   "Shape Mask, Drop Shadow",
    "Courtyard again, closer, through a lens that opens on the bass."
   ],
   [
@@ -1956,10 +1956,10 @@
    "TEXT",
    1,
    "Leaded Glass",
-   "THE NEAREST POINT ",
+   "NEAREST POINT WINS",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -1972,7 +1972,7 @@
    "d2 - d1 = 0",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -1985,7 +1985,7 @@
    "fract(p)",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -1998,7 +1998,7 @@
    "jitter 0 is a grid",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2011,7 +2011,7 @@
    "ONLY THE BORDERS",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2024,7 +2024,7 @@
    "EVERY STONE IS",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2037,7 +2037,7 @@
    "distance, again",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2050,7 +2050,7 @@
    "sort each column",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2073,11 +2073,11 @@
    "AURA",
    2,
    "Leaf Vein",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    1,
@@ -2099,11 +2099,11 @@
    "AURA",
    4,
    "Loosening Grid",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    1,
@@ -2125,11 +2125,11 @@
    "AURA",
    6,
    "Cobbles",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    1,
@@ -2151,11 +2151,11 @@
    "AURA",
    8,
    "Shear",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    1,
@@ -2410,7 +2410,7 @@
    1,
    "BED",
    4,
-   "Verdigris Whee",
+   "Verdigris Wheel",
    "Verdigris Wheel",
    "Path Escape",
    "Drive>low",
@@ -2514,7 +2514,7 @@
    2,
    "BODY",
    4,
-   "Verdigris Whee",
+   "Verdigris Wheel",
    "Reaction Line 4",
    "Path Reaction",
    "Drive>mid",
@@ -2609,7 +2609,7 @@
    "Lens Square",
    "Path Escape",
    "Drive>low",
-   "Shape Mask",
+   "Shape Mask, Drop Shadow",
    "Dendrite again, closer, through a lens that opens on the bass."
   ],
   [
@@ -2618,7 +2618,7 @@
    3,
    "FIGURE",
    4,
-   "Verdigris Whee",
+   "Verdigris Wheel",
    "Lens Hexagon",
    "Path Escape",
    "Drive>low",
@@ -2722,7 +2722,7 @@
    4,
    "LIGHT",
    4,
-   "Verdigris Whee",
+   "Verdigris Wheel",
    "Side Wash",
    "Gradient",
    "",
@@ -2791,7 +2791,7 @@
    "z = z*z + c",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2804,7 +2804,7 @@
    "COUNT THE STEPS",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2817,7 +2817,7 @@
    "A COASTLINE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2826,11 +2826,11 @@
    5,
    "TEXT",
    4,
-   "Verdigris Whee",
+   "Verdigris Wheel",
    "c walks a circle",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2843,7 +2843,7 @@
    "SOME NEVER LEAVE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2853,10 +2853,10 @@
    "TEXT",
    6,
    "Cast Iron",
-   "steps, read as hei",
+   "steps as height",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2869,7 +2869,7 @@
    "zoom in",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2882,7 +2882,7 @@
    "abs(z) > 2",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -2905,11 +2905,11 @@
    "AURA",
    2,
    "Coral Lace",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    2,
@@ -2930,12 +2930,12 @@
    6,
    "AURA",
    4,
-   "Verdigris Whee",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Verdigris Wheel",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    2,
@@ -2957,11 +2957,11 @@
    "AURA",
    6,
    "Cast Iron",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    2,
@@ -2983,11 +2983,11 @@
    "AURA",
    8,
    "Afterimage",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    2,
@@ -3034,7 +3034,7 @@
    7,
    "GRAIN",
    4,
-   "Verdigris Whee",
+   "Verdigris Wheel",
    "Laid Paper",
    "Path Field",
    "",
@@ -3138,7 +3138,7 @@
    8,
    "SCOPE",
    4,
-   "Verdigris Whee",
+   "Verdigris Wheel",
    "Scope 4",
    "Sine Wave",
    "Amplitude>mid",
@@ -3441,7 +3441,7 @@
    "Lens Square",
    "Path Reaction",
    "Drive>low",
-   "Shape Mask",
+   "Shape Mask, Drop Shadow",
    "Labyrinth again, closer, through a lens that opens on the bass."
   ],
   [
@@ -3623,7 +3623,7 @@
    "A + 2B -> 3B",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -3636,7 +3636,7 @@
    "FEED AND KILL",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -3649,7 +3649,7 @@
    "TWO CHEMICALS",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -3662,7 +3662,7 @@
    "NO FRAME WITHOUT",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -3675,7 +3675,7 @@
    "each pixel asks",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -3688,7 +3688,7 @@
    "feedback = 1",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -3701,7 +3701,7 @@
    "ONE RULE",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -3711,10 +3711,10 @@
    "TEXT",
    8,
    "Woodcut",
-   "IT CANNOT BE REWOU",
+   "CANNOT BE REWOUND",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -3737,11 +3737,11 @@
    "AURA",
    2,
    "Coral",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    3,
@@ -3763,11 +3763,11 @@
    "AURA",
    4,
    "Churn",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    3,
@@ -3789,11 +3789,11 @@
    "AURA",
    6,
    "Comet Field",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    3,
@@ -3815,11 +3815,11 @@
    "AURA",
    8,
    "Woodcut",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    3,
@@ -4040,7 +4040,7 @@
    "Path Swarm",
    "Drive>low",
    "",
-   "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   "A quarter of a million walkers follow each other's trails, and a pink net of branching threads grows. The bass makes them wander."
   ],
   [
    4,
@@ -4053,7 +4053,7 @@
    "Path Swarm",
    "Drive>low",
    "",
-   "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   "Walkers that ignore the trail: faint blue streams that drift past and never join into a net. The bass makes them faster."
   ],
   [
    4,
@@ -4066,7 +4066,7 @@
    "Path Swarm",
    "Drive>low",
    "",
-   "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   "Walkers that follow loosely: red trails lie side by side like the lines on a map. The bass makes them wander."
   ],
   [
    4,
@@ -4079,7 +4079,7 @@
    "Path Swarm",
    "Drive>low",
    "",
-   "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   "Walkers that look further ahead: their trails close into a pale green mesh of cells. The bass shakes it loose."
   ],
   [
    4,
@@ -4092,7 +4092,7 @@
    "Path Swarm",
    "Drive>low",
    "",
-   "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   "The finest trails of all: a thin orange web that is always being rewoven. The bass makes it tremble."
   ],
   [
    4,
@@ -4105,7 +4105,7 @@
    "Path Swarm",
    "Drive>low",
    "Path Echo",
-   "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   "Orange trails that smoke: each frame drifts into the next. The bass bends the smoke."
   ],
   [
    4,
@@ -4118,7 +4118,7 @@
    "Path Swarm",
    "Drive>low",
    "Path Relief",
-   "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   "The trails lit from the side, like beaten metal. The bass raises the relief."
   ],
   [
    4,
@@ -4131,7 +4131,7 @@
    "Path Swarm",
    "Drive>low",
    "Path Echo",
-   "A quarter of a million walkers. Each follows the trail, and the trail is where they walked."
+   "Fast walkers that hardly follow each other: green bands sweep past like weather. The bass makes them faster."
   ],
   [
    4,
@@ -4273,7 +4273,7 @@
    "Lens Square",
    "Path Swarm",
    "Drive>low",
-   "Shape Mask",
+   "Shape Mask, Drop Shadow",
    "Contours again, closer, through a lens that opens on the bass."
   ],
   [
@@ -4455,7 +4455,7 @@
    "left, ahead, right",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -4468,7 +4468,7 @@
    "follow = 0",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -4478,10 +4478,10 @@
    "TEXT",
    3,
    "Contours",
-   "THE TRAIL IS THE M",
+   "TRAIL IS THE MAP",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -4494,7 +4494,7 @@
    "LOOK FURTHER",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -4507,7 +4507,7 @@
    "250,000 WALKERS",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -4517,10 +4517,10 @@
    "TEXT",
    6,
    "Smoulder",
-   "trail = trail * 0.",
+   "trail * 0.98",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -4530,10 +4530,10 @@
    "TEXT",
    7,
    "Repousse",
-   "THE CROWD, IN META",
+   "CROWD IN METAL",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -4543,10 +4543,10 @@
    "TEXT",
    8,
    "Weather",
-   "EACH ONE READS WHA",
+   "EACH ONE READS",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The rule on screen, in as few words as it takes."
   ],
   [
@@ -4569,11 +4569,11 @@
    "AURA",
    2,
    "Current",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    4,
@@ -4595,11 +4595,11 @@
    "AURA",
    4,
    "Honeycomb",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    4,
@@ -4621,11 +4621,11 @@
    "AURA",
    6,
    "Smoulder",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    4,
@@ -4647,11 +4647,11 @@
    "AURA",
    8,
    "Weather",
-   "Spectrum Ring",
-   "Spectral Shape",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Avenue's own spectrum, in the scene's ink."
+   "thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    4,

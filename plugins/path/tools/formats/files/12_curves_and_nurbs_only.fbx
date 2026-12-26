@@ -1,0 +1,62 @@
+; FBX 7.4.0 project file
+FBXHeaderExtension:  {
+    FBXHeaderVersion: 1003
+    FBXVersion: 7400
+}
+GlobalSettings:  {
+    Version: 1000
+    Properties70:  {
+        P: "UpAxis", "int", "Integer", "", 1
+        P: "UpAxisSign", "int", "Integer", "", 1
+        P: "FrontAxis", "int", "Integer", "", 2
+        P: "FrontAxisSign", "int", "Integer", "", 1
+        P: "CoordAxis", "int", "Integer", "", 0
+        P: "CoordAxisSign", "int", "Integer", "", 1
+        P: "OriginalUpAxis", "int", "Integer", "", 1
+        P: "OriginalUpAxisSign", "int", "Integer", "", 1
+        P: "UnitScaleFactor", "double", "Number", "", 1.0
+    }
+}
+Objects:  {
+    Geometry: 100, "Geometry::LogoSpline", "NurbsCurve" {
+        TypeFlags: "NurbsCurve"
+        GeometryVersion: 124
+        Order: 4
+        Form: "Open"
+        Points: *16 {
+            a: -1,0,0,1, -0.3,1,0,1, 0.3,-1,0,1, 1,0,0,1
+        }
+        KnotVector: *8 {
+            a: 0,0,0,0,1,1,1,1
+        }
+    }
+    Geometry: 101, "Geometry::LogoNurbsPatch", "NurbsSurface" {
+        TypeFlags: "NurbsSurface"
+        GeometryVersion: 124
+        NurbsSurfaceOrder: 2,2
+        Dimensions: 2,2
+        Step: 4,4
+        Form: "Open","Open"
+        KnotVectorU: *4 {
+            a: 0,0,1,1
+        }
+        KnotVectorV: *4 {
+            a: 0,0,1,1
+        }
+        Points: *16 {
+            a: -1,-1,0,1, 1,-1,0,1, -1,1,0,1, 1,1,0,1
+        }
+    }
+    Model: 200, "Model::LogoSpline", "NurbsCurve" {
+        Version: 232
+    }
+    Model: 201, "Model::LogoNurbsPatch", "NurbsSurface" {
+        Version: 232
+    }
+}
+Connections:  {
+    C: "OO", 200, 0
+    C: "OO", 201, 0
+    C: "OO", 100, 200
+    C: "OO", 101, 201
+}

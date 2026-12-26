@@ -48,7 +48,15 @@ BLEND_CHOICE = {k: v[0] for k, v in _BLENDS.items() if v[0]}
 BLEND_CHOICE_DEFAULT = "67464114"
 TYPE_TRANSFORM = "17122039101699797593"
 
+# Avenue's scale is a mel scale up to 22 kHz: "low" is 0-620 Hz, "mid" 690 Hz-4 kHz, "high" 4-15 kHz.
 DEFAULT_BANDS = {"low": (0.0, 0.18), "mid": (0.2, 0.55), "high": (0.55, 0.9)}
+
+
+def music_gain(lo, hi):
+    """Decibels a band needs on top of its designed gain to travel as far as the bass does. Music gets quieter towards the top. Without
+    this, mids reached a quarter of their range and highs hardly moved. Measured in Avenue 7.29 with three test tracks that have the
+    average spectrum and loudness of commercial recordings: 0 for low, 12 for mid, 27 for high."""
+    return round(max(0.0, (lo + hi) / 2 - 0.09) * 43)
 
 
 def esc(s):
@@ -111,6 +119,11 @@ def pchoice(t, name, value, default=0, T="INT32"):
     ind = "\t" * t
     return ('%s<ParamChoice name="%s" T="%s" default="%s" value="%s" '
             'storeChoices="0" />' % (ind, esc(name), T, default, value))
+
+
+def pfile(t, name, v):
+    """The file box of an FFGL plugin. Avenue 7.29 reads it back from a plain Param (tried on the rig)."""
+    return '%s<Param name="%s" T="STRING" default="" value="%s" />' % ("\t" * t, esc(name), esc(v))
 
 
 def ptext(t, name, value):
@@ -272,6 +285,8 @@ class ParamBlock(object):
                                   int(d) if d is not None else None))
             elif spec.kind == "text":
                 out.append(ptext(t, pname, v))
+            elif spec.kind == "file":
+                out.append(pfile(t, pname, v))
         for pname, (band, gain, fall, floor, ceil) in self.fft.items():
             spec = item.params[pname]
             start = self.values.get(pname, floor)

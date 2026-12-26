@@ -1,0 +1,1476 @@
+{
+ "pack_name": "3Dster Plus Pack",
+ "comp_name": "3Dster Plus Pack",
+ "tagline": "Every shader and every 3D object of 3Dster, one scene each: 163 shaders, 38 objects, 224 scenes.",
+ "made_from": "drawn by one plugin of this repository, 3Dster, with a few stock Resolume generators around it and no media files",
+ "needs": "copy `3Dster.dll` and `3DsterFX.dll` from `plugins/path/bin` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them the picture is missing.",
+ "fft_philosophy": "Bass drives the shader and throws the object apart, mids turn it. The fox and the robots find the beat by themselves and dance on it. Set Preferences > Audio > External Audio FFT Input to the input your music comes in on.",
+ "wildcard_rationale": "Launch one scene, then press a pad of row 1 from another column: any object goes with any shader. That makes 6,194 pairs.",
+ "notes": [
+  "## How it is laid out",
+  "",
+  "The decks follow the packs of the Shader menu: TV, Sound, Circuit, Machine, Stage, Paper, World, Space, Time, Life, Matter, Countdown. LEFT and RIGHT walk through them. The last scenes of a pack are for the objects alone.",
+  "",
+  "* **Row 1** is the shader, **row 3** the object, **row 4** the same object as light, **row 5** the name.",
+  "* **Every clip shows its own picture** in the grid: the shader, the object, the crowd, the outline, the words.",
+  "* **Row 2** is a crowd of the same object. The scene buttons leave it alone: press a pad to add it, CLIP STOP 2 to send it away.",
+  "* **Only the shader?** Take faders 3 and 4 down. **Only the object?** Push the crossfader to the right: the shader goes, the object stays.",
+  "* **No names on screen?** Fader 5 down.",
+  "* The countdown shaders and Countdown Clock read this computer's clock."
+ ],
+ "full_centre": true,
+ "layer_blends": {
+  "1": "Add",
+  "2": "Alpha",
+  "3": "Alpha",
+  "4": "Add",
+  "5": "Alpha",
+  "6": "Overlay",
+  "7": "Add",
+  "8": "Add"
+ },
+ "clip_pictures": "3dster-plus-pack/clip_pictures",
+ "ignore_column": [
+  2
+ ],
+ "layer_transition_ms": {
+  "1": 500,
+  "2": 300,
+  "3": 250,
+  "4": 250,
+  "5": 150,
+  "6": 500,
+  "7": 500,
+  "8": 200
+ },
+ "decks": [
+  {
+   "name": "TV 1",
+   "slug": "tv-1",
+   "theme": "8 shaders",
+   "world": "The television set taken apart: magnets, scan lines, tubes and tape.",
+   "columns": [
+    "Magnet",
+    "Sinogram",
+    "Paper Birds",
+    "Electron Eye",
+    "Video Wall",
+    "Counterfield",
+    "Antiquity on Air",
+    "Eye To Eye"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#07080d",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#2b4a7a",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#6fd3ff",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#f2f5ff",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "MAGNET",
+    "SINOGRAM",
+    "PAPER BIRDS",
+    "ELECTRON EYE",
+    "VIDEO WALL",
+    "COUNTERFIELD",
+    "ANTIQUITY ON AIR",
+    "EYE TO EYE"
+   ],
+   "moments": [
+    "Open on Magnet. When the hats come in, go to Video Wall and add a ring of sets with a pad of row 2."
+   ]
+  },
+  {
+   "name": "TV 2",
+   "slug": "tv-2",
+   "theme": "8 shaders",
+   "world": "The television set taken apart: magnets, scan lines, tubes and tape.",
+   "columns": [
+    "Composite",
+    "Satellites",
+    "Thousand Windows",
+    "Talking Head",
+    "Hold the Echo",
+    "Wipe",
+    "Head Drum",
+    "Third Yoke"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#07080d",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#2b4a7a",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#6fd3ff",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#f2f5ff",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "COMPOSITE",
+    "SATELLITES",
+    "THOUSAND WINDOWS",
+    "TALKING HEAD",
+    "HOLD THE ECHO",
+    "WIPE",
+    "HEAD DRUM",
+    "THIRD YOKE"
+   ],
+   "moments": [
+    "Talking Head for a voice sample, Wipe exactly on the change of the phrase."
+   ]
+  },
+  {
+   "name": "TV 3",
+   "slug": "tv-3",
+   "theme": "8 shaders",
+   "world": "The television set taken apart: magnets, scan lines, tubes and tape.",
+   "columns": [
+    "Signal Loom",
+    "X-Ray Hand",
+    "Genlock",
+    "Color Under",
+    "Two Eyes",
+    "Lens",
+    "Seven Inputs",
+    "Degauss"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#07080d",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#2b4a7a",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#6fd3ff",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#f2f5ff",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "SIGNAL LOOM",
+    "X-RAY HAND",
+    "GENLOCK",
+    "COLOR UNDER",
+    "TWO EYES",
+    "LENS",
+    "SEVEN INPUTS",
+    "DEGAUSS"
+   ],
+   "moments": [
+    "Degauss is the clean cut between two records. X-Ray Hand wants a dark room."
+   ]
+  },
+  {
+   "name": "TV 4",
+   "slug": "tv-4",
+   "theme": "4 shaders, 4 object scenes",
+   "world": "The television set taken apart: magnets, scan lines, tubes and tape.",
+   "columns": [
+    "Eight Windows",
+    "Feedback",
+    "Video Tape",
+    "Channels",
+    "Television",
+    "President",
+    "Camera Robot",
+    "15 x Television"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#07080d",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#2b4a7a",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#6fd3ff",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#f2f5ff",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "EIGHT WINDOWS",
+    "FEEDBACK",
+    "VIDEO TAPE",
+    "CHANNELS",
+    "TELEVISION",
+    "PRESIDENT",
+    "CAMERA ROBOT",
+    "15 X TELEVISION"
+   ],
+   "moments": [
+    "Feedback under a long break, then the wall of fifteen sets on the first beat back."
+   ]
+  },
+  {
+   "name": "Sound 1",
+   "slug": "sound-1",
+   "theme": "8 shaders",
+   "world": "Grooves, tape, strings and needles. Things that make a sound, drawn while they make it.",
+   "columns": [
+    "Strobe Platter",
+    "Timecode",
+    "Afterglow",
+    "String Garden",
+    "Needle",
+    "Side B",
+    "Patch Bay",
+    "Ripe Microphone"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#0b0808",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#7a2f1c",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffb25c",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fff3e2",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "STROBE PLATTER",
+    "TIMECODE",
+    "AFTERGLOW",
+    "STRING GARDEN",
+    "NEEDLE",
+    "SIDE B",
+    "PATCH BAY",
+    "RIPE MICROPHONE"
+   ],
+   "moments": [
+    "Strobe Platter alone for the first record: faders 3 and 4 down. Bring the turntable in with Timecode."
+   ]
+  },
+  {
+   "name": "Sound 2",
+   "slug": "sound-2",
+   "theme": "5 shaders, 3 object scenes",
+   "world": "Grooves, tape, strings and needles. Things that make a sound, drawn while they make it.",
+   "columns": [
+    "Wax Cylinder",
+    "Optical Sound",
+    "Piano Teeth",
+    "Record Cutter",
+    "Four Formats",
+    "Jukebox",
+    "Turntable",
+    "10 x Record"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#0b0808",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#7a2f1c",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffb25c",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fff3e2",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "WAX CYLINDER",
+    "OPTICAL SOUND",
+    "PIANO TEETH",
+    "RECORD CUTTER",
+    "FOUR FORMATS",
+    "JUKEBOX",
+    "TURNTABLE",
+    "10 X RECORD"
+   ],
+   "moments": [
+    "Record Cutter while you mix, then the ring of ten records on the drop."
+   ]
+  },
+  {
+   "name": "Circuit 1",
+   "slug": "circuit-1",
+   "theme": "8 shaders",
+   "world": "Electrons, switches and filters from the inside.",
+   "columns": [
+    "Electron Gun",
+    "Switchboard",
+    "Oscillator",
+    "Colorizer",
+    "Core Memory",
+    "Summing Amp",
+    "Wavefolder",
+    "Transistor Ladder"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#04100b",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#0f5a3a",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#5dffb0",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#eafff4",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "ELECTRON GUN",
+    "SWITCHBOARD",
+    "OSCILLATOR",
+    "COLORIZER",
+    "CORE MEMORY",
+    "SUMMING AMP",
+    "WAVEFOLDER",
+    "TRANSISTOR LADDER"
+   ],
+   "moments": [
+    "Colorizer and Wavefolder like short, dry drums. Take fader 3 down for the pure drawing."
+   ]
+  },
+  {
+   "name": "Circuit 2",
+   "slug": "circuit-2",
+   "theme": "2 shaders, 6 object scenes",
+   "world": "Electrons, switches and filters from the inside.",
+   "columns": [
+    "Schematic",
+    "Ladder Filter",
+    "Controller",
+    "Mixer",
+    "Radio",
+    "Robot",
+    "8 x Radio",
+    "4 x Mixer"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#04100b",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#0f5a3a",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#5dffb0",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#eafff4",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "SCHEMATIC",
+    "LADDER FILTER",
+    "CONTROLLER",
+    "MIXER",
+    "RADIO",
+    "ROBOT",
+    "8 X RADIO",
+    "4 X MIXER"
+   ],
+   "moments": [
+    "Schematic for a quiet passage, eight radios for the loud one. The robot dances by itself."
+   ]
+  },
+  {
+   "name": "Machine 1",
+   "slug": "machine-1",
+   "theme": "8 shaders",
+   "world": "Levers, wheels, looms and robot arms. All of it moves for a reason.",
+   "columns": [
+    "Cantilever",
+    "Thirty-Two Lines",
+    "Iron Interlace",
+    "Flip Sign",
+    "Reed Wheel",
+    "Robot Hand",
+    "Shadow Walker",
+    "Loose Tape"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#0b0c0e",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#3d4650",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffae3b",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#f6f3ec",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "CANTILEVER",
+    "THIRTY-TWO LINES",
+    "IRON INTERLACE",
+    "FLIP SIGN",
+    "REED WHEEL",
+    "ROBOT HAND",
+    "SHADOW WALKER",
+    "LOOSE TAPE"
+   ],
+   "moments": [
+    "Iron Interlace is the calm one, Reed Wheel the fast one. Flip Sign for a change of mood."
+   ]
+  },
+  {
+   "name": "Machine 2",
+   "slug": "machine-2",
+   "theme": "1 shader, 7 object scenes",
+   "world": "Levers, wheels, looms and robot arms. All of it moves for a reason.",
+   "columns": [
+    "Robot Arms",
+    "Projector",
+    "Film Reel",
+    "Typewriter",
+    "Tape Machine",
+    "Robot Hand",
+    "6 x Robot Hand",
+    "7 x Robot"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#0b0c0e",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#3d4650",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffae3b",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#f6f3ec",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "ROBOT ARMS",
+    "PROJECTOR",
+    "FILM REEL",
+    "TYPEWRITER",
+    "TAPE MACHINE",
+    "ROBOT HAND",
+    "6 X ROBOT HAND",
+    "7 X ROBOT"
+   ],
+   "moments": [
+    "Robot Arms for the drop, then the row of seven robots. They dance one after another."
+   ]
+  },
+  {
+   "name": "Stage 1",
+   "slug": "stage-1",
+   "theme": "8 shaders",
+   "world": "Curtains, rooms and water, seen from the best seat.",
+   "columns": [
+    "Theatre",
+    "Night Room",
+    "Puppet",
+    "House Party",
+    "Moving Walkway",
+    "Behind The Curtain",
+    "Water Screen",
+    "Event Score"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#12050a",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#7a1530",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffc46b",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fff0e0",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "THEATRE",
+    "NIGHT ROOM",
+    "PUPPET",
+    "HOUSE PARTY",
+    "MOVING WALKWAY",
+    "BEHIND THE CURTAIN",
+    "WATER SCREEN",
+    "EVENT SCORE"
+   ],
+   "moments": [
+    "Behind The Curtain before the first record. House Party when the room is full."
+   ]
+  },
+  {
+   "name": "Stage 2",
+   "slug": "stage-2",
+   "theme": "1 shader, 7 object scenes",
+   "world": "Curtains, rooms and water, seen from the best seat.",
+   "columns": [
+    "Dance Steps",
+    "Microphone",
+    "Trumpet",
+    "Fox",
+    "5 x Robot",
+    "5 x Fox",
+    "10 x Trumpet",
+    "9 x Microphone"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#12050a",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#7a1530",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffc46b",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fff0e0",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "DANCE STEPS",
+    "MICROPHONE",
+    "TRUMPET",
+    "FOX",
+    "5 X ROBOT",
+    "5 X FOX",
+    "10 X TRUMPET",
+    "9 X MICROPHONE"
+   ],
+   "moments": [
+    "Dance Steps, then the row of five foxes, for a smile."
+   ]
+  },
+  {
+   "name": "Paper 1",
+   "slug": "paper-1",
+   "theme": "8 shaders",
+   "world": "Ink, brush, rollers and scissors. Printed by hand, thirty times a second.",
+   "columns": [
+    "Low Water",
+    "Electron Brush",
+    "Marbled Ink",
+    "Letterpress",
+    "Silver Bath",
+    "Brush Stroke",
+    "Spin",
+    "Rollers"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#14110d",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#6e5a3c",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffdf9a",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fffaf0",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "LOW WATER",
+    "ELECTRON BRUSH",
+    "MARBLED INK",
+    "LETTERPRESS",
+    "SILVER BATH",
+    "BRUSH STROKE",
+    "SPIN",
+    "ROLLERS"
+   ],
+   "moments": [
+    "Marbled Ink over a long breakdown. Letterpress when the drums are back."
+   ]
+  },
+  {
+   "name": "Paper 2",
+   "slug": "paper-2",
+   "theme": "1 shader, 7 object scenes",
+   "world": "Ink, brush, rollers and scissors. Printed by hand, thirty times a second.",
+   "columns": [
+    "Cut Landscape",
+    "Buddha",
+    "Moth",
+    "Record",
+    "Candle",
+    "14 x Moth",
+    "12 x Candle",
+    "15 x Buddha"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#14110d",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#6e5a3c",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffdf9a",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fffaf0",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "CUT LANDSCAPE",
+    "BUDDHA",
+    "MOTH",
+    "RECORD",
+    "CANDLE",
+    "14 X MOTH",
+    "12 X CANDLE",
+    "15 X BUDDHA"
+   ],
+   "moments": [
+    "The swarm of moths around a quiet voice, the ring of candles for the last slow record."
+   ]
+  },
+  {
+   "name": "World 1",
+   "slug": "world-1",
+   "theme": "8 shaders",
+   "world": "Weather, bridges, night flights and one eclipse.",
+   "columns": [
+    "The Night Watch",
+    "Borrowed Sky",
+    "Three Departures",
+    "Night Side",
+    "Umbrella",
+    "Tower Bay",
+    "Solar Eclipse",
+    "Weather Map"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#060b16",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#1d4a73",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffcf7a",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#f3f7ff",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "THE NIGHT WATCH",
+    "BORROWED SKY",
+    "THREE DEPARTURES",
+    "NIGHT SIDE",
+    "UMBRELLA",
+    "TOWER BAY",
+    "SOLAR ECLIPSE",
+    "WEATHER MAP"
+   ],
+   "moments": [
+    "Night Side is good for landing. Solar Eclipse once a night, no more."
+   ]
+  },
+  {
+   "name": "World 2",
+   "slug": "world-2",
+   "theme": "3 shaders, 5 object scenes",
+   "world": "Weather, bridges, night flights and one eclipse.",
+   "columns": [
+    "Satellite Relay",
+    "Aqueduct",
+    "Shoals",
+    "Globe",
+    "Screen Globe",
+    "Neon Tower",
+    "14 x Satellite",
+    "5 x Neon Tower"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#060b16",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#1d4a73",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffcf7a",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#f3f7ff",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "SATELLITE RELAY",
+    "AQUEDUCT",
+    "SHOALS",
+    "GLOBE",
+    "SCREEN GLOBE",
+    "NEON TOWER",
+    "14 X SATELLITE",
+    "5 X NEON TOWER"
+   ],
+   "moments": [
+    "Aqueduct and Shoals need long chords. The neon towers want bass."
+   ]
+  },
+  {
+   "name": "Space 1",
+   "slug": "space-1",
+   "theme": "8 shaders",
+   "world": "Drawn from the findings of real probes: ringed planets, tape repairs and faint calls home.",
+   "columns": [
+    "Regolith",
+    "Nine Eyes",
+    "Burnt Sienna",
+    "Hot Junction",
+    "Three Scars",
+    "Seven Roots",
+    "Five Ears",
+    "Featherweight"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#04050c",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#283061",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ff9d5c",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#f1f2ff",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "REGOLITH",
+    "NINE EYES",
+    "BURNT SIENNA",
+    "HOT JUNCTION",
+    "THREE SCARS",
+    "SEVEN ROOTS",
+    "FIVE EARS",
+    "FEATHERWEIGHT"
+   ],
+   "moments": [
+    "Regolith to begin, Three Scars for the build, Seven Roots when it is busy enough."
+   ]
+  },
+  {
+   "name": "Space 2",
+   "slug": "space-2",
+   "theme": "5 shaders, 3 object scenes",
+   "world": "Drawn from the findings of real probes: ringed planets, tape repairs and faint calls home.",
+   "columns": [
+    "Tiger Stripes",
+    "Switchback",
+    "Keeler Cut",
+    "Narrow Gate",
+    "The Far Shore",
+    "Astronaut",
+    "Mars Rover",
+    "Gold Telescope"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#04050c",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#283061",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ff9d5c",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#f1f2ff",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "TIGER STRIPES",
+    "SWITCHBACK",
+    "KEELER CUT",
+    "NARROW GATE",
+    "THE FAR SHORE",
+    "ASTRONAUT",
+    "MARS ROVER",
+    "GOLD TELESCOPE"
+   ],
+   "moments": [
+    "Tiger Stripes for the drop. The Far Shore ends a set by itself."
+   ]
+  },
+  {
+   "name": "Time 1",
+   "slug": "time-1",
+   "theme": "8 shaders",
+   "world": "From the first shadow on a stone to the last frame of the film.",
+   "columns": [
+    "Long Shadow",
+    "Water Clock",
+    "Stone Calendar",
+    "Under The Tree",
+    "A Year Of Sun",
+    "Song Sand",
+    "Scratched Film",
+    "Missing Frames"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#100b06",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#6b4218",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffc46b",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fff4e0",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "LONG SHADOW",
+    "WATER CLOCK",
+    "STONE CALENDAR",
+    "UNDER THE TREE",
+    "A YEAR OF SUN",
+    "SONG SAND",
+    "SCRATCHED FILM",
+    "MISSING FRAMES"
+   ],
+   "moments": [
+    "In this order it is a journey from the first shadow to the last frame. UP walks forward."
+   ]
+  },
+  {
+   "name": "Time 2",
+   "slug": "time-2",
+   "theme": "3 shaders, 5 object scenes",
+   "world": "From the first shadow on a stone to the last frame of the film.",
+   "columns": [
+    "Radar Echo",
+    "Dreamed Hands",
+    "Countdown Clock",
+    "Hourglass",
+    "Rocket",
+    "Radio Dish",
+    "8 x Hourglass",
+    "12 x Rocket"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#100b06",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#6b4218",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffc46b",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fff4e0",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "RADAR ECHO",
+    "DREAMED HANDS",
+    "COUNTDOWN CLOCK",
+    "HOURGLASS",
+    "ROCKET",
+    "RADIO DISH",
+    "8 X HOURGLASS",
+    "12 X ROCKET"
+   ],
+   "moments": [
+    "Radar Echo for the deep records, the tunnel of rockets for the fast ones."
+   ]
+  },
+  {
+   "name": "Life 1",
+   "slug": "life-1",
+   "theme": "8 shaders",
+   "world": "Nerves, wings, hearts and spores. Everything here grows or swims.",
+   "columns": [
+    "Comb Jelly",
+    "Gilded Loss",
+    "Nerve",
+    "Hawk Moth",
+    "Squid Skin",
+    "Walking Motor",
+    "Spiral Aloe",
+    "Blood Hunt"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#050d0b",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#0e5a4c",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#7dffcf",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#effff8",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "COMB JELLY",
+    "GILDED LOSS",
+    "NERVE",
+    "HAWK MOTH",
+    "SQUID SKIN",
+    "WALKING MOTOR",
+    "SPIRAL ALOE",
+    "BLOOD HUNT"
+   ],
+   "moments": [
+    "Comb Jelly and Squid Skin glow best in a dark room. Blood Hunt is the restless one."
+   ]
+  },
+  {
+   "name": "Life 2",
+   "slug": "life-2",
+   "theme": "8 shaders",
+   "world": "Nerves, wings, hearts and spores. Everything here grows or swims.",
+   "columns": [
+    "Water Sense",
+    "First Tide",
+    "Leaf Pores",
+    "Wing Scales",
+    "Heart",
+    "Manta Rays",
+    "Breathing Tree",
+    "Cell Sorting"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#050d0b",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#0e5a4c",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#7dffcf",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#effff8",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "WATER SENSE",
+    "FIRST TIDE",
+    "LEAF PORES",
+    "WING SCALES",
+    "HEART",
+    "MANTA RAYS",
+    "BREATHING TREE",
+    "CELL SORTING"
+   ],
+   "moments": [
+    "Heart follows the bass by itself: leave everything else alone. Manta Rays to breathe out."
+   ]
+  },
+  {
+   "name": "Life 3",
+   "slug": "life-3",
+   "theme": "8 shaders",
+   "world": "Nerves, wings, hearts and spores. Everything here grows or swims.",
+   "columns": [
+    "Night Flower",
+    "Family Tree",
+    "Koi Tanks",
+    "Mycelium",
+    "Living Crystal",
+    "Coral",
+    "Leaf Vein",
+    "Labyrinth"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#050d0b",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#0e5a4c",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#7dffcf",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#effff8",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "NIGHT FLOWER",
+    "FAMILY TREE",
+    "KOI TANKS",
+    "MYCELIUM",
+    "LIVING CRYSTAL",
+    "CORAL",
+    "LEAF VEIN",
+    "LABYRINTH"
+   ],
+   "moments": [
+    "Koi Tanks for the warm-up, Labyrinth when nobody wants to go home."
+   ]
+  },
+  {
+   "name": "Life 4",
+   "slug": "life-4",
+   "theme": "1 shader, 7 object scenes",
+   "world": "Nerves, wings, hearts and spores. Everything here grows or swims.",
+   "columns": [
+    "Spores",
+    "Tentacle",
+    "Spider",
+    "Alien",
+    "Crystal",
+    "10 x Spider",
+    "8 x Tentacle",
+    "7 x Alien"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#050d0b",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#0e5a4c",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#7dffcf",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#effff8",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "SPORES",
+    "TENTACLE",
+    "SPIDER",
+    "ALIEN",
+    "CRYSTAL",
+    "10 X SPIDER",
+    "8 X TENTACLE",
+    "7 X ALIEN"
+   ],
+   "moments": [
+    "The swarm of spiders is not for every crowd. The row of aliens is."
+   ]
+  },
+  {
+   "name": "Matter 1",
+   "slug": "matter-1",
+   "theme": "8 shaders",
+   "world": "Lava, lead, silver, slate and sand. Heavy things that flow.",
+   "columns": [
+    "Aftercurrent",
+    "Leaded Glass",
+    "Magma",
+    "Incense",
+    "Seahorse",
+    "Torn Cloth",
+    "Wavefront",
+    "Coral Lace"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#08080a",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#4a2a18",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ff9a4d",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fff2e6",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "AFTERCURRENT",
+    "LEADED GLASS",
+    "MAGMA",
+    "INCENSE",
+    "SEAHORSE",
+    "TORN CLOTH",
+    "WAVEFRONT",
+    "CORAL LACE"
+   ],
+   "moments": [
+    "Magma for the heaviest bass of the night. Incense for the moment after it."
+   ]
+  },
+  {
+   "name": "Matter 2",
+   "slug": "matter-2",
+   "theme": "8 shaders",
+   "world": "Lava, lead, silver, slate and sand. Heavy things that flow.",
+   "columns": [
+    "Quicksilver",
+    "Courtyard",
+    "Borrowed Gravity",
+    "Ripple Yard",
+    "Filament",
+    "Slate",
+    "Honeycomb",
+    "Marbled Paper"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#08080a",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#4a2a18",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ff9a4d",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fff2e6",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "QUICKSILVER",
+    "COURTYARD",
+    "BORROWED GRAVITY",
+    "RIPPLE YARD",
+    "FILAMENT",
+    "SLATE",
+    "HONEYCOMB",
+    "MARBLED PAPER"
+   ],
+   "moments": [
+    "Quicksilver under a chrome object: metal on metal. Honeycomb goes with everything."
+   ]
+  },
+  {
+   "name": "Matter 3",
+   "slug": "matter-3",
+   "theme": "3 shaders, 5 object scenes",
+   "world": "Lava, lead, silver, slate and sand. Heavy things that flow.",
+   "columns": [
+    "Deep Zoom",
+    "Dendrite",
+    "Current",
+    "Lunar Module",
+    "Voyager",
+    "Satellite",
+    "9 x Crystal",
+    "14 x Astronaut"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#08080a",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#4a2a18",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ff9a4d",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fff2e6",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "DEEP ZOOM",
+    "DENDRITE",
+    "CURRENT",
+    "LUNAR MODULE",
+    "VOYAGER",
+    "SATELLITE",
+    "9 X CRYSTAL",
+    "14 X ASTRONAUT"
+   ],
+   "moments": [
+    "Deep Zoom only when they are ready for it."
+   ]
+  },
+  {
+   "name": "Countdown",
+   "slug": "countdown",
+   "theme": "6 shaders, 2 object scenes",
+   "world": "Six ways to count to the next year. They read this computer's clock.",
+   "columns": [
+    "Sky Lanterns",
+    "Mirror Ball",
+    "Midnight Tubes",
+    "Sixty Stones",
+    "Last Glass",
+    "Long Fuse",
+    "Record Hand",
+    "Fox"
+   ],
+   "palette": [
+    {
+     "role": "bed",
+     "hex": "#07060f",
+     "why": "The dark of the stage."
+    },
+    {
+     "role": "figure",
+     "hex": "#3b2a6b",
+     "why": "The pack's colour."
+    },
+    {
+     "role": "light",
+     "hex": "#ffd36b",
+     "why": "Its light."
+    },
+    {
+     "role": "text",
+     "hex": "#fffaf0",
+     "why": "The names."
+    }
+   ],
+   "text_corpus": [
+    "SKY LANTERNS",
+    "MIRROR BALL",
+    "MIDNIGHT TUBES",
+    "SIXTY STONES",
+    "LAST GLASS",
+    "LONG FUSE",
+    "RECORD HAND",
+    "FOX"
+   ],
+   "moments": [
+    "Any of the six on its own at five to midnight, then hands off."
+   ]
+  }
+ ]
+}

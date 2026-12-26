@@ -208,4 +208,5 @@ uniform vec2 Size;
 uniform float T;
 uniform float Drive;
 uniform float Left;                      // seconds to the next local 1 January; below zero for 12 hours after it
+uniform int Seconds;                     // Left rounded up, exact: a year ahead the float moves in steps of two seconds
 uniform int Year;                        // the year that 1 January begins

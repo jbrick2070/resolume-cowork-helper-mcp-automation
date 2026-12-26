@@ -97,6 +97,7 @@ private:
 			shader.Set( uniforms[ i ].c_str(), P( int( i ) ) );
 		shader.Set( "Frame", count );
 		shader.Set( "Left", float( left ) );
+		shader.Set( "Seconds", int( std::ceil( left ) ) );
 		shader.Set( "Year", year );
 		if( self::memory )
 			Texture( shader, "State", 0, state.Read() );

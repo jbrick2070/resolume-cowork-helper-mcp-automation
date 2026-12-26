@@ -2,46 +2,50 @@
 
 ## Before the first frame
 
-1. Install: `APC 40 MK II - Ecdysis.xml` -> `Documents\Resolume Avenue\Shortcuts\MIDI\`; `Ecdysis - Complete Metamorphosis.avc` -> `Documents\Resolume Avenue\Compositions\` (this rig's Documents is under OneDrive).
-2. **Audio in.** Preferences -> Audio -> Input device: `CABLE Output (VB-Audio Virtual Cable)`. Play your music into `CABLE Input`. The composition uses External FFT; with no input device every reactive parameter sits at its floor and the picture looks static.
-3. Preferences -> MIDI: `APC40 mkII` as input AND output (output drives the pad colours).
-4. Open the composition. It selects its own MIDI preset.
-5. Park the CROSSFADER in the centre and all eight faders up.
+1. **Install.** Copy `APC 40 MK II - Ecdysis.xml` into `Documents\Resolume Avenue\Shortcuts\MIDI\` and `Ecdysis - Complete Metamorphosis.avc` into `Documents\Resolume Avenue\Compositions\`. If Windows keeps your Documents in OneDrive, use that folder.
+2. **Plugins.** Copy the eight DLL files from `plugins/` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them most of the picture is missing. They are for 64-bit Windows only. If the `Extra Effects` folder is missing, create it.
+3. **Audio in.** Preferences > Audio: choose the input your music comes in on: line-in, microphone or a virtual cable such as VB-Audio. The composition listens to it through the external FFT; without an input nothing follows the music.
+4. **Controller.** Preferences > MIDI: `APC40 mkII` as input AND output (the output lights the pads).
+5. Open the composition. It selects its own MIDI preset.
+6. All eight faders up, the CROSSFADER in the centre.
 
 ## Opening
 
-* **PLAY** fires scene 1 of the current deck and arms the SCOPE.
-* Watch the SCOPE (layer 8, fader 8): if it is flat, the audio input is not set.
-* Track knobs 1-6 are depth / release for the three bands; turn depth up until the SCOPE breathes with the music, not with every hi-hat.
-* **FFT GAIN is the TEMPO knob**, on every composition: Avenue's global audio gain. Turn it up when the picture is too calm for the room, down when it slams. METRONOME puts it back to the middle.
+* **PLAY** fires scene 1 of the current deck and starts the SCOPE, the line on layer 8 (fader 8).
+* **Sound check:** Track knob 7 up until the SCOPE breathes with the music. If it does not follow the music, the audio input is not set.
+* Track knobs 1-6 shape ECHO (1 depth, 2 release), GLOW (3, 4) and FRINGE (5, 6) once Device knobs 5-7 are up.
+* **FFT GAIN is the TEMPO knob:** Avenue's global audio gain. Turn it up when the picture is too calm for the room, down when it slams. METRONOME puts it back to the middle.
 * **TIME is Track knob 8**: composition speed, 0 to 2x with 1x at the centre. TAP TEMPO puts it back to exactly 1x.
 
 ## Playing
 
-* Scenes with Scene Launch 1-5 and UP/DOWN; worlds with LEFT/RIGHT.
-* Pads mash the five playable layers across any scene.
+* Scenes with Scene Launch 1-5 and UP/DOWN (UP is the next scene); worlds with LEFT/RIGHT.
+* Pads mix the five playable layers across all eight scenes.
 * Effects: lit button = active. Device knobs 1-4 are the four banks' wetness, 5-8 the macros. CUE LEVEL nudges all four banks together (anticlockwise toward the clean picture).
-* **STOP** clears the pad layers only (beds and scope survive). **STOP ALL CLIPS** ejects everything. **RECORD** is blackout (press again to return). The footswitch is a momentary blackout.
+* **STOP ALL CLIPS** ejects everything. **RECORD** is blackout (press again to return). The footswitch is a momentary blackout.
+* **STOP** clears the five pad layers, BED included; AURA, GRAIN and SCOPE stay. Your APC40 mkII may not have this button: CLIP STOP 1-5 clear the same layers one by one.
 * **BANK LOCK = CLEAN.** Every effect dry, every macro off, picture untouched. Avenue has no soft-takeover: after CLEAN the physical knobs are where you left them, so the next knob you touch jumps. Sweep CUE LEVEL to come back smoothly.
 
 ## Signature moments, deck by deck
 
 **Instar**
-- Open on C1-C3 with BED and BODY alone to establish the quiet cellular world before bringing in Larval Wave on C4.
-- Sweep from C6 to C8 as the music builds: the cuticle shifts from chlorophyll green to pre-pupal 20E gold right before Deck 2.
+- Open on scenes 1 to 3 with faders 3 and 4 down: cells, breathing valves and branching tubes. Raise both on scene 4: white waves run over the heart tube (BODY 4, Dorsal Heart), and the tube lights up with the bass.
+- On a build press Scene Launch 5, then UP three times: green, then yellow-green, then gold. That is the cue for deck 2.
 
 **Histolysis**
-- Drop straight from Deck 1 C8 into Deck 2 C3 on a bass breakdown so the crimson caspase rings shatter the green world.
-- Play Layer 2 pure-black Caspase Front clips over C7 Hemolymph Churn for colliding multi-scale proteolytic fronts.
+- Drop: from deck 1, scene 8, press RIGHT. The gold rings stay until you fire a scene. Scene Launch 3 then brings orange cells with black cracks.
+- Put BODY 3 (Spiral Lysis, thin yellow outlines) over BED 7 (Hemolymph Churn, thick pale curls). Both follow the bass and swim across each other.
 
 **Imaginal**
-- Contrast Deck 2's warm molten breakdown with an abrupt cut into Deck 3 C1 cold cyan mitotic spots.
-- Crossfade between Morphogen RD on L1 and Imaginal Disc on L2 using the APC40 crossfader for live embryology.
+- From deck 2 press RIGHT, then Scene Launch 1: hot orange gives way to one cold blue disc in the dark.
+- The BED grows: small islands first, after about twenty seconds they fill the picture. Fire it early. It begins again only after more than ten seconds in other scenes of this deck.
+- When BED 4 (Wing Morphogen) is full, press BODY 4 (Wing Pouch Fold). Fader 1 is the maze, fader 2 the folded wing disc: raise one while you lower the other.
 
 **Scales**
-- Move from C3 giant macro serrated scales to C5 Distal-less eyespot for a dramatic zoom-out across biological scale.
-- Layer C5 Ocellus Rings or C6 Pupil Scales on L2 over C4 Bragg Carpet on L1 for shimmering compound iridescence.
+- Scene Launch 3, then 5: from giant toothed scales to a whole eyespot made of small ones.
+- BED 4 (Bragg Carpet) shimmers with the mids. Put BODY 5 (Ocellus Rings) or BODY 6 (Pupil Arc, three eyespots) on top: the bass makes the rings thicker and the eyespots brighter.
 
 **Eclosion**
-- Walk C1 -> C5 left-to-right across a long breakdown to watch the wings inflate from crumpled folds to full span.
-- Pair C5 Sclerotized BED with C6 Ommatidial Dome and C7 Cry1 Sun Clock on L2/L3 for the soaring climax.
+- On a long breakdown take faders 2 to 4 down and press BED 1 to 5, one by one: a crumpled wing, then half open, then opening with the mids; BED 4 is the creased butterfly, BED 5 the open one.
+- Climax: BED 5 (Sclerotized, the butterfly), BODY 6 (Ommatidial Dome, the insect eye) and FIGURE 7 (Circadian Dial) together.
+- End on scene 8: the big butterfly beats its wings with the bass. SOLO 3 (FIGURE alone) leaves only the small pale ones, flying up on black. SOLO 3 again brings the rest back.

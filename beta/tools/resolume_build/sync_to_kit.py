@@ -7,13 +7,17 @@ in the same folder shape as beta/earthsearch, beta/nisei, beta/lexicon-ii.
 
     python -m resolume_build.sync_to_kit packs/dead-air dead-air
     python -m resolume_build.sync_to_kit --tools                    # only the builder itself
+    python -m resolume_build.sync_to_kit --plugins                  # plugins/path with bin/, and the scripts of models/ and schematics/
 
-Copies:  <pack>/*.avc *.xml README.md BUILD_REPORT.txt manifest.json
+Copies:  <pack>/*.avc *.xml *.py README.md BUILD_REPORT.txt manifest.json
          bible.json decks.json docs/   -> react-kit/beta/<slug>/
          plugins/ shaders/ renders/    -> the same, for a pack that brings its own shaders
          resolume_build/*.py            -> react-kit/beta/tools/resolume_build/
          harvest/harvest_7281.py + out/*.json -> react-kit/beta/tools/harvest/
-Never copies the harvest .avc scratch files or anything under _dryrun.
+Never copies the harvest .avc scratch files, anything under _dryrun, or a pack named in private_packs.txt.
+Leaves a pack's docs/APC40_MAP_*.html alone: apc_map_html.py --all writes those in the kit, from the kit's own files.
+design.py and add_film_layer.py belong to this workspace: some need folders that only exist here, and others would write over
+the finished bible.json and decks.json. So the kit's copy begins with a line that stops it and says that it is a record.
 """
 import os
 import shutil
@@ -22,6 +26,16 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "react-kit", "beta")
+PRIVATE = os.path.join(ROOT, "resolume_build", "private_packs.txt")      # one folder name a line; the list is not published either
+RECORDS = ("design.py", "add_film_layer.py")
+RECORD = b'raise SystemExit("Kept here as a record of how this pack was made. It is not meant to be run from this repository.")\n'
+
+
+def private():
+    """Folder names that never leave this computer. Without the list nothing is copied at all."""
+    if not os.path.isfile(PRIVATE):
+        raise SystemExit("private_packs.txt is missing: it names the packs that must not be published")
+    return {line.strip().lower() for line in open(PRIVATE, encoding="utf-8") if line.strip()}
 
 
 def text(b):
@@ -48,13 +62,24 @@ def copy(src, dst):
     return dst
 
 
+def copy_record(src, dst):
+    """A pack's own script, with RECORD under its #! and coding lines. The script here stays as it is."""
+    copy(src, dst)
+    lines = text(open(src, "rb").read()).splitlines(True)
+    at = next(i for i, line in enumerate(lines) if not line.startswith(b"#"))
+    with open(dst, "wb") as f:
+        f.write(b"".join(lines[:at] + [RECORD] + lines[at:]))
+
+
 def main():
     if sys.argv[1:] == ["--tools"]:
         return print("mirrored %d tool files" % sync_tools())
+    if sys.argv[1:] == ["--plugins"]:
+        return print("mirrored %d plugin files" % sync_plugins())
     pack_dir, slug = sys.argv[1], sys.argv[2]
     pack_dir = os.path.abspath(pack_dir)
-    if "motion-dive" in (slug.lower(), os.path.basename(os.path.realpath(pack_dir)).lower()):
-        raise SystemExit("motion-dive is private: it holds the performer's own clips")
+    if private() & {slug.lower(), os.path.basename(pack_dir).lower(), os.path.basename(os.path.realpath(pack_dir)).lower()}:
+        raise SystemExit("this pack is private: it holds the performer's own clips")
     dst = os.path.join(KIT, slug)
     n = 0
     for name in os.listdir(pack_dir):
@@ -62,16 +87,35 @@ def main():
         if name.startswith("_") or name.startswith("."):
             continue
         if os.path.isdir(p):
+            if name == "clip_pictures":
+                for root, _, files in os.walk(p):
+                    for f in files:
+                        copy(os.path.join(root, f), os.path.join(dst, name, os.path.relpath(root, p), f))
+                        n += 1
             if name in ("docs", "plugins", "shaders", "renders"):
                 for f in os.listdir(p):
-                    if os.path.isfile(os.path.join(p, f)):
+                    if os.path.isfile(os.path.join(p, f)) and not f.startswith("APC40_MAP_"):
                         copy(os.path.join(p, f), os.path.join(dst, name, f))
                         n += 1
             continue
-        if name.endswith((".avc", ".xml", ".md", ".txt", ".json")):
-            copy(p, os.path.join(dst, name))
+        if name.endswith((".avc", ".xml", ".md", ".txt", ".json", ".py")):
+            (copy_record if name in RECORDS else copy)(p, os.path.join(dst, name))
             n += 1
     print("mirrored %d files into %s" % (n + sync_tools(), dst))
+
+
+def sync_plugins():
+    """plugins/path as it is, after `cmake --install`. The .glb files stay here: users find them in bin/, and inside 3Dster.dll."""
+    n, top = 0, os.path.dirname(KIT)
+    for folder, wanted in (("plugins/path", None), ("models", (".py",)), ("schematics", (".py",))):
+        src, dst = os.path.join(ROOT, folder), os.path.join(top, folder)
+        for path, dirs, files in os.walk(src):
+            dirs[:] = [d for d in dirs if d not in ("build", "__pycache__", "brand") and (wanted is None or path != src)]
+            for f in files:
+                if wanted is None or f.endswith(wanted):
+                    copy(os.path.join(path, f), os.path.join(dst, os.path.relpath(path, src), f))
+                    n += 1
+    return n
 
 
 def sync_tools():

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+raise SystemExit("Kept here as a record of how this pack was made. It is not meant to be run from this repository.")
 """
 design.py - THE MIXERS, a stock-only Avenue 7.28.1 instrument about four pieces of
 hands-on video hardware drawn as schematics, one deck each, switched from the APC40
@@ -178,16 +179,19 @@ def deck1():
                         {"role": "figure", "hex": "#3ddc84", "why": "A lit pad."},
                         {"role": "light", "hex": "#ffae1a", "why": "Rings and the crossfader."},
                         {"role": "text", "hex": "#e8e4d8", "why": "Panel legends."},
-                        {"role": "aura", "hex": "#e03a2f", "why": "Unused here; the wire is deck 5's."}],
+                        {"role": "aura", "hex": "#e03a2f", "why": "Red, only in the moving patterns."}],
             "columns": cols,
             "text_corpus": ["AKAI APC40 MKII", "424 x 254 x 46 MM", "40 RGB PADS", "9 x 45 MM FADERS",
                             "16 KNOBS WITH LED RINGS", "CROSSFADER CC15", "USB TYPE B", "MODE 0 - 1 - 2",
                             "LEFT / RIGHT = PREVIOUS / NEXT DECK"],
             "moments": [
-                "Column 8 first: read the legend, then press RIGHT once; the V-4 appears. RIGHT again, the MXPro. "
-                "LEFT walks back. That is the whole navigation.",
-                "Column 5 with the real crossfader: the amber bar on screen follows the lows, your hand follows it.",
-                "Column 2, any pad: note 0 lights bottom-left on screen and on the desk at once."],
+                "On The Desk: UP to scene 8 and read the caption. RIGHT chooses the next deck, LEFT the one before. "
+                "The old picture stays until you press Scene Launch 1 or PLAY.",
+                "Crossfader: Scene Launch 5. The amber bar moves with the bass, not with your hand. The real "
+                "crossfader takes it out at hard left. At hard right only the bar, the caption and the SCOPE line "
+                "stay.",
+                "40 Pads: Scene Launch 2. The green square is note 0, the pad at the bottom left. CLIP STOP 3 takes "
+                "it out; the second pad in the third row from below brings it back."],
             "clips": C}
 
 
@@ -241,9 +245,12 @@ def deck2():
             "text_corpus": ["EDIROL V-4", "4 x COMPOSITE IN", "CHANNEL A", "CHANNEL B", "T-BAR", "MIX - WIPE - EFX",
                             "TAP - BPM SYNC", "OUTPUT FADE"],
             "moments": [
-                "BPM Sync on the downbeat: tap TAP TEMPO on the APC with the music; the green pulse is the V-4 cutting for you.",
-                "T-Bar with the real crossfader, slowly end to end.",
-                "MIDI then Output Fade: two columns UP - the wire, then the fade to white."],
+                "T-Bar: Scene Launch 4. The amber bar moves with the bass. The real crossfader takes it out at hard "
+                "left and brings it back in the centre.",
+                "Effects: Scene Launch 5. Play the words of the caption: COLORIZE is RECORD ARM 2, NEGATIVE is "
+                "RECORD ARM 6, MIRROR is DEVICE >. Press once for on, again for off.",
+                "Output Fade: UP to scene 8. The picture is dark on the left and light on the right. It does not "
+                "fade by itself: pull the MASTER fader down for black."],
             "clips": C}
 
 
@@ -294,16 +301,19 @@ def deck3():
             "palette": [{"role": "bed", "hex": "#0f1012", "why": "Chassis."},
                         {"role": "body", "hex": "#d8cfb8", "why": "The Videonics beige."},
                         {"role": "figure", "hex": "#3ddc84", "why": "The NEXT source."},
-                        {"role": "light", "hex": "#ffae1a", "why": "Unused but for the glow."},
+                        {"role": "light", "hex": "#ffae1a", "why": "Amber, only in the glow and the moving patterns."},
                         {"role": "text", "hex": "#e8e4d8", "why": "Panel legends."},
-                        {"role": "aura", "hex": "#e03a2f", "why": "Unused."}],
+                        {"role": "aura", "hex": "#e03a2f", "why": "Red, only in the moving patterns."}],
             "columns": cols,
             "text_corpus": ["VIDEONICS MXPRO", "CURRENT", "NEXT", "501 TRANSITIONS", "SHAPES", "PLAY", "STROBE",
                             "MULTI-PIP", "LEARN"],
             "moments": [
-                "501 then Shapes on consecutive downbeats: the number, then the keyhole.",
-                "Keypad + Play: press the APC's PLAY as the MXPro's PLAY.",
-                "Learn last, then RIGHT: from the MXPro back to where it started, the MX-1."],
+                "501, then Shapes: Scene Launch 3 for the big number, Scene Launch 4 for two circles side by side, "
+                "the binocular wipe. The circles swell with the bass.",
+                "Keypad + Play: Scene Launch 5. The green triangle is the MXPro's PLAY key. The PLAY button of the "
+                "APC40 does something else: it jumps back to scene 1.",
+                "Input F/X: UP to scene 6. Play the words of the caption: POSTERIZE is RECORD ARM 5, COLOR NEG is "
+                "RECORD ARM 6 (NEGATIVE). Device knob 1 sets how much you see."],
             "clips": C}
 
 
@@ -353,14 +363,17 @@ def deck4():
                         {"role": "figure", "hex": "#3ddc84", "why": "The lit source."},
                         {"role": "light", "hex": "#ffae1a", "why": "The Take-bar."},
                         {"role": "text", "hex": "#e8e4d8", "why": "Panel legends."},
-                        {"role": "aura", "hex": "#e03a2f", "why": "Unused."}],
+                        {"role": "aura", "hex": "#e03a2f", "why": "Red: the music video in The Club, and three of the patterns."}],
             "columns": cols,
             "text_corpus": ["VIDEONICS MX-1", "TAKE-BAR", "EFFECT 0 = CUT", "PREVIEW", "FILM LOOK", "CHROMA KEY",
                             "FREEZE", "THE DANCE FLOOR"],
             "moments": [
-                "Take-Bar with the real crossfader: the gesture the whole pack is built on, from 1994.",
-                "Film Look under a slow track: the strobe at setting 1.",
-                "The Club last: the manual's own nightclub, on the APC that replaced it."],
+                "Take-Bar: Scene Launch 2. Move the real crossfader slowly from end to end. At the left the amber "
+                "bar goes out; at the right the white line goes and the bar stays.",
+                "Chroma Key: UP to scene 6. Track fader 3 takes the white disc out and leaves the green behind it. "
+                "Push it up and the disc is back.",
+                "The Club: UP to scene 8. The red chequers on the left are the music video, the green drops on the "
+                "right the camera on the dance floor. Fade from one to the other with track faders 2 and 3."],
             "clips": C}
 
 
@@ -430,9 +443,12 @@ def deck5():
             "text_corpus": ["JVC HR-S7600U", "S-VHS", "JOG DIAL", "SHUTTLE RING", "DA-4", "DIGITAL TBC", "S-VHS ET",
                             "JVC RM-G850E", "PREVIEW - PERFORM"],
             "moments": [
-                "Jog then Shuttle under a breakdown: one frame, then seven times speed.",
-                "Heads on a heavy kick: the drum turns with the lows.",
-                "Perform last: the red key, then RIGHT to the Patch Bay."],
+                "Shuttle: Scene Launch 3. The amber line runs down the picture with the mids and climbs back when "
+                "they drop. The ring on the right opens with them.",
+                "Heads: Scene Launch 4. The six green dots, the heads, stand still; the thin rings between them turn "
+                "with the bass. Track fader 3 takes the dots out.",
+                "Perform: UP to scene 8. The red disc is the PERFORM key and swells with the mids. Then RIGHT and "
+                "Scene Launch 1 open the Patch Bay."],
             "clips": C}
 
 
@@ -482,9 +498,12 @@ def deck6():
             "text_corpus": ["4 INPUTS, 1 OUT", "8 LAYERS, 1 OUT", "T-BAR = CROSSFADER", "COMPOSITE", "USB",
                             "DISSOLVE", "WIPE", "KEY", "FREEZE", "MIX"],
             "moments": [
-                "Column 2 and the real crossfader: the gesture every mixer here was built around.",
-                "Walk columns 4 to 7 UP on consecutive downbeats: dissolve, wipe, key, freeze - the grammar.",
-                "Column 8 last, then LEFT four times back to the APC40 deck: the loop closes."],
+                "Dissolve: Scene Launch 4. Do it with the real crossfader: hard left keeps source A, the white box; "
+                "hard right keeps source B, the green box. The centre shows both.",
+                "The four words: Scene Launch 4, then UP three times: dissolve, wipe, key, freeze. In Wipe the broad "
+                "green bar slides slowly with the mids.",
+                "The Shared Words: UP to scene 8 for the title MIX. Then LEFT five times and Scene Launch 1, and you "
+                "are back at the APC40."],
             "clips": C}
 
 
@@ -570,7 +589,7 @@ def kinetic_clip(c, slug):
         return clip(7, c["column"], name, msrc, dict(mparams), "Kinetic pass: the room keeps moving.",
                     opacity=op, fft={k: dict(v) for k, v in mfft.items()},
                     effects=[{"effect": "Infinite Zoom",          # continuous travel, on its own clock
-                              "params": ({"Rotation Speed": 0.04, "Zoom": 0.03, "Range": 1.4, "Alpha": 0.75,
+                              "params": ({"Rotation Speed": 0.04, "Zoom": 0.008, "Range": 1.4, "Alpha": 0.75,
                                           "Num Slices": 3} if msrc == "Tunnelines" else       # a tunnel travels inward
                                          {"Rotation Speed": 0.08, "Zoom": 0.0, "Range": 1.4, "Alpha": 0.75,
                                           "Num Slices": 3})}])
@@ -648,12 +667,12 @@ def main():
             {"effect": "CRT", "role": "Bank C: the program monitor every mixer fed."},
             {"effect": "Grid Cloner", "role": "Bank D: the quad preview."}],
         "fft_philosophy": (
-            "The hardware is the subject and the music is what it plays, so the reactivity stays mechanical: lows "
-            "push T-bars and turn the head drum, mids move wipe edges and the shuttle's scan, highs only jitter "
-            "uncorrected tape lines and the MIDI pins. Since the kinetic pass the room never stops: every deck has "
-            "a moving texture under it, pads drift, knobs turn with the mids, figures punch on the kick and leave "
-            "trails, and light blooms with the lows. Colour never reacts. Captions never move. Every number on "
-            "screen is from the sources in docs/."),
+            "Bass pushes almost every background pattern, swells the pads, buttons, discs and small pictures, moves "
+            "the amber bars and the nine fader caps, and turns the head drum. Mids open the big dials, swell the red "
+            "PERFORM disc, move the amber line in Shuttle and the Wipe edge, and swing the SCOPE line. Highs blur the "
+            "loose tape lines in TBC + 3-DNR, move a faint texture in the JVC deck and split the colours of the SCOPE "
+            "a little. Captions never react, and colours only if you light DRIFT."),
+        "full_centre": True,
         "wildcard_rationale": (
             "Six decks, walked with the APC40's LEFT and RIGHT buttons: the controller itself, three video mixers "
             "(Edirol V-4, Videonics MXPro, Videonics MX-1), a JVC S-VHS deck beside a JVC pro edit controller it "
@@ -661,4 +680,9 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    if "--start-over" not in sys.argv:
+        raise SystemExit("decks.json now also holds the Spectral and graphics passes, which this file does not know.\n"
+                         "Edit decks.json, then: python -m resolume_build.rebuild_all --only the-mixers --write\n"
+                         "To throw those passes away and write decks.json from here: --start-over")
     main()

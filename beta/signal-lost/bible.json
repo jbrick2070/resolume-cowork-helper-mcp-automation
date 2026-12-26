@@ -2,13 +2,13 @@
  "pack_name": "Signal Lost",
  "comp_name": "Signal Lost - Transmission From Tomorrow",
  "tagline": "Good evening. This is SIGNAL LOST.",
- "full_centre": "sides",
+ "full_centre": true,
  "decks": [
   {
    "name": "Sign-On",
    "slug": "sign-on",
    "theme": "radio",
-   "world": "A cathedral radio warming up in a dark room: cold filaments, then the dial lamp, the band of kilocycle ticks, the needle hunting and locking on 1230, the magic-eye tube closing on a strong signal. Tonight's headline comes off the RSS feed and seeds the script; the theme swells; the ON AIR lamp lights; and the announcer says the only line every episode shares. Midnight bakelite, dial amber, cream paper, magic-eye green, one red lamp.",
+   "world": "A cathedral radio warming up in a dark room: cold filaments, then the dial lamp, drawings of the receiver and the transmitter, the magic-eye ring that closes with the voices. Tonight's headline comes off the RSS feed and seeds the script; the theme swells; then the picture turns red, the ON AIR lamp swells, and the announcer says the only line every episode shares. Midnight bakelite, dial amber, cream paper, magic-eye green, and red for ON AIR.",
    "palette": [
     {
      "role": "bed",
@@ -28,7 +28,7 @@
     {
      "role": "light",
      "hex": "#7fd37f",
-     "why": "Magic-eye green for signal; the ON AIR lamp is the one red."
+     "why": "Magic-eye green for signal; red only in Good Evening, with the ON AIR lamp."
     },
     {
      "role": "text",
@@ -66,16 +66,16 @@
     "[PAUSE]"
    ],
    "moments": [
-    "Warm up to lock: Scene Launch 1 with every fader low, walk UP one column per bar while raising fader 4 (LIGHT) so the dial lamp comes up with the filaments; the needle locks on column 3.",
-    "Good evening: Scene Launch 6 on the downbeat, tap the row-5 TEXT pad so the caption retypes, and leave the ON AIR lamp on its own slow pulse. Do not touch an effect for a phrase.",
-    "Act one: UP to column 7, Device knob 2 (TEXTURE) to a third with CRT lit so the act card reads as a title card on a print; drop it to zero on the first line of dialogue."
+    "Warm up to lock: pull fader 3 down, press PLAY, then UP twice. In Lock push fader 3 up: the drawing of the transmitter comes in, its light brighter with the bass.",
+    "Good evening: Scene Launch 5, then UP. The picture turns red, the announcer's line is there at once, and the ON AIR lamp swells every two seconds. Leave the effects off for a phrase.",
+    "Act one: UP from Good Evening. [ACT 1] stands in cream frames that get thicker with the bass. For the look of an old television turn Device knob 2 to a third and press CRT; press it again to end."
    ]
   },
   {
    "name": "Writers Room",
    "slug": "writers-room",
    "theme": "pipeline",
-   "world": "The script's birth, node by node: OTR_LedgerScriptWriter takes a premise, characters, a plot and a setting and writes the play; the parser pulls [SFX:] [MUSIC:] [BEAT] [PAUSE] [ACT] out of the text; OTR_LedgerFreezeCascade normalizes it for speech and audits visual coverage; then the ledger locks and the script becomes the source of truth for every later node. Nodes are amber boxes on ruled cream paper, wired; the locked ledger turns magic-eye green.",
+   "world": "The script's birth, node by node: OTR_LedgerScriptWriter takes a premise, characters, a plot and a setting and writes the play; the parser pulls [SFX:] [MUSIC:] [BEAT] [PAUSE] [ACT] out of the text; OTR_LedgerFreezeCascade normalizes it for speech and audits visual coverage; then the ledger locks and the script becomes the source of truth for every later node. The writer node is amber boxes, one inside the next; the hexagons of the freeze cascade and the locked ledger are magic-eye green.",
    "palette": [
     {
      "role": "bed",
@@ -133,16 +133,16 @@
     "LEDGER LOCKED"
    ],
    "moments": [
-    "Premise to setting: walk UP through columns 1-4 one per phrase; the wires on row 3 wobble on the mids. Keep every effect off so the node boxes read.",
-    "Beat: fire Scene Launch 6 exactly on a dropped beat in the music and let the room hold - the SCOPE goes flat on purpose.",
-    "Freeze to lock: UP to column 7 with Device knob 6 (ECHO) at a quarter so the cascade's lines stack; UP again to Ledger Locked on the downbeat and tap BANK LOCK (CLEAN)."
+    "Premise to Setting: Scene Launch 1, 2, 3, 4, one per phrase, effects off so the words can be read. The box gets thicker with the bass; in Plot the amber line turns jagged with every kick.",
+    "Beat: Scene Launch 5 (Cue Markup), then UP at the loudest moment. The picture empties to one big word and the sound line. Pull fader 8 and the line goes too. Push it up again and press UP: the picture is back.",
+    "Freeze to lock: UP from Beat to Freeze Cascade, Device knob 6 (ECHO) to a quarter: the lines leave trails. UP again: Ledger Locked, and the picture turns green. BANK LOCK (CLEAN) takes the trails away."
    ]
   },
   {
    "name": "The Cast",
    "slug": "cast",
    "theme": "voices",
-   "world": "Who speaks, and in what tongue. OTR_CastLock binds a Kokoro voice to each name for the whole episode; the announcer gets the ring and the ON AIR lamp; eight languages are eight bands under one switch; the voice pool is a field of soft discs with two lit. Dialogue is two sines in exchange, green and amber, never overlapping. Captions are burned in Bahnschrift over a dark bar and mirror the written line. It ends on the credit roll: written, cast, performed, scored, drawn, cut, on one machine.",
+   "world": "Who speaks, and in what tongue. OTR_CastLock binds a Kokoro voice to each name for the whole episode; the announcer gets the ring, the red and the ON AIR lamp; eight languages are eight bands under one switch; the voice pool is a field of small dots with two big green ones. Dialogue is two sets of lines, green and amber, that rise with the voices. Captions are set in Bahnschrift and mirror the written line. It ends on the credits: written, cast, performed, scored, drawn, cut, on one machine.",
    "palette": [
     {
      "role": "bed",
@@ -200,16 +200,16 @@
     "ON ONE MACHINE"
    ],
    "moments": [
-    "Dialogue: Scene Launch 6 and ride faders 2 and 3 against each other as the voices trade lines; the SCOPE waveform is the master.",
-    "Eight languages: Scene Launch 4 with Device knob 3 (SPACE) at a quarter and GRID CLONE lit so the eight bands tile; tap NEGATIVE once per language if the track has eight hits.",
-    "Credit roll: UP to column 8 on the last chorus, pull every fader but 5 and 7, and let the credits type over crackle; BLACKOUT on the final beat."
+    "Dialogue: Scene Launch 5, then UP. Fader 2 is the green voice, fader 3 the amber one. Push up the one who speaks and pull the other down; both rise with the mids, the voices in your music.",
+    "Eight Languages: Scene Launch 4. The amber bands get thicker with the bass. Turn Device knob 3 up and press GRID CLONE: the picture stands there nine times. Press it again before the next caption.",
+    "Credits: UP to column 8 and pull faders 1, 4, 6, 7 and 8. The four lines stand alone on black. RECORD on the last hit: blackout. Push the faders up in the dark, then press RECORD again."
    ]
   },
   {
    "name": "The Graph",
    "slug": "graph",
    "theme": "pipeline",
-   "world": "A VJ journey through otr_canonical.json, one node per scene in signal order: ScriptWriter, FreezeCascade, CastLock, Voices, SceneSequencer, Assembler, RenderBatch, MasterAudioMux. Each column is one rounded node on the canvas grid with its real input sockets stacked green down the left edge and its outputs amber down the right, and a wire leaving right toward the next. Until the voices node the wire carries only JSON, a thin line; from there it carries audio and the SCOPE becomes a waveform. The last node is green: the .mp4.",
+   "world": "A VJ journey through otr_canonical.json, one node per scene in signal order: ScriptWriter, FreezeCascade, CastLock, Voices, SceneSequencer, Assembler, RenderBatch, MasterAudioMux. Each column is one node as it stands in the workflow: a box with a picture of its job, its inputs on the left, its outputs on the right, and a line of plain words that says what it does. Light runs along its wires with the bass. The last node hands over the finished .mp4.",
    "palette": [
     {
      "role": "bed",
@@ -219,22 +219,22 @@
     {
      "role": "body",
      "hex": "#ffb347",
-     "why": "Node boxes, amber."
+     "why": "The patterns behind the node, in amber."
     },
     {
      "role": "figure",
      "hex": "#7fd37f",
-     "why": "Input sockets, green."
+     "why": "The node: box, names and drawing."
     },
     {
      "role": "light",
      "hex": "#ffb347",
-     "why": "Output sockets, amber."
+     "why": "The wires that leave the node."
     },
     {
      "role": "text",
      "hex": "#f4e9c8",
-     "why": "Class names and socket names, exact."
+     "why": "What the node does, in plain words."
     },
     {
      "role": "aura",
@@ -267,16 +267,16 @@
     "EPISODE.MP4"
    ],
    "moments": [
-    "The journey: Scene Launch 1 then UP once per bar through all eight nodes; keep Device knob 6 (ECHO) at a quarter so each wire leaves a trace into the next column.",
-    "Sockets: on any node, tap the row-3 FIGURE pad and row-4 LIGHT pad alternately on the beat so inputs and outputs blink in turn; the kick swells the dots.",
-    "Mux: at column 8 pull faders 1 and 6, leave the green node and the waveform, and tap NEGATIVE for one bar as the file lands."
+    "The whole graph: press PLAY, then UP once per phrase: eight nodes in the order of the signal. Device knob 6 (ECHO) at a quarter leaves a trace of the last node for a moment.",
+    "Follow the wire: ACTIVATOR 4 takes away the wires that leave the node. Bring them back as the music lifts, then UP: the next node takes over.",
+    "The finished file: UP to column 8. Pull faders 1, 6 and 7: only the box, its drawing, the words and the sound line stay, on black."
    ]
   },
   {
    "name": "Shivering Gauge",
    "slug": "shivering-gauge",
    "theme": "wildcard",
-   "world": "The episode itself, drawn as the pack draws everything: a film archivist and an apprentice racing vinegar syndrome through one night in the lab. Storybook-engraving hatching, four developing tanks, two reels, and a gauge whose red needle sits past the line and shivers on the highs. Safelight amber, acetate haze, first light under the door, and the sign-off: this has been SIGNAL LOST. Good night.",
+   "world": "The episode itself, drawn as the pack draws everything: a film archivist and an apprentice racing vinegar syndrome through one night in the lab. Storybook-engraving hatching, developing tanks, the reels, and a gauge whose red needle sits past the line and swings with the voices, until its rings shiver on the highs. Safelight amber, acetate haze, first light, and the sign-off: this has been SIGNAL LOST. Good night.",
    "palette": [
     {
      "role": "bed",
@@ -334,9 +334,9 @@
     "NARRATOR"
    ],
    "moments": [
-    "The gauge: Scene Launch 3, hold the row-3 FIGURE pad so the red needle shows only while held; UP to Shivering on the hi-hat run and let the face shake.",
-    "Vinegar: column 4, Device knob 3 (SPACE) to a third with WARPSPEED lit so the acetate haze warps the hatching; pull it to zero on the next caption.",
-    "Sign-off: UP to column 8 on the last phrase, fade every fader but 2, 3, 5 and 8, let the carrier drop to hiss, then STOP ALL CLIPS."
+    "The gauge: pull fader 3 down, Scene Launch 3, then push it up: the red needle swings with the mids. UP three times to Shivering: now the rings of the gauge shake with the hi-hats.",
+    "Vinegar: Scene Launch 4. Turn Device knob 3 to a third and press WARPSPEED: the picture streaks outward. Press it again before the next caption.",
+    "Sign-off: UP to column 8. Pull faders 1, 4, 6 and 7: a faint dial, the radio, the announcer's last line and the sound line stay. Then fader 8, and STOP ALL CLIPS on the last word."
    ]
   }
  ],
@@ -366,8 +366,8 @@
    "role": "Bank D: eight languages tiled."
   }
  ],
- "fft_philosophy": "Radio is sound made visible, so the composition's reactivity is the program line and the voices. Mids drive the SCOPE (VU line or waveform) 1:1 and the magic eye's fan; lows drive only size and width - dial lines, node boxes, timeline blocks, filament size - so a kick is pressure on the chassis; highs shiver the band ticks, the hatching and, once, the gauge face. Colour never reacts: amber is work, green is signal and master, cream is paper, red is the ON AIR lamp and the gauge needle and nothing else. Text never moves. [BEAT] and the 48 kHz Master are deliberately still: the picture holds while the sound does the work. Everywhere else the room never stops: a texture on its own clock under every deck, the lows push the figures a little, the highs shiver the scope, and the captions stay put.",
- "wildcard_rationale": "Four decks are the machine: the set signing on, the writers' room, the cast, the filter. The fifth is what the machine made - The Shivering Gauge, the episode the pack's README opens on - drawn the way the pipeline draws its own stills, so the instrument ends by performing its own output.",
+ "fft_philosophy": "Bass makes things bigger: the backgrounds swell, boxes and rings get thicker, dots grow. Mids move the lines: the sound line near the top, the needle, the magic eye and the voices in Dialogue. In The Graph the bass sends light along the wires. Highs blur the hatching and shake the rings of the gauge in Shivering. Most soft glows on AURA listen to the whole sound; captions and colours never follow the music, and in Beat almost only the sound line moves.",
+ "wildcard_rationale": "Four decks are the machine: the set signing on, the writers' room, the cast, the graph. The fifth is what the machine made - The Shivering Gauge, the episode the pack's README opens on - drawn the way the pipeline draws its own stills, so the instrument ends by performing its own output.",
  "layer_effects": {
   "2": [
    {
@@ -448,5 +448,11 @@
   "6": 100,
   "7": 150,
   "8": 100
- }
+ },
+ "notes": [
+  "## Fonts",
+  "",
+  "Four captions use Rockwell: Lock, Act One, Beat and Credit Roll. It comes with Microsoft Office, not with Windows.",
+  "If it is missing, Avenue shows another font in its place. Courier New and Bahnschrift come with Windows."
+ ]
 }

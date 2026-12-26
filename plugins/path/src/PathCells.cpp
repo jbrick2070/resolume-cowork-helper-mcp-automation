@@ -31,7 +31,7 @@ protected:
 	}
 
 private:
-	ffglex::FFGLShader cells;
+	Shader cells;
 };
 
 PATH_PLUGIN( PathCells, "PCEL", "Path Cells", FF_SOURCE, "Voronoi cells with borders, rings and veins" )

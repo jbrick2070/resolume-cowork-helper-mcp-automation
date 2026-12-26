@@ -7,7 +7,7 @@ its most interesting frames. Writes <kit>/gallery/<slug>/{card,hero}.jpg and man
 
     python -m resolume_build.gallery                     # every composition in COMPS
     python -m resolume_build.gallery --only the-manual,dead-air
-    python -m resolume_build.gallery --readme-only       # rebuild gallery/README.md from the manifest
+    python -m resolume_build.gallery --readme-only       # only write gallery/README.md and manifest.json again
 
 Opening a composition REPLACES whatever is open in Avenue; run it only when the user has
 handed the rig over. Nothing is ever saved to Avenue. To show each composition fully, the
@@ -15,6 +15,8 @@ LIVE state is changed after it opens (not saved): solo and bypass are cleared, a
 are taken off the crossfader so both sides show at once. Dashboard knobs stay as saved.
 The frames are real output from Avenue's Composition Monitor; the card shows the most
 interesting of the frames sampled (near-black and duplicate frames are dropped).
+The words on both pages come from COMPS; the manifest only remembers the pictures. A
+composition without a picture is listed all the same.
 """
 import argparse
 import json
@@ -32,24 +34,30 @@ from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat   # noqa: E40
 
 KIT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "react-kit")
 
-# (slug, title, .avc relative to the kit, folder to link, one line)
+# (slug, title, .avc relative to the kit, folder to link, one line). A link to a heading means the kit's README.md.
 COMPS = [
     ("visual-qa-148", "APC40 Visual QA 148", "compositions/APC40_Visual_QA_148.avc", "compositions",
      "The stable release: every physical control of the APC40 mkII mirrored on screen by 148 native Text Animator witnesses."),
     ("electric-zentropa", "Electric Zentropa", "compositions/APC40MKII_Electric_Zentropa_Lost_Buttons.avc", "compositions",
-     "The performance interface, built only from native Resolume sources (Lost Buttons edition; True Button Toggles shares the interface)."),
+     "An on-screen APC40 mkII made of animated video clips, in two editions: Lost Buttons and True Button Toggles. Both need 270 "
+     "video clips that are not in this repository; without them the on-screen controls stay empty. "
+     "[Which edition?](#electric-zentropa)"),
     ("res-react-live-gen", "Res React Live Gen", "beta/compositions/Res React Live Gen.avc", "beta/compositions",
-     "An audio-reactive generative instrument: FFT-driven stock generators across six decks."),
+     "An audio-reactive generative instrument: FFT-driven generators across six decks."),
     ("res-react-orbit-gen", "Res React Orbit Gen", "beta/compositions/Res React Orbit Gen.avc", "beta/compositions",
-     "Orbit: five FFT-reactive decks specified cell by cell in the manifests."),
+     "Orbit: five FFT-reactive decks about space: Physics, Planets, Stellar, Galactic and Cosmic."),
     ("lexicon", "Res React Lexicon", "beta/lexicon/compositions/Res React Lexicon.avc", "beta/lexicon",
      "The controller as a sentence machine: five pad rows are the five slots of a sentence, 512 grammatical sentences."),
     ("lexicon-ii", "Res React Lexicon II - Eighties-ism", "beta/lexicon-ii/compositions/Res React Lexicon II.avc", "beta/lexicon-ii",
      "The sequel: 200 pads of found broadcast-age text across five decks."),
     ("testcard", "Res React Test Card", "beta/testcard/compositions/Res React Test Card.avc", "beta/testcard",
-     "Pure signal: every pad a typographic test pattern, all of them moving under live WaveWarp."),
+     "Pure signal: every pad a typographic test pattern. The bottom row moves by itself; the other rows start almost still, so "
+     "their words can be read."),
     ("nisei", "Res React Nisei", "beta/nisei/compositions/Res React Nisei.avc", "beta/nisei",
      "Archival testimony, poetry, documents and places from the Japanese American experience, for Nisei Week."),
+    ("telemetry", "Res React Telemetry", "beta/telemetry/compositions/Res React Telemetry.avc", "beta/telemetry",
+     "Five fictional instruments that all measure the room: a heart monitor, a seismograph, VU meters, a polygraph and a Geiger "
+     "counter. Opened in Avenue 7.29, not yet played to music."),
     ("earthsearch", "EarthSearch EP01 Live Mix", "beta/earthsearch/compositions/EarthSearch_EP01_Live_Mix.avc", "beta/earthsearch",
      "Not a clip launcher: two 27-minute masters that never stop, and a surface that shapes them."),
     ("dead-air", "Dead Air - Listening Posts", "beta/dead-air/Dead Air Listening Posts.avc", "beta/dead-air",
@@ -65,7 +73,7 @@ COMPS = [
     ("the-manual", "The Manual - Avenue 7.28.1", "beta/the-manual/The Manual - Avenue 7.28.1.avc", "beta/the-manual",
      "A composition about Resolume itself: the vocabulary, the clip, parameter animation, the 62 blend modes, this rig."),
     ("the-surface", "The Surface - APC40 mkII + MIDI", "beta/the-surface/The Surface - APC40 mkII + MIDI.avc", "beta/the-surface",
-     "The controller every pack here is played on, drawn as schematics, every number from Akai's protocol document."),
+     "The controller every pack here is played on, drawn as schematics; its numbers come from Akai's protocol document."),
     ("the-mixers", "The Mixers - V-4, MXPro, MX-1 + JVC", "beta/the-mixers/The Mixers - V-4, MXPro, MX-1 + JVC.avc", "beta/the-mixers",
      "Three video mixers (Edirol V-4, Videonics MXPro, MX-1), a JVC S-VHS deck beside a pro edit controller, and the APC40 itself; LEFT and RIGHT walk the six decks."),
     ("open-house", "Open House - New Year Countdown", "beta/open-house/Open House - New Year Countdown.avc", "beta/open-house",
@@ -73,10 +81,14 @@ COMPS = [
     ("night-shift", "The Night Shift", "beta/night-shift/The Night Shift.avc", "beta/night-shift",
      "A moth drinks from one Datura flower and carries pollen to another. Drawn by seven shaders that Astra (GPT 6.3) wrote."),
     ("ecdysis", "Ecdysis - Complete Metamorphosis", "beta/ecdysis/Ecdysis - Complete Metamorphosis.avc", "beta/ecdysis",
-     "A caterpillar takes itself apart and becomes a moth. Drawn by eight shaders that Neon (Gemini 4) wrote."),
+     "A caterpillar takes itself apart and becomes a Painted Lady butterfly. Drawn by eight shaders that Neon (Gemini 4) wrote."),
     ("path-dependence", "Path Dependence", "beta/path-dependence/Path Dependence.avc", "beta/path-dependence",
      "Pictures that remember how they got here, made with this kit's own Path plugins."),
+    ("3dster-plus-pack", "3Dster Plus Pack", "beta/3dster-plus-pack/3Dster Plus Pack.avc", "beta/3dster-plus-pack",
+     "All 163 shaders and all 38 objects of the 3Dster plugin, one scene each: 28 decks in the order of its Shader menu."),
 ]
+TAGS = {"electric-zentropa": "clips not included"}          # otherwise "beta" under beta/ and "stable" elsewhere
+NO_PICTURE = {"earthsearch": "its two 27-minute films are not included"}
 
 # The clip grid, as fractions of a maximised Avenue 7.28.1 window (default layout, this rig).
 GRID = {"y0": 0.0189, "y1": 0.2943, "head": 0.1975, "col": 0.0410}
@@ -226,10 +238,18 @@ def fit(im, w, h):
     return im.resize((w, h), Image.LANCZOS)
 
 
-def caption(d, xy, text, width, f):
-    while text and d.textlength(text, font=f) > width:
-        text = text[:-2]
-    d.text(xy, text, font=f, fill=DIM)
+def caption(d, xy, text, width):
+    """Bold and 18 px high, because the card is shown at about half its size. A long name gets smaller letters, down to 14 px;
+    only a name that is too long even then is cut, and ends in three dots."""
+    for size in range(18, 13, -1):
+        f = font(size, True)
+        if d.textlength(text, font=f) <= width:
+            break
+    else:
+        while text and d.textlength(text + "…", font=f) > width:
+            text = text[:-1]
+        text += "…"
+    d.text((xy[0], xy[1] + 18 - size), text, font=f, fill=INK)       # every size stands on the same line
 
 
 def card(entry, hero, grid, rest, path):
@@ -237,7 +257,7 @@ def card(entry, hero, grid, rest, path):
     to four frames under it; then a full-width strip if three or more frames are left.
     The right column's WIDTH is solved so that it ends level with the big frame, and the card
     is as wide as its content, so there are no empty panels whatever the frame count."""
-    M, G, cap = 24, 14, 20
+    M, G, cap = 24, 14, 28
     big_w, big_h = 960, 540
     side = rest[:4]
     if len(side) == 3:                                # keep the right column in whole rows
@@ -272,31 +292,30 @@ def card(entry, hero, grid, rest, path):
     sw = (W - 2 * M - (n - 1) * G) // n                # the strip always spans the full width
     sh = sw * 9 // 16
     H = 96 + big_h + cap + (G + sh + cap if strip else 0) + M
-    f_cap = font(13)
     im = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(im)
     d.text((M, 18), entry["title"], font=font(34, True), fill=INK)
     sub = "%d deck%s  ·  %d layers  ·  %d column%s  ·  %s" % (
         entry["decks"], "" if entry["decks"] == 1 else "s", entry["layers"], entry["columns"],
         "" if entry["columns"] == 1 else "s", entry["folder"] + "/")
-    d.text((M, 62), sub, font=font(17), fill=DIM)
+    d.text((M, 60), sub, font=font(20, True), fill=DIM)
     y = 96
     im.paste(fit(hero["img"], big_w, big_h), (M, y))
-    caption(d, (M, y + big_h + 2), "%s  ·  %s" % (hero["deck_name"], hero["col_name"]), big_w, f_cap)
+    caption(d, (M, y + big_h + 2), "%s  ·  %s" % (hero["deck_name"], hero["col_name"]), big_w)
     im.paste(fit(grid, gw, gh), (rx, y))
     d.rectangle((rx - 1, y - 1, rx + gw, y + gh), outline=LINE)
-    caption(d, (rx, y + gh + 2), "the clip grid in Avenue", rw, f_cap)
+    caption(d, (rx, y + gh + 2), "the clip grid in Avenue", rw)
     for i, f in enumerate(side):
         x = rx + (i % per_row) * (small_w + G)
         yy = y + gh + cap + G + (i // per_row) * (small_h + cap + G)
         im.paste(fit(f["img"], small_w, small_h), (x, yy))
-        caption(d, (x, yy + small_h + 2), "%s  ·  %s" % (f["deck_name"], f["col_name"]), small_w, f_cap)
+        caption(d, (x, yy + small_h + 2), "%s  ·  %s" % (f["deck_name"], f["col_name"]), small_w)
     if strip:
         y2 = y + big_h + cap + G
         for i, f in enumerate(strip):
             x = M + i * (sw + G)
             im.paste(fit(f["img"], sw, sh), (x, y2))
-            caption(d, (x, y2 + sh + 2), "%s  ·  %s" % (f["deck_name"], f["col_name"]), sw, f_cap)
+            caption(d, (x, y2 + sh + 2), "%s  ·  %s" % (f["deck_name"], f["col_name"]), sw)
     im.save(path, quality=86, optimize=True, progressive=True)
 
 
@@ -360,9 +379,21 @@ def shoot(slug, title, rel, folder, blurb, out_root):
     return entry
 
 
+def entries(shot):
+    """Every composition of COMPS: its words from there, and what the manifest remembers about its pictures."""
+    return [dict(shot.get(slug, {}), slug=slug, title=title, avc=rel, folder=folder, blurb=blurb)
+            for slug, title, rel, folder, blurb in COMPS]
+
+
+def no_picture(e):
+    return "*no picture: %s*" % NO_PICTURE[e["slug"]] if e["slug"] in NO_PICTURE else "*no picture yet*"
+
+
 def write_readme(manifest, out_root):
+    without = " and ".join(e["title"] for e in manifest if not e.get("rendered"))
     lines = ["# Gallery", "",
-             "Every composition in this kit, opened in Resolume Avenue 7.28 or 7.29 and photographed from its own Composition Monitor.",
+             "Every composition in this kit%s, opened in Resolume Avenue 7.28 or 7.29 and photographed from Avenue's own "
+             "Composition Monitor." % (" except " + without if without else ""),
              "Each card shows the most interesting of the frames sampled (up to %d decks x %d columns), the part of Avenue's"
              % (MAX_DECKS, MAX_COLS),
              "clip grid it uses, and where it lives. To show each composition whole, layers were taken off the crossfader and",
@@ -371,12 +402,10 @@ def write_readme(manifest, out_root):
     for e in manifest:
         lines.append("## %s" % e["title"])
         lines.append("")
-        lines.append("%s  [`%s/`](../%s)" % (e["blurb"], e["folder"], e["folder"].replace(" ", "%20")))
+        lines.append("%s  [`%s/`](../%s)" % (e["blurb"].replace("](#", "](../README.md#"), e["folder"],
+                                             e["folder"].replace(" ", "%20")))
         lines.append("")
-        if e.get("rendered"):
-            lines.append("![%s](%s/card.jpg)" % (e["title"], e["slug"]))
-        else:
-            lines.append("*No frame captured: %s.*" % e.get("error", "unknown"))
+        lines.append("![%s](%s/card.jpg)" % (e["title"], e["slug"]) if e.get("rendered") else no_picture(e))
         lines.append("")
     with open(os.path.join(out_root, "README.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(lines))
@@ -397,14 +426,14 @@ def main_readme_section(manifest):
              "the [whole gallery](gallery/README.md).", "",
              "| | |", "|---|---|"]
     for e in manifest:
-        tag = "stable" if not e["folder"].startswith("beta") else "beta"
+        tag = TAGS.get(e["slug"], "beta" if e["folder"].startswith("beta") else "stable")
         link = "[`%s/`](%s)" % (e["folder"], e["folder"].replace(" ", "%20"))
         text = "**%s** · %s<br>%s<br>%s" % (e["title"], tag, e["blurb"], link)
         if e.get("rendered"):
             img = '<a href="gallery/README.md#%s"><img src="gallery/%s/hero.jpg" alt="%s" width="320"></a>' % (
                 anchor(e["title"]), e["slug"], e["title"])
         else:
-            img = "*no frame: %s*" % e.get("error", "not captured")
+            img = no_picture(e)
         lines.append("| %s | %s |" % (img, text))
     lines += ["", END]
     return "\n".join(lines)
@@ -436,6 +465,13 @@ def main():
     old = {}
     if os.path.exists(mpath):
         old = {e["slug"]: e for e in json.load(open(mpath, encoding="utf-8"))}
+
+    def remember():
+        manifest = entries(old)
+        with open(mpath, "w", encoding="utf-8") as f:
+            json.dump(manifest, f, indent=2)
+        return manifest
+
     if not a.readme_only:
         want = set(a.only.split(",")) if a.only else None
         for slug, title, rel, folder, blurb in COMPS:
@@ -451,8 +487,8 @@ def main():
                                              e.get("error", "%s sampled, %d used" % (e.get("sampled"), len(e.get("frames", []))))),
                   flush=True)
             old[slug] = e
-            json.dump([old[s[0]] for s in COMPS if s[0] in old], open(mpath, "w", encoding="utf-8"), indent=2)
-    manifest = [old[s[0]] for s in COMPS if s[0] in old]
+            remember()
+    manifest = remember()
     write_readme(manifest, a.out)
     print("wrote", os.path.join(a.out, "README.md"))
     if a.main_readme:

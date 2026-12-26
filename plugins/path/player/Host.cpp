@@ -1,6 +1,7 @@
 #include "Host.h"
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 #include <cstring>
 #include <filesystem>
 #include <sstream>
@@ -49,6 +50,9 @@ std::unique_ptr< Plugin > Plugin::Load( const std::wstring& file, std::string& e
 	HMODULE module = LoadLibraryW( file.c_str() );
 	if( module )
 		plugin->entry = reinterpret_cast< decltype( plugin->entry ) >( GetProcAddress( module, "plugMain" ) );
+	//What Resolume writes into its log.
+	if( const auto listen = reinterpret_cast< void( __stdcall* )( PFNLog ) >( module ? GetProcAddress( module, "SetLogCallback" ) : nullptr ) )
+		listen( []( char* text ) { std::fprintf( stderr, "%s\n", text ); } );
 	if( !plugin->entry )
 	{
 		error = module ? "is not an FFGL plugin" : "could not be loaded (Windows error " + std::to_string( GetLastError() ) + ")";
@@ -69,12 +73,26 @@ std::unique_ptr< Plugin > Plugin::Load( const std::wstring& file, std::string& e
 	const FFUInt32 count = plugin->Call( FF_GET_NUM_PARAMETERS, {} ).UIntValue;
 	for( FFUInt32 i = 0; i < count; ++i )
 	{
-		const bool menu = plugin->Call( FF_GET_PARAMETER_TYPE, Number( i ) ).UIntValue == FF_TYPE_OPTION;
+		const FFUInt32 type = plugin->Call( FF_GET_PARAMETER_TYPE, Number( i ) ).UIntValue;
+		if( type == FF_TYPE_BUFFER )
+		{
+			plugin->sound = i;
+			plugin->bins = plugin->Call( FF_GET_NUM_PARAMETER_ELEMENTS, Number( i ) ).UIntValue;
+			plugin->params.push_back( { Fixed( static_cast< const char* >( plugin->Call( FF_GET_PARAMETER_NAME, Number( i ) ).PointerValue ), 16 ), 0.0f, 1.0f, false, false, {}, true } );
+			continue;
+		}
+		const bool menu = type == FF_TYPE_OPTION, isFile = type == FF_TYPE_FILE;
 		const float max = menu ? float( plugin->Call( FF_GET_NUM_PARAMETER_ELEMENTS, Number( i ) ).UIntValue - 1 ) : 1.0f;
 		plugin->params.push_back( { Fixed( static_cast< const char* >( plugin->Call( FF_GET_PARAMETER_NAME, Number( i ) ).PointerValue ), 16 ),
-									AsFloat( plugin->Call( FF_GET_PARAMETER_DEFAULT, Number( i ) ) ), max } );
-		plugin->combined |= menu;
+									isFile ? 0.0f : AsFloat( plugin->Call( FF_GET_PARAMETER_DEFAULT, Number( i ) ) ), max, isFile, type == FF_TYPE_EVENT } );
+		for( FFUInt32 e = 0; menu && e <= FFUInt32( max ); ++e )
+		{
+			GetParameterElementNameStruct ask = { i, e };
+			const char* line = static_cast< const char* >( plugin->Call( FF_GET_PARAMETER_ELEMENT_NAME, Pointer( &ask ) ).PointerValue );
+			plugin->params.back().menu.push_back( line ? line : "" );
+		}
 	}
+	plugin->combined = plugin->name.rfind( "Path One", 0 ) == 0;
 	return plugin;
 }
 
@@ -101,6 +119,29 @@ Slot::~Slot()
 		plugin.Call( FF_DEINSTANTIATE_GL, {}, instance );
 }
 
+void Slot::SetFile( const std::string& name )
+{
+	for( auto& file : files )
+	{
+		file.second = name;
+		const SetParameterStruct set{ FFUInt32( file.first ), Pointer( file.second.c_str() ) };
+		plugin.Call( FF_SET_PARAMETER, Pointer( &set ), instance );
+	}
+}
+
+void Slot::Play( const Bands& bands )
+{
+	for( FFUInt32 i = 0; i < plugin.bins; ++i )
+	{
+		//From 0 to 22 kHz: low notes are few and strong, high ones many and weak.
+		const float hz = 22050.0f * ( i + 0.5f ) / plugin.bins;
+		const float value = bands.notes ? ( *bands.notes )[ size_t( i ) * bands.notes->size() / plugin.bins ] : hz < 170.0f ? 0.5f * bands.bass : hz < 2000.0f ? 0.2f * bands.mid * std::sqrt( 170.0f / hz ) : 0.1f * bands.high * std::sqrt( 2000.0f / hz );
+		SetParameterElementValueStruct set{ plugin.sound, i, {} };
+		std::memcpy( &set.NewParameterValue.UIntValue, &value, 4 );
+		plugin.Call( FF_SET_PARAMETER_ELEMENT_VALUE, Pointer( &set ), instance );
+	}
+}
+
 bool Slot::Render( GLuint input, GLuint fbo, int w, int h, double time, const Bands& bands )
 {
 	if( failed )
@@ -112,11 +153,18 @@ bool Slot::Render( GLuint input, GLuint fbo, int w, int h, double time, const Ba
 	height = h;
 	for( FFUInt32 i = 0; i < values.size(); ++i )
 	{
+		if( plugin.params[ i ].isFile || plugin.params[ i ].isSound )
+			continue;
 		const float value = values[ i ].At( bands, plugin.params[ i ].max );
+		if( i < sent.size() && sent[ i ] == value )//As Resolume does: only what changes.
+			continue;
+		sent.resize( values.size(), std::nanf( "" ) );
+		sent[ i ] = value;
 		SetParameterStruct set{ i, {} };
 		std::memcpy( &set.NewParameterValue.UIntValue, &value, 4 );
 		plugin.Call( FF_SET_PARAMETER, Pointer( &set ), instance );
 	}
+	Play( bands );
 	plugin.Call( FF_SET_TIME, Pointer( &time ), instance );
 
 	FFGLTextureStruct texture = { FFUInt32( w ), FFUInt32( h ), FFUInt32( w ), FFUInt32( h ), input };
@@ -125,6 +173,16 @@ bool Slot::Render( GLuint input, GLuint fbo, int w, int h, double time, const Ba
 	glBindFramebuffer( GL_FRAMEBUFFER, fbo );
 	glViewport( 0, 0, w, h );
 	failed = plugin.Call( FF_PROCESS_OPENGL, Pointer( &gl ), instance ).UIntValue == FF_FAIL;
+	//The plugin can turn its own knobs: then the player shows what it did.
+	ParamEventStruct news[ 128 ];
+	GetParamEventsStruct asked = { 128, news };
+	if( plugin.Call( FF_GET_PARAMETER_EVENTS, Pointer( &asked ), instance ).UIntValue == FF_SUCCESS )
+		for( FFUInt32 e = 0; e < asked.numEvents; ++e )
+			if( ( news[ e ].eventFlags & FF_EVENT_FLAG_VALUE ) && news[ e ].ParameterNumber < values.size() )
+			{
+				const FFUInt32 i = news[ e ].ParameterNumber;
+				values[ i ].base = sent[ i ] = AsFloat( plugin.Call( FF_GET_PARAMETER, Number( i ), instance ) );
+			}
 	return !failed;
 }
 
@@ -177,6 +235,9 @@ std::string Look::Text() const
 		for( size_t i = 0; i < slot.values.size(); ++i )
 		{
 			const Value& v = slot.values[ i ];
+			const auto file = slot.files.find( i );
+			if( file != slot.files.end() )
+				out << " " << slot.plugin.params[ i ].name << "=" << file->second;
 			if( v.amount == 0.0f && std::fabs( v.base - slot.plugin.params[ i ].initial ) < 0.0005f )
 				continue;
 			std::string param = slot.plugin.params[ i ].name;
@@ -261,6 +322,14 @@ std::unique_ptr< Look > Library::Parse( const std::string& line, int width, int 
 			size_t i = 0;
 			while( i < plugin->params.size() && !SameName( plugin->params[ i ].name, word.substr( 0, eq ) ) )
 				++i;
+			if( i < plugin->params.size() && plugin->params[ i ].isFile )
+			{
+				slot->files[ i ] = word.substr( eq + 1 );
+				const SetParameterStruct set{ FFUInt32( i ), Pointer( slot->files[ i ].c_str() ) };
+				if( !slot->failed )
+					plugin->Call( FF_SET_PARAMETER, Pointer( &set ), slot->Instance() );
+				continue;
+			}
 			char band[ 8 ] = "";
 			Value value;
 			const int found = std::sscanf( word.c_str() + eq + 1, "%f~%7[a-z]:%f", &value.base, band, &value.amount );

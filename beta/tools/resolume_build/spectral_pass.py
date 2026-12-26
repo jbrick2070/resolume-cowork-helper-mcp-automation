@@ -13,13 +13,15 @@ replaces a whole FFT link set. Rules, same spirit as kinetic_pass:
     (Dead Air, a held beat): it is left empty;
   * colour comes from the deck's own palette (a non-red 'light' / 'body' entry); Hue is fixed,
     Spread kept small, so nothing about colour reacts;
+  * no "Spectral Shape": Avenue 7.29.0 keeps about 31 MB of the graphics card for every clip of it that was ever started
+    (measured 26 December 2026; the other three give everything back). ring_aura draws the same arcs with Avenue's Rings;
   * Fallback stays above zero so the room never goes dead without a signal; opacity is low.
 """
 import colorsys
 import collections
 
 AURA_LAYER = 6
-KINDS = ("Spectral Bloom", "Spectral Eclipse", "Spectral Drops", "Spectral Shape")
+KINDS = ("Spectral Bloom", "Spectral Eclipse", "Spectral Drops", "Rings")
 OPACITY = 0.4
 
 
@@ -53,6 +55,15 @@ def pick_colours(deck_bible):
     return main, soft, dim
 
 
+def ring_aura(colour_1, colour_2):
+    """What "Spectral Shape" drew: thin arcs round the middle. The bass makes them wider, the mids make them longer."""
+    return {"source": "Rings",
+            "params": {"Num Rings": 6.0, "Size": 1.05, "Spacing": 0.13, "Line Width": 0.025, "Style": "Fill", "Gap": 210.0,
+                       "Rotation": 0.0, "Rotation Step": 47.0, "Rotation Alternate": True, "Color 1": colour_1, "Color 2": colour_2},
+            "fft": {"Size": {"band": "low", "gain": 8.0, "release": 700, "floor": 1.05, "ceiling": 1.35},
+                    "Gap": {"band": "mid", "gain": 8.0, "release": 500, "floor": 210.0, "ceiling": 60.0}}}
+
+
 def clip_for(kind, column, deck_bible, deck_index):
     main, soft, dim = pick_colours(deck_bible)
     hue = round(_hls(main)[0], 3)
@@ -66,12 +77,11 @@ def clip_for(kind, column, deck_bible, deck_index):
         params = {"Speed": 0.6, "Stillness": 0.75, "Detail": 0.25, "Size": 0.5, "Force": 0.5,
                   "Low": main + "ff", "Mid": soft + "ff", "High": dim + "ff", "Range": 0.4,
                   "Balance": 0.4}
-    else:  # Spectral Shape
-        params = {"Amount": 12.0, "Thickness": 0.2, "Glow": 0.2, "Animation": 0.2,
-                  "Speed": 0.12, "Color 1": main + "ff", "Color 2": soft + "ff",
-                  "Fallback": 0.3}
+    else:
+        return dict(ring_aura(main + "ff", soft + "ff"), layer=AURA_LAYER, column=column, name="Ring Aura", effects=[], opacity=OPACITY,
+                    blend="Screen", why="Spectral pass: thin rings in the deck's own colour; the bass widens them, the mids close them.")
     return {"layer": AURA_LAYER, "column": column, "name": kind[9:] + " Aura", "source": kind,
-            "params": params, "fft": {}, "effects": [], "opacity": OPACITY,
+            "params": params, "fft": {}, "effects": [], "opacity": OPACITY, "blend": "Screen",      # paints on black
             "why": "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."}
 
 

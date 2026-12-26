@@ -1,0 +1,26 @@
+; FBX 7.4.0 project file
+FBXHeaderExtension:  {
+    FBXHeaderVersion: 1003
+    FBXVersion: 7400
+}
+Objects:  {
+    Geometry: 101, "Geometry::Sail", "Mesh" {
+        GeometryVersion: 124
+        Vertices: *9 {
+            a: 0,0,0,2,0,0,0,1,0
+        }
+        PolygonVertexIndex: *3 {
+            a: 0,1,-3
+        }
+    }
+    Model: 102, "Model::Sail", "Mesh" {
+        Version: 232
+        Properties70:  {
+            P: "Lcl Scaling", "Lcl Scaling", "", "A",-1,1,1
+        }
+    }
+}
+Connections:  {
+    C: "OO",101,102
+    C: "OO",102,0
+}

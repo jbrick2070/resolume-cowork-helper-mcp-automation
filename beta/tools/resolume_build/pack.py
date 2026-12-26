@@ -17,6 +17,8 @@ import re
 
 from . import avc as AVC
 from . import apc as APC
+from . import calm_strobes
+from . import clip_pictures
 from . import instrument as INST
 from . import library as LIB
 
@@ -24,9 +26,10 @@ LAYER_BLENDS = {1: "Add", 2: "Add", 3: "Screen", 4: "Add", 5: "Alpha",
                 6: "Overlay", 7: "Overlay", 8: "Add"}
 LAYER_COLOR_IDS = {1: 4, 2: 3, 3: 1, 4: 2, 5: 5, 6: 4, 7: 3, 8: 1}
 TEXT_SOURCES = {"Text Animator", "Text Block"}
-MAX_LINE = 22
+MAX_LINE = 34                        # characters; typeset.py breaks captions by their real width long before that
+MAX_COLUMN = 24                      # scene names; Avenue keeps the whole name and shortens it only on screen
 MAX_NAME = 18
-MAX_CLIP_EFFECTS = 4                    # was 2; no pack before The Mixers' kinetic pass used more than 2
+MAX_CLIP_EFFECTS = 5                    # a pattern has up to four, and a model may stand in front of it
 
 
 def _wet(e, rep, where):
@@ -73,6 +76,7 @@ class Report(object):
         return "\n".join(self.lines) + "\n"
 
 
+NO_BREAK = "\u00a0"      # Avenue narrows an ordinary space after some letters (LAYERSIN, BEATSNAP); this one always keeps its width
 PLAIN = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"',
                        "\u2013": "-", "\u2014": "-", "\u2026": "...", "\u00a0": " "})
 
@@ -108,6 +112,8 @@ def _coerce_params(item, params, rep, where):
         if spec.kind == "text":
             v = _clean_text(v, rep, where, multiline=(
                 item.display_name == "Text Block"))
+            if spec.name == "Text":
+                v = v.replace(" ", NO_BREAK)
         try:
             fixed[spec.name] = spec.coerce(v)
             continue
@@ -169,7 +175,7 @@ def _coerce_fft(item, fft, params, rep, where, bands):
         if band not in bands:
             rep.repair("%s: fft band %r -> mid" % (where, band))
             band = "mid"
-        gain = min(max(gain, 0.0), 24.0)
+        gain = min(max(gain, 0.0), 24.0) + AVC.music_gain(*bands[band])
         rel = min(max(rel, 100.0), 2000.0)
         try:
             floor = float(floor)
@@ -202,6 +208,15 @@ def blends_of(bible, override=None):
     blends.update({int(k): v for k, v in (bible.get("layer_blends") or {}).items()})
     blends.update(override or {})
     return blends
+
+
+def clip_blend(own, layer_blend):
+    """The blend to write for a clip that has one of its own. From half opacity on, Add and Screen fade out what lies under them. On a
+    layer at full opacity such a clip darkened the whole picture (white fell from 253 to 157 in Avenue 7.29); "50 Add" adds the same
+    light and takes none. An Add or Screen layer stands at 0.5 already and does it by itself."""
+    if own in ("Add", "Screen"):
+        return None if layer_blend in ("Add", "Screen") else "50 Add"
+    return own
 
 
 def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
@@ -250,7 +265,7 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
     # opt-in: bible["full_centre"]. Measured on 7.29: an Alpha crossfader at its centre halves both sides, and an Add or
     # Screen layer is fully in at opacity 0.5; from there to 1.0 Avenue fades out what lies under it. Lighten keeps
     # both sides whole without burning out where they overlap. An Alpha layer has to cover the picture, so it leaves the
-    # crossfader; "full_centre": "sides" keeps it there, so an older pack's crossfader still does what it did.
+    # crossfader.
     full = bible.get("full_centre")
     if full:
         comp.crossfader_blend = "Lighten"
@@ -262,8 +277,8 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
     if bible.get("kinetic") and not layer_fx:
         from . import kinetic_pass as KP
         layer_fx, layer_ms = KP.LAYER_EFFECTS, dict(layer_ms or KP.LAYER_TRANSITION_MS)
-    for n in range(1, 9):
-        xf = INST.crossfader_side(n, blends[n], full)
+    sides = [INST.crossfader_side(n, blends[n], full) for n in range(1, 9)]
+    for n, xf in enumerate(sides, 1):
         fx = []
         for e in (layer_fx.get(str(n)) or layer_fx.get(n) or [])[:MAX_CLIP_EFFECTS]:
             where = "layer %d %s" % (n, names[n - 1])
@@ -276,11 +291,13 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
             ffft = _coerce_fft(fitem, e.get("fft"), fparams, rep, where, comp.bands)
             fx.append(comp.make_effect(fitem.display_name, fparams, None,
                                        _wet(e, rep, where), ffft or None, False))
+        if n in INST.floors(sides):           # it flips nothing; its Black BG is the floor
+            fx.append(comp.make_effect("Flip", {"Horizontal": False, "Vertical": False, "Black BG": True}, bypassed=False))
         ms = layer_ms.get(str(n), layer_ms.get(n, 0))
         layers.append(comp.add_layer(
             names[n - 1], blend=blends[n],
             opacity=0.5 if full and n > 1 and blends[n] in ("Add", "Screen") else 1.0, crossfader=xf,
-            ignore_column=(n == INST.SCOPE_LAYER), master=1.0,
+            ignore_column=(n == INST.SCOPE_LAYER or n in (bible.get("ignore_column") or [])), master=1.0,     # opt-in: a row that only its pads start
             color_id=LAYER_COLOR_IDS[n], transition_ms=max(0, min(10000, int(ms))),
             effects=fx))
 
@@ -294,28 +311,11 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
         KP.pass_decks(decks, KP.default_motion(kin.get("colour", "#e8e4d8ff"), kin.get("dim")),
                       lambda m: rep.repair("kinetic: " + m))
 
-    # ---- safety clamps only (opt-in: bible["safety"] = true) -----------------------------
-    # For the packs whose own philosophy forbids the kinetic pass (Dead Air, Dew Line) but which
-    # must still obey the flash, red and GPU caps the rest of the library obeys.
-    if bible.get("safety") and not kin:
-        from . import kinetic as K
-        decks = copy.deepcopy(decks)
-        for d in decks:
-            K.clamp_deck(d, lambda m: rep.repair("safety: " + m))
-
-    # ---- captions as Text Blocks (opt-in: bible["caption_blocks"] = true) -------------------------
-    # Dead Air and Dew Line were generated before Avenue's text placement was measured and built their
-    # captions as Text Animators written for the wrong coordinates; see captions.py.
-    if bible.get("caption_blocks"):
-        from . import captions as CAP
-        decks = [dict(d, clips=[dict(c, params=dict(c.get("params", {}))) for c in d.get("clips", [])]) for d in decks]
-        CAP.convert(decks, lambda m: rep.note(m), table=bible.get("caption_fit"))
-
     # ---- decks ---------------------------------------------------------------
     sheets = []
     n_clips = 0
     for di, (dbible, design) in enumerate(zip(bible["decks"], decks)):
-        cols = [str(c)[:14] for c in dbible["columns"]]
+        cols = [str(c)[:MAX_COLUMN] for c in dbible["columns"]]
         deck = comp.add_deck(dbible["name"], cols,
                              column_colors=[(i % 5) + 1 for i in range(8)])
         grid = {}
@@ -383,7 +383,7 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
                 if item.display_name in TEXT_SOURCES and "Text" not in params:
                     corpus = dbible.get("text_corpus") or ["SIGNAL"]
                     params["Text"] = _clean_text(corpus[(col - 1) % len(corpus)],
-                                                 rep, where)
+                                                 rep, where).replace(" ", NO_BREAK)
                     rep.repair("%s: text clip had no Text - used corpus" % where)
                 fft = _coerce_fft(item, c.get("fft"), params, rep, where,
                                   comp.bands)
@@ -409,9 +409,10 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
                 except Exception:
                     opacity = 1.0
                 opacity = min(max(opacity, 0.0), 1.0)
+                # opt-in: a clip can blend in its own way instead of its layer's
                 deck.add_clip(layers[ln - 1], col - 1, name, item.display_name,
                               params, fft=fft, opacity=opacity,
-                              effects=effects)
+                              effects=effects, blend=clip_blend(c.get("blend"), blends[ln]))
                 n_clips += 1
                 sheets.append((di, dbible["name"], ln, names[ln - 1], col,
                                cols[col - 1], name, item.display_name,
@@ -419,7 +420,12 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
                                ", ".join(e.item.display_name for e in effects),
                                c.get("why", "")))
 
-    xml = comp.build()
+    xml = calm_strobes.patch(comp.build())         # the flash limits hold for every clip, layer and rack effect
+    if bible.get("clip_pictures"):                  # opt-in: a picture for every clip of a plugin that has only one of its own
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        folder = [f for f in (os.path.join(root, home, bible["clip_pictures"]) for home in ("packs", "beta")) if os.path.isdir(f)]
+        if folder:
+            xml = clip_pictures.from_folder(xml, folder[0])
     os.makedirs(out_dir, exist_ok=True)
     avc_path = os.path.join(out_dir, safe_name(comp_name) + ".avc")
     with open(avc_path, "w", encoding="utf-8", newline="") as f:
@@ -433,9 +439,10 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
         layer_names=names, row_colors=row_colors or
         ["indigo", "cyan", "green", "amber", "white"],
         banks=bank_seats, dashboard=dashboard, fft_anchor=fft_anchor,
-        scope_anchor="/composition/layers/8/clips/1/video/source/amplitude",
+        scope_anchor="/composition/layers/8/clips/1/video/source/sinewave/amplitude",
         preset_name=preset_name, preset_id=preset_id, id_base=id_base + 900000,
-        scene_colors=scene_colors or ["white"] * 5)
+        scene_colors=scene_colors or ["white"] * 5,
+        crossfader=sides, alone=sorted({INST.SCOPE_LAYER} | set(bible.get("ignore_column") or [])))
     deck1_names = {(s[2], s[4]): s[6] for s in sheets if s[0] == 0 and s[2] <= 5}
     P = INST.build_apc_map(spec, deck1_names)
     pxml, preport = P.build(forbidden=INST.FORBIDDEN_PATHS)
@@ -455,7 +462,7 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
         f.write(deck_sheets_markdown(bible, sheets))
     with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as f:
         json.dump({"bible": bible, "rack": rack, "counts": counts,
-                   "crossfader": {names[n - 1]: " AB"[INST.crossfader_side(n, blends[n], full)].strip() for n in range(1, 9)},
+                   "crossfader": {name: " AB"[side].strip() for name, side in zip(names, sides)},
                    "preset": preport["shortcuts"], "repairs": rep.repairs,
                    "sheets": sheets}, f, indent=1)
     rep.note("repairs: %d" % rep.repairs)

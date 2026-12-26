@@ -495,8 +495,9 @@ void App::Panel()
 			zones.push_back( { pad + inner - ui.Width( "x " ), y, ui.Width( "x " ), line, [ this, s ]( float ) { Remove( s ); }, nullptr, nullptr, false } );
 		zones.push_back( { pad, y, start - pad, line, [ this, s ]( float ) { selected = s; }, nullptr, nullptr, false } );
 		y += line * 1.25f;
-		for( size_t i = 0; i < slot.values.size() && ( !folded || s == selected ); ++i, y += line * 1.1f )
-			Slider( pad, y, inner, slot, i );
+		for( size_t i = 0; i < slot.values.size() && ( !folded || s == selected ); ++i )
+			if( !slot.plugin.params[ i ].isSound )
+				Slider( pad, y, inner, slot, i ), y += line * 1.1f;
 		y += line * 0.65f;
 	}
 	ui.Text( pad, y, "+ effect", kInk );

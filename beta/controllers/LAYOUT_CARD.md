@@ -2,6 +2,15 @@
 
 > **Beta performance layout:** this card does not describe the verified
 > 148-control Visual QA twin.
+>
+> **This is the plan of July 2026. The two presets have changed since,** and many controls
+> now do something else. Some examples: most Scene Launch buttons set the composition speed,
+> Record is the blackout, faders 5–8 set levels and speed, and the crossfader changes
+> nothing. What every control does now is on the control-map pages of
+> [React v4.4](../docs/APC40_MAP_Res_React_Live_Gen.html) and
+> [Orbit v1](APC40_MAP_APC_40_MK_II_Orbit_v1.html) (download a page and open it in a
+> browser). The controls that work the same in every pack are in
+> [OPERATOR_STANDARD.md](../OPERATOR_STANDARD.md).
 
 Full spec: `../../docs/APC40_Standard_Layout.md` · picture:
 `../../docs/APC40_Standard_Layout.png` · every control + provenance:
@@ -10,9 +19,10 @@ Full spec: `../../docs/APC40_Standard_Layout.md` · picture:
 **Authoritative presets:** `APC 40 MK II - React v4.4.xml` (pairs with the Live comp) and
 `APC 40 MK II - Orbit v1.xml` (pairs with the Space/Orbit comp). Older versions retired.
 
-**Activation:** Resolume Preferences > MIDI > enable "APC40 mkII" as INPUT and OUTPUT (output
-= pad-colour feedback), then select the preset. Also turn ON General Preferences > "Update
-clip panels on external triggers" so the Track-knob dashboards follow the clip you launch.
+**Activation:** Preferences > MIDI: enable "APC40 mkII" as INPUT and OUTPUT (output =
+pad-colour feedback). Then Shortcuts menu > Edit MIDI: choose the preset in the list, and
+press Escape to leave. Also turn ON Preferences > General > "Update panels on external
+triggers" so the Track-knob dashboards follow the clip you launch.
 
 Convention: **SOLID = documented / rig-proven · DASHED = proposed, capture a UI specimen first.**
 

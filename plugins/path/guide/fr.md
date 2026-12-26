@@ -1,0 +1,57 @@
+# 3Dster : guide rapide
+
+**Déposez n'importe quel modèle 3D : il joue avec votre musique.** Gratuit, pour Resolume Avenue et Arena 7.4 ou plus récent, sous Windows. Les noms des réglages sont en anglais dans tous les pays ; cette page explique ce qu'ils font.
+
+## Installer
+
+1. Fermez Resolume.
+2. Copiez `3Dster.dll` et `3DsterFX.dll` dans `Documents\Resolume Avenue\Extra Effects`. Avec Arena, le dossier s'appelle `Resolume Arena`. Si `Extra Effects` n'existe pas, créez-le.
+3. Lancez Resolume. **3Dster** se trouve sous Sources, **3Dster FX** sous Effects.
+
+## La première minute
+
+1. Faites glisser **3Dster** sur un clip vide. Il tourne tout seul. Réglez **Sound From** sur **External** et il bouge avec votre entrée audio. Pour une musique jouée dans un clip de Resolume, laissez **Composition**.
+2. Appuyez sur **Next Scene**. Chacune des 76 scènes règle ensemble l'aspect, la lumière et le mouvement.
+3. Appuyez sur **Next Model** pour l'un des 38 modèles, ou faites glisser votre propre fichier 3D sur **File**.
+4. Appuyez sur **Next Shader** pour l'une des 163 images animées derrière lui. Avec **No Model** dans le menu Model, on voit le shader seul.
+5. Choisissez le modèle **Robot** et la scène **Dance Floor**. Il trouve le rythme et danse.
+
+## Les réglages
+
+| réglage | ce qu'il fait |
+|---|---|
+| **Drive** | pousse le modèle : à la main, avec un fader ou avec une bande du son |
+| **Music**, **Listen To**, **Sound From** | à quel point il suit le son tout seul, ce qu'il écoute (basses, médiums, aigus ou tout) et d'où vient le son |
+| **Auto** | passe tout seul aux shaders, modèles ou scènes suivants quand la musique reprend |
+| **Look**, **Skin** | la matière, du chrome et du verre au plan technique, et par-dessus un motif venu des sciences |
+| **Size**, **Spin** | la taille et le sens de rotation. Au milieu, Spin s'arrête |
+| **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | démontent et déforment l'objet |
+| **Copies**, **Array**, **Echo** | jusqu'à 40 copies, leur disposition, et le rythme qui les traverse |
+| **Dance**, **Play**, **Smooth** | quelle danse, à quelle vitesse, et avec quelle douceur |
+| **Light**, **Bright**, **Gel**, **Lamps**, **Glow**, **Hue** | lumière et couleur |
+| **Floor**, **Mirror**, **Level** | une scène polie, ce que le métal reflète du shader, et la luminosité du shader |
+
+## Vos propres modèles
+
+- `.glb` est le choix le plus sûr : couleurs, images, squelette et danses sont inclus.
+- `.gltf`, `.fbx` et `.obj` gardent aussi leurs couleurs si leurs images se trouvent à côté. `.stl` ne contient que la forme.
+- Convertissez les textes et les courbes en maillage avant l'export, et masquez le sol du studio.
+- Un matériau dont le nom contient `screen` montre le clip ou le shader.
+- Si un fichier ne peut pas être lu, la raison s'affiche à côté de **File**.
+
+## Le réveillon
+
+Les six shaders du pack **Countdown** comptent jusqu'à minuit le 31 décembre, puis souhaitent la bonne année. Ils utilisent l'horloge de votre ordinateur : vérifiez qu'elle est à l'heure.
+
+## Bon à savoir
+
+- **Il ne suit pas la musique ?** Dans Resolume, sous Preferences, Audio, choisissez votre appareil dans **Audio Input Device** et ses canaux dans **External Audio FFT Input**. Réglez ensuite **Sound From** sur **External**, ou montez **Music**.
+- **La première fois :** un shader qui n'a jamais tourné sur cet ordinateur peut accrocher un instant. Passez une fois vos scènes en revue avant le spectacle, et tout reste fluide ensuite.
+- **3Dster FX** a besoin des deux fichiers dans le même dossier.
+- **Autre ordinateur :** mettez vos modèles dans un dossier nommé `models` à côté des deux fichiers du plugin.
+- **Désinstaller :** supprimez les deux fichiers et le dossier `%LOCALAPPDATA%\3Dster`.
+- **Flashs :** 3Dster est conçu pour rester sous trois flashs par seconde sur un quart de l'image. Nous le vérifions avec notre propre outil de mesure, qui n'est pas certifié.
+
+## En bref
+
+Des modèles 3D + des shaders qui jouent votre musique. Déposez votre propre fichier ou commencez avec les 38 modèles inclus. 163 shaders, 76 scènes, 11 aspects, six personnages qui dansent en rythme. Gratuit et open source.

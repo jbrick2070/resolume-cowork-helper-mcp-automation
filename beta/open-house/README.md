@@ -33,7 +33,7 @@ Scenes: Shops -> Duplex -> Terrace -> Count 10 now -> Count 60 now -> Hotel -> C
 
 Scenes: Shops -> Duplex -> Terrace -> Courtyard -> Towers -> Hotel -> Station -> Skyline
 
-**5. Rooftops** (Later, until the lights come on.) - Mint aerials and violet rooflines drift past. The last guests watch the sky get lighter.
+**5. Rooftops** (Later, until the lights come on.) - Mint aerials stand on violet rooflines. The last guests are up on the roof.
 
 Scenes: Shops -> Duplex -> Terrace -> Courtyard -> Towers -> Hotel -> Station -> Skyline
 
@@ -42,7 +42,7 @@ Scenes: Shops -> Duplex -> Terrace -> Courtyard -> Towers -> Hotel -> Station ->
 * **Decks are worlds.** LEFT / RIGHT walk the five deck tabs.
 * **Columns are scenes.** Scene Launch 1-5 fire scenes 1-5; UP / DOWN walk all eight. A scene fires seven layers at once, composed as one picture; the SCOPE starts with PLAY or SHIFT and then keeps running.
 * **Pads are the five playable layers.** Bottom row = BED, then BODY, FIGURE, LIGHT, TEXT. Mix any pad with any other; AURA and GRAIN only change with a scene.
-* **The crossfader** does nothing in this pack, on purpose: no layer is on a side, so no hand can fade the picture away.
+* **The crossfader** does nothing in this pack, on purpose: no layer is on a side, so the crossfader cannot fade the picture away.
 * **The rack** is 30 effects in four banks on the button rows (RECORD ARM, CROSSFADE A/B, the DEVICE row, and PAN/SENDS/USER/NUDGE/SESSION REC), each bank's wetness on Device knobs 1-4, plus four always-armed macros on knobs 5-8: GLOW, ECHO, FRINGE, VOID. BANK LOCK is CLEAN - every link to zero.
 * **FFT** lives on the Track knobs: depth and release of ECHO (lows, knobs 1-2), GLOW (mids, 3-4) and FRINGE (highs, 5-6), and the depth of the SCOPE (7). Knob 8 is TIME, the composition speed (0-2x).
 
@@ -61,7 +61,7 @@ Street, stairs, shutters, aerials, rockets and paper leave by themselves at sixt
 
 ## FFT philosophy
 
-Bass moves the guests, the traffic and the curtains. Mids tilt shutters and stretch landings. Highs flex aerials and open rockets. Nothing you hear changes the brightness or the count.
+Bass moves the guests, the traffic and the awnings. Mids tilt shutters and stretch landings. Highs flex aerials and open rockets. Nothing you hear changes the brightness or the count.
 
 ## Where the names come from
 

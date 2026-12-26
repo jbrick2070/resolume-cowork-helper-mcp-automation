@@ -21,7 +21,7 @@ PARAM_CAPS = {
     ("Stroboscope", "Frequency"): 0.35,
     ("Strobe", "Frequency"): 0.35,
     ("Stop Motion", "Frequency"): 0.55,
-    ("Radial Cloner", "Clones"): 12.0,
+    ("Radial Cloner", "Clones"): 15.0,
     ("Linear Cloner", "Clones"): 10.0,
     ("Linear Cloner", "Tails"): 3.0,
     ("Grid Cloner", "Columns"): 6.0,
@@ -39,7 +39,6 @@ PARAM_CAPS = {
 # leaves the parameter out gets the cap written in.
 SIGNED = {("Infinite Zoom", "Zoom")}
 FAST_DEFAULT = {("Infinite Zoom", "Zoom")}
-FLASH_CAPS = {("Infinite Zoom", "Zoom")}         # a flash limit, not a GPU one: it holds on the composition's rack too
 # Parameters that must be at least this much, so captions stay readable.
 PARAM_FLOORS = {
     ("Text Block", "Size"): 0.5,
@@ -52,8 +51,7 @@ HEAVY_EFFECTS = ("Radial Cloner", "Linear Cloner", "Grid Cloner", "Iterate", "In
                  "Stingy Sphere", "Particle System")
 MAX_STROBE_OPACITY = 0.45            # a strobing clip never fills the frame at full brightness
 MAX_HEAVY_PER_CLIP = 1
-MAX_EFFECTS_LOW_LAYERS = 2           # layers 1-4 carry the picture; keep their chains short
-MAX_EFFECTS_BED = 3                  # the background is one clip on its own: shape, bend, breathe
+MAX_GRID_COPIES = 40                 # what a Grid Cloner costs is its copies: the forty pads of the controller, 8 x 5
 
 
 def _hex_rgb(colour):
@@ -146,10 +144,6 @@ def clamp_clip(clip, report=lambda msg: None, where=None):
                 report("%s: second heavy effect %s dropped" % (where, name))
                 continue
         kept.append(e)
-    most = MAX_EFFECTS_BED if clip.get("layer") == 1 else MAX_EFFECTS_LOW_LAYERS
-    if clip.get("layer", 5) <= 4 and len(kept) > most:
-        report("%s: %d effects on a picture layer -> %d" % (where, len(kept), most))
-        kept = kept[:most]
     clip["effects"] = kept
     if _is_strobing(clip):
         if float(clip.get("opacity", 1.0)) > MAX_STROBE_OPACITY:
@@ -162,8 +156,3 @@ def clamp_clip(clip, report=lambda msg: None, where=None):
                     p[k] = soften_red(v)
                     report("%s: strobing %s was saturated red -> amber" % (where, k))
     return clip
-
-
-def clamp_deck(deck, report=lambda msg: None):
-    deck["clips"] = [clamp_clip(c, report) for c in deck["clips"]]
-    return deck

@@ -1,6 +1,6 @@
 # Gallery
 
-Every composition in this kit, opened in Resolume Avenue 7.28 or 7.29 and photographed from its own Composition Monitor.
+Every composition in this kit except Res React Telemetry and EarthSearch EP01 Live Mix, opened in Resolume Avenue 7.28 or 7.29 and photographed from Avenue's own Composition Monitor.
 Each card shows the most interesting of the frames sampled (up to 6 decks x 4 columns), the part of Avenue's
 clip grid it uses, and where it lives. To show each composition whole, layers were taken off the crossfader and
 solo/bypass cleared for the photographs (live state only, nothing saved); dashboard knobs are as saved.
@@ -14,19 +14,19 @@ The stable release: every physical control of the APC40 mkII mirrored on screen 
 
 ## Electric Zentropa
 
-The performance interface, built only from native Resolume sources (Lost Buttons edition; True Button Toggles shares the interface).  [`compositions/`](../compositions)
+An on-screen APC40 mkII made of animated video clips, in two editions: Lost Buttons and True Button Toggles. Both need 270 video clips that are not in this repository; without them the on-screen controls stay empty. [Which edition?](../README.md#electric-zentropa)  [`compositions/`](../compositions)
 
 ![Electric Zentropa](electric-zentropa/card.jpg)
 
 ## Res React Live Gen
 
-An audio-reactive generative instrument: FFT-driven stock generators across six decks.  [`beta/compositions/`](../beta/compositions)
+An audio-reactive generative instrument: FFT-driven generators across six decks.  [`beta/compositions/`](../beta/compositions)
 
 ![Res React Live Gen](res-react-live-gen/card.jpg)
 
 ## Res React Orbit Gen
 
-Orbit: five FFT-reactive decks specified cell by cell in the manifests.  [`beta/compositions/`](../beta/compositions)
+Orbit: five FFT-reactive decks about space: Physics, Planets, Stellar, Galactic and Cosmic.  [`beta/compositions/`](../beta/compositions)
 
 ![Res React Orbit Gen](res-react-orbit-gen/card.jpg)
 
@@ -44,7 +44,7 @@ The sequel: 200 pads of found broadcast-age text across five decks.  [`beta/lexi
 
 ## Res React Test Card
 
-Pure signal: every pad a typographic test pattern, all of them moving under live WaveWarp.  [`beta/testcard/`](../beta/testcard)
+Pure signal: every pad a typographic test pattern. The bottom row moves by itself; the other rows start almost still, so their words can be read.  [`beta/testcard/`](../beta/testcard)
 
 ![Res React Test Card](testcard/card.jpg)
 
@@ -54,11 +54,17 @@ Archival testimony, poetry, documents and places from the Japanese American expe
 
 ![Res React Nisei](nisei/card.jpg)
 
+## Res React Telemetry
+
+Five fictional instruments that all measure the room: a heart monitor, a seismograph, VU meters, a polygraph and a Geiger counter. Opened in Avenue 7.29, not yet played to music.  [`beta/telemetry/`](../beta/telemetry)
+
+*no picture yet*
+
 ## EarthSearch EP01 Live Mix
 
 Not a clip launcher: two 27-minute masters that never stop, and a surface that shapes them.  [`beta/earthsearch/`](../beta/earthsearch)
 
-*No frame captured: its two 27-minute video masters live outside the repo and were not on this machine, so Avenue showed black.*
+*no picture: its two 27-minute films are not included*
 
 ## Dead Air - Listening Posts
 
@@ -98,7 +104,7 @@ A composition about Resolume itself: the vocabulary, the clip, parameter animati
 
 ## The Surface - APC40 mkII + MIDI
 
-The controller every pack here is played on, drawn as schematics, every number from Akai's protocol document.  [`beta/the-surface/`](../beta/the-surface)
+The controller every pack here is played on, drawn as schematics; its numbers come from Akai's protocol document.  [`beta/the-surface/`](../beta/the-surface)
 
 ![The Surface - APC40 mkII + MIDI](the-surface/card.jpg)
 
@@ -122,7 +128,7 @@ A moth drinks from one Datura flower and carries pollen to another. Drawn by sev
 
 ## Ecdysis - Complete Metamorphosis
 
-A caterpillar takes itself apart and becomes a moth. Drawn by eight shaders that Neon (Gemini 4) wrote.  [`beta/ecdysis/`](../beta/ecdysis)
+A caterpillar takes itself apart and becomes a Painted Lady butterfly. Drawn by eight shaders that Neon (Gemini 4) wrote.  [`beta/ecdysis/`](../beta/ecdysis)
 
 ![Ecdysis - Complete Metamorphosis](ecdysis/card.jpg)
 
@@ -131,3 +137,9 @@ A caterpillar takes itself apart and becomes a moth. Drawn by eight shaders that
 Pictures that remember how they got here, made with this kit's own Path plugins.  [`beta/path-dependence/`](../beta/path-dependence)
 
 ![Path Dependence](path-dependence/card.jpg)
+
+## 3Dster Plus Pack
+
+All 163 shaders and all 38 objects of the 3Dster plugin, one scene each: 28 decks in the order of its Shader menu.  [`beta/3dster-plus-pack/`](../beta/3dster-plus-pack)
+
+![3Dster Plus Pack](3dster-plus-pack/card.jpg)

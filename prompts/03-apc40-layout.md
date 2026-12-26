@@ -33,8 +33,8 @@ STEP 2 - AUTHOR the preset per CONTROL_LOGIC.md:
   playing/queued states come free from Resolume.
 - KNOBS - two tiers, NEVER colliding (CONTROL_LOGIC section 2):
   - Tier A: `CC48-55 -> /composition/selectedclip/dashboard/link1..8`. Rides the
-    on-screen clip via the "Update clip panels on external triggers" preference
-    (tell me to turn it on). Serializer shape: `behaviour="8"`,
+    on-screen clip via "Update panels on external triggers" in Preferences >
+    General (tell me to turn it on). Serializer shape: `behaviour="8"`,
     `translationType="4"`, `allowedTranslationTypes="7"`.
   - Tier B: device knobs `CC16-23 -> /composition/layers/L/dashboard/link1..8`
     (the layer effect rack; hardware-bank across layers with Track Select).
@@ -71,8 +71,9 @@ provenance (PROVEN / DOC / PROPOSED). Then print: total shortcut count per prese
 validation counts, which safety rails you applied, and a layout card of what every control
 does (including the grid orientation).
 
-VERIFY (me): Preferences > MIDI enable "APC40 mkII" as input AND output, select
-the preset; General Preferences > "Update clip panels on external triggers" = ON.
+VERIFY (me): Preferences > MIDI: enable "APC40 mkII" as input AND output.
+Shortcuts menu > Edit MIDI: choose the preset in the list, press Escape.
+Preferences > General: "Update panels on external triggers" = ON.
 The grid lights in my column colors within ~2 seconds. Launch a clip and turn a
 Tier-A knob - it should ride what is on screen. Pin a Trails dial to max - the
 image still decays, it does not freeze. If a pad launches the WRONG clip, the

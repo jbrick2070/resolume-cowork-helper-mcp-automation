@@ -15,18 +15,24 @@ int WINAPI wWinMain( HINSTANCE, HINSTANCE, PWSTR, int )
 {
 	int count = 0;
 	wchar_t** words = CommandLineToArgvW( GetCommandLineW(), &count );
-	std::wstring job, look, out = L"shot.png", plugins, looks;
+	std::wstring job, look, out = L"shot.png", plugins, looks, swap, press, song;
 	int frames = 240, width = 1920, height = 1080;
-	float drive = 0.0f;
+	float drive = 0.0f, from = 0.0f;
 	for( int i = 1; i < count; ++i )
 	{
 		const std::wstring word = words[ i ], next = i + 1 < count ? words[ i + 1 ] : L"";
 		if( word == L"--describe" || word == L"--test" || word == L"--compare" )
 			job = word;
-		else if( word == L"--shot" )
+		else if( word == L"--shot" || word == L"--pace" || word == L"--flash" || word == L"--again" || word == L"--film" )
 			job = word, look = next, ++i;
 		else if( word == L"--out" )
 			out = next, ++i;
+		else if( word == L"--swap" )
+			swap = next, ++i;
+		else if( word == L"--song" )
+			song = next, ++i;
+		else if( word == L"--press" )
+			press = next, ++i;
 		else if( word == L"--plugins" )
 			plugins = next, ++i;
 		else if( word == L"--looks" )
@@ -35,6 +41,8 @@ int WINAPI wWinMain( HINSTANCE, HINSTANCE, PWSTR, int )
 			frames = std::max( 2, _wtoi( next.c_str() ) ), ++i;
 		else if( word == L"--drive" )
 			drive = float( _wtof( next.c_str() ) ), ++i;
+		else if( word == L"--from" )
+			from = float( _wtof( next.c_str() ) ), ++i;
 		else if( word == L"--size" )
 			swscanf_s( next.c_str(), L"%dx%d", &width, &height ), ++i;
 	}
@@ -69,8 +77,21 @@ int WINAPI wWinMain( HINSTANCE, HINSTANCE, PWSTR, int )
 		std::fprintf( stderr, "no OpenGL 4.1 context\n" );
 		return 1;
 	}
+	if( !song.empty() && !PlaySong( Narrow( song ) ) )
+	{
+		std::fprintf( stderr, "--song takes a 16-bit .wav file\n" );
+		return 1;
+	}
+	if( job != L"--describe" )
+		std::fprintf( stderr, "%s, OpenGL %s\n", glGetString( GL_RENDERER ), glGetString( GL_VERSION ) );
+	if( job != L"--describe" && job != L"--pace" && job != L"--again" && !_wgetenv( L"PATH_THREADS" ) )
+		Window::CompileAtOnce();
 	return job == L"--describe"  ? Describe( library )
 		   : job == L"--test"    ? Test( library )
+		   : job == L"--flash"   ? Flash( library, Narrow( look ), Narrow( press ) )
 		   : job == L"--compare" ? Compare( library, looks )
-								 : Shot( library, Narrow( look ), out, frames, width, height, drive );
+		   : job == L"--pace"    ? Pace( library, Narrow( look ), Narrow( swap ), frames, width, height, Narrow( press ) )
+		   : job == L"--film"    ? Film( library, Narrow( look ), frames, width, height, drive, from, Narrow( press ) )
+		   : job == L"--again"   ? Again( library, Narrow( look ), frames, width, height )
+								 : Shot( library, Narrow( look ), out, frames, width, height, drive, Narrow( press ) );
 }

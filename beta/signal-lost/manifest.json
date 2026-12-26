@@ -3,12 +3,13 @@
   "pack_name": "Signal Lost",
   "comp_name": "Signal Lost - Transmission From Tomorrow",
   "tagline": "Good evening. This is SIGNAL LOST.",
+  "full_centre": true,
   "decks": [
    {
     "name": "Sign-On",
     "slug": "sign-on",
     "theme": "radio",
-    "world": "A cathedral radio warming up in a dark room: cold filaments, then the dial lamp, the band of kilocycle ticks, the needle hunting and locking on 1230, the magic-eye tube closing on a strong signal. Tonight's headline comes off the RSS feed and seeds the script; the theme swells; the ON AIR lamp lights; and the announcer says the only line every episode shares. Midnight bakelite, dial amber, cream paper, magic-eye green, one red lamp.",
+    "world": "A cathedral radio warming up in a dark room: cold filaments, then the dial lamp, drawings of the receiver and the transmitter, the magic-eye ring that closes with the voices. Tonight's headline comes off the RSS feed and seeds the script; the theme swells; then the picture turns red, the ON AIR lamp swells, and the announcer says the only line every episode shares. Midnight bakelite, dial amber, cream paper, magic-eye green, and red for ON AIR.",
     "palette": [
      {
       "role": "bed",
@@ -28,7 +29,7 @@
      {
       "role": "light",
       "hex": "#7fd37f",
-      "why": "Magic-eye green for signal; the ON AIR lamp is the one red."
+      "why": "Magic-eye green for signal; red only in Good Evening, with the ON AIR lamp."
      },
      {
       "role": "text",
@@ -66,16 +67,16 @@
      "[PAUSE]"
     ],
     "moments": [
-     "Warm up to lock: Scene Launch 1 with every fader low, walk UP one column per bar while raising fader 4 (LIGHT) so the dial lamp comes up with the filaments; the needle locks on column 3.",
-     "Good evening: Scene Launch 6 on the downbeat, tap the row-5 TEXT pad so the caption retypes, and leave the ON AIR lamp on its own slow pulse. Do not touch an effect for a phrase.",
-     "Act one: UP to column 7, Device knob 2 (TEXTURE) to a third with CRT lit so the act card reads as a title card on a print; drop it to zero on the first line of dialogue."
+     "Warm up to lock: pull fader 3 down, press PLAY, then UP twice. In Lock push fader 3 up: the drawing of the transmitter comes in, its light brighter with the bass.",
+     "Good evening: Scene Launch 5, then UP. The picture turns red, the announcer's line is there at once, and the ON AIR lamp swells every two seconds. Leave the effects off for a phrase.",
+     "Act one: UP from Good Evening. [ACT 1] stands in cream frames that get thicker with the bass. For the look of an old television turn Device knob 2 to a third and press CRT; press it again to end."
     ]
    },
    {
     "name": "Writers Room",
     "slug": "writers-room",
     "theme": "pipeline",
-    "world": "The script's birth, node by node: OTR_LedgerScriptWriter takes a premise, characters, a plot and a setting and writes the play; the parser pulls [SFX:] [MUSIC:] [BEAT] [PAUSE] [ACT] out of the text; OTR_LedgerFreezeCascade normalizes it for speech and audits visual coverage; then the ledger locks and the script becomes the source of truth for every later node. Nodes are amber boxes on ruled cream paper, wired; the locked ledger turns magic-eye green.",
+    "world": "The script's birth, node by node: OTR_LedgerScriptWriter takes a premise, characters, a plot and a setting and writes the play; the parser pulls [SFX:] [MUSIC:] [BEAT] [PAUSE] [ACT] out of the text; OTR_LedgerFreezeCascade normalizes it for speech and audits visual coverage; then the ledger locks and the script becomes the source of truth for every later node. The writer node is amber boxes, one inside the next; the hexagons of the freeze cascade and the locked ledger are magic-eye green.",
     "palette": [
      {
       "role": "bed",
@@ -133,16 +134,16 @@
      "LEDGER LOCKED"
     ],
     "moments": [
-     "Premise to setting: walk UP through columns 1-4 one per phrase; the wires on row 3 wobble on the mids. Keep every effect off so the node boxes read.",
-     "Beat: fire Scene Launch 6 exactly on a dropped beat in the music and let the room hold - the SCOPE goes flat on purpose.",
-     "Freeze to lock: UP to column 7 with Device knob 6 (ECHO) at a quarter so the cascade's lines stack; UP again to Ledger Locked on the downbeat and tap BANK LOCK (CLEAN)."
+     "Premise to Setting: Scene Launch 1, 2, 3, 4, one per phrase, effects off so the words can be read. The box gets thicker with the bass; in Plot the amber line turns jagged with every kick.",
+     "Beat: Scene Launch 5 (Cue Markup), then UP at the loudest moment. The picture empties to one big word and the sound line. Pull fader 8 and the line goes too. Push it up again and press UP: the picture is back.",
+     "Freeze to lock: UP from Beat to Freeze Cascade, Device knob 6 (ECHO) to a quarter: the lines leave trails. UP again: Ledger Locked, and the picture turns green. BANK LOCK (CLEAN) takes the trails away."
     ]
    },
    {
     "name": "The Cast",
     "slug": "cast",
     "theme": "voices",
-    "world": "Who speaks, and in what tongue. OTR_CastLock binds a Kokoro voice to each name for the whole episode; the announcer gets the ring and the ON AIR lamp; eight languages are eight bands under one switch; the voice pool is a field of soft discs with two lit. Dialogue is two sines in exchange, green and amber, never overlapping. Captions are burned in Bahnschrift over a dark bar and mirror the written line. It ends on the credit roll: written, cast, performed, scored, drawn, cut, on one machine.",
+    "world": "Who speaks, and in what tongue. OTR_CastLock binds a Kokoro voice to each name for the whole episode; the announcer gets the ring, the red and the ON AIR lamp; eight languages are eight bands under one switch; the voice pool is a field of small dots with two big green ones. Dialogue is two sets of lines, green and amber, that rise with the voices. Captions are set in Bahnschrift and mirror the written line. It ends on the credits: written, cast, performed, scored, drawn, cut, on one machine.",
     "palette": [
      {
       "role": "bed",
@@ -200,16 +201,16 @@
      "ON ONE MACHINE"
     ],
     "moments": [
-     "Dialogue: Scene Launch 6 and ride faders 2 and 3 against each other as the voices trade lines; the SCOPE waveform is the master.",
-     "Eight languages: Scene Launch 4 with Device knob 3 (SPACE) at a quarter and GRID CLONE lit so the eight bands tile; tap NEGATIVE once per language if the track has eight hits.",
-     "Credit roll: UP to column 8 on the last chorus, pull every fader but 5 and 7, and let the credits type over crackle; BLACKOUT on the final beat."
+     "Dialogue: Scene Launch 5, then UP. Fader 2 is the green voice, fader 3 the amber one. Push up the one who speaks and pull the other down; both rise with the mids, the voices in your music.",
+     "Eight Languages: Scene Launch 4. The amber bands get thicker with the bass. Turn Device knob 3 up and press GRID CLONE: the picture stands there nine times. Press it again before the next caption.",
+     "Credits: UP to column 8 and pull faders 1, 4, 6, 7 and 8. The four lines stand alone on black. RECORD on the last hit: blackout. Push the faders up in the dark, then press RECORD again."
     ]
    },
    {
     "name": "The Graph",
     "slug": "graph",
     "theme": "pipeline",
-    "world": "A VJ journey through otr_canonical.json, one node per scene in signal order: ScriptWriter, FreezeCascade, CastLock, Voices, SceneSequencer, Assembler, RenderBatch, MasterAudioMux. Each column is one rounded node on the canvas grid with its real input sockets stacked green down the left edge and its outputs amber down the right, and a wire leaving right toward the next. Until the voices node the wire carries only JSON, a thin line; from there it carries audio and the SCOPE becomes a waveform. The last node is green: the .mp4.",
+    "world": "A VJ journey through otr_canonical.json, one node per scene in signal order: ScriptWriter, FreezeCascade, CastLock, Voices, SceneSequencer, Assembler, RenderBatch, MasterAudioMux. Each column is one node as it stands in the workflow: a box with a picture of its job, its inputs on the left, its outputs on the right, and a line of plain words that says what it does. Light runs along its wires with the bass. The last node hands over the finished .mp4.",
     "palette": [
      {
       "role": "bed",
@@ -219,22 +220,22 @@
      {
       "role": "body",
       "hex": "#ffb347",
-      "why": "Node boxes, amber."
+      "why": "The patterns behind the node, in amber."
      },
      {
       "role": "figure",
       "hex": "#7fd37f",
-      "why": "Input sockets, green."
+      "why": "The node: box, names and drawing."
      },
      {
       "role": "light",
       "hex": "#ffb347",
-      "why": "Output sockets, amber."
+      "why": "The wires that leave the node."
      },
      {
       "role": "text",
       "hex": "#f4e9c8",
-      "why": "Class names and socket names, exact."
+      "why": "What the node does, in plain words."
      },
      {
       "role": "aura",
@@ -267,16 +268,16 @@
      "EPISODE.MP4"
     ],
     "moments": [
-     "The journey: Scene Launch 1 then UP once per bar through all eight nodes; keep Device knob 6 (ECHO) at a quarter so each wire leaves a trace into the next column.",
-     "Sockets: on any node, tap the row-3 FIGURE pad and row-4 LIGHT pad alternately on the beat so inputs and outputs blink in turn; the kick swells the dots.",
-     "Mux: at column 8 pull faders 1 and 6, leave the green node and the waveform, and tap NEGATIVE for one bar as the file lands."
+     "The whole graph: press PLAY, then UP once per phrase: eight nodes in the order of the signal. Device knob 6 (ECHO) at a quarter leaves a trace of the last node for a moment.",
+     "Follow the wire: ACTIVATOR 4 takes away the wires that leave the node. Bring them back as the music lifts, then UP: the next node takes over.",
+     "The finished file: UP to column 8. Pull faders 1, 6 and 7: only the box, its drawing, the words and the sound line stay, on black."
     ]
    },
    {
     "name": "Shivering Gauge",
     "slug": "shivering-gauge",
     "theme": "wildcard",
-    "world": "The episode itself, drawn as the pack draws everything: a film archivist and an apprentice racing vinegar syndrome through one night in the lab. Storybook-engraving hatching, four developing tanks, two reels, and a gauge whose red needle sits past the line and shivers on the highs. Safelight amber, acetate haze, first light under the door, and the sign-off: this has been SIGNAL LOST. Good night.",
+    "world": "The episode itself, drawn as the pack draws everything: a film archivist and an apprentice racing vinegar syndrome through one night in the lab. Storybook-engraving hatching, developing tanks, the reels, and a gauge whose red needle sits past the line and swings with the voices, until its rings shiver on the highs. Safelight amber, acetate haze, first light, and the sign-off: this has been SIGNAL LOST. Good night.",
     "palette": [
      {
       "role": "bed",
@@ -334,9 +335,9 @@
      "NARRATOR"
     ],
     "moments": [
-     "The gauge: Scene Launch 3, hold the row-3 FIGURE pad so the red needle shows only while held; UP to Shivering on the hi-hat run and let the face shake.",
-     "Vinegar: column 4, Device knob 3 (SPACE) to a third with WARPSPEED lit so the acetate haze warps the hatching; pull it to zero on the next caption.",
-     "Sign-off: UP to column 8 on the last phrase, fade every fader but 2, 3, 5 and 8, let the carrier drop to hiss, then STOP ALL CLIPS."
+     "The gauge: pull fader 3 down, Scene Launch 3, then push it up: the red needle swings with the mids. UP three times to Shivering: now the rings of the gauge shake with the hi-hats.",
+     "Vinegar: Scene Launch 4. Turn Device knob 3 to a third and press WARPSPEED: the picture streaks outward. Press it again before the next caption.",
+     "Sign-off: UP to column 8. Pull faders 1, 4, 6 and 7: a faint dial, the radio, the announcer's last line and the sound line stay. Then fader 8, and STOP ALL CLIPS on the last word."
     ]
    }
   ],
@@ -366,8 +367,8 @@
     "role": "Bank D: eight languages tiled."
    }
   ],
-  "fft_philosophy": "Radio is sound made visible, so the composition's reactivity is the program line and the voices. Mids drive the SCOPE (VU line or waveform) 1:1 and the magic eye's fan; lows drive only size and width - dial lines, node boxes, timeline blocks, filament size - so a kick is pressure on the chassis; highs shiver the band ticks, the hatching and, once, the gauge face. Colour never reacts: amber is work, green is signal and master, cream is paper, red is the ON AIR lamp and the gauge needle and nothing else. Text never moves. [BEAT] and the 48 kHz Master are deliberately still: the picture holds while the sound does the work. Everywhere else the room never stops: a texture on its own clock under every deck, the lows push the figures a little, the highs shiver the scope, and the captions stay put.",
-  "wildcard_rationale": "Four decks are the machine: the set signing on, the writers' room, the cast, the filter. The fifth is what the machine made - The Shivering Gauge, the episode the pack's README opens on - drawn the way the pipeline draws its own stills, so the instrument ends by performing its own output.",
+  "fft_philosophy": "Bass makes things bigger: the backgrounds swell, boxes and rings get thicker, dots grow. Mids move the lines: the sound line near the top, the needle, the magic eye and the voices in Dialogue. In The Graph the bass sends light along the wires. Highs blur the hatching and shake the rings of the gauge in Shivering. Most soft glows on AURA listen to the whole sound; captions and colours never follow the music, and in Beat almost only the sound line moves.",
+  "wildcard_rationale": "Four decks are the machine: the set signing on, the writers' room, the cast, the graph. The fifth is what the machine made - The Shivering Gauge, the episode the pack's README opens on - drawn the way the pipeline draws its own stills, so the instrument ends by performing its own output.",
   "layer_effects": {
    "2": [
     {
@@ -449,7 +450,12 @@
    "7": 150,
    "8": 100
   },
-  "full_centre": "sides"
+  "notes": [
+   "## Fonts",
+   "",
+   "Four captions use Rockwell: Lock, Act One, Beat and Credit Roll. It comes with Microsoft Office, not with Windows.",
+   "If it is missing, Avenue shows another font in its place. Courier New and Bahnschrift come with Windows."
+  ]
  },
  "rack": {
   "banks": [
@@ -645,7 +651,7 @@
       "label": "ZOOM",
       "effect": "Infinite Zoom",
       "params": {
-       "Zoom": 0.05,
+       "Zoom": 0.01,
        "Range": 3.0,
        "Num Slices": 10.0,
        "Alpha": 0.5
@@ -845,8 +851,18 @@
   "decks": 5,
   "clips": 320,
   "comp_effects": 34,
-  "fft_nodes": 277,
-  "bytes": 1831237
+  "fft_nodes": 392,
+  "bytes": 2333319
+ },
+ "crossfader": {
+  "BED": "A",
+  "BODY": "A",
+  "FIGURE": "B",
+  "LIGHT": "B",
+  "TEXT": "",
+  "AURA": "A",
+  "GRAIN": "",
+  "SCOPE": ""
  },
  "preset": 164,
  "repairs": 0,
@@ -858,11 +874,11 @@
    "BED",
    1,
    "Warm Up",
-   "Bakelite",
-   "Solid Color",
+   "Silk",
+   "Abstract Field",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Tint, Kuwahara, Transform, 3Dster FX",
+   "A painted cloud, in the deck's own colours. In front of it: a radio, in 3D, moved by the bass."
   ],
   [
    0,
@@ -871,11 +887,11 @@
    "BED",
    2,
    "Tuning",
-   "Bakelite",
-   "Solid Color",
+   "Zebra",
+   "Checkered",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Wave Warp, Transform",
+   "Bands bent like a zebra's coat, in the deck's own colours."
   ],
   [
    0,
@@ -884,11 +900,11 @@
    "BED",
    3,
    "Lock",
-   "Bakelite",
-   "Solid Color",
+   "Rays",
+   "Checkered",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Tunnel, Transform",
+   "Rays twisting towards the middle, in the deck's own colours."
   ],
   [
    0,
@@ -897,11 +913,11 @@
    "BED",
    4,
    "Tonight's News",
-   "Script Ruling",
-   "Lines",
+   "Crazy",
+   "Checkered",
    "",
-   "",
-   "Ruled script paper, barely lifted from the night."
+   "Goo, Transform, 3Dster FX",
+   "Tiles sliding out of square, in the deck's own colours. In front of it: a typewriter, in 3D, moved by the bass."
   ],
   [
    0,
@@ -910,11 +926,11 @@
    "BED",
    5,
    "Theme",
-   "Bakelite",
-   "Solid Color",
-   "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Waves",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform, 3Dster FX",
+   "Thick waves that rise with the bass, in the deck's own colours. In front of it: a record, in 3D, moved by the bass."
   ],
   [
    0,
@@ -923,11 +939,11 @@
    "BED",
    6,
    "Good Evening",
-   "Bakelite",
-   "Solid Color",
+   "Ripple",
+   "Checkered",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "PolarKaleido, Infinite Zoom, Transform, 3Dster FX",
+   "Rings going out from the middle, in the deck's own colours. In front of it: a microphone, in 3D, moved by the bass."
   ],
   [
    0,
@@ -936,11 +952,11 @@
    "BED",
    7,
    "Act One",
-   "Script Ruling",
-   "Lines",
-   "",
-   "",
-   "Ruled script paper, barely lifted from the night."
+   "Strands",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform",
+   "Thick strands hanging and swaying, in the deck's own colours."
   ],
   [
    0,
@@ -949,11 +965,11 @@
    "BED",
    8,
    "Station Break",
-   "Bakelite",
-   "Solid Color",
+   "Whirl",
+   "Checkered",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Infinite Zoom, Twisted, 3Dster FX",
+   "Chequers wrung by the bass, in the deck's own colours. In front of it: a radio mast, in 3D, moved by the bass."
   ],
   [
    0,
@@ -965,7 +981,7 @@
    "Cold Filaments",
    "Metaballs",
    "Size>low",
-   "Transform",
+   "Transform, Shape Mask",
    "Valve filaments glowing in the chassis."
   ],
   [
@@ -975,11 +991,11 @@
    "BODY",
    2,
    "Tuning",
-   "Tuning Dial",
-   "Rings",
-   "Line Width>low",
-   "Transform",
-   "The round tuning dial of a cathedral radio."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    0,
@@ -988,11 +1004,11 @@
    "BODY",
    3,
    "Lock",
-   "Tuning Dial",
-   "Rings",
-   "Line Width>low",
-   "Transform",
-   "The round tuning dial of a cathedral radio."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    0,
@@ -1004,7 +1020,7 @@
    "Feed Lines",
    "Line Scape",
    "Wobble>mid",
-   "Transform",
+   "Transform, Shape Mask",
    "The workflow's wires, bezier-ish, from node to node."
   ],
   [
@@ -1017,7 +1033,7 @@
    "Magic Eye Wide",
    "Rings",
    "Gap>mid",
-   "Transform, Transform",
+   "Transform, Transform, Shape Mask",
    "The 6E5 tuning-eye tube: a green fan that closes on a strong signal."
   ],
   [
@@ -1030,7 +1046,7 @@
    "Tuning Dial",
    "Rings",
    "Line Width>low",
-   "Transform",
+   "Transform, Shape Mask",
    "The round tuning dial of a cathedral radio."
   ],
   [
@@ -1056,7 +1072,7 @@
    "Tuning Dial",
    "Rings",
    "Line Width>low",
-   "Transform",
+   "Transform, Shape Mask",
    "The round tuning dial of a cathedral radio."
   ],
   [
@@ -1066,11 +1082,11 @@
    "FIGURE",
    1,
    "Warm Up",
-   "Dark Dial",
-   "Rings",
+   "Table Radio",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
    "",
-   "Transform",
-   "The round tuning dial of a cathedral radio."
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    0,
@@ -1079,11 +1095,11 @@
    "FIGURE",
    2,
    "Tuning",
-   "Station Band",
-   "Lines",
-   "Fuzzyness>high",
-   "Transform",
-   "The tuning band: kilocycle ticks along the glass."
+   "Superhet Receiver",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "A researched drawing of the real machine. Light runs through its lines, brighter with the bass."
   ],
   [
    0,
@@ -1092,11 +1108,11 @@
    "FIGURE",
    3,
    "Lock",
-   "Dial Needle",
-   "Lines",
-   "Rotation>mid",
-   "Transform",
-   "The station needle across the band."
+   "Transmitter",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "A researched drawing of the real machine. Light runs through its lines, brighter with the bass."
   ],
   [
    0,
@@ -1105,11 +1121,11 @@
    "FIGURE",
    4,
    "Tonight's News",
-   "RSS Reader",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "A ComfyUI node: a rounded box with sockets."
+   "Headline Machine",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    0,
@@ -1118,11 +1134,11 @@
    "FIGURE",
    5,
    "Theme",
-   "Theme Swell",
-   "Sine Wave",
-   "Amplitude>mid",
-   "Transform",
-   "The theme, composed in the musical style of wherever the story came from."
+   "Theme Record",
+   "3Dster",
+   "Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, as a cloud of points; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    0,
@@ -1131,11 +1147,11 @@
    "FIGURE",
    6,
    "Good Evening",
-   "Magic Eye",
-   "Rings",
-   "Gap>mid",
-   "Transform, Transform",
-   "The 6E5 tuning-eye tube: a green fan that closes on a strong signal."
+   "Announcer",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    0,
@@ -1145,10 +1161,10 @@
    7,
    "Act One",
    "Act Card",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "A ComfyUI node: a rounded box with sockets."
+   "Lines",
+   "Width>low",
+   "Kaleidoscope, Transform",
+   "The act card as pale frames, one inside the next. The bass makes them thicker."
   ],
   [
    0,
@@ -1157,11 +1173,11 @@
    "FIGURE",
    8,
    "Station Break",
-   "Dial Needle",
-   "Lines",
-   "Rotation>mid",
-   "Transform",
-   "The station needle across the band."
+   "Station Mast",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, as a cloud of points; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    0,
@@ -1173,8 +1189,8 @@
    "Filament Glow",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    0,
@@ -1209,11 +1225,11 @@
    "LIGHT",
    4,
    "Tonight's News",
-   "Dial Glow",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    0,
@@ -1226,7 +1242,7 @@
    "Gradient",
    "",
    "",
-   "The dial lamp's radial glow."
+   "A soft green glow from the tuning eye, brightest in the middle."
   ],
   [
    0,
@@ -1239,7 +1255,7 @@
    "Stroboscope",
    "",
    "",
-   "The ON AIR lamp: the one red in the pack."
+   "The ON AIR lamp: red light that slowly comes and goes over the whole picture."
   ],
   [
    0,
@@ -1248,11 +1264,11 @@
    "LIGHT",
    7,
    "Act One",
-   "Dial Glow",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    0,
@@ -1261,11 +1277,11 @@
    "LIGHT",
    8,
    "Station Break",
-   "Dial Glow",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    0,
@@ -1277,7 +1293,7 @@
    "[WARM UP]",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Typed cue markup from the script, Courier, bottom-left."
   ],
   [
@@ -1287,11 +1303,11 @@
    "TEXT",
    2,
    "Tuning",
-   "[TUNING]",
+   "Caption",
    "Text Block",
    "",
-   "",
-   "Typed cue markup from the script, Courier, bottom-left."
+   "Drop Shadow, Drop Shadow",
+   "The words under the drawing."
   ],
   [
    0,
@@ -1300,11 +1316,11 @@
    "TEXT",
    3,
    "Lock",
-   "SIGNAL LOST",
+   "Caption",
    "Text Block",
    "",
-   "",
-   "The station found on the dial."
+   "Drop Shadow, Drop Shadow",
+   "The words under the drawing."
   ],
   [
    0,
@@ -1316,8 +1332,8 @@
    "News Ticker",
    "Text Block",
    "",
-   "",
-   "Tonight's headline on the RSS ticker, typed on."
+   "Drop Shadow, Drop Shadow",
+   "Tonight's headline, as the news ticker prints it."
   ],
   [
    0,
@@ -1329,7 +1345,7 @@
    "[MUSIC: THEME]",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Typed cue markup from the script, Courier, bottom-left."
   ],
   [
@@ -1342,7 +1358,7 @@
    "ANNOUNCER: GOOD",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The line every episode opens with, burned in and speaker-labelled."
   ],
   [
@@ -1355,7 +1371,7 @@
    "[ACT 1]",
    "Text Animator",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The act card."
   ],
   [
@@ -1368,7 +1384,7 @@
    "ANNOUNCER: WE PAUS",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A burned caption, centred at the bottom, speaker-labelled."
   ],
   [
@@ -1378,11 +1394,11 @@
    "AURA",
    1,
    "Warm Up",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1391,11 +1407,11 @@
    "AURA",
    2,
    "Tuning",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1417,11 +1433,11 @@
    "AURA",
    4,
    "Tonight's News",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1456,11 +1472,11 @@
    "AURA",
    7,
    "Act One",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    0,
@@ -1469,11 +1485,11 @@
    "AURA",
    8,
    "Station Break",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1601,7 +1617,7 @@
    "Tuning",
    "Between Stations",
    "Sine Wave",
-   "Amplitude>mid",
+   "Amplitude>mid, Line Width>low",
    "",
    "Hiss between stations."
   ],
@@ -1614,7 +1630,7 @@
    "Lock",
    "Carrier Locked",
    "Sine Wave",
-   "Amplitude>mid",
+   "Amplitude>mid, Line Width>low",
    "",
    "The carrier wave: a steady sine until a voice rides it."
   ],
@@ -1642,7 +1658,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The 48 kHz master's waveform along the bottom."
+   "The 48 kHz master's waveform along the top."
   ],
   [
    0,
@@ -1679,7 +1695,7 @@
    "Station Break",
    "Idle Carrier",
    "Sine Wave",
-   "Amplitude>mid",
+   "Amplitude>mid, Line Width>low",
    "",
    "The carrier wave: a steady sine until a voice rides it."
   ],
@@ -1690,11 +1706,11 @@
    "BED",
    1,
    "Premise",
-   "Script Ruling",
-   "Lines",
+   "Pads",
+   "Gradient",
    "",
-   "",
-   "Ruled script paper, barely lifted from the night."
+   "Shape Mask, Grid Cloner, Goo, 3Dster FX",
+   "A wall of pads that swell with the bass, in the deck's own colours. In front of it: a writing hand, in 3D, moved by the bass."
   ],
   [
    1,
@@ -1703,11 +1719,11 @@
    "BED",
    2,
    "Characters",
-   "Script Ruling",
-   "Lines",
-   "",
-   "",
-   "Ruled script paper, barely lifted from the night."
+   "Splash",
+   "Metaballs",
+   "Size>low",
+   "PolarKaleido, Transform, 3Dster FX",
+   "Drops thrown out from the middle, in the deck's own colours. In front of it: two spies, in 3D, moved by the bass."
   ],
   [
    1,
@@ -1716,11 +1732,11 @@
    "BED",
    3,
    "Plot",
-   "Script Ruling",
-   "Lines",
+   "Mandala",
+   "Sine Wave",
    "",
-   "",
-   "Ruled script paper, barely lifted from the night."
+   "PolarKaleido, Transform",
+   "Waves folded into a rosette, in the deck's own colours."
   ],
   [
    1,
@@ -1729,11 +1745,11 @@
    "BED",
    4,
    "Setting",
-   "Shelving",
-   "Lines",
+   "Facets",
+   "Abstract Field",
    "",
-   "",
-   "Ruled script paper, barely lifted from the night."
+   "Tint, Triangulate, Transform",
+   "A cloud cut into facets, in the deck's own colours."
   ],
   [
    1,
@@ -1742,11 +1758,11 @@
    "BED",
    5,
    "Cue Markup",
-   "Script Ruling",
-   "Lines",
+   "Dartboard",
+   "Checkered",
    "",
-   "",
-   "Ruled script paper, barely lifted from the night."
+   "PolarKaleido, Infinite Zoom, Transform",
+   "A dartboard that keeps coming, in the deck's own colours."
   ],
   [
    1,
@@ -1768,11 +1784,11 @@
    "BED",
    7,
    "Freeze Cascade",
-   "Script Ruling",
-   "Lines",
-   "",
-   "",
-   "Ruled script paper, barely lifted from the night."
+   "Portal",
+   "Tunnelines",
+   "Zoom>low",
+   "Trails, Kaleidoscope",
+   "A glowing tunnel, folded, in the deck's own colours."
   ],
   [
    1,
@@ -1781,11 +1797,11 @@
    "BED",
    8,
    "Ledger Locked",
-   "Script Ruling",
-   "Lines",
+   "Tunnel",
+   "Checkered",
    "",
-   "",
-   "Ruled script paper, barely lifted from the night."
+   "Tunnel, Transform, 3Dster FX",
+   "A flight down a chequered tunnel, in the deck's own colours. In front of it: a padlock, in 3D, moved by the bass."
   ],
   [
    1,
@@ -1795,10 +1811,10 @@
    1,
    "Premise",
    "ScriptWriter",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "A ComfyUI node: a rounded box with sockets."
+   "Lines",
+   "Width>low",
+   "Kaleidoscope, Transform, Shape Mask",
+   "The writer node as amber frames, one inside the next, behind the hand. The bass makes them thicker."
   ],
   [
    1,
@@ -1807,11 +1823,11 @@
    "BODY",
    2,
    "Characters",
-   "Three Voices",
+   "Voice Dots",
    "Metaballs",
    "Size>low",
-   "Transform",
-   "story_characters: three silhouettes as soft discs."
+   "Transform, Shape Mask",
+   "The voices as soft white dots that grow with the bass."
   ],
   [
    1,
@@ -1833,11 +1849,11 @@
    "BODY",
    4,
    "Setting",
-   "Lab Shelves",
-   "Lines",
-   "Fuzzyness>high",
-   "Transform",
-   "Storybook-engraving hatching: the stills are drawn, not photographed."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    1,
@@ -1886,10 +1902,10 @@
    8,
    "Ledger Locked",
    "Ledger",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "A ComfyUI node: a rounded box with sockets."
+   "Lines",
+   "Width>low",
+   "Kaleidoscope, Transform, Shape Mask",
+   "The ledger as green frames, one inside the next, behind the padlock. The bass makes them thicker."
   ],
   [
    1,
@@ -1898,11 +1914,11 @@
    "FIGURE",
    1,
    "Premise",
-   "Graph Wires",
-   "Line Scape",
-   "Wobble>mid",
-   "Transform",
-   "The workflow's wires, bezier-ish, from node to node."
+   "Writing Hand",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    1,
@@ -1911,11 +1927,11 @@
    "FIGURE",
    2,
    "Characters",
-   "Engraving Hatch",
-   "Lines",
-   "Fuzzyness>high",
-   "Transform",
-   "Storybook-engraving hatching: the stills are drawn, not photographed."
+   "Two Characters",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, as a cloud of points; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    1,
@@ -1937,11 +1953,11 @@
    "FIGURE",
    4,
    "Setting",
-   "Setting Card",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "A ComfyUI node: a rounded box with sockets."
+   "Film Projector",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "A researched drawing of the real machine. Light runs through its lines, brighter with the bass."
   ],
   [
    1,
@@ -1977,10 +1993,10 @@
    7,
    "Freeze Cascade",
    "FreezeCascade",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "A ComfyUI node: a rounded box with sockets."
+   "Solid Color",
+   "",
+   "Shape Mask, Shape Mask, Infinite Zoom, Transform",
+   "Green hexagon outlines, one inside the next, growing slowly towards you. They swell with the bass."
   ],
   [
    1,
@@ -1989,11 +2005,11 @@
    "FIGURE",
    8,
    "Ledger Locked",
-   "Padlock Ring",
-   "Rings",
+   "Ledger Lock",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
    "",
-   "Transform, Transform",
-   "The ledger locked: two rings, a shackle."
+   "The same thing in the same place, as a wire model; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    1,
@@ -2002,11 +2018,11 @@
    "LIGHT",
    1,
    "Premise",
-   "Dial Glow",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    1,
@@ -2015,11 +2031,11 @@
    "LIGHT",
    2,
    "Characters",
-   "Dial Glow",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    1,
@@ -2028,11 +2044,11 @@
    "LIGHT",
    3,
    "Plot",
-   "Dial Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    1,
@@ -2041,11 +2057,11 @@
    "LIGHT",
    4,
    "Setting",
-   "Dial Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    1,
@@ -2054,11 +2070,11 @@
    "LIGHT",
    5,
    "Cue Markup",
-   "Dial Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    1,
@@ -2067,11 +2083,11 @@
    "LIGHT",
    6,
    "Beat",
-   "Blank",
+   "No Lamp",
    "Blank",
    "",
    "",
-   "No glow."
+   "No light, on purpose: nothing moves here."
   ],
   [
    1,
@@ -2080,11 +2096,11 @@
    "LIGHT",
    7,
    "Freeze Cascade",
-   "Dial Glow",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    1,
@@ -2093,11 +2109,11 @@
    "LIGHT",
    8,
    "Ledger Locked",
-   "Dial Glow",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    1,
@@ -2109,8 +2125,8 @@
    "OTR_LedgerScriptWr",
    "Text Block",
    "",
-   "",
-   "The node and its three widgets, as typed in the workflow."
+   "Drop Shadow, Drop Shadow",
+   "The node's name and its first two settings, as typed in the workflow."
   ],
   [
    1,
@@ -2122,8 +2138,8 @@
    "story_characters:",
    "Text Block",
    "",
-   "",
-   "Typed cue markup from the script, Courier, bottom-left."
+   "Drop Shadow, Drop Shadow",
+   "The two characters, as the writer node lists them."
   ],
   [
    1,
@@ -2135,8 +2151,8 @@
    "story_plot:",
    "Text Block",
    "",
-   "",
-   "Typed cue markup from the script, Courier, bottom-left."
+   "Drop Shadow, Drop Shadow",
+   "The plot in one line, as the writer node gives it."
   ],
   [
    1,
@@ -2145,11 +2161,11 @@
    "TEXT",
    4,
    "Setting",
-   "story_setting:",
+   "Caption",
    "Text Block",
    "",
-   "",
-   "Typed cue markup from the script, Courier, bottom-left."
+   "Drop Shadow, Drop Shadow",
+   "The words under the drawing."
   ],
   [
    1,
@@ -2161,7 +2177,7 @@
    "[SFX: TANK LID]",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "The five cue tags the parser reads out of the script."
   ],
   [
@@ -2174,7 +2190,7 @@
    "[BEAT]",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A beat: the script's held breath."
   ],
   [
@@ -2187,8 +2203,8 @@
    "OTR_Ledger",
    "Text Block",
    "",
-   "",
-   "Typed cue markup from the script, Courier, bottom-left."
+   "Drop Shadow, Drop Shadow",
+   "The node's name and the phases it runs."
   ],
   [
    1,
@@ -2200,8 +2216,8 @@
    "LEDGER LOCKED",
    "Text Block",
    "",
-   "",
-   "Typed cue markup from the script, Courier, bottom-left."
+   "Drop Shadow, Drop Shadow",
+   "The ledger is locked. From here on the script decides."
   ],
   [
    1,
@@ -2210,11 +2226,11 @@
    "AURA",
    1,
    "Premise",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2223,11 +2239,11 @@
    "AURA",
    2,
    "Characters",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2236,11 +2252,11 @@
    "AURA",
    3,
    "Plot",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    1,
@@ -2249,11 +2265,11 @@
    "AURA",
    4,
    "Setting",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2262,11 +2278,11 @@
    "AURA",
    5,
    "Cue Markup",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2275,11 +2291,11 @@
    "AURA",
    6,
    "Beat",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2288,11 +2304,11 @@
    "AURA",
    7,
    "Freeze Cascade",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    1,
@@ -2301,11 +2317,11 @@
    "AURA",
    8,
    "Ledger Locked",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    1,
@@ -2487,7 +2503,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "Flat for the beat."
+   "The line of the beat. It is nearly flat until the mids make it swing."
   ],
   [
    1,
@@ -2522,11 +2538,11 @@
    "BED",
    1,
    "Cast Lock",
-   "Script Ruling",
-   "Lines",
+   "Hexes",
+   "Gradient",
    "",
-   "",
-   "Ruled script paper, barely lifted from the night."
+   "Meta Shape, Goo",
+   "A comb of hexagons that swell with the bass, in the deck's own colours."
   ],
   [
    2,
@@ -2535,11 +2551,11 @@
    "BED",
    2,
    "Kokoro",
-   "Bakelite",
-   "Solid Color",
+   "Grooves",
+   "Rings",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Goo, Transform",
+   "Grooves of a warped record, every ring open at one point, in the deck's own colours."
   ],
   [
    2,
@@ -2548,11 +2564,11 @@
    "BED",
    3,
    "Announcer",
-   "Bakelite",
-   "Solid Color",
-   "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Strands",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform, 3Dster FX",
+   "Thick strands hanging and swaying, in the deck's own colours. In front of it: a satellite, in 3D, moved by the bass."
   ],
   [
    2,
@@ -2560,12 +2576,12 @@
    1,
    "BED",
    4,
-   "Eight Language",
-   "Script Ruling",
-   "Lines",
+   "Eight Languages",
+   "Barrel",
+   "Checkered",
    "",
-   "",
-   "Ruled script paper, barely lifted from the night."
+   "Infinite Zoom, Fish Eye, Transform, 3Dster FX",
+   "Chequers over a ball, in the deck's own colours. In front of it: a globe, in 3D, moved by the bass."
   ],
   [
    2,
@@ -2574,11 +2590,11 @@
    "BED",
    5,
    "Voice Pool",
-   "Bakelite",
-   "Solid Color",
-   "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Blobs",
+   "Metaballs",
+   "Size>low",
+   "Transform",
+   "Drops joining and parting, in the deck's own colours."
   ],
   [
    2,
@@ -2587,11 +2603,11 @@
    "BED",
    6,
    "Dialogue",
-   "Bakelite",
-   "Solid Color",
-   "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Ink",
+   "Sine Wave",
+   "Amplitude>low",
+   "Bendoscope, Transform",
+   "Waves folded into an ink blot, in the deck's own colours."
   ],
   [
    2,
@@ -2600,11 +2616,11 @@
    "BED",
    7,
    "Captions",
-   "Bakelite",
-   "Solid Color",
+   "Rays",
+   "Checkered",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Tunnel, Transform, 3Dster FX",
+   "Rays twisting towards the middle, in the deck's own colours. In front of it: an hourglass, in 3D, moved by the bass."
   ],
   [
    2,
@@ -2613,11 +2629,11 @@
    "BED",
    8,
    "Credit Roll",
-   "Bakelite",
-   "Solid Color",
+   "Scrolls",
+   "Spiral",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Mirror Quad, Transform",
+   "Four mirrored scrolls, in the deck's own colours."
   ],
   [
    2,
@@ -2626,11 +2642,11 @@
    "BODY",
    1,
    "Cast Lock",
-   "CastLock",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "A ComfyUI node: a rounded box with sockets."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    2,
@@ -2656,7 +2672,7 @@
    "Rings",
    "Line Width>low",
    "Transform",
-   "The round tuning dial of a cathedral radio."
+   "One pale ring round the satellite. The bass makes it thicker."
   ],
   [
    2,
@@ -2664,11 +2680,11 @@
    2,
    "BODY",
    4,
-   "Eight Language",
+   "Eight Languages",
    "Eight Bands",
    "Lines",
    "Width>low",
-   "Transform",
+   "Transform, Shape Mask",
    "Eight horizontal bands, one per language."
   ],
   [
@@ -2695,7 +2711,7 @@
    "Sine Wave",
    "Amplitude>mid",
    "Transform",
-   "The carrier wave: a steady sine until a voice rides it."
+   "The first voice: five thin green waves. The mids make them swing."
   ],
   [
    2,
@@ -2707,7 +2723,7 @@
    "Still Hatch",
    "Lines",
    "Fuzzyness>high",
-   "Transform",
+   "Transform, Shape Mask",
    "Storybook-engraving hatching: the stills are drawn, not photographed."
   ],
   [
@@ -2730,11 +2746,11 @@
    "FIGURE",
    1,
    "Cast Lock",
-   "Bound Voices",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Valve filaments glowing in the chassis."
+   "Cast Lock",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "A pin tumbler lock with its key in it, cut open from the side. Light runs through its lines, brighter with the bass."
   ],
   [
    2,
@@ -2756,11 +2772,11 @@
    "FIGURE",
    3,
    "Announcer",
-   "Magic Eye",
-   "Rings",
-   "Gap>mid",
-   "Transform, Transform",
-   "The 6E5 tuning-eye tube: a green fan that closes on a strong signal."
+   "From Tomorrow",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    2,
@@ -2768,12 +2784,12 @@
    3,
    "FIGURE",
    4,
-   "Eight Language",
-   "Blank",
-   "Blank",
+   "Eight Languages",
+   "Eight Languages",
+   "3Dster",
+   "Drive>low, Explode>low",
    "",
-   "",
-   "The bands are the figure."
+   "The same thing in the same place, as a wire model; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    2,
@@ -2783,10 +2799,10 @@
    5,
    "Voice Pool",
    "Chosen Two",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Valve filaments glowing in the chassis."
+   "Solid Color",
+   "",
+   "Shape Mask, Grid Cloner, Transform",
+   "Two voices of the pool, chosen."
   ],
   [
    2,
@@ -2799,7 +2815,7 @@
    "Sine Wave",
    "Amplitude>mid",
    "Transform",
-   "Two voices in exchange, never overlapping lines."
+   "The second voice: seven thin amber waves across the first. The mids make them swing."
   ],
   [
    2,
@@ -2808,11 +2824,11 @@
    "FIGURE",
    7,
    "Captions",
-   "Caption Bar",
-   "Lines",
+   "How Long",
+   "3Dster",
+   "Turn>mid, Twist>mid, Drive>low, Explode>low",
    "",
-   "Transform",
-   "The burned caption's dark bar along the bottom."
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    2,
@@ -2834,11 +2850,11 @@
    "LIGHT",
    1,
    "Cast Lock",
-   "Dial Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    2,
@@ -2847,11 +2863,11 @@
    "LIGHT",
    2,
    "Kokoro",
-   "Dial Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    2,
@@ -2864,7 +2880,7 @@
    "Stroboscope",
    "",
    "",
-   "The ON AIR lamp: the one red in the pack."
+   "The ON AIR lamp: red light that slowly comes and goes over the whole picture."
   ],
   [
    2,
@@ -2872,12 +2888,12 @@
    4,
    "LIGHT",
    4,
-   "Eight Language",
-   "Dial Glow",
+   "Eight Languages",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    2,
@@ -2886,11 +2902,11 @@
    "LIGHT",
    5,
    "Voice Pool",
-   "Dial Glow",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    2,
@@ -2899,11 +2915,11 @@
    "LIGHT",
    6,
    "Dialogue",
-   "Dial Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    2,
@@ -2912,11 +2928,11 @@
    "LIGHT",
    7,
    "Captions",
-   "Blank",
-   "Blank",
+   "LED Glow",
+   "Gradient",
    "",
-   "",
-   "No lamp over a still."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    2,
@@ -2925,11 +2941,11 @@
    "LIGHT",
    8,
    "Credit Roll",
-   "Dial Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    2,
@@ -2938,11 +2954,11 @@
    "TEXT",
    1,
    "Cast Lock",
-   "OTR_CastLock",
+   "Caption",
    "Text Block",
    "",
-   "",
-   "Typed cue markup from the script, Courier, bottom-left."
+   "Drop Shadow, Drop Shadow",
+   "The words under the drawing."
   ],
   [
    2,
@@ -2954,8 +2970,8 @@
    "kokoro-onnx",
    "Text Block",
    "",
-   "",
-   "Typed cue markup from the script, Courier, bottom-left."
+   "Drop Shadow, Drop Shadow",
+   "The voice engine, two of its voices and its sample rate."
   ],
   [
    2,
@@ -2967,7 +2983,7 @@
    "ANNOUNCER: FROM OU",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A burned caption, centred at the bottom, speaker-labelled."
   ],
   [
@@ -2976,12 +2992,12 @@
    5,
    "TEXT",
    4,
-   "Eight Language",
+   "Eight Languages",
    "EN ES PT IT FR HI ",
    "Text Block",
    "",
-   "",
-   "Typed cue markup from the script, Courier, bottom-left."
+   "Drop Shadow, Drop Shadow",
+   "The eight languages, and the one setting that switches them."
   ],
   [
    2,
@@ -2993,8 +3009,8 @@
    "VOICE POOL",
    "Text Block",
    "",
-   "",
-   "Typed cue markup from the script, Courier, bottom-left."
+   "Drop Shadow, Drop Shadow",
+   "How the pool chooses a voice: gender, age and accent."
   ],
   [
    2,
@@ -3006,7 +3022,7 @@
    "ARCHIVIST: THE GAU",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A burned caption, centred at the bottom, speaker-labelled."
   ],
   [
@@ -3019,7 +3035,7 @@
    "APPRENTICE: HOW LO",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "Captions mirror the written line rather than translating it."
   ],
   [
@@ -3032,8 +3048,8 @@
    "Credit Roll",
    "Text Block",
    "",
-   "",
-   "The credit roll, typed on line by line."
+   "Drop Shadow, Drop Shadow",
+   "The credits, four lines, standing still in the middle."
   ],
   [
    2,
@@ -3042,11 +3058,11 @@
    "AURA",
    1,
    "Cast Lock",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3055,11 +3071,11 @@
    "AURA",
    2,
    "Kokoro",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    2,
@@ -3080,12 +3096,12 @@
    6,
    "AURA",
    4,
-   "Eight Language",
-   "Blank",
-   "Blank",
+   "Eight Languages",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3094,11 +3110,11 @@
    "AURA",
    5,
    "Voice Pool",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3107,11 +3123,11 @@
    "AURA",
    6,
    "Dialogue",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3120,11 +3136,11 @@
    "AURA",
    7,
    "Captions",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    2,
@@ -3133,11 +3149,11 @@
    "AURA",
    8,
    "Credit Roll",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    2,
@@ -3184,7 +3200,7 @@
    7,
    "GRAIN",
    4,
-   "Eight Language",
+   "Eight Languages",
    "Slow Spiral",
    "Spiral",
    "Zoom>low",
@@ -3254,7 +3270,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The 48 kHz master's waveform along the bottom."
+   "The 48 kHz master's waveform along the top."
   ],
   [
    2,
@@ -3267,7 +3283,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The 48 kHz master's waveform along the bottom."
+   "The 48 kHz master's waveform along the top."
   ],
   [
    2,
@@ -3288,12 +3304,12 @@
    8,
    "SCOPE",
    4,
-   "Eight Language",
+   "Eight Languages",
    "Waveform",
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The 48 kHz master's waveform along the bottom."
+   "The 48 kHz master's waveform along the top."
   ],
   [
    2,
@@ -3306,7 +3322,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The 48 kHz master's waveform along the bottom."
+   "The 48 kHz master's waveform along the top."
   ],
   [
    2,
@@ -3319,7 +3335,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The 48 kHz master's waveform along the bottom."
+   "The 48 kHz master's waveform along the top."
   ],
   [
    2,
@@ -3354,11 +3370,11 @@
    "BED",
    1,
    "ScriptWriter",
-   "Canvas Grid",
-   "Lines",
+   "Pads",
+   "Gradient",
    "",
-   "",
-   "The ComfyUI canvas grid."
+   "Shape Mask, Grid Cloner, Goo",
+   "A wall of pads that swell with the bass, in the deck's own colours."
   ],
   [
    3,
@@ -3367,11 +3383,11 @@
    "BED",
    2,
    "FreezeCascade",
-   "Canvas Grid",
-   "Lines",
+   "Hexes",
+   "Gradient",
    "",
-   "",
-   "The ComfyUI canvas grid."
+   "Meta Shape, Goo",
+   "A comb of hexagons that swell with the bass, in the deck's own colours."
   ],
   [
    3,
@@ -3380,11 +3396,11 @@
    "BED",
    3,
    "CastLock",
-   "Canvas Grid",
-   "Lines",
-   "",
-   "",
-   "The ComfyUI canvas grid."
+   "Strands",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform",
+   "Thick strands hanging and swaying, in the deck's own colours."
   ],
   [
    3,
@@ -3393,11 +3409,11 @@
    "BED",
    4,
    "Voices",
-   "Canvas Grid",
-   "Lines",
+   "Mandala",
+   "Sine Wave",
    "",
-   "",
-   "The ComfyUI canvas grid."
+   "PolarKaleido, Transform",
+   "Waves folded into a rosette, in the deck's own colours."
   ],
   [
    3,
@@ -3406,11 +3422,11 @@
    "BED",
    5,
    "SceneSequencer",
-   "Canvas Grid",
-   "Lines",
-   "",
-   "",
-   "The ComfyUI canvas grid."
+   "Waves",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform",
+   "Thick waves that rise with the bass, in the deck's own colours."
   ],
   [
    3,
@@ -3419,11 +3435,11 @@
    "BED",
    6,
    "Assembler",
-   "Canvas Grid",
-   "Lines",
+   "Diamond",
+   "Checkered",
    "",
-   "",
-   "The ComfyUI canvas grid."
+   "Shape Mask, Infinite Zoom",
+   "A diamond wipe, over and over, in the deck's own colours."
   ],
   [
    3,
@@ -3432,11 +3448,11 @@
    "BED",
    7,
    "RenderBatch",
-   "Canvas Grid",
-   "Lines",
+   "Tunnel",
+   "Checkered",
    "",
-   "",
-   "The ComfyUI canvas grid."
+   "Tunnel, Transform",
+   "A flight down a chequered tunnel, in the deck's own colours."
   ],
   [
    3,
@@ -3445,11 +3461,11 @@
    "BED",
    8,
    "MasterAudioMux",
-   "Canvas Grid",
-   "Lines",
+   "Flower",
+   "Spiral",
    "",
-   "",
-   "The ComfyUI canvas grid."
+   "PolarKaleido, Transform",
+   "A spiral folded into a flower, in the deck's own colours."
   ],
   [
    3,
@@ -3458,11 +3474,11 @@
    "BODY",
    1,
    "ScriptWriter",
-   "ScriptWriter",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "OTR_LedgerScriptWriter as a rounded box; its wire runs on to the next node."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    3,
@@ -3471,11 +3487,11 @@
    "BODY",
    2,
    "FreezeCascade",
-   "FreezeCascade",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "OTR_LedgerFreezeCascade as a rounded box; its wire runs on to the next node."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    3,
@@ -3484,11 +3500,11 @@
    "BODY",
    3,
    "CastLock",
-   "CastLock",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "OTR_CastLock as a rounded box; its wire runs on to the next node."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    3,
@@ -3497,11 +3513,11 @@
    "BODY",
    4,
    "Voices",
-   "Voices",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "OTR_BatchCharacterVoices as a rounded box; its wire runs on to the next node."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    3,
@@ -3510,11 +3526,11 @@
    "BODY",
    5,
    "SceneSequencer",
-   "SceneSequencer",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "OTR_SceneSequencer as a rounded box; its wire runs on to the next node."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    3,
@@ -3523,11 +3539,11 @@
    "BODY",
    6,
    "Assembler",
-   "Assembler",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "OTR_EpisodeAssembler as a rounded box; its wire runs on to the next node."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    3,
@@ -3536,11 +3552,11 @@
    "BODY",
    7,
    "RenderBatch",
-   "RenderBatch",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
-   "Transform",
-   "OTR_VideoRenderBatch as a rounded box; its wire runs on to the next node."
+   "Dark Sheet",
+   "Solid Color",
+   "",
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    3,
@@ -3549,11 +3565,11 @@
    "BODY",
    8,
    "MasterAudioMux",
-   "MasterAudioMux",
-   "Geometry Pattern Maker",
-   "Inner Scale>low",
+   "Dark Sheet",
+   "Solid Color",
    "",
-   "OTR_MasterAudioMux as a rounded box; its wire runs on to the next node."
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    3,
@@ -3562,11 +3578,11 @@
    "FIGURE",
    1,
    "ScriptWriter",
-   "Inputs",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Input sockets on the left: gate_in"
+   "ScriptWriter",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "The node as it stands in the workflow: its box, a picture of its job, its inputs on the left (gate_in) and its outputs on the right."
   ],
   [
    3,
@@ -3575,11 +3591,11 @@
    "FIGURE",
    2,
    "FreezeCascade",
-   "Inputs",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Input sockets on the left: script_text, script_json, news_used"
+   "FreezeCascade",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "The node as it stands in the workflow: its box, a picture of its job, its inputs on the left (script_text, script_json, news_used) and its outputs on the right."
   ],
   [
    3,
@@ -3588,11 +3604,11 @@
    "FIGURE",
    3,
    "CastLock",
-   "Inputs",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Input sockets on the left: script_json"
+   "CastLock",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "The node as it stands in the workflow: its box, a picture of its job, its inputs on the left (script_json) and its outputs on the right."
   ],
   [
    3,
@@ -3601,11 +3617,11 @@
    "FIGURE",
    4,
    "Voices",
-   "Inputs",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Input sockets on the left: script_json, ledger_json, gate_in"
+   "Voices",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "The node as it stands in the workflow: its box, a picture of its job, its inputs on the left (script_json, ledger_json, gate_in) and its outputs on the right."
   ],
   [
    3,
@@ -3614,11 +3630,11 @@
    "FIGURE",
    5,
    "SceneSequencer",
-   "Inputs",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Input sockets on the left: tts_audio_clips, announcer_audio_clips, script_json"
+   "SceneSequencer",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "The node as it stands in the workflow: its box, a picture of its job, its inputs on the left (tts_audio_clips, announcer_audio_clips, script_json) and its outputs on the right."
   ],
   [
    3,
@@ -3627,11 +3643,11 @@
    "FIGURE",
    6,
    "Assembler",
-   "Inputs",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Input sockets on the left: scene_audio, music_cue_audio, video_policy_json"
+   "Assembler",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "The node as it stands in the workflow: its box, a picture of its job, its inputs on the left (scene_audio, music_cue_audio, video_policy_json) and its outputs on the right."
   ],
   [
    3,
@@ -3640,11 +3656,11 @@
    "FIGURE",
    7,
    "RenderBatch",
-   "Inputs",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Input sockets on the left: patched_ledger_json, master_audio_path, image_done"
+   "RenderBatch",
+   "Path Picture",
+   "Drive>low, Glow>low",
+   "",
+   "The node as it stands in the workflow: its box, a picture of its job, its inputs on the left (patched_ledger_json, master_audio_path, image_done) and its outputs on the right."
   ],
   [
    3,
@@ -3653,11 +3669,11 @@
    "FIGURE",
    8,
    "MasterAudioMux",
-   "Inputs",
-   "Metaballs",
-   "Size>low",
+   "MasterAudioMux",
+   "Path Picture",
+   "Drive>low, Glow>low",
    "",
-   "Input sockets on the left: silent_video_path, master_audio_path, audio_done"
+   "The node as it stands in the workflow: its box, a picture of its job, its inputs on the left (silent_video_path, master_audio_path, audio_done) and its outputs on the right."
   ],
   [
    3,
@@ -3667,10 +3683,10 @@
    1,
    "ScriptWriter",
    "Outputs",
-   "Metaballs",
-   "Size>low",
+   "Path Picture",
+   "Drive>low, Glow>low",
    "",
-   "Output sockets on the right: script_text, script_json, news_used"
+   "The wires that leave the node on the right: script_text, script_json, news_used. They run on to the next node."
   ],
   [
    3,
@@ -3680,10 +3696,10 @@
    2,
    "FreezeCascade",
    "Outputs",
-   "Metaballs",
-   "Size>low",
+   "Path Picture",
+   "Drive>low, Glow>low",
    "",
-   "Output sockets on the right: script_json, v2_ledger_json"
+   "The wires that leave the node on the right: script_json, v2_ledger_json. They run on to the next node."
   ],
   [
    3,
@@ -3693,10 +3709,10 @@
    3,
    "CastLock",
    "Outputs",
-   "Metaballs",
-   "Size>low",
+   "Path Picture",
+   "Drive>low, Glow>low",
    "",
-   "Output sockets on the right: ledger_json"
+   "The wires that leave the node on the right: ledger_json. They run on to the next node."
   ],
   [
    3,
@@ -3706,10 +3722,10 @@
    4,
    "Voices",
    "Outputs",
-   "Metaballs",
-   "Size>low",
+   "Path Picture",
+   "Drive>low, Glow>low",
    "",
-   "Output sockets on the right: character_audio, done"
+   "The wires that leave the node on the right: character_audio, done. They run on to the next node."
   ],
   [
    3,
@@ -3719,10 +3735,10 @@
    5,
    "SceneSequencer",
    "Outputs",
-   "Metaballs",
-   "Size>low",
+   "Path Picture",
+   "Drive>low, Glow>low",
    "",
-   "Output sockets on the right: scene_audio"
+   "The wires that leave the node on the right: scene_audio. They run on to the next node."
   ],
   [
    3,
@@ -3732,10 +3748,10 @@
    6,
    "Assembler",
    "Outputs",
-   "Metaballs",
-   "Size>low",
+   "Path Picture",
+   "Drive>low, Glow>low",
    "",
-   "Output sockets on the right: episode_audio, output_path, audio_done"
+   "The wires that leave the node on the right: episode_audio, output_path, audio_done. They run on to the next node."
   ],
   [
    3,
@@ -3745,10 +3761,10 @@
    7,
    "RenderBatch",
    "Outputs",
-   "Metaballs",
-   "Size>low",
+   "Path Picture",
+   "Drive>low, Glow>low",
    "",
-   "Output sockets on the right: clip_manifest_json"
+   "The wires that leave the node on the right: clip_manifest_json. They run on to the next node."
   ],
   [
    3,
@@ -3758,10 +3774,10 @@
    8,
    "MasterAudioMux",
    "Outputs",
-   "Metaballs",
-   "Size>low",
+   "Path Picture",
+   "Drive>low, Glow>low",
    "",
-   "Output sockets on the right: EPISODE.MP4"
+   "The wires that leave the node on the right: EPISODE.MP4. This is the finished show."
   ],
   [
    3,
@@ -3770,11 +3786,11 @@
    "TEXT",
    1,
    "ScriptWriter",
-   "OTR_Ledger",
+   "Its Job",
    "Text Block",
    "",
-   "",
-   "The node's class name and its wired sockets, as typed in the workflow."
+   "Drop Shadow, Drop Shadow",
+   "What this node does for the show, in a few plain words."
   ],
   [
    3,
@@ -3783,11 +3799,11 @@
    "TEXT",
    2,
    "FreezeCascade",
-   "OTR_Ledger",
+   "Its Job",
    "Text Block",
    "",
-   "",
-   "The node's class name and its wired sockets, as typed in the workflow."
+   "Drop Shadow, Drop Shadow",
+   "What this node does for the show, in a few plain words."
   ],
   [
    3,
@@ -3796,11 +3812,11 @@
    "TEXT",
    3,
    "CastLock",
-   "OTR_CastLock",
+   "Its Job",
    "Text Block",
    "",
-   "",
-   "The node's class name and its wired sockets, as typed in the workflow."
+   "Drop Shadow, Drop Shadow",
+   "What this node does for the show, in a few plain words."
   ],
   [
    3,
@@ -3809,11 +3825,11 @@
    "TEXT",
    4,
    "Voices",
-   "OTR_Batch",
+   "Its Job",
    "Text Block",
    "",
-   "",
-   "The node's class name and its wired sockets, as typed in the workflow."
+   "Drop Shadow, Drop Shadow",
+   "What this node does for the show, in a few plain words."
   ],
   [
    3,
@@ -3822,11 +3838,11 @@
    "TEXT",
    5,
    "SceneSequencer",
-   "OTR_SceneSequencer",
+   "Its Job",
    "Text Block",
    "",
-   "",
-   "The node's class name and its wired sockets, as typed in the workflow."
+   "Drop Shadow, Drop Shadow",
+   "What this node does for the show, in a few plain words."
   ],
   [
    3,
@@ -3835,11 +3851,11 @@
    "TEXT",
    6,
    "Assembler",
-   "OTR_EpisodeAssembl",
+   "Its Job",
    "Text Block",
    "",
-   "",
-   "The node's class name and its wired sockets, as typed in the workflow."
+   "Drop Shadow, Drop Shadow",
+   "What this node does for the show, in a few plain words."
   ],
   [
    3,
@@ -3848,11 +3864,11 @@
    "TEXT",
    7,
    "RenderBatch",
-   "OTR_VideoRenderBat",
+   "Its Job",
    "Text Block",
    "",
-   "",
-   "The node's class name and its wired sockets, as typed in the workflow."
+   "Drop Shadow, Drop Shadow",
+   "What this node does for the show, in a few plain words."
   ],
   [
    3,
@@ -3861,11 +3877,11 @@
    "TEXT",
    8,
    "MasterAudioMux",
-   "OTR_MasterAudioMux",
+   "Its Job",
    "Text Block",
    "",
-   "",
-   "The node's class name and its wired sockets, as typed in the workflow."
+   "Drop Shadow, Drop Shadow",
+   "What this node does for the show, in a few plain words."
   ],
   [
    3,
@@ -3969,7 +3985,7 @@
    "Line Scape",
    "Wobble>mid",
    "",
-   "The wire leaving the right edge toward the next node."
+   "The last wire: it carries the finished episode out. The mids make it wobble."
   ],
   [
    3,
@@ -4125,7 +4141,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The 48 kHz master's waveform along the bottom."
+   "The 48 kHz master's waveform along the top."
   ],
   [
    3,
@@ -4138,7 +4154,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The 48 kHz master's waveform along the bottom."
+   "The 48 kHz master's waveform along the top."
   ],
   [
    3,
@@ -4151,7 +4167,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The 48 kHz master's waveform along the bottom."
+   "The 48 kHz master's waveform along the top."
   ],
   [
    3,
@@ -4164,7 +4180,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The 48 kHz master's waveform along the bottom."
+   "The 48 kHz master's waveform along the top."
   ],
   [
    3,
@@ -4177,7 +4193,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The 48 kHz master's waveform along the bottom."
+   "The 48 kHz master's waveform along the top."
   ],
   [
    4,
@@ -4185,12 +4201,12 @@
    1,
    "BED",
    1,
-   "Lab After Hour",
-   "Bakelite",
-   "Solid Color",
+   "Lab After Hours",
+   "Op",
+   "Checkered",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Bendoscope, Wave Warp, 3Dster FX",
+   "Op art: chequers fanned out from the middle, waving, in the deck's own colours. In front of it: a projector, in 3D, moved by the bass."
   ],
   [
    4,
@@ -4198,12 +4214,12 @@
    1,
    "BED",
    2,
-   "Developing Tan",
-   "Bakelite",
-   "Solid Color",
+   "Developing Tanks",
+   "Hills",
+   "Sine Wave",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Transform",
+   "Rows of hills passing, in the deck's own colours."
   ],
   [
    4,
@@ -4212,11 +4228,11 @@
    "BED",
    3,
    "The Gauge",
-   "Bakelite",
-   "Solid Color",
+   "Cracks",
+   "Sine Wave",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "PolarKaleido, Trails, Transform",
+   "Lines running out from the middle, in the deck's own colours."
   ],
   [
    4,
@@ -4225,11 +4241,11 @@
    "BED",
    4,
    "Vinegar",
-   "Bakelite",
-   "Solid Color",
+   "Silk",
+   "Abstract Field",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Tint, Kuwahara, Transform",
+   "A painted cloud, in the deck's own colours."
   ],
   [
    4,
@@ -4238,11 +4254,11 @@
    "BED",
    5,
    "Reel By Reel",
-   "Bakelite",
-   "Solid Color",
+   "Grooves",
+   "Rings",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Goo, Transform, 3Dster FX",
+   "Grooves of a warped record, every ring open at one point, in the deck's own colours. In front of it: a film reel, many times over, in 3D, moved by the bass."
   ],
   [
    4,
@@ -4251,11 +4267,11 @@
    "BED",
    6,
    "Shivering",
-   "Bakelite",
-   "Solid Color",
+   "Pinwheel",
+   "Gradient",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "PolarKaleido, Twisted, Goo, Transform",
+   "A shaded pinwheel, wrung by the bass, in the deck's own colours."
   ],
   [
    4,
@@ -4264,11 +4280,11 @@
    "BED",
    7,
    "Dawn",
-   "Dawn",
-   "Gradient",
+   "Ripple",
+   "Checkered",
    "",
-   "",
-   "First light under the door."
+   "PolarKaleido, Infinite Zoom, Transform",
+   "Rings going out from the middle, in the deck's own colours."
   ],
   [
    4,
@@ -4277,11 +4293,11 @@
    "BED",
    8,
    "Sign-Off",
-   "Bakelite",
-   "Solid Color",
+   "Rays",
+   "Checkered",
    "",
-   "",
-   "Midnight bakelite: the set's cabinet."
+   "Tunnel, Transform, 3Dster FX",
+   "Rays twisting towards the middle, in the deck's own colours. In front of it: a radio, in 3D, moved by the bass."
   ],
   [
    4,
@@ -4289,11 +4305,11 @@
    2,
    "BODY",
    1,
-   "Lab After Hour",
+   "Lab After Hours",
    "Lab Shelves",
    "Lines",
    "Fuzzyness>high",
-   "Transform",
+   "Transform, Shape Mask",
    "Storybook-engraving hatching: the stills are drawn, not photographed."
   ],
   [
@@ -4302,7 +4318,7 @@
    2,
    "BODY",
    2,
-   "Developing Tan",
+   "Developing Tanks",
    "Tanks",
    "Checkered",
    "",
@@ -4320,7 +4336,7 @@
    "Rings",
    "Line Width>low",
    "Transform",
-   "The round tuning dial of a cathedral radio."
+   "The face of the gauge: twelve thin cream rings, one inside the next. The bass makes them thicker."
   ],
   [
    4,
@@ -4345,8 +4361,8 @@
    "Reel",
    "Rings",
    "Line Width>low",
-   "Transform, Transform",
-   "The round tuning dial of a cathedral radio."
+   "Transform",
+   "One reel as pale rings round the three real ones. The bass makes them thicker."
   ],
   [
    4,
@@ -4384,8 +4400,8 @@
    "Dial Fading",
    "Rings",
    "",
-   "Transform",
-   "The round tuning dial of a cathedral radio."
+   "Transform, Shape Mask",
+   "The dial going out: one dim cream ring behind the radio."
   ],
   [
    4,
@@ -4393,12 +4409,12 @@
    3,
    "FIGURE",
    1,
-   "Lab After Hour",
-   "Two Lamps",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Valve filaments glowing in the chassis."
+   "Lab After Hours",
+   "Film Lab Projector",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    4,
@@ -4406,7 +4422,7 @@
    3,
    "FIGURE",
    2,
-   "Developing Tan",
+   "Developing Tanks",
    "Tank Hatch",
    "Lines",
    "Fuzzyness>high",
@@ -4424,7 +4440,7 @@
    "Lines",
    "Rotation>mid",
    "Transform",
-   "The gauge needle, red: the second place red is allowed."
+   "The gauge needle, red. The mids make it swing."
   ],
   [
    4,
@@ -4446,11 +4462,11 @@
    "FIGURE",
    5,
    "Reel By Reel",
-   "Take-Up Reel",
-   "Rings",
-   "Line Width>low",
-   "Transform, Transform",
-   "The round tuning dial of a cathedral radio."
+   "Reel By Reel",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, as a cloud of points; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    4,
@@ -4463,7 +4479,7 @@
    "Lines",
    "Rotation>mid",
    "Transform",
-   "The station needle across the band."
+   "The gauge needle, red. The mids make it shiver."
   ],
   [
    4,
@@ -4473,10 +4489,10 @@
    7,
    "Dawn",
    "Last Lamp",
-   "Metaballs",
-   "Size>low",
-   "Transform",
-   "Valve filaments glowing in the chassis."
+   "Gradient",
+   "",
+   "Shape Mask, Transform",
+   "One lamp still on."
   ],
   [
    4,
@@ -4485,11 +4501,11 @@
    "FIGURE",
    8,
    "Sign-Off",
-   "Dial Needle",
-   "Lines",
-   "Rotation>mid",
-   "Transform",
-   "The station needle across the band."
+   "Good Night",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, as a cloud of points; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    4,
@@ -4497,12 +4513,12 @@
    4,
    "LIGHT",
    1,
-   "Lab After Hour",
+   "Lab After Hours",
    "Safelight",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    4,
@@ -4510,12 +4526,12 @@
    4,
    "LIGHT",
    2,
-   "Developing Tan",
+   "Developing Tanks",
    "Safelight",
-   "Gradient",
+   "Solid Color",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    4,
@@ -4524,11 +4540,11 @@
    "LIGHT",
    3,
    "The Gauge",
-   "Dial Glow",
-   "Gradient",
+   "Sweep Light",
+   "Solid Color",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "A slow hand of light turning round the middle, with a tail behind it."
   ],
   [
    4,
@@ -4537,11 +4553,11 @@
    "LIGHT",
    4,
    "Vinegar",
-   "Dial Glow",
-   "Gradient",
+   "Searchlight",
+   "Solid Color",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "SearchLight",
+   "A round light that wanders over the picture, wider with the bass."
   ],
   [
    4,
@@ -4550,11 +4566,11 @@
    "LIGHT",
    5,
    "Reel By Reel",
-   "Dial Glow",
+   "LED Glow",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    4,
@@ -4579,8 +4595,8 @@
    "Door Light",
    "Gradient",
    "",
-   "",
-   "The dial lamp's radial glow."
+   "Shape Mask, Transform",
+   "A soft light on the part in play. It swells with the bass."
   ],
   [
    4,
@@ -4593,7 +4609,7 @@
    "Stroboscope",
    "",
    "",
-   "The ON AIR lamp: the one red in the pack."
+   "The ON AIR lamp: red light that slowly comes and goes over the whole picture."
   ],
   [
    4,
@@ -4601,11 +4617,11 @@
    5,
    "TEXT",
    1,
-   "Lab After Hour",
+   "Lab After Hours",
    "NARRATOR: A FILM L",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A burned caption, centred at the bottom, speaker-labelled."
   ],
   [
@@ -4614,11 +4630,11 @@
    5,
    "TEXT",
    2,
-   "Developing Tan",
+   "Developing Tanks",
    "ARCHIVIST: KEEP TH",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A burned caption, centred at the bottom, speaker-labelled."
   ],
   [
@@ -4631,7 +4647,7 @@
    "APPRENTICE: IT'S P",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A burned caption, centred at the bottom, speaker-labelled."
   ],
   [
@@ -4644,7 +4660,7 @@
    "NARRATOR: THE SMEL",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A burned caption, centred at the bottom, speaker-labelled."
   ],
   [
@@ -4657,7 +4673,7 @@
    "ARCHIVIST: REEL BY",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A burned caption, centred at the bottom, speaker-labelled."
   ],
   [
@@ -4670,7 +4686,7 @@
    "APPRENTICE: IT'S",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A burned caption, centred at the bottom, speaker-labelled."
   ],
   [
@@ -4683,7 +4699,7 @@
    "NARRATOR: BY DAWN,",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A burned caption, centred at the bottom, speaker-labelled."
   ],
   [
@@ -4696,7 +4712,7 @@
    "ANNOUNCER: THIS HA",
    "Text Block",
    "",
-   "",
+   "Drop Shadow, Drop Shadow",
    "A burned caption, centred at the bottom, speaker-labelled."
   ],
   [
@@ -4705,12 +4721,12 @@
    6,
    "AURA",
    1,
-   "Lab After Hour",
-   "Blank",
-   "Blank",
+   "Lab After Hours",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4718,12 +4734,12 @@
    6,
    "AURA",
    2,
-   "Developing Tan",
-   "Blank",
-   "Blank",
+   "Developing Tanks",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4732,11 +4748,11 @@
    "AURA",
    3,
    "The Gauge",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4758,11 +4774,11 @@
    "AURA",
    5,
    "Reel By Reel",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Nothing by design."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    4,
@@ -4771,11 +4787,11 @@
    "AURA",
    6,
    "Shivering",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4797,11 +4813,11 @@
    "AURA",
    8,
    "Sign-Off",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Nothing by design."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    4,
@@ -4809,7 +4825,7 @@
    7,
    "GRAIN",
    1,
-   "Lab After Hour",
+   "Lab After Hours",
    "Tracking Bars",
    "Sine Wave",
    "Amplitude>high",
@@ -4822,7 +4838,7 @@
    7,
    "GRAIN",
    2,
-   "Developing Tan",
+   "Developing Tanks",
    "Tracking Bars",
    "Sine Wave",
    "Amplitude>high",
@@ -4913,7 +4929,7 @@
    8,
    "SCOPE",
    1,
-   "Lab After Hour",
+   "Lab After Hours",
    "VU Line",
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
@@ -4926,7 +4942,7 @@
    8,
    "SCOPE",
    2,
-   "Developing Tan",
+   "Developing Tanks",
    "VU Line",
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
@@ -5007,7 +5023,7 @@
    "Sign-Off",
    "Carrier Drops",
    "Sine Wave",
-   "Amplitude>mid",
+   "Amplitude>mid, Line Width>low",
    "",
    "The carrier fading to hiss."
   ]

@@ -70,12 +70,12 @@ PHASE 3 - MAP AND SHIP:
    explicitly documented grouping; validate the declared groups and counts
    before finishing. UTF-8 no BOM, CRLF.
 7. Deliver: preset XML (+ helper script if needed), a layout card naming
-   every control's job, and the activation steps (Preferences > MIDI,
-   input AND output, which preset to pick).
+   every control's job, and the activation steps (Preferences > MIDI:
+   input AND output; Shortcuts menu > Edit MIDI: which preset to choose).
 
 VERIFY (me): plug in, load, play. Every pad launches what its position
 says, colors mean something, and nothing in my requirements list got
-silently dropped. Turn on General Preferences > "Update clip panels on external
-triggers" so knob banks follow what you launch, and pin any Trails dial to max
+silently dropped. Turn on "Update panels on external triggers" in Preferences >
+General so knob banks follow what you launch, and pin any Trails dial to max
 to confirm the image still decays (no freeze). If a control does the wrong
 thing, tell the agent WHICH one - it is a two-minute remap, not a redesign.

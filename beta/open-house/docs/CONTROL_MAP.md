@@ -31,7 +31,7 @@
 | Pad R3C8 Aerials Skyline | PAD row 3 col 8 n23 | `/composition/layers/3/clips/8/connect` | FIGURE layer, column 8 |
 | Pad R4C1 Paper Shops | PAD row 4 col 1 n24 | `/composition/layers/4/clips/1/connect` | LIGHT layer, column 1 |
 | Pad R4C2 Paper Duplex | PAD row 4 col 2 n25 | `/composition/layers/4/clips/2/connect` | LIGHT layer, column 2 |
-| Pad R4C3 Paper Terrace | PAD row 4 col 3 n26 | `/composition/layers/4/clips/3/connect` | LIGHT layer, column 3 |
+| Pad R4C3 Rockets Terrace | PAD row 4 col 3 n26 | `/composition/layers/4/clips/3/connect` | LIGHT layer, column 3 |
 | Pad R4C4 Paper Courtyard | PAD row 4 col 4 n27 | `/composition/layers/4/clips/4/connect` | LIGHT layer, column 4 |
 | Pad R4C5 Paper Towers | PAD row 4 col 5 n28 | `/composition/layers/4/clips/5/connect` | LIGHT layer, column 5 |
 | Pad R4C6 Paper Hotel | PAD row 4 col 6 n29 | `/composition/layers/4/clips/6/connect` | LIGHT layer, column 6 |
@@ -416,7 +416,7 @@
 | Track knob 4 - MID RELEASE (Bloom) | TRACK knob 4 CC51 | `/composition/video/effects/bloom/effect/amount/behaviour/fallback` |  |
 | Track knob 5 - HIGH DEPTH (ShiftRGB) | TRACK knob 5 CC52 | `/composition/video/effects/shiftrgb/effect/distance/behaviour/gain` |  |
 | Track knob 6 - HIGH RELEASE (ShiftRGB) | TRACK knob 6 CC53 | `/composition/video/effects/shiftrgb/effect/distance/behaviour/fallback` |  |
-| Track knob 7 - SCOPE DEPTH | TRACK knob 7 CC54 | `/composition/layers/8/clips/1/video/source/amplitude/behaviour/gain` |  |
+| Track knob 7 - SCOPE DEPTH | TRACK knob 7 CC54 | `/composition/layers/8/clips/1/video/source/sinewave/amplitude/behaviour/gain` |  |
 | Track knob 8 - TIME (speed 0..2x) | TRACK knob 8 CC55 | `/composition/speed` | every generator breathes faster or slower |
 
 ## FX master

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+raise SystemExit("Kept here as a record of how this pack was made. It is not meant to be run from this repository.")
 """
 design.py - THE SURFACE, a stock-only Avenue 7.28.1 instrument about the
 hardware it is played on: the Akai APC40 mkII, drawn as schematics the way the
@@ -260,27 +261,27 @@ def deck1():
                 why="Akai APC40 Mk2 Communications Protocol v1.2: 0x40 generic, 0x41 Live, 0x42 alternate."),
           wash(8, DINRED, kind="Radial", opacity=0.05), tooth(8), vu(8, color=DINRED)]
     return {"name": "The Grid", "slug": "grid", "theme": "hardware",
-            "world": ("The 5x8 pad grid drawn on a matte black chassis: note 0 bottom-left, rows of eight, "
-                      "five rows for five layers, the 128-entry RGB velocity palette, the two LED families "
-                      "every pack here speaks (green 21/22, amber 9/10), the Scene Launch column, and the "
-                      "SysEx that puts the controller into Mode 1 - a show requirement, because a power "
-                      "cycle forgets it."),
+            "world": ("The 5x8 pad grid: note 0 bottom-left, rows of eight, five rows for five layers, the 128-entry "
+                      "RGB velocity palette, two of the light pairs this pack uses (green 21/22, amber 9/10), the "
+                      "Scene Launch column, and the SysEx that puts the controller into Mode 1. "
+                      "A power cycle forgets Mode 1."),
             "palette": [{"role": "bed", "hex": "#0f1012", "why": "Matte black chassis."},
                         {"role": "body", "hex": "#3ddc84", "why": "Pad green, velocity 21."},
                         {"role": "figure", "hex": "#ffae1a", "why": "Pad amber, velocity 9."},
                         {"role": "light", "hex": "#3ddc84", "why": "LED bleed."},
                         {"role": "text", "hex": "#e8e4d8", "why": "Silkscreen white, protocol values in Consolas."},
-                        {"role": "aura", "hex": "#e03a2f", "why": "MIDI red, only on the wire."}],
+                        {"role": "aura", "hex": "#e03a2f", "why": "MIDI red: the wire in Mode 1, and two of the patterns."}],
             "columns": cols,
             "text_corpus": ["NOTE 0", "n0 - n39", "5 x 8 = 40", "VELOCITY = COLOUR", "ON 21 - DIM 22",
                             "ON 9 - DIM 10", "SCENE LAUNCH n82-n86", "STOP ALL CLIPS n81",
                             "F0 47 7F 29 60 00 04 41", "MODE 1", "0x90", "CHANNEL 1"],
             "moments": [
-                "Note zero: Scene Launch 1 and press the real bottom-left pad; the picture is the pad.",
-                "Palette: column 4, tap the row-3 FIGURE pad on the beat so index 9 blinks amber over the "
-                "128-cell table.",
-                "Mode 1: UP to column 8 and let the SysEx bytes ride the mids; this is the message to send "
-                "after every power-up."],
+                "Note Zero: Scene Launch 1. The green square is note 0, the pad at the bottom left. CLIP STOP 3 "
+                "takes it out; the first pad in the third row from below brings it back.",
+                "Velocity Palette: Scene Launch 4, a wall of small squares in all colours. Press RECORD ARM 3 "
+                "(DRIFT): the colours shift a little with the bass. Device knob 1 sets how much you see of it.",
+                "Mode 1: UP to scene 8. The thin red lines swing with the mids. The caption is the message that puts "
+                "the controller into Mode 1; the pack does not send it."],
             "clips": C}
 
 
@@ -346,14 +347,15 @@ def deck2():
                 fft_=fft("Position", "low", 0.2, 0.8, 9.0, 700),
                 why="CC15: environment <-> figures. Centre = everything, rig-measured."),
           glow(8, opacity=0.08),
-          label(8, "CROSSFADER CC15\nA: BED BODY AURA\nB: FIGURE LIGHT TEXT"),
+          label(8, "CROSSFADER CC15\nA: BED BODY AURA\nB: FIGURE LIGHT"),
           blank(6, 8), tooth(8), vu(8)]
     return {"name": "The Strips", "slug": "strips", "theme": "hardware",
-            "world": ("Eight track strips, each a copy of the last: the per-track buttons keep one note "
-                      "and change only the MIDI channel. Clip Stop 52 ejects, Select 51 selects, Activator "
-                      "50 is on-air, Solo 49, Record Arm 48 and Crossfade A/B 66 are the first two effect "
-                      "banks in every pack here. Below them the eight faders on CC7, the master on CC14 "
-                      "and the crossfader on CC15 whose centre is everything."),
+            "world": ("Eight track strips, each a copy of the last: the per-track buttons keep one note and change "
+                      "only the MIDI channel. Clip Stop 52 ejects, Select 51 selects, Activator 50 is on-air, Solo "
+                      "49, Record Arm 48 and Crossfade A/B 66 are the first two effect banks in every pack here. "
+                      "Below them the eight faders on CC7, the master on CC14 and the crossfader on CC15 whose "
+                      "centre is everything. The faders on the screen are drawings: they follow the bass, not your "
+                      "hand."),
             "palette": [{"role": "bed", "hex": "#0f1012", "why": "Chassis."},
                         {"role": "body", "hex": "#e8e4d8", "why": "Silkscreen strips and fader slots."},
                         {"role": "figure", "hex": "#3ddc84", "why": "The one control lit."},
@@ -365,12 +367,12 @@ def deck2():
                             "SOLO n49", "RECORD ARM n48", "CROSSFADE A/B n66", "CC7 ch1-8",
                             "MASTER CC14", "CROSSFADER CC15", "0x90 + (ch - 1)", "CENTRE = EVERYTHING"],
             "moments": [
-                "Channel = track: Scene Launch 1, then press Clip Stop on strip 3 - the one lit button (layer 3) "
-                "vanishes, because note 52 on channel 3 ejects layer 3; Scene Launch 1 brings it back.",
-                "Rec Arm: column 5, tap the real Record Arm buttons - they are FX bank 1, and the amber row "
-                "is them.",
-                "Crossfader: column 8, sweep the real crossfader; the scene's layers split A from B (the green "
-                "cap sits on FIGURE, side B, and goes dark at hard A). The cap's own travel is the lows, not CC15."],
+                "Clip Stop: Scene Launch 2. Press CLIP STOP 3: it ejects layer 3, and the green disc on the screen "
+                "goes out. Scene Launch 2 brings it back.",
+                "Rec Arm: Scene Launch 5. The eight amber rings stand for RECORD ARM 1 to 8, the COLOUR effects. "
+                "Press 5 (POSTERIZE) or 6 (NEGATIVE) and fade it with Device knob 1.",
+                "Crossfader: UP to scene 8. The green bar moves with the bass, not with your hand. The real "
+                "crossfader takes it out at hard left; hard right keeps the bar and takes the pattern out."],
             "clips": C}
 
 
@@ -379,7 +381,7 @@ def deck2():
 def deck3():
     C = []
     cols = ["Device CC16-23", "LED Rings", "Track CC48-55", "Cue Level CC47",
-            "Tempo CC13", "Play Stop Rec", "Tap + Nudge", "Footswitch CC64"]
+            "Tempo CC13", "Play + Record", "Tap + Nudge", "Footswitch CC64"]
     C += [chassis(1), silk(1, amount=2, layer=2, color=SILK_DIM, name="Knob Rows", opacity=0.6),
           knob(3, 1, color=SILK, size=0.28, ring=True, name="Device Knob 1",
                why="Device Control knobs 1-8, CC16-23: dashboard links 1-8, the four bank wets and four macros."),
@@ -417,10 +419,10 @@ def deck3():
           blank(6, 5), tooth(5), vu(5)]
     C += [chassis(6), button(2, 6, color=SILK, x=-300, y=0, name="PLAY n91", lit=True,
                              why="PLAY: OPEN THE SHOW - column 1 + re-arm the SCOPE."),
-          button(3, 6, color=SILK, x=0, y=0, name="STOP n92",
-                 why="STOP: CLEAR THE GRID - eject layers 1-5. RECORD n93: BLACKOUT."),
+          button(3, 6, color=SILK, x=0, y=0, name="RECORD n93",
+                 why="RECORD: BLACKOUT, and again to come back."),
           glow(6, opacity=0.08),
-          label(6, "PLAY n91 - STOP n92\nRECORD n93 = BLACKOUT\nSESSION REC n102"),
+          label(6, "PLAY n91 - RECORD n93\nRECORD = BLACKOUT\nSESSION n102"),
           blank(6, 6), tooth(6), vu(6)]
     C += [chassis(7), button(2, 7, color=SILK, x=-200, y=0, name="TAP n99", lit=True),
           button(3, 7, color=SILK, x=200, y=0, name="NUDGE+ n101",
@@ -437,11 +439,12 @@ def deck3():
           label(8, "FOOTSWITCH CC64\n0x7F DOWN - 0x00 UP\n= MOMENTARY BLACKOUT"),
           blank(6, 8), tooth(8), vu(8, color=DINRED)]
     return {"name": "Knobs + Transport", "slug": "knobs", "theme": "hardware",
-            "world": ("The right-hand block and the top row: eight Device knobs with LED rings on CC16-23 "
-                      "(the dashboard links), eight Track knobs on CC48-55 (the live FFT), Cue Level on "
-                      "CC47 (the relative effects master), the relative Tempo encoder on CC13 (the global FFT gain), PLAY STOP "
-                      "RECORD on notes 91-93, Tap and Metronome (the two reset buttons), Nudge, and the footswitch on CC64 that is a momentary "
-                      "blackout in every pack here."),
+            "world": ("The right-hand block and the top row: eight Device knobs with LED rings on CC16-23 (the "
+                      "dashboard links), eight Track knobs on CC48-55 (the live FFT and TIME), Cue Level on CC47 "
+                      "(the relative effects master), the relative Tempo encoder on CC13 (the global FFT gain), PLAY "
+                      "and RECORD on notes 91 and 93, Tap and Metronome (the two reset buttons), Nudge, and the "
+                      "footswitch on CC64 that is a momentary blackout in every pack here. The rings and lines on "
+                      "the screen are drawings: they follow the music, not the knobs."),
             "palette": [{"role": "bed", "hex": "#0f1012", "why": "Chassis."},
                         {"role": "body", "hex": "#e8e4d8", "why": "Knob bodies and buttons."},
                         {"role": "figure", "hex": "#ffae1a", "why": "LED rings."},
@@ -450,15 +453,16 @@ def deck3():
                         {"role": "aura", "hex": "#e03a2f", "why": "Red for relative ticks and the footswitch."}],
             "columns": cols,
             "text_corpus": ["DEVICE KNOBS CC16-23", "LED RINGS", "TRACK KNOBS CC48-55", "CUE LEVEL CC47",
-                            "TEMPO CC13", "RELATIVE", "PLAY n91", "STOP n92", "RECORD n93", "TAP n99",
+                            "TEMPO CC13", "RELATIVE", "PLAY n91", "RECORD n93", "SESSION n102", "TAP n99",
                             "NUDGE n100 / n101", "FOOTSWITCH CC64"],
             "moments": [
-                "Rings: column 2, turn Device knob 1 slowly; the amber ring on screen is the ring under your "
-                "hand.",
-                "Cue level: column 4, sweep CUE LEVEL anticlockwise to CLEAN and back; the amber line is the "
-                "four bank links moving together.",
-                "Gain: column 5, turn the TEMPO encoder; the red ticks are CC13 and the FFT gain moves with them.",
-                "Footswitch: column 8, stamp the pedal on the one; the red bar is CC64 going 0x7F."],
+                "Tempo: Scene Launch 5. Turn the TEMPO knob up: the thin red lines swing wider and the whole picture "
+                "follows the music more strongly, because TEMPO is the FFT gain. METRONOME puts it back to the "
+                "middle.",
+                "Cue Level: Scene Launch 4. Press DEVICE < (KALEIDO). CUE LEVEL anticlockwise fades the effect out, "
+                "clockwise brings it back. It moves all four banks at once.",
+                "Blackout: UP to scene 6. The red disc stands for RECORD. Press the real RECORD and the picture goes "
+                "black; press it again and it returns. The footswitch makes black only while it is down."],
             "clips": C}
 
 
@@ -524,11 +528,12 @@ def deck4():
           label(8, "PREFERENCES > MIDI\nMIDI MONITOR\nAPC40 MKII: IN + OUT", why="The output drives the LEDs."),
           blank(6, 8), tooth(8), vu(8)]
     return {"name": "The Wire", "slug": "wire", "theme": "protocol",
-            "world": ("MIDI itself, from the 1983 spec to tonight's preset: the DIN-5 with its 5 mA current "
-                      "loop, 31,250 baud and ten bits a byte, the status byte with its high bit set, note on "
-                      "and note off (Piano listens for the off), control change with 128 steps, the "
-                      "class-compliant USB that powers the whole surface, and the 2^56 (note) and 2^57 (CC) markers Resolume "
-                      "files a raw message under. Red is the wire; green is a message arriving."),
+            "world": ("MIDI itself, from the 1983 spec to the preset of this pack: the DIN-5 with its 5 mA current "
+                      "loop, 31,250 baud and ten bits a byte, the status byte with its high bit set, note on and "
+                      "note off (this pack has no Piano clips, so a pad stays on when you let go), control change "
+                      "with 128 steps, the class-compliant USB that powers the whole surface, and the 2^56 (note) "
+                      "and 2^57 (CC) markers Resolume files a raw message under. Red is the wire; green is a message "
+                      "arriving."),
             "palette": [{"role": "bed", "hex": "#0f1012", "why": "Chassis."},
                         {"role": "body", "hex": "#e03a2f", "why": "The wire."},
                         {"role": "figure", "hex": "#3ddc84", "why": "A message."},
@@ -540,12 +545,12 @@ def deck4():
                             "0x90", "0xB0", "NOTE ON / OFF", "0 - 127", "USB-B - BUS POWERED",
                             "2^56 + (data1 << 8) + status", "RAW INPUT MESSAGE", "MIDI MONITOR"],
             "moments": [
-                "Baud: Scene Launch 2 and the bit stream rides the mids; on the five-pin wire every byte is ten "
-                "bits (the APC rides USB, which packs them four bytes at a time).",
-                "Note on/off: column 4, hold a pad - the green pad lives while you hold it, the flash is the "
-                "note off.",
-                "Monitor: column 8 with Preferences > MIDI open on the second screen; the scrolling line is "
-                "what the monitor shows."],
+                "31,250 Baud: Scene Launch 2. The thin red lines, the signal on the cable, swing with the mids. Turn "
+                "Device knob 6 (ECHO) up: they leave traces, longer with the bass.",
+                "Note On / Off: Scene Launch 4. CLIP STOP 2 takes the green square out. The fourth pad in the second "
+                "row from below lights it again, and it stays when you let go.",
+                "Control Change: Scene Launch 5. The white upright line runs with the bass. Track fader 2 fades it: "
+                "that is CC7 on channel 2, from 0 to 127."],
             "clips": C}
 
 
@@ -621,11 +626,11 @@ def deck5():
           label(8, "RS-232 D-SUB 9\nMIDI CONTROL 5-PIN DIN\nTHE APC'S LANGUAGE,\nON A REAL WIRE"),
           wash(8, DINRED, kind="Radial", opacity=0.05), tooth(8), vu(8, color=DINRED, name="MIDI In")]
     return {"name": "SE-500 Mixer", "slug": "se500", "theme": "wildcard",
-            "world": ("A four-input analog SD video mixer drawn in the same chassis grammar: BNC composite "
-                      "and S-Video inputs with illuminated select buttons, a main and a sub source bus, "
-                      "the T-bar you pull at your own speed, wipes, picture-in-picture, split screen, "
-                      "colour processing, and - the reason it belongs in this pack - RS-232 on a 9-pin D-sub "
-                      "and MIDI control on a five-pin DIN: the APC40's language on the older wire (the APC itself is USB-only)."),
+            "world": ("The Datavideo SE-500, a four-input analog SD video mixer: BNC composite and S-Video inputs "
+                      "with illuminated select buttons, a main and a sub source bus, the T-bar you pull at your own "
+                      "speed, wipes, picture-in-picture, split screen, colour processing, and - the reason it "
+                      "belongs in this pack - RS-232 on a 9-pin D-sub and MIDI control on a five-pin DIN: the "
+                      "APC40's language on the older wire (the APC itself is USB-only)."),
             "palette": [{"role": "bed", "hex": "#0f1012", "why": "Chassis."},
                         {"role": "body", "hex": "#e8e4d8", "why": "Inputs, slots, split lines."},
                         {"role": "figure", "hex": "#3ddc84", "why": "The pack's lit green (the SE-500's own on-air colour is red)."},
@@ -637,11 +642,12 @@ def deck5():
                             "T-BAR", "WIPE", "PIP", "SPLIT SCREEN", "COLOUR PROCESSING", "RS-232 D-SUB 9",
                             "MIDI CONTROL 5-PIN DIN", "THE APC'S LANGUAGE"],
             "moments": [
-                "T-bar: Scene Launch 3 and ride the real crossfader slowly end to end; the amber T-bar is "
-                "your hand.",
-                "Wipe to PIP: UP from Wipe to PIP on a downbeat with Device knob 3 (SPACE) at a quarter and MIRROR QUAD lit "
-                "so the window tiles.",
-                "The older wire: column 8, tap any APC button on the beat; the red pins flash - the same note-on, on five pins instead of USB."],
+                "T-Bar: Scene Launch 3. The amber bar moves with the bass. The real crossfader takes it out at hard "
+                "left and brings it back in the centre.",
+                "Wipe to PIP: Scene Launch 4, then UP. The broad green bar becomes a small window at the top right. "
+                "Press DEVICE LOCK (GRID CLONE): nine small copies of the whole picture. Press it again to return.",
+                "MIDI + RS-232: UP to scene 8. Track fader 3 fades the five pins, track fader 2 the round socket "
+                "around them."],
             "clips": C}
 
 
@@ -650,8 +656,7 @@ def deck5():
 # captions still. KINETIC = False rebuilds the still version.
 KINETIC = True
 STILL_COLUMNS = set()                 # (deck from 0, column from 1) held still on purpose
-KINETIC_NOTE = (" Since the kinetic pass the room never stops: a texture on its own clock sits under every "
-                "deck, the lows push the figures a little, the highs shiver the scope, and the captions stay put.")
+KINETIC_NOTE = ""                     # the FFT text in main() says it itself
 
 
 def main():
@@ -679,11 +684,13 @@ def main():
             {"effect": "CRT", "role": "Bank C: the mixer's program monitor."},
             {"effect": "Grid Cloner", "role": "Bank D: the pad grid of grids."}],
         "fft_philosophy": (
-            "The controller is the subject and the music is what it controls, so the reactivity stays "
-            "mechanical: lows swell pads and widen fader caps, mids turn knob gaps and move playheads and "
-            "T-bars, highs only jitter the serial bits and the DIN pins. Colour never reacts: green is a "
-            "lit pad or a message arriving, amber is the second LED family and the T-bar, red is the wire "
-            "and nothing else. Text never moves. Every note, CC and byte on screen is the real one."),
+            "Bass pushes almost every background pattern, swells the pads, the rows of buttons and the PIP window, "
+            "raises the eight fader caps, and moves the crossfader bar, the T-bar, the upright line in Control Change "
+            "and the amber line in Cue Level. Mids swell most of the single round buttons, open the knob rings, swing "
+            "the thin lines and the SCOPE line, and slide the Wipe edge. Highs only blur the upright lines in 31,250 "
+            "Baud, move a faint texture in the SE-500 deck and split the colours of the SCOPE a little. Captions "
+            "never react, and colours only if you light DRIFT."),
+        "full_centre": True,
         "wildcard_rationale": (
             "Four decks are the APC40 mkII and its wire: the grid, the strips, the knobs and transport, "
             "and MIDI itself. The fifth is a video mixer of the same era of hands-on control, the "
@@ -707,4 +714,9 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    if "--start-over" not in sys.argv:
+        raise SystemExit("decks.json now also holds the Spectral and graphics passes, which this file does not know.\n"
+                         "Edit decks.json, then: python -m resolume_build.rebuild_all --only the-surface --write\n"
+                         "To throw those passes away and write decks.json from here: --start-over")
     main()

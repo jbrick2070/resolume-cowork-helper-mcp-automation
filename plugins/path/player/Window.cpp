@@ -52,6 +52,13 @@ bool Window::Open( const wchar_t* title, int width, int height, bool visible, WN
 	return true;
 }
 
+void Window::CompileAtOnce()
+{
+	for( const char* name : { "glMaxShaderCompilerThreadsKHR", "glMaxShaderCompilerThreadsARB" } )
+		if( const auto set = reinterpret_cast< void( WINAPI* )( GLuint ) >( wglGetProcAddress( name ) ) )
+			return set( 0 );
+}
+
 void Window::ToggleFullscreen()
 {
 	fullscreen = !fullscreen;

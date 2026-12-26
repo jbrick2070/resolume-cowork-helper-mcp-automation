@@ -39,7 +39,7 @@ spreadsheet, with every mapping tagged **PROVEN / DOC / PROPOSED** so nothing sh
 
 ## 1. "Knobs follow what's on screen" is a PREFERENCE, not XML
 
-Resolume: **General Preferences → "Update clip panels on external triggers"** (ON by
+Resolume: **General Preferences → "Update panels on external triggers"** (ON by
 default). With it on, any MIDI-launched clip becomes the *selected* clip, so a knob bank
 on `/composition/selectedclip/dashboard/link1..8` rides the **last-launched** clip with
 zero extra XML. Put this in every layout card. If a user says "the knobs drift," check

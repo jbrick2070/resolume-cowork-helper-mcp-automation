@@ -5,6 +5,9 @@
 #include <algorithm>
 #include <cmath>
 #include <complex>
+#include <cstring>
+#include <filesystem>
+#include <fstream>
 #include <wrl/client.h>
 using Microsoft::WRL::ComPtr;
 
@@ -38,6 +41,45 @@ void Fft( std::vector< std::complex< float > >& a )
 			}
 		}
 	}
+}
+
+/// The bands of a moment, and all its notes. An empty window is silence.
+Bands Split( const std::vector< float >& window, double sampleRate, std::vector< float >& notes )
+{
+	notes.assign( WINDOW / 2, 0.0f );
+	if( window.empty() )
+		return { 0, 0, 0, 0, &notes };
+	std::vector< std::complex< float > > a( WINDOW );
+	for( int i = 0; i < WINDOW; ++i )
+		a[ i ] = window[ i ] * ( 0.5f - 0.5f * std::cos( 6.2831853f * float( i ) / WINDOW ) );
+	Fft( a );
+	for( size_t i = 0; i < notes.size(); ++i )
+		notes[ i ] = std::abs( a[ i ] ) * 4.0f / WINDOW;
+	auto band = [ & ]( float from, float to ) {
+		const int lo = std::max( 1, int( from * WINDOW / sampleRate ) ), hi = std::min( WINDOW / 2, int( to * WINDOW / sampleRate ) + 1 );
+		float energy = 0.0f;
+		for( int i = lo; i < hi; ++i )
+			energy += std::norm( a[ i ] );
+		return std::sqrt( energy ) / WINDOW;
+	};
+	return { band( 30, 140 ), band( 250, 2000 ), band( 4000, 14000 ), band( 30, 14000 ), &notes };
+}
+
+/// Quick to rise, slow to fall.
+Bands Follow( const Bands& now, double dt, float gain, Bands& peak, Bands& smooth )
+{
+	auto follow = [ & ]( float value, float& top, float& out ) {
+		//Measured against the loudest of the last ten seconds or so, so quiet and loud tracks move the picture alike.
+		top = std::max( { value, top * float( std::exp( -dt / 10.0 ) ), 0.002f } );
+		const float target = std::min( std::pow( value / top, 1.6f ) * gain, 1.0f );
+		out = target > out ? target : out + ( target - out ) * float( 1.0 - std::exp( -dt / 0.16 ) );
+	};
+	follow( now.bass, peak.bass, smooth.bass );
+	follow( now.mid, peak.mid, smooth.mid );
+	follow( now.high, peak.high, smooth.high );
+	follow( now.level, peak.level, smooth.level );
+	smooth.notes = now.notes;
+	return smooth;
 }
 
 double Now()
@@ -121,37 +163,65 @@ void Audio::Listen()
 
 Bands Audio::Analyse()
 {
-	std::vector< std::complex< float > > a( WINDOW );
+	std::vector< float > window( WINDOW );
 	{
 		std::lock_guard< std::mutex > hold( lock );
 		if( Now() - heard > 0.1 )//Loopback sends nothing at all while nothing plays.
-			return {};
-		for( int i = 0; i < WINDOW; ++i )
-			a[ i ] = ring[ ( head + i ) % WINDOW ] * ( 0.5f - 0.5f * std::cos( 6.2831853f * float( i ) / WINDOW ) );
+			window.clear();
+		for( size_t i = 0; i < window.size(); ++i )
+			window[ i ] = ring[ ( head + i ) % WINDOW ];
 	}
-	Fft( a );
-	auto band = [ & ]( float from, float to ) {
-		const int lo = std::max( 1, int( from * WINDOW / sampleRate ) ), hi = std::min( WINDOW / 2, int( to * WINDOW / sampleRate ) + 1 );
-		float energy = 0.0f;
-		for( int i = lo; i < hi; ++i )
-			energy += std::norm( a[ i ] );
-		return std::sqrt( energy ) / WINDOW;
-	};
-	return { band( 30, 140 ), band( 250, 2000 ), band( 4000, 14000 ), band( 30, 14000 ) };
+	return Split( window, sampleRate, notes );
 }
 
 Bands Audio::Read( double dt, float gain )
 {
-	const Bands now = Analyse();
-	auto follow = [ & ]( float value, float& top, float& out ) {
-		//Measured against the loudest of the last ten seconds or so, so quiet and loud tracks move the picture alike.
-		top = std::max( { value, top * float( std::exp( -dt / 10.0 ) ), 0.002f } );
-		const float target = std::min( std::pow( value / top, 1.6f ) * gain, 1.0f );
-		out = target > out ? target : out + ( target - out ) * float( 1.0 - std::exp( -dt / 0.16 ) );
+	return Follow( Analyse(), dt, gain, peak, smooth );
+}
+
+bool Song::Open( const std::string& file )
+{
+	std::ifstream in( std::filesystem::u8path( file ), std::ios::binary );
+	const std::vector< char > all( ( std::istreambuf_iterator< char >( in ) ), {} );
+	const auto number = [ & ]( size_t at, int bytes ) {
+		unsigned v = 0;
+		std::memcpy( &v, all.data() + at, size_t( bytes ) );
+		return v;
 	};
-	follow( now.bass, peak.bass, smooth.bass );
-	follow( now.mid, peak.mid, smooth.mid );
-	follow( now.high, peak.high, smooth.high );
-	follow( now.level, peak.level, smooth.level );
-	return smooth;
+	if( all.size() < 44 || std::memcmp( all.data(), "RIFF", 4 ) )
+		return false;
+	unsigned channels = 0, bits = 0;
+	for( size_t at = 12; at + 8 <= all.size(); )
+	{
+		const size_t size = std::min< size_t >( number( at + 4, 4 ), all.size() - at - 8 );
+		if( !std::memcmp( all.data() + at, "fmt ", 4 ) && size >= 16 )
+		{
+			channels = number( at + 10, 2 );
+			sampleRate = number( at + 12, 4 );
+			bits = number( at + 22, 2 );
+		}
+		if( !std::memcmp( all.data() + at, "data", 4 ) && channels > 0 && bits == 16 )
+			for( size_t i = at + 8; i + 2 * channels <= at + 8 + size; i += 2 * channels )
+			{
+				float sum = 0.0f;
+				for( unsigned c = 0; c < channels; ++c )
+					sum += short( number( i + 2 * c, 2 ) ) / 32768.0f;
+				sound.push_back( sum / float( channels ) );
+			}
+		at += 8 + size + ( size & 1 );
+	}
+	return !sound.empty();
+}
+
+Bands Song::At( double time, float gain )
+{
+	if( last < 0.0 || time < last )
+		smooth = peak = Bands();
+	const double dt = last < 0.0 || time < last ? 1.0 / 60.0 : time - last;
+	last = time;
+	std::vector< float > window( WINDOW );
+	const size_t from = size_t( std::max( time, 0.0 ) * sampleRate );
+	for( size_t i = 0; i < window.size(); ++i )
+		window[ i ] = sound[ ( from + i ) % sound.size() ];
+	return Follow( Split( window, sampleRate, notes ), dt, gain, peak, smooth );
 }

@@ -19,22 +19,35 @@ will learn Resolume's MIDI system doing it). Both below.
      (Arena: `Documents\Resolume Arena\Shortcuts\MIDI\`. If your Documents
      folder is OneDrive-managed, it lives under OneDrive's Documents.)
    - macOS: `~/Documents/Resolume Avenue/Shortcuts/MIDI/`
-   If the `Shortcuts\MIDI` folder does not exist yet, open Resolume once,
-   create any MIDI shortcut, and it appears. Official folder map:
+
+   If the `Shortcuts\MIDI` folder does not exist yet, create it. Official
+   folder map:
    https://resolume.com/support/en/directory-list
 4. Plug in the APC40 mkII, start Resolume, and open
    `compositions/APC40_Visual_QA_148.avc`.
 5. Preferences > MIDI: enable "APC40 mkII" as INPUT **and** OUTPUT.
    Output is not optional - it is what drives the pad color feedback.
-6. In the same MIDI preferences, select the matching preset for the device.
+6. Shortcuts menu > Edit MIDI: the Shortcuts panel has a list of presets.
+   Choose `APC 40 MK II - Visual QA` if it is not chosen already, then press
+   Escape to leave.
 7. Trigger column 1 once if the labels are initially dark, then touch the
    physical controls.
 
 VERIFY: a grid pad toggles its matching label and every fader/knob wakes and
 moves its own witness.
 
-The older React Live and Orbit composition/preset pairs are retained under
-`beta/`. They are experimental and are not claimed as controller-verified.
+The presets for the compositions in `beta/` are in `beta/` too; see
+[Install a pack from `beta/`](../INSTALL.md#install-a-pack-from-beta). These
+pairs are experimental and are not claimed as controller-verified.
+
+The other presets in this folder belong to
+[Electric Zentropa](../README.md#electric-zentropa), whose video clips are not
+included. `APC40MKII_Electric_Zentropa_Lost_Buttons.xml` and
+`APC40MKII_Electric_Zentropa_True_Button_Toggles.xml` go with the compositions
+of the same name. The three files with `AUDIOBEDS` or `NO_BEDS` in their names
+are further variants that neither composition needs. Copy only the preset you
+want to use: some of these files carry the same preset name inside, and
+Resolume may not tell them apart.
 
 ## B. Map a beta performance layout yourself
 
@@ -45,9 +58,11 @@ Resolume's MIDI mapping is point-and-click - no XML editing needed.
 Official guide (read this first):
 https://resolume.com/support/en/midi-shortcuts
 
-The short version: Shortcuts menu > Edit MIDI Map. Resolume dims into
-mapping mode; click any interface element, then touch the physical control
-you want bound to it; repeat. Done > Save. Use
+The short version: Shortcuts menu > Edit MIDI. In the preset list of the
+Shortcuts panel choose `New...`, so that you do not change an installed
+preset. Click any interface element, then touch the physical control you want
+bound to it; repeat. Resolume saves every shortcut in the chosen preset; press
+Escape to leave. Use
 [`beta/controllers/LAYOUT_CARD.md`](../beta/controllers/LAYOUT_CARD.md) as
 your beta spec sheet:
 

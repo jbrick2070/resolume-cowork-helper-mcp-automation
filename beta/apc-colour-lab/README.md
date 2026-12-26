@@ -78,9 +78,11 @@ The same picture always gives the same theme.
 
 ```
 python tools/theme_from_image.py cover.jpg --out cover.json --preview cover_colours.png
-python tools/theme_from_image.py cover.jpg --ambient rain         # pulse | rain | scan | flicker | chase
+python tools/theme_from_image.py cover.jpg --ambient rain
 python -m apc_lab.live --dry-run --theme-file cover.json --theme cover
 ```
+
+`--ambient` takes `pulse`, `rain`, `scan`, `flicker` or `chase`.
 
 Or open the demo and use **Load theme (.json)**. `python tools/theme_from_image.py --demo` makes the procedural sleeve below (no copyright involved) and its theme:
 
@@ -92,8 +94,8 @@ The strip is the point of the tool: top row, what the picture has; bottom row, w
 
 | | |
 |---|---|
-| Message encoding, channel/animation table, palette, SysEx bytes | 58 unit tests, checked against Akai's protocol v1.2 and Ableton's own APC40 mkII skin |
-| Python engine = JavaScript engine | `tools/parity.py`: 117 scenarios (13 themes, full and dark grids), 70,884 messages, 0 differences |
+| Message encoding, channel/animation table, palette, SysEx bytes | 59 unit tests, checked against Akai's protocol v1.2 and Ableton's own APC40 mkII skin |
+| Python engine = JavaScript engine | yes. `tools/parity.py` runs 117 scenarios (13 themes, full and dark grids) through both and compares every message. On 2026-12-25: 79,970 messages, 0 differences |
 | The demo page | loaded and clicked in a browser; all 13 cards build, the theme loader accepts a made theme and rejects bad ones. The four sleeve themes were checked through the rendered frames above and the tests, not by clicking each |
 | The clips and stills in this README | rendered from the engine; they show the messages, not a controller |
 | **The animations on real hardware** | **partly confirmed by eye, 2026-10-23.** `tools/hardware_test.py` drove a real APC40 mkII while Avenue was running: the palette lit, the pads pulsed ("amazing"), and the rates were "a bit too fast" (hence the 60 bpm default). The performer's live comments did not cover the tempo, blink, one-shot, cancel and scene-pad stages one by one, so those are still open. The slowed rates and the four sleeve themes have **not** been seen on the controller. A second process can open the controller's output port alongside Avenue (Windows shares it); no mode SysEx was sent and the rings were not tried |
@@ -109,12 +111,15 @@ Still open after the first hardware look (the Akai document does not say; `tools
 ## Running it
 
 ```
-python -m pytest tests                 # 58 tests
-python tools/parity.py                 # Python engine vs demo/engine.js (needs node)
-python tools/build_demo.py             # rebuild apc40_colour_lab.html
-python tools/render_clips.py           # re-render docs/media (needs Pillow)
+python -m pytest tests
+python tools/parity.py
+python tools/build_demo.py
+python tools/render_clips.py
 python -m apc_lab.live --dry-run --theme halloween
 ```
+
+In order: the 59 tests; the Python engine against `demo/engine.js` (needs node); a rebuild of `apc40_colour_lab.html`; new `docs/media` (needs Pillow); the bytes the router would
+send, without opening a port.
 
 ## On the rig
 
@@ -127,8 +132,8 @@ The router must sit on the LED path, so it has to own the controller's ports (or
 
 * **Mode 2.** The controller wakes in Mode 0 after every power cycle. Send `F0 47 7F 29 60 00 04 42 00 00 00 F7` so the host owns every LED, rings included. The repo's
   current presets assume Mode 1; the router and the preset must agree on a single owner of the LEDs.
-* **Virtual ports.** loopMIDI is not installed on this rig. Windows MIDI Services (`midisrv`) is running on build 26200 and may allow a second client on the APC itself;
-  that is untested. See [`docs/CHATAIGNE.md`](docs/CHATAIGNE.md) for hosting this in Chataigne, which is installed here (1.10.3).
+* **Virtual ports.** They have to come from a tool such as loopMIDI. Windows MIDI Services (`midisrv`) may also allow a second client on the APC itself;
+  that is untested. See [`docs/CHATAIGNE.md`](docs/CHATAIGNE.md) for hosting this in Chataigne.
 
 ## Findings along the way
 

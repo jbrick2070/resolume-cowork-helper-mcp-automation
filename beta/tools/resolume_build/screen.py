@@ -26,9 +26,10 @@ try:
 except Exception:
     user32.SetProcessDPIAware()
 
-# Where the Composition Monitor sits inside a maximised Avenue 7.28.1 window with the
-# default layout, as fractions of the window's client area (measured on this rig).
-MONITOR = {"x0": 0.0, "x1": 0.2485, "y_top": 0.351, "y_bottom": 0.631}
+# Where the Composition Monitor's picture sits inside Avenue's window with the default layout, as fractions
+# of the window's client area (measured on this rig: maximised at 3840 x 2112, and in a window of 3817 x 2012).
+# The box lies about a pixel inside the picture, so that no line of the window gets into a photograph.
+MONITOR = {"x0": 0.0009, "x1": 0.2483, "y_top": 0.3536, "y_bottom": 0.6336}
 
 
 def avenue_hwnd():

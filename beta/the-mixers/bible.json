@@ -2,7 +2,7 @@
  "pack_name": "The Mixers",
  "comp_name": "The Mixers - V-4, MXPro, MX-1 + JVC",
  "tagline": "Three mixers, a VCR, an edit controller and the APC40. LEFT and RIGHT walk between them.",
- "full_centre": "sides",
+ "full_centre": true,
  "decks": [
   {
    "name": "APC40 mkII",
@@ -38,7 +38,7 @@
     {
      "role": "aura",
      "hex": "#e03a2f",
-     "why": "Unused here; the wire is deck 5's."
+     "why": "Red, only in the moving patterns."
     }
    ],
    "columns": [
@@ -63,9 +63,9 @@
     "LEFT / RIGHT = PREVIOUS / NEXT DECK"
    ],
    "moments": [
-    "Column 8 first: read the legend, then press RIGHT once; the V-4 appears. RIGHT again, the MXPro. LEFT walks back. That is the whole navigation.",
-    "Column 5 with the real crossfader: the amber bar on screen follows the lows, your hand follows it.",
-    "Column 2, any pad: note 0 lights bottom-left on screen and on the desk at once."
+    "On The Desk: UP to scene 8 and read the caption. RIGHT chooses the next deck, LEFT the one before. The old picture stays until you press Scene Launch 1 or PLAY.",
+    "Crossfader: Scene Launch 5. The amber bar moves with the bass, not with your hand. The real crossfader takes it out at hard left. At hard right the bar, light, caption and SCOPE line stay.",
+    "40 Pads: Scene Launch 2. The green square is note 0, the pad at the bottom left. CLIP STOP 3 takes it out; the second pad in the third row from below brings it back."
    ]
   },
   {
@@ -126,9 +126,9 @@
     "OUTPUT FADE"
    ],
    "moments": [
-    "BPM Sync on the downbeat: tap TAP TEMPO on the APC with the music; the green pulse is the V-4 cutting for you.",
-    "T-Bar with the real crossfader, slowly end to end.",
-    "MIDI then Output Fade: two columns UP - the wire, then the fade to white."
+    "T-Bar: Scene Launch 4. The amber bar moves with the bass. The real crossfader takes it out at hard left and brings it back in the centre.",
+    "Effects: Scene Launch 5. Play the words of the caption: COLORIZE is RECORD ARM 2, NEGATIVE is RECORD ARM 6, MIRROR is DEVICE >. Press once for on, again for off.",
+    "Output Fade: UP to scene 8. The picture is dark on the left and light on the right. It does not fade by itself: pull the MASTER fader down for black."
    ]
   },
   {
@@ -155,7 +155,7 @@
     {
      "role": "light",
      "hex": "#ffae1a",
-     "why": "Unused but for the glow."
+     "why": "Amber, only in the glow and the moving patterns."
     },
     {
      "role": "text",
@@ -165,7 +165,7 @@
     {
      "role": "aura",
      "hex": "#e03a2f",
-     "why": "Unused."
+     "why": "Red, only in the moving patterns."
     }
    ],
    "columns": [
@@ -190,9 +190,9 @@
     "LEARN"
    ],
    "moments": [
-    "501 then Shapes on consecutive downbeats: the number, then the keyhole.",
-    "Keypad + Play: press the APC's PLAY as the MXPro's PLAY.",
-    "Learn last, then RIGHT: from the MXPro back to where it started, the MX-1."
+    "501, then Shapes: Scene Launch 3 for the big number, Scene Launch 4 for two circles side by side, the binocular wipe. The circles swell with the bass.",
+    "Keypad + Play: Scene Launch 5. The green triangle is the MXPro's PLAY key. The PLAY button of the APC40 does something else: it jumps back to scene 1.",
+    "Input F/X: UP to scene 6. Play the words of the caption: POSTERIZE is RECORD ARM 5, COLOR NEG is RECORD ARM 6 (NEGATIVE). Device knob 1 sets how much you see."
    ]
   },
   {
@@ -229,7 +229,7 @@
     {
      "role": "aura",
      "hex": "#e03a2f",
-     "why": "Unused."
+     "why": "Red: the music video in The Club, and three of the patterns."
     }
    ],
    "columns": [
@@ -253,9 +253,9 @@
     "THE DANCE FLOOR"
    ],
    "moments": [
-    "Take-Bar with the real crossfader: the gesture the whole pack is built on, from 1994.",
-    "Film Look under a slow track: the strobe at setting 1.",
-    "The Club last: the manual's own nightclub, on the APC that replaced it."
+    "Take-Bar: Scene Launch 2. Move the real crossfader slowly from end to end. At the left the amber bar goes out; at the right the white line goes and the bar stays.",
+    "Chroma Key: UP to scene 6. Track fader 3 takes the white disc out and leaves the green behind it. Push it up and the disc is back.",
+    "The Club: UP to scene 8. The red chequers on the left are the music video, on track fader 2. The camera on the right films the dance floor, on track fader 1; its outline is on 3."
    ]
   },
   {
@@ -317,16 +317,16 @@
     "PREVIEW - PERFORM"
    ],
    "moments": [
-    "Jog then Shuttle under a breakdown: one frame, then seven times speed.",
-    "Heads on a heavy kick: the drum turns with the lows.",
-    "Perform last: the red key, then RIGHT to the Patch Bay."
+    "Shuttle: Scene Launch 3. The amber line runs down the picture with the mids and climbs back when they drop. The ring on the right opens with them.",
+    "Heads: Scene Launch 4. The drawing shows how heads write on tape. Light runs through its lines, brighter with the bass. Track fader 3 fades it.",
+    "Perform: UP to scene 8. The red disc is the PERFORM key and swells with the mids. Then RIGHT and Scene Launch 1 open the Patch Bay."
    ]
   },
   {
    "name": "Patch Bay",
    "slug": "patchbay",
    "theme": "how they talk",
-   "world": "The deck that joins the others: a mixer's four inputs beside Resolume's eight layers, the T-bar beside the crossfader, a composite wire beside a USB cable, and the four verbs every box here shares: dissolve, wipe, key, freeze.",
+   "world": "The deck that joins the others: a mixer's four inputs beside Resolume's eight layers, the T-bar beside the crossfader, a composite picture on its tube, and the four verbs every box here shares: dissolve, wipe, key, freeze.",
    "palette": [
     {
      "role": "bed",
@@ -382,9 +382,9 @@
     "MIX"
    ],
    "moments": [
-    "Column 2 and the real crossfader: the gesture every mixer here was built around.",
-    "Walk columns 4 to 7 UP on consecutive downbeats: dissolve, wipe, key, freeze - the grammar.",
-    "Column 8 last, then LEFT four times back to the APC40 deck: the loop closes."
+    "Dissolve: Scene Launch 4. Do it with the real crossfader: hard left keeps source A, the white box; hard right keeps source B, the green box. The centre shows both.",
+    "The four words: Scene Launch 4, then UP three times: dissolve, wipe, key, freeze. In Wipe the broad green bar slides slowly with the mids.",
+    "The Shared Words: UP to scene 8 for the title MIX. Then LEFT five times and Scene Launch 1, and you are back at the APC40."
    ]
   }
  ],
@@ -491,6 +491,11 @@
    "role": "Bank D: the quad preview."
   }
  ],
- "fft_philosophy": "The hardware is the subject and the music is what it plays, so the reactivity stays mechanical: lows push T-bars and turn the head drum, mids move wipe edges and the shuttle's scan, highs only jitter uncorrected tape lines and the MIDI pins. Since the kinetic pass the room never stops: every deck has a moving texture under it, pads drift, knobs turn with the mids, figures punch on the kick and leave trails, and light blooms with the lows. Colour never reacts. Captions never move. Every number on screen is from the sources in docs/.",
+ "fft_philosophy": "Bass pushes almost every background pattern, swells the pads, buttons, discs and small pictures, moves the amber bars, the nine fader caps and the 3D things. Mids open the big dials, swell the red PERFORM disc, move the amber line in Shuttle and the Wipe edge, and swing the SCOPE line. Highs blur the loose tape lines in TBC + 3-DNR, move a faint texture in the JVC deck and split the colours of the SCOPE a little. Captions never react, and colours only if you light DRIFT.",
+ "notes": [
+  "## Sources",
+  "",
+  "The facts in the captions of decks 2 to 5 come from the makers' manuals, their product pages and reviews. They are listed with their links in `docs/SOURCES_V-4.md`, `docs/SOURCES_MXPRO.md`, `docs/SOURCES_MX-1.md` and `docs/SOURCES_JVC.md`."
+ ],
  "wildcard_rationale": "Six decks, walked with the APC40's LEFT and RIGHT buttons: the controller itself, three video mixers (Edirol V-4, Videonics MXPro, Videonics MX-1), a JVC S-VHS deck beside a JVC pro edit controller it never met, and a patch bay of the words they share."
 }

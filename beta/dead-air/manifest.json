@@ -3,12 +3,13 @@
   "pack_name": "Dead Air",
   "comp_name": "Dead Air Listening Posts",
   "tagline": "Five rooms where someone is listening to the dark, and the dark, occasionally, replies.",
+  "full_centre": true,
   "decks": [
    {
     "name": "Hydrogen Line",
     "slug": "hydrogen-line",
     "theme": "space",
-    "world": "The night shift at a listening post, 1967 to 1995 but always three in the morning: a hut, a chart recorder drawing ninety-six feet of paper a day, a P1 phosphor tube, and a sky that is pure hiss at 2.725 kelvin until it is not. The light is sensor-bias grey, buff paper and one pen lamp; chart-paper white is the only thing allowed to glow, and hydrogen-alpha red arrives once, for seventy-two seconds. The wonder is clerical: a quarter-inch of scruff that repeats every 1.337 seconds, WOW! in a margin, three thousand galaxies developing on a plate; the dread is that the pulse is too regular to be natural. Register: teletype telemetry in OCR A Extended, bottom-left and never centred, right ascension and declination, LISTENING, NOT SENDING.",
+    "world": "The night shift at a listening post, 1967 to 1995 but always three in the morning: a hut, a chart recorder drawing ninety-six feet of paper a day, a P1 phosphor tube, and a sky that is pure hiss at 2.725 kelvin until it is not. The light is blue-grey, chart-paper white and one amber lamp; red comes once, in Wow Signal. The wonder is clerical: a quarter-inch of scruff that repeats every 1.337 seconds, WOW! in a margin, three thousand galaxies developing on a plate; the dread is that the pulse is too regular to be natural. Register: teletype telemetry in OCR A Extended, bottom-left (only WOW! stands in the middle): 1420.405 MHZ, CP 1919+21, LISTENING, NOT SENDING.",
     "palette": [
      {
       "role": "bed",
@@ -62,9 +63,9 @@
      "8": "Sine Wave (Line, Horizontal, Line Width 0.02, Amplitude on the live FFT) in chart paper, one line high at the bottom edge, the same geometry as every deck: here it is the chart pen; its gain follows the music 1:1 and nothing else, it is the honest readout."
     },
     "moments": [
-     "CP 1919 stack: fire Scene Launch 4, hold the row-4 LIGHT pad (Piano trigger) so the 1.337-second Stroboscope flashes under the React Pulsar ridgeline on row 2, roll the bank-A knob to half with only Trails lit so each flash settles into the stacked plot, then roll it back to zero and the scruff is just ink again.",
-     "Wow Signal: fire Scene Launch 5 and tap the row-5 TEXT pad on the downbeat to retrigger the 6EQUJ5 typewriter in the deck's only red while the row-4 Gradient rises over its seventy-two seconds, hit the Freeze button on the same beat if the room can take the hold, and on the drop tap Invert RGB for one bar so the paper goes black and the ink goes white.",
-     "Exposure to dot: walk Up to Deep Field, fire the row-1 BED pad with the bank-A knob at three-quarters and only Trails lit so Dot Dot Dot accumulates like a plate developing for a full minute, press the Trails button off and on to wipe the plate, then pull faders 1, 2 and 4 to zero, tap the row-3 FIGURE pad for the one-pixel Shaper under LOOK AGAIN AT THAT DOT, and ride the bank-A knob with only Vignette lit until the dot is the only lit thing in the club for sixteen bars."
+     "CP 1919: Scene Launch 4. The white ridge rises with the bass. Turn ECHO (Device knob 6) up and every peak leaves a short trail. Turn it back to zero and the ridge is clean again.",
+     "Wow Signal: Scene Launch 5 on a strong hit. WOW! 6EQUJ5 stands in the middle at once, in red. It is the only red in this deck. CLIP STOP 5 clears the words, TEXT pad 5 brings them back.",
+     "Exposure to dot: Scene Launch 5, then UP. Move the crossfader slowly to the right and pull fader 3 down. Land and sky fade; the white dot, LOOK AGAIN AT THAT DOT and the SCOPE stay. Put both back before the next scene."
     ],
     "text_corpus": [
      "1420.405 MHZ",
@@ -93,7 +94,7 @@
     "name": "Loss Of Signal",
     "slug": "loss-of-signal",
     "theme": "fusion",
-    "world": "Mission Control's voice loop at the moment the spacecraft goes behind the Moon: LOS, forty-five minutes of dead air, and the whistling the Apollo 10 crew heard on the far side and nearly did not report. The room is console grey, P39 phosphor green and one amber tally lamp; everything else is the dark the carrier left behind, and in this room the scope is the picture, full width along the lower third. The dread is that the loop keeps counting into silence and the voice that eventually answers may not be on the roster; the wonder is AOS, the sunrise that comes back on schedule as one long white flash. Period register is 1969 Houston in Consolas: teletype paper, capcom cadence, left-justified, hiss at 2.2 kHz.",
+    "world": "Mission Control's voice loop at the moment the spacecraft goes behind the Moon: LOS, forty-five minutes of dead air, and the whistling the Apollo 10 crew heard on the far side and nearly did not report. The room is console grey, P39 phosphor green and one amber tally lamp; it goes black when the carrier is lost. The SCOPE (SHIFT starts it) is a green line across the full width, low in the picture. The dread is that the loop keeps counting into silence and the voice that eventually answers may not be on the roster; the wonder is AOS, the sunrise that comes back on schedule as a soft white light beside the Moon. Period register is 1969 Houston in Consolas: teletype paper, capcom cadence, left-justified.",
     "palette": [
      {
       "role": "bed",
@@ -147,9 +148,9 @@
      "8": "Sine Wave on the live FFT in phosphor green, full-width lower third in this deck only, because in a radio room the scope is the picture: it is the downlink carrier and the one thing still moving in Dead Air."
     },
     "moments": [
-     "LOS In Ten to Dead Air: fire Scene Launch 3 and tap the row-5 TEXT pad on the downbeat so the count types 10 to 1 one digit a beat, then fire Scene Launch 4 so Dead Air lands with only BED and SCOPE, and let the room hear the silence for a full phrase before you touch a pad.",
-     "Heartbeat: still in Dead Air, press the row-3 FIGURE pad and the row-4 LIGHT pad together so the one Metaball swells on the sub band under the Heartbeat strobe, press row 2 for the flat ECG above it, and on the breakdown hit the Freeze button, whose Y split is set at the half in the build, so the heart's half of the frame holds while the ECG keeps scrolling flat.",
-     "Alarm to sunrise: fire Scene Launch 5 (Whistling) and turn the bank-B knob up with Tunnel lit so the corridor pulls inward under the violet, walk Up once to Alarm 1202 and hit Strobe on the downbeat with Shift Glitch tapped on the hits and the bank-C knob at half for CRT, then walk Up once more to Acquisition and tap Shift RGB on the long white flash only, releasing before it fades, so the sunrise splits into three and the room is clean again."
+     "LOS In Ten to Dead Air: Scene Launch 3. The whole count, 10 to 1, stands there at once; count down yourself. On zero, Scene Launch 4: the green room cuts to black, with a flat line, soft white lights and a slow amber pulse.",
+     "Heartbeat: in scene 4, Dead Air, press CLIP STOP 4 and CLIP STOP 5. The amber pulse and the words go. The soft white lights, The Heart, swell with the bass above the flat green line. LIGHT pad 4 brings the pulse back.",
+     "Alarm to sunrise: Scene Launch 5 (Whistling), then UP on a strong hit: ALARM 1202 in amber. TEAR (PAN, Device knob 4 up) for a few bars, then off. UP again: a soft white sun swells with the bass."
     ],
     "text_corpus": [
      "GO FOR TLI",
@@ -178,7 +179,7 @@
     "name": "The Sitters",
     "slug": "the-sitters",
     "theme": "halloween",
-    "world": "A Victorian parlour seance by one candle, run to a strict protocol: lamp down, hands joined, knock once for yes, never break the circle. The light is a single flame that a moth keeps crossing, and everything it does not reach is the brown of a daguerreotype; one cold blue opens in the north-west corner when something answers. The dread is procedural: the table tilts at 11:47, the trumpet lifts, the glass spells L-E-A-V-E, and the wax cylinder plays back a name nobody gave it. Period register is 1872 Hackney in Baskerville Old Face with a 1971 overdub in Lucida Sans Typewriter: Raudive's Class A voices under the hiss, Ouija letters spaced across the board.",
+    "world": "A Victorian parlour seance by one candle, run to a strict protocol: lamp down, hands joined, knock once for yes, never break the circle. The light is a single flame, and everything it does not reach is the brown of a daguerreotype; in Class A the whole room turns cold blue, because something answers. The dread is procedural: the table tilts at 11:47, the trumpet lifts, the glass spells L-E-A-V-E, and the wax cylinder plays back COLD, SHE SAYS. COLD. Period register is 1872 Hackney in Baskerville Old Face with a 1971 overdub in Lucida Console: Raudive's Class A voices under the hiss, Ouija letters spaced across the board.",
     "palette": [
      {
       "role": "bed",
@@ -232,9 +233,9 @@
      "8": "Sine Wave on the live FFT in moth dust #9c8c74, almost not there, bottom edge: the EVP recorder's needle, the one honest readout at the table."
     },
     "moments": [
-     "Knock Once: fire Scene Launch 3 and answer the kick by hand, one press of the row-4 LIGHT pad per knock and never more than once a bar, so the knocks arrive like answers and not like a strobe, while the row-5 text reads KNOCK ONCE FOR YES above the spaced Y E S.",
-     "Moth To Lamp: fire Scene Launch 5, tap the row-3 FIGURE pad on the one of every bar to re-spawn the moths around the Golden Flicker Reel flame with the bank-A knob at a quarter and Bloom and Trails lit so each moth leaves a ring of dust, then pull the knob to zero on the breakdown and the moths die in two bars.",
-     "The Table to Class A: fire Scene Launch 4 and roll the bank-D knob up with Mirror Quad lit so one glass becomes four and the damask folds into a cathedral on the bass drop, then walk Up three times to Class A, pull faders 1 and 2 to zero so only the Static, the needle and the cold blue voice remain, press the Mirror button so the hiss folds into a face that was not there, and tap Invert RGB for one beat so the parlour goes negative and the name shows through."
+     "Knock Once: Scene Launch 3, then CLIP STOP 4. Thin rings jump out with the bass. Press LIGHT pad 3, The Knock: a slow pale pulse answers over the whole picture. CLIP STOP 4 ends it.",
+     "Moth To Lamp: Scene Launch 5. A crystal stands in the candle glow, and both move with the bass. Turn ECHO (Device knob 6) up and the crystal leaves a trail. Back to zero: it is clean again.",
+     "The Table to Class A: Scene Launch 4, then UP three times. The warm brown room turns cold blue. Pull faders 1 and 2 down: COLD, SHE SAYS. COLD. and the SCOPE line stay. Faders up before the next scene."
     ],
     "text_corpus": [
      "LAMP DOWN, PLEASE",
@@ -263,7 +264,7 @@
     "name": "Hour Of Saturn",
     "slug": "hour-of-saturn",
     "theme": "halloween",
-    "world": "A grimoire read under Giallo light in a Rome print lab, 1977: the circle drawn in chalk, the planetary hour struck, the lamp swapped for a red gel and then a blue one, the way a corridor in Suspiria or a Hammer crypt is lit from the wrong side. The body of the world is geometry, the three-by-three square of Saturn in verdigris and rings that contract, which assembles and then breaks; the gels cut, they never crossfade. The dread is formal: the ritual is a recipe and the recipe is working. Period register is the Key of Solomon in Engravers MT with Italian intertitles in Bodoni MT caps tracked wide (PRIMO TEMPO, NON APRIRE, FINE) and a Carpenter pulse underneath.",
+    "world": "A grimoire read under Giallo light in a Rome print lab, 1977: the circle drawn in chalk, the planetary hour struck, the lamp swapped for a red gel and then a blue one, the way a corridor in Suspiria or a Hammer crypt is lit from the wrong side. The body of the world is geometry: the number square of Saturn, green squares, hexagons, and rings that swell with the bass; the gels cut, they never crossfade. The dread is formal: the ritual is a recipe and the recipe is working. Period register is the Key of Solomon in Engravers MT and Perpetua Titling MT, with Italian intertitles in Bodoni MT caps tracked wide (PRIMO TEMPO, NON APRIRE, FINE) and a Carpenter pulse, the SCOPE line, underneath.",
     "palette": [
      {
       "role": "bed",
@@ -317,9 +318,9 @@
      "8": "Sine Wave on the live FFT in bone, bottom edge: the Carpenter pulse, the only element allowed to look like music."
     },
     "moments": [
-     "The Argento cut: column transition time is zero in this deck and the crossfader is never touched; fire Scene Launch 4 and Scene Launch 5 on alternate downbeats (Red Gel, Blue Gel) so the lamp swaps sides of the room on the bar, with the bank-D knob at a quarter and Kaleidoscope lit so the Kamea multiplies to four under the second gel and no further.",
-     "Hour Struck: fire Scene Launch 2 and press the row-4 LIGHT pad once on the hit with React Anamorphic lit (Streak high, Squeeze up) so the hour sounds like a lens catching steel, never twice in a bar, while Static Two-tone on row 7 roughens the print for exactly that bar.",
-     "Conjuration to FINE: walk Up to Conjuration, hold the row-2 BODY pad and the row-3 FIGURE pad together (Piano trigger) and push the bank-A knob to full with Bloom lit so the contracting rings pull into the seal until the frame whites out, drop the knob so the circle is empty, then walk Up twice through The Lamp Goes, where only the verdigris point and the text remain, to Licence To Go, where the row-5 pad reads LICENCE TO DEPART and, beneath it, FINE."
+     "The Argento cut: Scene Launch 4 and Scene Launch 5 by hand, in turn, once a bar or slower. Red cuts to blue with no fade: NON APRIRE against LAMP OF THE ART.",
+     "Print negative: in Hour Struck (Scene Launch 2) press NEGATIVE (RECORD ARM 6, Device knob 1 up) on a strong hit, and again after one bar. Dark turns light and the chalk words turn dark.",
+     "Conjuration to FINE: Scene Launch 5, then UP. The rings swell with the bass. CLIP STOP 5 clears the words, then KALEIDO (DEVICE <, Device knob 3 up) folds the picture. BANK LOCK cleans it. UP twice: LICENCE TO DEPART, FINE on black."
     ],
     "text_corpus": [
      "SATURDAY, FIRST HOUR",
@@ -348,7 +349,7 @@
     "name": "German Bight",
     "slug": "german-bight",
     "theme": "wildcard",
-    "world": "The 0048 shipping forecast after Sailing By: a voice reading sea areas into the dark on 198 kHz long wave for people who may or may not be out there. It is the North Sea at night as a wireframe swell under a lighthouse with a published character, Fl(2) W 10s, two flashes every ten seconds, and a grey that is almost blue with port red and starboard green at the edges. The wonder is liturgical: Viking, North Utsire, Forties, a low losing its identity, and the gale warnings carry real dread without a single horror cue. Period register is BBC Radio 4 in Gill Sans MT, a Met Office card and a light list read in a flat voice, with the bridge radar the only green on board.",
+    "world": "The 0048 shipping forecast after Sailing By: a voice reading sea areas into the dark on 198 kHz long wave for people who may or may not be out there. It is the North Sea at night as a wireframe swell under a lighthouse lamp that turns slowly, and a grey that is almost blue, with a faint port red and starboard green at the edges. The wonder is liturgical: Viking, North Utsire, Dogger, Fisher, a low losing its identity, and the gale warnings carry real dread without a single horror cue. Period register is BBC Radio 4 in Gill Sans MT, a Met Office card read in a flat voice, with the green SCOPE line as the bridge barograph.",
     "palette": [
      {
       "role": "bed",
@@ -402,9 +403,9 @@
      "8": "Sine Wave on the live FFT in bridge-radar green #4caf7d, bottom edge, with bank-C Radar available over it: the barograph on the bridge, the only element that admits there is music playing."
     },
     "moments": [
-     "Sailing By: fire Scene Launch 1 with every effect button off and the bank-A knob at zero, bring in the row-4 LIGHT pad on the second bar so the lighthouse wedge sweeping once every ten seconds is the only motion in the room, and let it stay that way for as long as you dare.",
-     "Gale Warnings: fire Scene Launch 2, hold the row-2 BODY pad (Piano trigger) and push the bank-B knob with Wave Warp and Ripples lit so the swell line stacks and the red aura rises, and press the row-5 TEXT pad on the hit so SEVERE GALE 9 lands with it.",
-     "The litany to dawn: fire Scene Launch 3 then walk Up one column per phrase of the music, pressing the row-5 TEXT pad on the downbeat of each so the sea areas are played like a count, at Rockall Malin drop faders 2 and 4 so only the rock, the fog and the barograph remain with the bank-A knob riding Vignette closed, and at Fair Isle press the row-5 pad on the last beat so LOSING ITS IDENTITY is the final line of the night."
+     "Sailing By: Scene Launch 1, then BANK LOCK for a clean picture. Rows of grey hills roll past and swell with the bass. Leave it alone for as long as you dare.",
+     "Gale Warnings: fader 5 down, then Scene Launch 2. The wire sea rises and the rings grow with the bass. Push fader 5 up on a strong hit: the whole forecast, with SEVERE GALE 9, stands in the middle.",
+     "The litany to dawn: Scene Launch 3, then UP once per phrase; each scene names the next sea areas. At Rockall Malin pull fader 4 down: fog, drawing and words stay. Fader up, then UP: LOSING ITS IDENTITY."
     ],
     "text_corpus": [
      "THE SHIPPING FORECAST",
@@ -488,213 +489,16 @@
     "role": "Bank D hit row, button only: the heart stops on its half of the frame, Wow Signal held for seventy-two seconds; Invert RGB, Strobe and Shift Glitch share the hit row and are likewise never left on."
    }
   ],
-  "fft_philosophy": "Sub and low (20 to 120 Hz) through a fast-attack, 400 ms release envelope drive only amplitude-type parameters (Line Scape Height, React Pulsar Level, Metaballs Size, Sine Wave Amplitude, the BED gradient's breath) so a kick reads as a push or a tide and never as a flash; low-mids (120 to 500 Hz) through a 2-second envelope drive density and rotation (Abstract Field Density, Lines Fuzzyness, Rings and Spiral rotation), the slow structural breathing of the room; highs (6 to 16 kHz) touch GRAIN opacity and the Golden Flicker Reel's ember dots only, so hi-hats become hiss and moth dust and nothing else. One long RMS envelope over several seconds drives AURA opacity and the Vignette size so builds open the room and breakdowns close it; that is the only macro the music gets. Onsets are triggers, not levels: one Stroboscope flash, one candle gutter, one glitch frame, quantised to the beat and rate-limited to once per bar, and most of them are fired by hand on a pad rather than by a threshold, because the performer is the medium and a knock that answers must be answered. These never react at all: TEXT position, scale, opacity or content (words are read, not shaken, and the mids-gate on text proposed by one runner-up is rejected); hue, blend mode, gel or AURA colour (colour is a decision the performer makes with a scene, the music only changes how much light is in the room, never what colour the room is); the BED's scale and position (the environment does not dance); the SCOPE's own gain (it is the honest readout and the one element allowed to follow the signal 1:1); and scene changes.",
-  "wildcard_rationale": "Space and Halloween are both about receiving voices from where no one should be: the pulsar, the far side of the Moon, the parlour, the circle. The shipping forecast is the broadcast that goes the other way, a voice sent into the dark at 0048 on the assumption that someone is out there, which makes it the third kind of listening post and completes the set; its lighthouse is literally a Stroboscope with a published character, and its sea areas are the most Radiophonic text in English, a liturgy of place names and numbers read in the flat BBC register this performer already plays in EarthSearch and Lexicon. As the fifth deck it is the come-down: after the ritual peaks in Hour Of Saturn, the night ends on the North Sea near dawn with a low losing its identity, and its gale warnings carry real dread without a single horror cue. Its text-as-lead-instrument mechanic, one sea area per pad press on the downbeat, is borrowed from the sixth world that would not fit without dropping a Halloween room, Numbers Station, which is documented as the first swap: UVB-76, MDZHB, LINCOLNSHIRE POACHER, SWEDISH RHAPSODY, NAIMINA 74 14 35 74, ENDE ENDE, one five-figure group per column, every strobe hand-tapped, phosphor amber on dial black, ready to replace German Bight the night the performer wants a second found-text deck instead of a dawn.",
-  "safety": true,
-  "caption_blocks": true,
-  "caption_fit": {
-   "d1c1": {
-    "Size": 0.8,
-    "Position X": -120.0,
-    "Position Y": -100.0
-   },
-   "d1c2": {
-    "Size": 0.8,
-    "Position X": -120.0,
-    "Position Y": -100.0
-   },
-   "d1c3": {
-    "Size": 0.8,
-    "Position X": -120.0,
-    "Position Y": -100.0
-   },
-   "d1c4": {
-    "Size": 0.8,
-    "Position X": -120.0,
-    "Position Y": -100.0
-   },
-   "d1c5": {
-    "Size": 1.6,
-    "Position X": 0.0,
-    "Position Y": 0.0
-   },
-   "d1c6": {
-    "Size": 0.8,
-    "Position X": -120.0,
-    "Position Y": -100.0
-   },
-   "d1c7": {
-    "Size": 0.8,
-    "Position X": -120.0,
-    "Position Y": -100.0
-   },
-   "d1c8": {
-    "Size": 0.8,
-    "Position X": -120.0,
-    "Position Y": -100.0
-   },
-   "d2c1": {
-    "Size": 0.9,
-    "Position X": -80.0,
-    "Position Y": 160.0
-   },
-   "d2c2": {
-    "Size": 0.9,
-    "Position X": -80.0,
-    "Position Y": 160.0
-   },
-   "d2c3": {
-    "Size": 1.1,
-    "Position X": -80.0,
-    "Position Y": 160.0
-   },
-   "d2c4": {
-    "Size": 0.9,
-    "Position X": -80.0,
-    "Position Y": 160.0
-   },
-   "d2c5": {
-    "Size": 0.9,
-    "Position X": -80.0,
-    "Position Y": 160.0
-   },
-   "d2c6": {
-    "Size": 1.3,
-    "Position X": -80.0,
-    "Position Y": 160.0
-   },
-   "d2c7": {
-    "Size": 0.9,
-    "Position X": -80.0,
-    "Position Y": 160.0
-   },
-   "d2c8": {
-    "Size": 1.0,
-    "Position X": -80.0,
-    "Position Y": 40.0
-   },
-   "d3c1": {
-    "Size": 1.3,
-    "Position X": 0.0,
-    "Position Y": -307.5
-   },
-   "d3c2": {
-    "Size": 1.05,
-    "Position X": 0.0,
-    "Position Y": 368.8
-   },
-   "d3c3": {
-    "Size": 1.25,
-    "Position X": 0.0,
-    "Position Y": -312.6
-   },
-   "d3c4": {
-    "Size": 0.832,
-    "Position X": 0.0,
-    "Position Y": 318.6
-   },
-   "d3c5": {
-    "Size": 1.25,
-    "Position X": 0.0,
-    "Position Y": -342.8
-   },
-   "d3c6": {
-    "Size": 0.816,
-    "Position X": 0.0,
-    "Position Y": 375.0
-   },
-   "d3c7": {
-    "Size": 0.666,
-    "Position X": -349.2,
-    "Position Y": -340.0
-   },
-   "d3c8": {
-    "Size": 1.1,
-    "Position X": 0.0,
-    "Position Y": 0.0
-   },
-   "d4c1": {
-    "Size": 1.306,
-    "Position X": 0.0,
-    "Position Y": -380.0
-   },
-   "d4c2": {
-    "Size": 1.1,
-    "Position X": 0.0,
-    "Position Y": -362.5
-   },
-   "d4c3": {
-    "Size": 1.4,
-    "Position X": 0.0,
-    "Position Y": -206.3
-   },
-   "d4c4": {
-    "Size": 1.469,
-    "Position X": 0.0,
-    "Position Y": -380.0
-   },
-   "d4c5": {
-    "Size": 1.1,
-    "Position X": 0.0,
-    "Position Y": -362.5
-   },
-   "d4c6": {
-    "Size": 1.065,
-    "Position X": 0.0,
-    "Position Y": -380.0
-   },
-   "d4c7": {
-    "Size": 0.666,
-    "Position X": 0.0,
-    "Position Y": -375.0
-   },
-   "d4c8": {
-    "Size": 1.4,
-    "Position X": 0.0,
-    "Position Y": 0.0
-   },
-   "d5c1": {
-    "Size": 1.2,
-    "Position X": 0.0,
-    "Position Y": 342.8
-   },
-   "d5c2": {
-    "Size": 0.85,
-    "Position X": 0.0,
-    "Position Y": 0.0
-   },
-   "d5c3": {
-    "Size": 1.05,
-    "Position X": 0.0,
-    "Position Y": -360.8
-   },
-   "d5c4": {
-    "Size": 1.4,
-    "Position X": 0.0,
-    "Position Y": 380.0
-   },
-   "d5c5": {
-    "Size": 1.05,
-    "Position X": 0.0,
-    "Position Y": -360.8
-   },
-   "d5c6": {
-    "Size": 1.142,
-    "Position X": 0.0,
-    "Position Y": 380.0
-   },
-   "d5c7": {
-    "Size": 1.142,
-    "Position X": 0.0,
-    "Position Y": -380.0
-   },
-   "d5c8": {
-    "Size": 1.1,
-    "Position X": 0.0,
-    "Position Y": 380.0
-   }
-  },
-  "full_centre": "sides"
+  "fft_philosophy": "Bass does most of the work: it zooms the backgrounds, lifts waves and ridges, and makes rings, flames and the heart swell. Mids set the height of the SCOPE line and make lines and fog softer or denser. Highs touch small things: ripples or soft edges of the SCOPE, grain, rain and dust. Captions never follow the music.",
+  "notes": [
+   "## Fonts",
+   "",
+   "Most captions use fonts that come with Microsoft Office, not with Windows 11: OCR A Extended (deck 1),",
+   "Baskerville Old Face (deck 3), Bodoni MT, Engravers MT and Perpetua Titling MT (deck 4), Gill Sans MT (deck 5).",
+   "If one is missing on your computer, Avenue shows another font in its place, and the words may be wider or narrower.",
+   "Consolas (deck 2) and Lucida Console (deck 3, the scene Class A) come with Windows."
+  ],
+  "wildcard_rationale": "Space and Halloween are both about receiving voices from where no one should be: the pulsar, the far side of the Moon, the parlour, the circle. The shipping forecast is the broadcast that goes the other way, a voice sent into the dark at 0048 on the assumption that someone is out there, which makes it the third kind of listening post and completes the set; its lighthouse stands there in 3D under a turning lamp, and its sea areas are the most Radiophonic text in English, a liturgy of place names and numbers read in the flat BBC register this performer already plays in EarthSearch and Lexicon. As the fifth deck it is the come-down: after the ritual peaks in Hour Of Saturn, the night ends on the North Sea near dawn with a low losing its identity, and its gale warnings carry real dread without a single horror cue. Its text-as-lead-instrument mechanic, one sea area per pad press on the downbeat, is borrowed from the sixth world that would not fit without dropping a Halloween room, Numbers Station, which is documented as the first swap: UVB-76, MDZHB, LINCOLNSHIRE POACHER, SWEDISH RHAPSODY, NAIMINA 74 14 35 74, ENDE ENDE, one five-figure group per column, every strobe hand-tapped, phosphor amber on dial black, ready to replace German Bight the night the performer wants a second found-text deck instead of a dawn."
  },
  "rack": {
   "banks": [
@@ -890,7 +694,7 @@
       "label": "ZOOM",
       "effect": "Infinite Zoom",
       "params": {
-       "Zoom": 0.05,
+       "Zoom": 0.01,
        "Range": 3.0,
        "Num Slices": 10.0,
        "Alpha": 0.5
@@ -1090,11 +894,21 @@
   "decks": 5,
   "clips": 320,
   "comp_effects": 34,
-  "fft_nodes": 215,
-  "bytes": 1678309
+  "fft_nodes": 280,
+  "bytes": 2002917
+ },
+ "crossfader": {
+  "BED": "A",
+  "BODY": "A",
+  "FIGURE": "B",
+  "LIGHT": "B",
+  "TEXT": "",
+  "AURA": "A",
+  "GRAIN": "",
+  "SCOPE": ""
  },
  "preset": 164,
- "repairs": 26,
+ "repairs": 0,
  "sheets": [
   [
    0,
@@ -1103,11 +917,11 @@
    "BED",
    1,
    "Dark Run",
-   "Star Noise Floor",
+   "Silk",
    "Abstract Field",
    "",
-   "Tint",
-   "The 2.725 K hiss as sparse grey dots on sensor-bias black, drifting glacially; in Dark Run this is all there is."
+   "Tint, Kuwahara, Transform",
+   "A painted cloud, in the deck's own colours."
   ],
   [
    0,
@@ -1116,11 +930,11 @@
    "BED",
    2,
    "Scruff",
-   "Star Noise Drift",
-   "Abstract Field",
-   "Density>mid",
-   "Tint",
-   "Same star-noise floor, a touch denser; low-mids breathe the dot density on a slow envelope."
+   "Ripple",
+   "Checkered",
+   "",
+   "PolarKaleido, Infinite Zoom, Transform",
+   "Rings going out from the middle, in the deck's own colours."
   ],
   [
    0,
@@ -1129,11 +943,11 @@
    "BED",
    3,
    "Chart Recorder",
-   "Buff Noise Floor",
-   "Abstract Field",
-   "",
-   "Tint",
-   "The same floor tinted toward buff paper so the desk under the pen lamp feels warm."
+   "Waves",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform",
+   "Thick waves that rise with the bass, in the deck's own colours."
   ],
   [
    0,
@@ -1146,7 +960,7 @@
    "Abstract Field",
    "Density>mid",
    "Tint",
-   "Star-noise floor breathing on low-mids under the pulsar stack."
+   "Grey star noise under the pulsar. The mids make it denser."
   ],
   [
    0,
@@ -1159,7 +973,7 @@
    "Abstract Field",
    "Amplitude>low",
    "Tint",
-   "The floor swells on the lows as the signal arrives, a tide rather than a flash."
+   "Grey star noise that swells with the bass."
   ],
   [
    0,
@@ -1172,7 +986,7 @@
    "Abstract Field",
    "Density>mid",
    "Tint",
-   "The same dot field at four times the density, a plate of three thousand galaxies that the performer's Trails knob will develop."
+   "A dense grey star field. The mids make it denser."
   ],
   [
    0,
@@ -1185,7 +999,7 @@
    "Static",
    "",
    "Tint, Stop Motion",
-   "The carrier is gone and the whole picture is hiss, tinted down and held to a couple of frames a second by Stop Motion so the static steps instead of boils; the one static field in the column."
+   "Hiss over the whole picture, held to a few steps a second."
   ],
   [
    0,
@@ -1198,7 +1012,7 @@
    "Gradient",
    "Dither>high",
    "",
-   "Night at the top, pre-dawn blue-grey at the horizon; highs add a breath of dither grain to the sky."
+   "Night at the top, blue-grey light at the horizon. The highs add grain to the sky."
   ],
   [
    0,
@@ -1211,7 +1025,7 @@
    "Lines",
    "Fuzzyness>high",
    "",
-   "Faint chart-paper ruling; hi-hats only soften the lines into hiss, nothing else moves."
+   "Faint ruling of chart paper. The highs soften the lines."
   ],
   [
    0,
@@ -1224,7 +1038,7 @@
    "Lines",
    "Width>low",
    "",
-   "The ruling thickens on every kick, a quarter-inch of scruff on the paper."
+   "The ruling again. The bass makes the lines thicker."
   ],
   [
    0,
@@ -1237,7 +1051,7 @@
    "Sine Wave",
    "Amplitude>low",
    "Trails",
-   "The chart recorder pen scrolling across the paper; a kick pushes the pen and the ink lingers."
+   "The pen of the chart recorder, drawn across the paper. The bass makes it swing wider, and it leaves a trail."
   ],
   [
    0,
@@ -1250,7 +1064,7 @@
    "Line Scape",
    "Height>low",
    "Bloom",
-   "The stacked pulsar plot in chart paper, the deck's spine; each kick pushes the ridge up and the paper is allowed a little glow."
+   "The famous plot of the pulsar as white ridges, glowing a little. The bass pushes them up."
   ],
   [
    0,
@@ -1263,7 +1077,7 @@
    "Line Scape",
    "Height>low",
    "",
-   "The ridgeline taller and more jagged, the intensity column 6EQUJ5 climbing off the chart."
+   "The ridges again, taller and more jagged. The bass pushes them up."
   ],
   [
    0,
@@ -1276,7 +1090,7 @@
    "Line Scape",
    "Height>low",
    "",
-   "The spine flattens toward a horizon and the knots show, point sources on the plot."
+   "Low ridges with a point at every knot, like a horizon. The bass lifts them."
   ],
   [
    0,
@@ -1285,11 +1099,11 @@
    "BODY",
    7,
    "No Carrier",
-   "Flatline",
-   "Sine Wave",
+   "Dark Sheet",
+   "Solid Color",
    "",
-   "",
-   "Bible says Blank; a dead flat pen line across the centre that never reacts, against the live scope below."
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    0,
@@ -1299,10 +1113,10 @@
    8,
    "Dawn Chorus",
    "Dish Mesh Hex",
-   "Geometry Pattern Maker",
-   "Bloom>mid",
+   "Solid Color",
    "",
-   "Eight hexagon outlines held to the outer band, the dish rim seen at first light; the centre is left empty for the VLF spiral. Mids lift the glow."
+   "Shape Mask, Shape Mask, Infinite Zoom, Transform",
+   "Pale hexagon frames, one inside the next, growing slowly towards you: the mesh of the dish. They swell with the bass."
   ],
   [
    0,
@@ -1315,7 +1129,7 @@
    "Shaper",
    "",
    "",
-   "Bible says Blank; a near-invisible grey dot foreshadows the pale blue dot of Deep Field."
+   "A tiny grey dot in the middle, a hint of the dot in Deep Field."
   ],
   [
    0,
@@ -1328,7 +1142,7 @@
    "Rings",
    "Size>low",
    "",
-   "Three thin deep-field-blue rings as the dish beam pattern, breathed slowly outward by the lows instead of a timeline."
+   "Three thin blue rings, the beam of the dish. They widen with the bass."
   ],
   [
    0,
@@ -1341,7 +1155,7 @@
    "Shaper",
    "",
    "",
-   "One small amber disc, the pen lamp, with a trace of grain noise standing in for the slow wobble."
+   "One small amber disc: the lamp over the pen."
   ],
   [
    0,
@@ -1354,7 +1168,7 @@
    "Rings",
    "Line Width>low",
    "",
-   "The beam pattern opened into alternating arcs, a radar sweep frozen; lows thicken the stroke."
+   "The beam of the dish as blue arcs, standing still. The bass makes them thicker."
   ],
   [
    0,
@@ -1367,7 +1181,7 @@
    "Rings",
    "Size>low",
    "Trails",
-   "The beam pattern breathing about 20% outward on the lows, slow release, leaving thin blue afterimages instead of a zoom flash."
+   "Three blue rings that widen with the bass and leave a trail."
   ],
   [
    0,
@@ -1380,7 +1194,7 @@
    "Metaballs",
    "Size>low",
    "Trails",
-   "A few soft deep-field-blue cores drifting slowly and accumulating like an eleven-day exposure."
+   "Soft blue clouds that drift slowly and leave a trail. The bass makes them larger."
   ],
   [
    0,
@@ -1389,11 +1203,11 @@
    "FIGURE",
    7,
    "No Carrier",
-   "Blank",
-   "Blank",
+   "The Lost Carrier",
+   "Path Picture",
+   "Drive>low, Glow>low",
    "",
-   "",
-   "Bible says Blank; the beam pattern is gone and nothing ghosts it."
+   "A researched drawing of the real machine. Light runs through its lines, brighter with the bass."
   ],
   [
    0,
@@ -1406,7 +1220,7 @@
    "Spiral",
    "Speed>mid",
    "",
-   "A single minimal blue spiral, the dawn chorus spectrogram curl, turning a little faster when the mids rise."
+   "A single blue spiral, the curl of the dawn chorus. The mids turn it faster."
   ],
   [
    0,
@@ -1419,7 +1233,7 @@
    "Blank",
    "",
    "",
-   "Bible says Blank; the pen lamp is not yet lit and nothing lifts the sensor-bias black."
+   "Nothing here: the lamp is not lit yet."
   ],
   [
    0,
@@ -1432,7 +1246,7 @@
    "Stroboscope",
    "",
    "",
-   "The amber dish beacon, one soft flash every couple of bars, transparent in the off phase."
+   "Amber light that slowly comes and goes: the beacon on the dish."
   ],
   [
    0,
@@ -1445,7 +1259,7 @@
    "Gradient",
    "",
    "",
-   "A warm radial pool of lamp light fading to nothing at the edges, the one warm thing in the hut."
+   "A warm pool of lamp light, fading to nothing at the edges."
   ],
   [
    0,
@@ -1458,7 +1272,7 @@
    "Stroboscope",
    "",
    "",
-   "A hard chart-paper flash tuned near the 1.337 second period, held from the pad under the ridgeline."
+   "Pale light that slowly comes and goes, for the beat of the pulsar."
   ],
   [
    0,
@@ -1467,11 +1281,11 @@
    "LIGHT",
    5,
    "Wow Signal",
-   "72 Second Rise",
+   "Chart Paper",
    "Gradient",
    "",
    "",
-   "A still radial chart-paper wash, bright centre fading to nothing; the performer rides the layer-4 fader up and back over the 72 seconds (or a clip-opacity timeline if the builder supports one) so the rise and fall happens once, not on a strobe cycle."
+   "A still wash of chart paper, bright in the middle."
   ],
   [
    0,
@@ -1484,7 +1298,7 @@
    "Shaper",
    "",
    "",
-   "The pale blue dot in chart paper at Scale 0.01, under a pixel wide at 1080p, on the LIGHT row: for the Exposure to dot moment pull faders 1, 2 and 3 to zero and tap the row-4 LIGHT pad so only this is lit."
+   "One small pale dot in the middle. Pull down faders 1 to 3 to make it stand out."
   ],
   [
    0,
@@ -1497,7 +1311,7 @@
    "Blank",
    "",
    "",
-   "Bible says Blank; the lamp is off."
+   "Nothing here: the lamp is off."
   ],
   [
    0,
@@ -1510,7 +1324,7 @@
    "Blank",
    "",
    "",
-   "Bible says Blank; the dawn is in the sky grade and the spiral, not a rim."
+   "Nothing here: the light is in the sky and the spiral."
   ],
   [
    0,
@@ -1522,8 +1336,8 @@
    "Freq Readout",
    "Text Block",
    "",
-   "",
-   "The hydrogen line frequency as bottom-left teletype telemetry in margin grey."
+   "Drop Shadow, Drop Shadow",
+   "The frequency of hydrogen, at the lower left."
   ],
   [
    0,
@@ -1535,8 +1349,8 @@
    "Scruff Note",
    "Text Block",
    "",
-   "",
-   "The margin annotation of the first hint, bottom-left and never centred."
+   "Drop Shadow, Drop Shadow",
+   "The first note in the margin, at the lower left."
   ],
   [
    0,
@@ -1548,8 +1362,8 @@
    "Paper Log",
    "Text Block",
    "",
-   "",
-   "One line of clerical wonder in the margin on the same baseline as the other columns; CHART SPEED 1 IN/MIN is held for a text-swap or a second deck."
+   "Drop Shadow, Drop Shadow",
+   "One line in the margin: how much paper the recorder used in a day."
   ],
   [
    0,
@@ -1561,8 +1375,8 @@
    "Pulsar Log",
    "Text Block",
    "",
-   "",
-   "The pulsar's designation as margin telemetry on the shared baseline; PERIOD 1.3373 S and LGM-1 are the best candidates for a pad text-swap."
+   "Drop Shadow, Drop Shadow",
+   "The name of the pulsar, at the lower left."
   ],
   [
    0,
@@ -1571,11 +1385,11 @@
    "TEXT",
    5,
    "Wow Signal",
-   "Wow Typewriter",
+   "Wow Stamp",
    "Text Block",
    "",
-   "",
-   "The deck's only red and only centred text, typed on character by character from an invisible start state (Opacity 0, Scale 0.85) so each glyph settles in, retriggered from the pad."
+   "Drop Shadow, Drop Shadow",
+   "The astronomer's note from the margin of the printout, across the middle."
   ],
   [
    0,
@@ -1587,8 +1401,8 @@
    "Dot Caption",
    "Text Block",
    "",
-   "",
-   "The margin note that makes the whole room look at one pixel."
+   "Drop Shadow, Drop Shadow",
+   "The note in the margin, about one small dot."
   ],
   [
    0,
@@ -1600,8 +1414,8 @@
    "No Carrier Line",
    "Text Block",
    "",
-   "",
-   "The modem's last words in the margin, read and not shaken."
+   "Drop Shadow, Drop Shadow",
+   "The modem's last words."
   ],
   [
    0,
@@ -1613,8 +1427,8 @@
    "Last Annotation",
    "Text Block",
    "",
-   "",
-   "The closing line, the only column where the text is chart paper."
+   "Drop Shadow, Drop Shadow",
+   "The closing line, at the lower left."
   ],
   [
    0,
@@ -1623,11 +1437,11 @@
    "AURA",
    1,
    "Dark Run",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Bible says Blank; no colour in the hut yet and nothing added to the frame."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1636,11 +1450,11 @@
    "AURA",
    2,
    "Scruff",
-   "Blank",
-   "Blank",
+   "Eclipse Aura",
+   "Spectral Eclipse",
    "",
    "",
-   "Bible says Blank; still no colour in the hut."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1649,11 +1463,11 @@
    "AURA",
    3,
    "Chart Recorder",
-   "Blank",
-   "Blank",
+   "Drops Aura",
+   "Spectral Drops",
    "",
    "",
-   "Bible says Blank; the lamp pool on LIGHT does the warming, this cell adds nothing."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1662,11 +1476,11 @@
    "AURA",
    4,
    "CP 1919",
-   "Blank",
-   "Blank",
+   "Ring Aura",
+   "Rings",
+   "Size>low, Gap>mid",
    "",
-   "",
-   "Bible says Blank; the pulse is too regular to be natural and the room stays grey."
+   "Spectral pass: thin rings in the scene's colours; the bass widens them, the mids close them."
   ],
   [
    0,
@@ -1679,7 +1493,7 @@
    "Gradient",
    "",
    "",
-   "656 nm hydrogen-alpha as an edge-only radial wash with a clear centre, at ten percent so it lands near the bible's 8% whisper; the one place the reserved red exists."
+   "The red of hydrogen, faint, at the edges only."
   ],
   [
    0,
@@ -1692,7 +1506,7 @@
    "Gradient",
    "",
    "",
-   "A vertical deep-field-blue grade, the first colour allowed in the hut since the red left."
+   "A faint blue tone from the top."
   ],
   [
    0,
@@ -1701,11 +1515,11 @@
    "AURA",
    7,
    "No Carrier",
-   "Blank",
-   "Blank",
+   "Bloom Aura",
+   "Spectral Bloom",
    "",
    "",
-   "Bible says Blank; no colour, the hiss is the room."
+   "Spectral pass: audio-reactive aura in the deck's own colour; FFT via Avenue's global input."
   ],
   [
    0,
@@ -1718,7 +1532,7 @@
    "Gradient",
    "",
    "",
-   "A radial pre-dawn blue-grey grade, the first sky of the night."
+   "Faint blue-grey light in the middle, dark at the edges."
   ],
   [
    0,
@@ -1757,7 +1571,7 @@
    "Lines",
    "",
    "",
-   "Forty-eight hairline vertical time-divisions under the horizontally scrolling pen, the chart ruling as ruling and not a screen."
+   "Forty-eight hairline upright lines, the time marks of the chart."
   ],
   [
    0,
@@ -1770,7 +1584,7 @@
    "Static",
    "",
    "",
-   "Paper tooth a touch stronger under the flashes."
+   "The tooth of the chart paper, a little stronger."
   ],
   [
    0,
@@ -1783,7 +1597,7 @@
    "Lines",
    "Fuzzyness>high",
    "",
-   "Dense printout lines as the Big Ear teletype texture; highs blur them into hiss."
+   "Dense upright lines, like a printout. The highs blur them."
   ],
   [
    0,
@@ -1796,7 +1610,7 @@
    "Abstract Field",
    "Density>high",
    "",
-   "Fine grey dust that only the hi-hats stir."
+   "Fine grey dust that the highs stir."
   ],
   [
    0,
@@ -1809,7 +1623,7 @@
    "Static",
    "",
    "",
-   "Chart paper tooth at six percent, unchanged; the stepped hiss lives on L1 now."
+   "The tooth of the chart paper, very faint."
   ],
   [
    0,
@@ -1822,7 +1636,7 @@
    "Static",
    "",
    "",
-   "Chart paper tooth, the clean deck to the end."
+   "The tooth of the chart paper, very faint."
   ],
   [
    0,
@@ -1835,7 +1649,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The honest readout: one chart-pen line at the bottom edge, in margin grey while the run is dark."
+   "The chart pen: a grey wave along the top. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1848,7 +1662,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "Same scope, now in chart paper as the pen starts to draw."
+   "The chart pen: a white wave along the top. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1861,7 +1675,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The honest pen at the bottom edge, chart paper."
+   "The chart pen: a white wave along the top. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1874,7 +1688,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The honest pen, chart paper."
+   "The chart pen: a white wave along the top. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1887,7 +1701,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The honest pen stays chart paper even under the red."
+   "The chart pen: a white wave along the top. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1900,7 +1714,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The honest pen, chart paper."
+   "The chart pen: a white wave along the top. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1913,7 +1727,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The honest pen stays chart paper so the readout survives the hiss; still follows the music 1:1 with the carrier lost."
+   "The chart pen: a white wave along the top. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    0,
@@ -1926,7 +1740,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low",
    "",
-   "The honest pen, chart paper, drawing the dawn."
+   "The chart pen: a white wave along the top. The mids make it swing wider, the bass makes it thicker."
   ],
   [
    1,
@@ -1935,11 +1749,11 @@
    "BED",
    1,
    "Go For TLI",
-   "Console Grid",
+   "Barrel",
    "Checkered",
    "",
-   "",
-   "The room's 16x9 grid at 4% contrast on dead-air black, the console floor that never moves."
+   "Infinite Zoom, Fish Eye, Transform, 3Dster FX",
+   "Chequers over a ball, in the deck's own colours. In front of it: a rocket, in 3D, moved by the bass."
   ],
   [
    1,
@@ -1948,11 +1762,11 @@
    "BED",
    2,
    "The Loop",
-   "Console Grid Live",
+   "Dartboard",
    "Checkered",
    "",
-   "",
-   "Same room grid a hair brighter because the loop is busy and every console is lit."
+   "PolarKaleido, Infinite Zoom, Transform",
+   "A dartboard that keeps coming, in the deck's own colours."
   ],
   [
    1,
@@ -1961,11 +1775,11 @@
    "BED",
    3,
    "LOS In Ten",
-   "Console Grid",
+   "Rays",
    "Checkered",
    "",
-   "",
-   "Back to the 4% grid; the room holds its breath for the count."
+   "Tunnel, Transform",
+   "Rays twisting towards the middle, in the deck's own colours."
   ],
   [
    1,
@@ -1978,7 +1792,7 @@
    "Solid Color",
    "",
    "",
-   "Dead Air is Solid Color bed and nothing else: the grid goes away with the carrier."
+   "Nearly black: the signal is gone."
   ],
   [
    1,
@@ -1991,7 +1805,7 @@
    "Checkered",
    "",
    "",
-   "The room grid returns with a faint blue-violet cast in the grey, something off about the light."
+   "A dim chequerboard with a little blue in the grey: something is off about the light."
   ],
   [
    1,
@@ -2000,11 +1814,11 @@
    "BED",
    6,
    "Alarm 1202",
-   "Grid Lit",
+   "Whirl",
    "Checkered",
    "",
-   "",
-   "Console grey at full 4% contrast; every light in the room is on for the alarm."
+   "Infinite Zoom, Twisted",
+   "Chequers wrung by the bass, in the deck's own colours."
   ],
   [
    1,
@@ -2017,7 +1831,7 @@
    "Checkered",
    "",
    "",
-   "The grid at console grey, about to be overrun by the white flash."
+   "The dim chequerboard of the room, grey again."
   ],
   [
    1,
@@ -2026,11 +1840,11 @@
    "BED",
    8,
    "Splashdown",
-   "Newsreel Sky",
-   "Gradient",
-   "Dither>high",
+   "Grooves",
+   "Rings",
    "",
-   "Horizontal gradient from bed black to teletype at 10%, the newsreel's grey sky, with only its dither breathing on the highs."
+   "Goo, Transform",
+   "Grooves of a warped record, every ring open at one point, in the deck's own colours."
   ],
   [
    1,
@@ -2039,11 +1853,11 @@
    "BODY",
    1,
    "Go For TLI",
-   "Voice Loop Trace",
-   "Lines",
-   "Fuzzyness>mid",
+   "Blank",
+   "Blank",
    "",
-   "Twelve thin horizontal loop-trace lines in P39 green whose softness breathes slowly with the low-mids."
+   "",
+   "Nothing here, so that the rocket stands free."
   ],
   [
    1,
@@ -2056,7 +1870,7 @@
    "Sine Wave",
    "Modulation Depth>mid",
    "",
-   "Three mirrored carrier lines whose modulation deepens with the low-mids, the voice loop as a living waveform."
+   "Three green waves, the voices on the loop. The mids bend them more."
   ],
   [
    1,
@@ -2069,7 +1883,7 @@
    "Lines",
    "Width>low, Fuzzyness>mid",
    "",
-   "The loop trace drawn thinner and pushed by the kick, tension under the countdown."
+   "Twelve thin green lines. The bass makes them thicker, the mids blur them."
   ],
   [
    1,
@@ -2082,7 +1896,7 @@
    "Sine Wave",
    "",
    "",
-   "A flat green line scrolling fast above the heart, deliberately unbound so it stays flat while the Metaball swells; hand-fired from the row-2 pad."
+   "One flat green line in the lower half: no signal."
   ],
   [
    1,
@@ -2095,7 +1909,7 @@
    "Tunnelines",
    "Zoom>low, Frequency>high",
    "",
-   "Wormhole-style thin green tunnel lines that pull inward on the lows and thicken with hiss, the far side as a corridor."
+   "Thin green tunnel lines, the far side as a corridor. The bass pulls them inward."
   ],
   [
    1,
@@ -2108,7 +1922,7 @@
    "Lines",
    "Width>low, Fuzzyness>mid",
    "Shift Glitch",
-   "The loop trace doubled to 24 lines and torn by Shift Glitch, the 1202 program alarm on the display."
+   "Twenty-four green lines, torn sideways. The bass makes them thicker, the mids blur them."
   ],
   [
    1,
@@ -2121,7 +1935,7 @@
    "Lines",
    "Fuzzyness>mid",
    "Bloom",
-   "The twelve-line loop trace back on the display with Bloom, the carrier glowing as it reacquires."
+   "Four glowing green lines: the signal comes back. The mids blur them."
   ],
   [
    1,
@@ -2134,7 +1948,7 @@
    "Lines",
    "Fuzzyness>mid",
    "",
-   "Forty thin vertical lines in loop-trace green at 70%, rain on the recovery footage."
+   "Forty thin green upright lines, like rain on old film. The mids blur them."
   ],
   [
    1,
@@ -2143,11 +1957,11 @@
    "FIGURE",
    1,
    "Go For TLI",
-   "Limb Far West",
-   "Shaper",
-   "Outline>low",
-   "Transform",
-   "The lunar limb as a thin teletype circle pushed to the left edge, first step of its crossing over the scene set."
+   "Go For TLI",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    1,
@@ -2160,7 +1974,7 @@
    "Shaper",
    "Outline>low",
    "Transform",
-   "The limb one step further into the room, outline thickening faintly on the kick."
+   "The edge of the Moon as one pale ring, left of the middle. The bass makes it thicker."
   ],
   [
    1,
@@ -2173,7 +1987,7 @@
    "Shaper",
    "Outline>low",
    "Transform",
-   "The Moon almost in front of the room as the spacecraft goes behind it."
+   "The edge of the Moon, nearly in the middle. The bass makes it thicker."
   ],
   [
    1,
@@ -2186,7 +2000,7 @@
    "Metaballs",
    "Size>low",
    "",
-   "One soft teletype Metaball low in the frame that swells on the sub band, the heart of the room in dead air."
+   "Soft pale lights that swell with the bass, the heart of the room."
   ],
   [
    1,
@@ -2199,7 +2013,7 @@
    "Sine Wave",
    "Amplitude>low",
    "Trails",
-   "A filled, mirrored, heavily modulated violet waveform smeared by Trails: the whistling given a body that does not belong in Houston."
+   "Four thick violet waves that swell with the bass and leave a trail: the whistling."
   ],
   [
    1,
@@ -2212,7 +2026,7 @@
    "Shaper",
    "Noise Amount>mid",
    "Transform",
-   "The limb past centre with hatched noise shaking its edge on the mids; the Moon is still there but the picture is not clean."
+   "The edge of the Moon, a little right of the middle. The mids roughen it."
   ],
   [
    1,
@@ -2225,7 +2039,7 @@
    "Shaper",
    "Outline>low",
    "Transform",
-   "The limb far right in sunrise white with a thicker edge, the spacecraft coming round into the light."
+   "The edge of the Moon far to the right, nearly white. The bass makes it thicker."
   ],
   [
    1,
@@ -2238,7 +2052,7 @@
    "Rings",
    "Size>low",
    "Trails",
-   "Three stroked teletype rings expanding on the lows and persisting through Trails, the capsule hitting the water."
+   "Three pale rings that the bass throws outwards, with a trail: the splash."
   ],
   [
    1,
@@ -2251,7 +2065,7 @@
    "Stroboscope",
    "",
    "Transform",
-   "One small amber square in the top-right corner flashing slowly, the tally lamp on the bar."
+   "The tally lamp: a small amber light in the top right corner that slowly comes and goes."
   ],
   [
    1,
@@ -2264,7 +2078,7 @@
    "Stroboscope",
    "",
    "Transform",
-   "The same tally lamp keeps the bar across the first three scenes."
+   "The tally lamp again: a small amber light in the top right corner that slowly comes and goes."
   ],
   [
    1,
@@ -2277,7 +2091,7 @@
    "Stroboscope",
    "",
    "Transform",
-   "The tally lamp a touch faster, counting with the capcom."
+   "The tally lamp in the top right corner, a little faster."
   ],
   [
    1,
@@ -2290,7 +2104,7 @@
    "Stroboscope",
    "",
    "",
-   "The Heartbeat preset done by hand: a full-frame amber pulse with Fade on at a quarter opacity so the OFF phase is clear, not black."
+   "Amber light over the whole picture that slowly comes and goes, like a heartbeat."
   ],
   [
    1,
@@ -2303,7 +2117,7 @@
    "Stroboscope",
    "",
    "Transform",
-   "The tally lamp flutters off the bar with Fade on, answering a transmission nobody sent."
+   "The tally lamp, faster still, as if it answered somebody."
   ],
   [
    1,
@@ -2316,7 +2130,7 @@
    "Stroboscope",
    "",
    "Transform",
-   "The tally lamp grown into a master-alarm square flashing hard and fast, the peak of the deck."
+   "The alarm light: larger than the tally lamp and quicker, in the top right corner."
   ],
   [
    1,
@@ -2326,10 +2140,10 @@
    7,
    "Acquisition",
    "AOS Sunrise",
-   "Stroboscope",
+   "Gradient",
    "",
-   "",
-   "One long near-white full-frame flash with Fade on at a frequency near zero, acquisition of signal as a sunrise; nothing else in the deck is this bright."
+   "Shape Mask, Transform",
+   "The sun behind the limb. It swells with the bass."
   ],
   [
    1,
@@ -2342,7 +2156,7 @@
    "Gradient",
    "",
    "",
-   "Bible Blank: the tally lamp is dark at splashdown, so this is an amber ghost at 5% nobody will see."
+   "A very faint amber tone: the lamp is off."
   ],
   [
    1,
@@ -2354,8 +2168,8 @@
    "Go For TLI",
    "Text Block",
    "",
-   "",
-   "The capcom call left-justified like a transcript line in phosphor green, kept off the limb and the scope."
+   "Drop Shadow, Drop Shadow",
+   "The capcom's call in green, at the upper left."
   ],
   [
    1,
@@ -2367,8 +2181,8 @@
    "Capcom Flight",
    "Text Block",
    "",
-   "",
-   "The loop's call sign in the transcript position, same green, same size, so the room stays one room."
+   "Drop Shadow, Drop Shadow",
+   "The call sign on the loop, in green at the upper left."
   ],
   [
    1,
@@ -2380,8 +2194,8 @@
    "Countdown Ten",
    "Text Block",
    "",
-   "",
-   "The rig's own countdown idea rebuilt stock: characters fade in front to back one per second when the row-5 pad retriggers it."
+   "Drop Shadow, Drop Shadow",
+   "The countdown in one line, from ten to one."
   ],
   [
    1,
@@ -2393,8 +2207,8 @@
    "Dead Air Count",
    "Text Block",
    "",
-   "",
-   "The loop keeps counting into silence; the line is there for the pad, not the scene launch."
+   "Drop Shadow, Drop Shadow",
+   "How long the silence lasts, in green at the upper left."
   ],
   [
    1,
@@ -2406,8 +2220,8 @@
    "Whistling Sound",
    "Text Block",
    "",
-   "",
-   "The only column where the transcript goes violet, because something else is on the loop."
+   "Drop Shadow, Drop Shadow",
+   "The transcript turns violet, because something else is on the loop."
   ],
   [
    1,
@@ -2419,8 +2233,8 @@
    "Alarm 1202",
    "Text Block",
    "",
-   "",
-   "The alarm code larger than any other line, still the same green, still left-justified."
+   "Drop Shadow, Drop Shadow",
+   "The alarm code in amber, larger than the other lines."
   ],
   [
    1,
@@ -2432,8 +2246,8 @@
    "Eagle Houston",
    "Text Block",
    "",
-   "",
-   "The voice that answers, on the roster after all, in the transcript position."
+   "Drop Shadow, Drop Shadow",
+   "The voice that answers, in green at the upper left."
   ],
   [
    1,
@@ -2445,8 +2259,8 @@
    "Splashdown Wire",
    "Text Block",
    "",
-   "",
-   "Two teletype-paper lines in a block, the wire-service close to the transcript."
+   "Drop Shadow, Drop Shadow",
+   "The last two lines: the landing, and the silence after it."
   ],
   [
    1,
@@ -2459,7 +2273,7 @@
    "Gradient",
    "",
    "",
-   "Explicit Blank in the bible, so a nearly invisible radial darkening fills the cell without changing the room."
+   "A faint darkening towards the edges."
   ],
   [
    1,
@@ -2472,7 +2286,7 @@
    "Solid Color",
    "",
    "",
-   "Bible Blank: console grey at 5% in Overlay is a cell filled with nothing you can see."
+   "A very faint grey tone."
   ],
   [
    1,
@@ -2485,7 +2299,7 @@
    "Gradient",
    "",
    "",
-   "Bible Blank, filled with a near-invisible vignette so the grid has no hole."
+   "A faint darkening towards the edges."
   ],
   [
    1,
@@ -2498,7 +2312,7 @@
    "Gradient",
    "",
    "",
-   "Explicit Blank before the violet arrives; an almost nothing cell."
+   "A faint darkening towards the edges."
   ],
   [
    1,
@@ -2511,7 +2325,7 @@
    "Solid Color",
    "",
    "",
-   "The reserved aura colour finally used, 12% violet wash over the whole room."
+   "A faint violet wash over the whole room."
   ],
   [
    1,
@@ -2524,7 +2338,7 @@
    "Gradient",
    "",
    "",
-   "Bible Blank: the violet is gone, the room is Houston again."
+   "A faint darkening towards the edges."
   ],
   [
    1,
@@ -2537,7 +2351,7 @@
    "Gradient",
    "",
    "",
-   "Bible Blank, filled with a barely-there warm centre glow that reads as afterimage of the flash."
+   "A very faint warm glow in the middle."
   ],
   [
    1,
@@ -2550,7 +2364,7 @@
    "Gradient",
    "",
    "",
-   "Vertical teletype-to-bed wash at 6%, the only aura colour outside Whistling, grey like old film."
+   "A faint pale tone from the top, grey like old film."
   ],
   [
    1,
@@ -2563,7 +2377,7 @@
    "Static",
    "",
    "Stop Motion",
-   "Grayscale noise at 10% stepped by Stop Motion so the carrier hiss ticks instead of boils."
+   "Faint hiss over the whole picture, held to a few steps a second."
   ],
   [
    1,
@@ -2576,7 +2390,7 @@
    "Static",
    "",
    "Stop Motion",
-   "Carrier hiss stays constant while the loop talks."
+   "Faint hiss over the whole picture, held to a few steps a second."
   ],
   [
    1,
@@ -2589,7 +2403,7 @@
    "Static",
    "",
    "Stop Motion",
-   "Stepped hiss, unchanged, the last normal thing before LOS."
+   "Faint hiss over the whole picture, held to a few steps a second."
   ],
   [
    1,
@@ -2602,7 +2416,7 @@
    "Solid Color",
    "",
    "",
-   "Explicit Blank: the hiss stops with the carrier, so this is bed black at 4% in Overlay, invisible."
+   "Almost nothing: the hiss stops with the signal."
   ],
   [
    1,
@@ -2615,7 +2429,7 @@
    "Static",
    "",
    "Stop Motion",
-   "The hiss comes back a little louder than it left."
+   "The hiss again, a little louder."
   ],
   [
    1,
@@ -2628,7 +2442,7 @@
    "Static",
    "",
    "Stop Motion",
-   "Two-tone noise stepping faster, hiss turned to crackle under the alarm."
+   "Coarse black and white noise in quicker steps: the hiss turns to crackle."
   ],
   [
    1,
@@ -2641,7 +2455,7 @@
    "Static",
    "",
    "Stop Motion",
-   "The hiss thinning as the carrier locks."
+   "The hiss, fainter now."
   ],
   [
    1,
@@ -2654,7 +2468,7 @@
    "Static",
    "",
    "Stop Motion, LoRez",
-   "Colour static at 14% stepped and pixelated, film grain and weave done the stock way instead of a gate plugin."
+   "Coarse coloured grain, held to a few steps a second, like old film."
   ],
   [
    1,
@@ -2667,7 +2481,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "The honest readout: one phosphor-green trace full width along the lower third, the downlink carrier following the signal."
+   "The downlink: a green wave along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    1,
@@ -2680,7 +2494,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Identical scope, the picture of a radio room."
+   "The downlink: a green wave along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    1,
@@ -2693,7 +2507,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Identical scope; it is about to become the only thing moving."
+   "The downlink: a green wave along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    1,
@@ -2706,7 +2520,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Dead Air lands with only BED and SCOPE; this is the one thing still moving."
+   "The downlink: a green wave along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    1,
@@ -2719,7 +2533,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "The scope stays honest green even while the text turns violet."
+   "The downlink: a green wave along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    1,
@@ -2732,7 +2546,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Identical scope under the alarm, the only steady readout in the room."
+   "The downlink: a green wave along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    1,
@@ -2745,7 +2559,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Identical scope; the downlink carrier is back and the trace proves it."
+   "The downlink: a green wave along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    1,
@@ -2758,7 +2572,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "The same scope recoloured teletype paper for the newsreel, the only variation it is allowed."
+   "The downlink: a pale wave along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    2,
@@ -2770,8 +2584,8 @@
    "Candle Throw",
    "Metaballs",
    "Size>low",
-   "",
-   "One soft candle glow pushed to the north-west over parlour black, breathing on the sub: in Lights Down the flame's throw is the whole room."
+   "3Dster FX",
+   "One soft candle glow on black that grows with the bass. In front of it: a candle, in 3D, moved by the bass."
   ],
   [
    2,
@@ -2784,7 +2598,7 @@
    "Gradient",
    "",
    "",
-   "A still candle-to-parlour-black radial: the lamp is down and the room has settled, so the environment stops moving while hands are joined."
+   "A still candle glow in the middle of the dark: the lamp is down."
   ],
   [
    2,
@@ -2797,7 +2611,7 @@
    "Metaballs",
    "Size>low",
    "",
-   "The candle throw with a faster, harder sub envelope so each kick is a push on the light, the room flinching with the knock."
+   "The candle glow on black. It grows with the bass."
   ],
   [
    2,
@@ -2810,7 +2624,7 @@
    "Gradient",
    "",
    "",
-   "A grainier still candle radial for the long tilt: the environment does not dance while the table does."
+   "A still candle glow in the middle of the dark, while the table tilts."
   ],
   [
    2,
@@ -2822,8 +2636,8 @@
    "Lamp Bloom",
    "Metaballs",
    "Size>low",
-   "",
-   "The candle throw at its widest and warmest so far, breathing on the sub, because the lamp is what the moths are drawn to."
+   "3Dster FX",
+   "The candle glow at its widest. It grows with the bass. In front of it: a crystal, in 3D, moved by the bass."
   ],
   [
    2,
@@ -2836,7 +2650,7 @@
    "Gradient",
    "",
    "",
-   "The brightest candle radial of the deck for the peak, still and steady so the trumpet and the cathedral read against it."
+   "The brightest candle glow of the deck, standing still."
   ],
   [
    2,
@@ -2849,7 +2663,7 @@
    "Metaballs",
    "Size>low",
    "",
-   "The candle is gone; one darkened cold-spot blue glow in the north-west corner over parlour black, breathing slowly on the sub, the thing that answered."
+   "The candle is gone: a dark blue glow on black that grows with the bass."
   ],
   [
    2,
@@ -2858,11 +2672,11 @@
    "BED",
    8,
    "Break Circle",
-   "Parlour Black",
-   "Solid Color",
+   "Scrolls",
+   "Spiral",
    "",
-   "",
-   "The candle gradient is gone: flat parlour black, the room a minute after the lamp went out."
+   "Mirror Quad, Transform",
+   "Four mirrored scrolls, in the deck's own colours."
   ],
   [
    2,
@@ -2872,10 +2686,10 @@
    1,
    "Lights Down",
    "Vesica Damask",
-   "Geometry Pattern Maker",
-   "Outer Scale>low",
-   "",
-   "Eight thin vesica outlines in daguerreotype sepia, outer only, swelling very slowly on the lows: the wallpaper you never quite see."
+   "Rings",
+   "Line Width>low",
+   "Transform, Kaleidoscope, Transform, Shape Mask",
+   "Fine brown arcs, mirrored like a damask wallpaper. The bass makes them thicker."
   ],
   [
    2,
@@ -2885,10 +2699,10 @@
    2,
    "Join Hands",
    "Ring Of Sitters",
-   "Geometry Pattern Maker",
-   "",
-   "",
-   "Twelve concentric sepia circles turning very slowly: the ring of joined hands around the table, the circle that must not be broken."
+   "Rings",
+   "Line Width>low",
+   "Transform",
+   "Twelve fine brown rings, the joined hands round the table. The bass makes them thicker."
   ],
   [
    2,
@@ -2898,10 +2712,10 @@
    3,
    "Knock Once",
    "Table Top Square",
-   "Geometry Pattern Maker",
-   "",
-   "",
-   "Ten nested sepia squares, hard-cornered and still: the table top seen from above, the wood that is about to be knocked on."
+   "Lines",
+   "Width>low",
+   "Kaleidoscope, Transform",
+   "Brown frames, one inside the next: the table top from above. The bass makes them thicker."
   ],
   [
    2,
@@ -2914,7 +2728,7 @@
    "Lines",
    "Fuzzyness>mid",
    "",
-   "Nine thin sepia lines fixed eleven degrees off vertical, the table already tilted at 11:47; low-mids soften their edges like the room breathing."
+   "Nine thin brown lines, eleven degrees off upright like the table. The mids blur them."
   ],
   [
    2,
@@ -2924,10 +2738,10 @@
    5,
    "Moth To Lamp",
    "Lamp Shade Facets",
-   "Geometry Pattern Maker",
-   "",
-   "Kaleidoscope",
-   "Nested hexagons folded through a Kaleidoscope: the lamp's glass shade seen through its own facets, the damask refracted."
+   "Lines",
+   "Width>low",
+   "Kaleidoscope, Transform, Shape Mask",
+   "Brown hexagons, one inside the next: the glass shade of the lamp. The bass makes them thicker."
   ],
   [
    2,
@@ -2937,10 +2751,10 @@
    6,
    "Trumpet Lifts",
    "Damask Cathedral",
-   "Geometry Pattern Maker",
-   "Bloom>mid",
-   "Mirror Quad",
-   "Twenty gilded chevrons folded by Mirror Quad into gothic arches, the damask becoming a cathedral on the drop, its bloom opening on the low-mids."
+   "Lines",
+   "Width>low",
+   "Mirror Quad, Transform",
+   "Brown slanted lines, mirrored into pointed arches. The bass makes them thicker."
   ],
   [
    2,
@@ -2953,7 +2767,7 @@
    "Sine Wave",
    "Amplitude>low",
    "",
-   "Three fuzzy bone sine lines, the wax cylinder's waveform played back, its amplitude the voice's level on the lows."
+   "Three soft pale waves, the voice on the wax cylinder. The bass makes them swing wider."
   ],
   [
    2,
@@ -2966,7 +2780,7 @@
    "Solid Color",
    "",
    "",
-   "The bible's Blank: a five-percent sepia fill holds the cell with no structure left in the room."
+   "Almost nothing: the wallpaper is gone."
   ],
   [
    2,
@@ -2975,11 +2789,11 @@
    "FIGURE",
    1,
    "Lights Down",
-   "Muslin Faint",
-   "Metaballs",
-   "Size>low",
+   "Lamp Down",
+   "3Dster",
+   "Drive>low, Explode>low",
    "",
-   "Two barely-there ectoplasm blobs, cold grey in a warm room, so the first thing that does not belong is already present at the opening."
+   "The same thing in the same place, as a cloud of points; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    2,
@@ -2992,7 +2806,7 @@
    "Metaballs",
    "",
    "Trails",
-   "The bible's muslin exactly, with Trails so the ectoplasm smears behind itself as it rises once the circle is closed."
+   "Pale muslin: soft grey clouds that drift and leave a trail."
   ],
   [
    2,
@@ -3005,7 +2819,7 @@
    "Rings",
    "Size>low",
    "Trails",
-   "Six fine ectoplasm rings that expand on the kick and linger through Trails: the knock heard as ripples in the muslin."
+   "Six pale rings that the bass throws outwards, with a trail: the knock."
   ],
   [
    2,
@@ -3018,7 +2832,7 @@
    "Metaballs",
    "Size>low",
    "",
-   "More blobs, slightly sharper, swelling on the lows: the ectoplasm has mass now and pushes against the tilt."
+   "More muslin: soft pale clouds that swell with the bass."
   ],
   [
    2,
@@ -3027,11 +2841,11 @@
    "FIGURE",
    5,
    "Moth To Lamp",
-   "Moths At Lamp",
-   "Metaballs",
-   "Size>low",
-   "Trails",
-   "Twelve fast bone points pulled toward the lamp corner, each leaving a short dust trail; the pad re-spawns them every bar as the bible asks."
+   "Crystal",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
+   "",
+   "The same thing in the same place, as light; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    2,
@@ -3041,10 +2855,10 @@
    6,
    "Trumpet Lifts",
    "Trumpet Lifts",
-   "Geometry Pattern Maker",
-   "Outer Scale>low",
-   "Bloom",
-   "Seven nested triangles in ectoplasm and candle, the spirit trumpet's bell, swelling outward on the bass as it lifts off the table."
+   "Solid Color",
+   "",
+   "Shape Mask, Shape Mask, Infinite Zoom, Transform",
+   "Pale triangles, one inside the next, growing slowly towards you: the bell of the trumpet. They swell with the bass."
   ],
   [
    2,
@@ -3057,7 +2871,7 @@
    "Solid Color",
    "",
    "",
-   "The voice has no body: a near-invisible ectoplasm fill fills the cell so the grid has no hole."
+   "Almost nothing: the voice has no body."
   ],
   [
    2,
@@ -3070,7 +2884,7 @@
    "Metaballs",
    "Size>low",
    "",
-   "One tiny soft ectoplasm point up where the lamp was, the last of the muslin, barely breathing before it goes."
+   "One small pale light, the last of the muslin."
   ],
   [
    2,
@@ -3083,7 +2897,7 @@
    "Stroboscope",
    "Frequency>high",
    "",
-   "A slow faded candle-colour flicker standing in for the film reel's gutter; hiss makes the lamp stutter a little faster as it is turned down."
+   "Candle light that slowly comes and goes. The highs make it a little quicker."
   ],
   [
    2,
@@ -3093,10 +2907,10 @@
    2,
    "Join Hands",
    "Flame Core",
-   "Metaballs",
-   "Size>low",
-   "Bloom",
-   "A single bloomed candle-colour ball at the lamp's position whose size follows the bass: the Golden Flicker Reel's core bloom rebuilt from stock."
+   "Gradient",
+   "",
+   "Shape Mask, Transform",
+   "The flame: a small bright disc in the middle that swells with the bass."
   ],
   [
    2,
@@ -3109,7 +2923,7 @@
    "Stroboscope",
    "",
    "",
-   "A hard bone flash at a slow rate with a clear OFF phase, the one onset the performer fires by pad, never more than once a bar."
+   "Pale light that slowly comes and goes, for the knock."
   ],
   [
    2,
@@ -3122,7 +2936,7 @@
    "Lines",
    "Width>low",
    "",
-   "Two candle-colour hairlines on the same eleven-degree tilt as the BODY lines, the table edge catching the flame, thickening on the bass."
+   "Two thin lines in candle colour with the same tilt, the lit edge of the table. The bass makes them thicker."
   ],
   [
    2,
@@ -3132,10 +2946,10 @@
    5,
    "Moth To Lamp",
    "Lamp And Glass",
-   "Metaballs",
-   "Size>low",
-   "Bloom",
-   "Two bloomed candle balls at the lamp, the flame and its reflection in the glass, swelling on the bass for the moths to cross."
+   "Gradient",
+   "",
+   "Shape Mask, Transform",
+   "One bright disc in candle colour, just below the middle. It swells with the bass."
   ],
   [
    2,
@@ -3148,7 +2962,7 @@
    "Spiral",
    "Zoom>low",
    "",
-   "A soft three-leaf candle spiral turning behind the trumpet, the lamp's light wheeling as the thing in the air moves; the lows zoom it in."
+   "A soft three-armed spiral in candle colour, turning behind the trumpet. The bass makes it larger."
   ],
   [
    2,
@@ -3161,7 +2975,7 @@
    "Solid Color",
    "",
    "",
-   "No lamp in Class A: a three-percent cold fill holds the cell without adding light."
+   "Almost nothing: a trace of blue, and no lamp."
   ],
   [
    2,
@@ -3174,7 +2988,7 @@
    "Stroboscope",
    "",
    "",
-   "A slow faded candle pulse with a clear OFF phase: the lamp being turned back up, breath by breath."
+   "Candle light that slowly comes and goes: the lamp is turned up again."
   ],
   [
    2,
@@ -3186,8 +3000,8 @@
    "Lamp Down Please",
    "Text Block",
    "",
-   "",
-   "The medium's protocol voice in bone Baskerville at the top of frame: the first instruction and the first question."
+   "Drop Shadow, Drop Shadow",
+   "The medium's first instruction and the first question, at the top."
   ],
   [
    2,
@@ -3199,8 +3013,8 @@
    "Sitters Join Hands",
    "Text Block",
    "",
-   "",
-   "The second instruction and the rule, at the bottom of frame so the muslin above it is unobstructed."
+   "Drop Shadow, Drop Shadow",
+   "The second instruction and the rule, at the bottom."
   ],
   [
    2,
@@ -3212,8 +3026,8 @@
    "Knock Once Yes",
    "Text Block",
    "",
-   "",
-   "The question above the spaced answer; Spacing X tracks the letters out so Y E S reads as a planchette crossing a board."
+   "Drop Shadow, Drop Shadow",
+   "The question, and under it the answer in widely spaced letters."
   ],
   [
    2,
@@ -3225,8 +3039,8 @@
    "Table Tilted",
    "Text Block",
    "",
-   "",
-   "The log entry over the spaced farewell, tracked out so G O O D B Y E crosses the board letter by letter."
+   "Drop Shadow, Drop Shadow",
+   "The entry in the log, and the farewell in widely spaced letters."
   ],
   [
    2,
@@ -3238,8 +3052,8 @@
    "Smell Of Violets",
    "Text Block",
    "",
-   "",
-   "One line, top of frame, the sitters noticing the scent while they watch the moths; the figure below stays clear."
+   "Drop Shadow, Drop Shadow",
+   "One line at the top: the sitters notice a scent."
   ],
   [
    2,
@@ -3251,8 +3065,8 @@
    "Glass Spells Leave",
    "Text Block",
    "",
-   "",
-   "The peak's two events logged at the bottom of frame, the order to leave spelled out under the lifting trumpet."
+   "Drop Shadow, Drop Shadow",
+   "What happens at the peak, in two lines at the bottom."
   ],
   [
    2,
@@ -3264,8 +3078,8 @@
    "Cold She Says",
    "Text Block",
    "",
-   "",
-   "The 1971 overdub typed character by character in cold-spot blue, up in the north-west corner where the cold is; the only column in typewriter."
+   "Drop Shadow, Drop Shadow",
+   "The voice on the 1971 tape, in pale blue typewriter letters at the top."
   ],
   [
    2,
@@ -3277,8 +3091,8 @@
    "Break The Circle",
    "Text Block",
    "",
-   "",
-   "The last instruction dead centre, the one column where nothing stands in the middle of the room to be covered."
+   "Drop Shadow, Drop Shadow",
+   "The last instruction, in the middle."
   ],
   [
    2,
@@ -3291,7 +3105,7 @@
    "Gradient",
    "",
    "",
-   "Transparent centre, sepia edge: a daguerreotype vignette that closes the room around the candle without touching the flame."
+   "A brown tone at the edges, like an old photograph."
   ],
   [
    2,
@@ -3304,7 +3118,7 @@
    "Solid Color",
    "",
    "",
-   "Flat sepia at thirty percent over the whole frame makes everything look already photographed."
+   "A flat brown wash over the whole picture, like an old photograph."
   ],
   [
    2,
@@ -3317,7 +3131,7 @@
    "Gradient",
    "",
    "",
-   "A darker sepia vignette with a touch of dither closes the edges harder now that something has answered."
+   "A darker brown at the edges, now that something has answered."
   ],
   [
    2,
@@ -3330,7 +3144,7 @@
    "Abstract Field",
    "Density>mid",
    "Tint",
-   "Grey field tinted parlour-black to sepia, a slow smoke grade whose density opens on the low-mids: the only AURA that moves, and only with the room's breath."
+   "Slow brown smoke. The mids make it denser."
   ],
   [
    2,
@@ -3343,7 +3157,7 @@
    "Solid Color",
    "",
    "",
-   "The standard daguerreotype wash, thirty percent, so the moth scene keeps the same photographed brown as the rest of the seance."
+   "A flat brown wash over the whole picture, like an old photograph."
   ],
   [
    2,
@@ -3352,11 +3166,11 @@
    "AURA",
    6,
    "Trumpet Lifts",
-   "Candle Sweep",
+   "Candle Glow",
    "Gradient",
    "",
    "",
-   "An angular sweep from faint candle to transparent sepia, a gilded wash that lifts the peak a shade above the other candle columns."
+   "A warm glow in the middle, fading to nothing at the edges."
   ],
   [
    2,
@@ -3369,7 +3183,7 @@
    "Solid Color",
    "",
    "",
-   "The reserved ice blue used once, at ten percent, so its rarity is the scare."
+   "A blue wash over the whole picture, for the cold."
   ],
   [
    2,
@@ -3382,7 +3196,7 @@
    "Gradient",
    "",
    "",
-   "Cold spot to parlour black at six percent for the last beat, the second and final use of the reserved blue."
+   "A very faint blue tone from the top."
   ],
   [
    2,
@@ -3395,7 +3209,7 @@
    "Static",
    "",
    "",
-   "Grayscale noise at eight percent is the wax cylinder's surface hiss under everything, the stock stand-in for the React Gate grain."
+   "Faint grey noise: the hiss of the wax cylinder."
   ],
   [
    2,
@@ -3408,7 +3222,7 @@
    "Checkered",
    "Num X>high",
    "",
-   "A fine bone grid at five percent reads as the weave of the tablecloth; hi-hats tighten the mesh and nothing else."
+   "A very fine pale grid, the weave of the tablecloth. The highs make it finer."
   ],
   [
    2,
@@ -3421,7 +3235,7 @@
    "Static",
    "",
    "",
-   "The cylinder hiss a touch louder than the opening, the recorder leaning in."
+   "The hiss of the cylinder, a little louder."
   ],
   [
    2,
@@ -3434,7 +3248,7 @@
    "Lines",
    "",
    "",
-   "Eighty dense sepia lines on the same tilt as everything else, a tablecloth weave that has slid with the table."
+   "Eighty fine brown lines with the same tilt: the tablecloth has slid with the table."
   ],
   [
    2,
@@ -3447,7 +3261,7 @@
    "Abstract Field",
    "Amplitude>high",
    "",
-   "High-octave dense field at ten percent is the dust off the moths' wings; hi-hats brighten it and nothing else."
+   "Fine pale dust off the moths' wings. The highs make it brighter."
   ],
   [
    2,
@@ -3460,7 +3274,7 @@
    "Static",
    "",
    "",
-   "Cylinder hiss held at ten percent under the peak so the texture bridges into Class A."
+   "The hiss of the cylinder, under everything."
   ],
   [
    2,
@@ -3473,7 +3287,7 @@
    "Static",
    "",
    "",
-   "Static at eighteen percent is the main texture of Class A: with faders down only the hiss, the needle and the voice remain."
+   "The hiss, loud enough to be the main texture of this scene."
   ],
   [
    2,
@@ -3486,7 +3300,7 @@
    "Static",
    "",
    "",
-   "Two-tone static at twenty percent, harsher than the grayscale hiss: the cylinder at the end of its groove."
+   "Coarse black and white noise: the cylinder at the end of its groove."
   ],
   [
    2,
@@ -3499,7 +3313,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "The EVP recorder's needle in moth dust along the bottom edge, the one honest readout that follows the signal 1:1."
+   "The recorder's needle: a thin brown wave along the top. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    2,
@@ -3512,7 +3326,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Same recorder needle, same moth dust, same bottom edge: the readout never changes between scenes."
+   "The recorder's needle: a thin brown wave along the top. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    2,
@@ -3525,7 +3339,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "The needle that will jump when the knock lands, the only element allowed to answer the signal 1:1."
+   "The recorder's needle: a thin brown wave along the top. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    2,
@@ -3538,7 +3352,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "The needle stays level while the table tilts; the recorder is the only thing in the room not on the table."
+   "The recorder's needle: a thin brown wave along the top. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    2,
@@ -3551,7 +3365,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "The needle under the moths, unchanged."
+   "The recorder's needle: a thin brown wave along the top. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    2,
@@ -3564,7 +3378,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "The needle at the peak, still honest, still moth dust."
+   "The recorder's needle: a thin brown wave along the top. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    2,
@@ -3577,7 +3391,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "The same needle recoloured cold-spot blue for the one column where the recorder is the whole picture."
+   "The recorder's needle: a thin blue wave along the top. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    2,
@@ -3590,7 +3404,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "The needle in bone for the close, the recorder still running after everyone has let go."
+   "The recorder's needle: a thin pale wave along the top. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    3,
@@ -3599,11 +3413,11 @@
    "BED",
    1,
    "Chalk Circle",
-   "Crypt Wall Red",
-   "Gradient",
-   "",
-   "",
-   "Crypt black warming to near-black red across the back wall, opaque so the gels have nothing to reflect off but geometry."
+   "Agate",
+   "Sine Wave",
+   "Amplitude>low",
+   "PolarKaleido, Transform",
+   "The bands of an agate, bent by the bass, in the deck's own colours."
   ],
   [
    3,
@@ -3612,11 +3426,11 @@
    "BED",
    2,
    "Hour Struck",
-   "Wall Struck",
-   "Gradient",
-   "Dither>high",
+   "Scrolls",
+   "Spiral",
    "",
-   "The red creeps to the other side of the wall as the hour strikes; hi-hats roughen the print banding."
+   "Mirror Quad, Transform",
+   "Four mirrored scrolls, in the deck's own colours."
   ],
   [
    3,
@@ -3625,11 +3439,11 @@
    "BED",
    3,
    "First Seal",
-   "Seal Vignette",
-   "Gradient",
+   "Starburst",
+   "Checkered",
    "",
-   "",
-   "Dark centre, faint red rim: the room closes around the seal."
+   "Infinite Zoom, Suckr",
+   "Chequers pulled into a star, in the deck's own colours."
   ],
   [
    3,
@@ -3641,8 +3455,8 @@
    "Red Gel Wall",
    "Gradient",
    "Dither>high",
-   "",
-   "Near-black red on the lamp side of the wall, crypt black on the other; the first gel is in."
+   "3Dster FX",
+   "Near-black red on the left, black on the right. The highs add grain. In front of it: a key, in 3D, moved by the bass."
   ],
   [
    3,
@@ -3651,11 +3465,11 @@
    "BED",
    5,
    "Blue Gel",
-   "Blue Gel Wall",
-   "Gradient",
-   "Dither>high",
+   "Mandala",
+   "Sine Wave",
    "",
-   "The far colour swaps to near-black blue on the opposite side: the lamp has changed sides of the room."
+   "PolarKaleido, Transform",
+   "Waves folded into a rosette, in the deck's own colours."
   ],
   [
    3,
@@ -3677,11 +3491,11 @@
    "BED",
    7,
    "The Lamp Goes",
-   "Last Ember Wall",
+   "Pinwheel",
    "Gradient",
-   "Dither>high",
    "",
-   "The last near-black red pooled at the centre, crypt black closing in from the edges."
+   "PolarKaleido, Twisted, Goo, Transform, 3Dster FX",
+   "A shaded pinwheel, wrung by the bass, in the deck's own colours. In front of it: a candle, in 3D, moved by the bass."
   ],
   [
    3,
@@ -3694,7 +3508,7 @@
    "Solid Color",
    "",
    "",
-   "Solid crypt black, the gels gone, nothing left on the wall."
+   "Black: the coloured light is gone."
   ],
   [
    3,
@@ -3704,10 +3518,10 @@
    1,
    "Chalk Circle",
    "Circle Sigils",
-   "Geometry Pattern Maker",
-   "Outer Scale>low",
-   "",
-   "Concentric bone circle-sigils tiling the floor, outer ring only, turning once a minute; the kick pushes them outward like a tide."
+   "Rings",
+   "Line Width>low",
+   "Transform",
+   "Ten fine rings in bone colour. The bass makes them thicker."
   ],
   [
    3,
@@ -3717,10 +3531,10 @@
    2,
    "Hour Struck",
    "Hex Sigil Tiles",
-   "Geometry Pattern Maker",
-   "Outer Scale>low",
+   "Solid Color",
    "",
-   "The bible's hexagon sigil tiles in bone, twelve lines, slow global rotation; the kick drives them outward."
+   "Shape Mask, Shape Mask, Infinite Zoom, Transform",
+   "Hexagon frames in bone colour, one inside the next, turning and growing slowly towards you. They swell with the bass."
   ],
   [
    3,
@@ -3730,10 +3544,10 @@
    3,
    "First Seal",
    "Square Seal Tiles",
-   "Geometry Pattern Maker",
-   "Out Edge S 2>high",
-   "",
-   "Nine nested bone squares, still, echoing the Kamea; highs soften the line edges like chalk dust."
+   "Lines",
+   "Width>low",
+   "Kaleidoscope, Transform",
+   "Square frames in bone colour, one inside the next. The bass makes them thicker."
   ],
   [
    3,
@@ -3743,10 +3557,10 @@
    4,
    "Red Gel",
    "Hex Under Red",
-   "Geometry Pattern Maker",
-   "Line Ammount>mid",
+   "Solid Color",
    "",
-   "The hexagon sigils turn faster under the red gel and the mids pack more lines into them."
+   "Shape Mask, Shape Mask, Infinite Zoom, Transform, Shape Mask",
+   "The hexagon frames again, turning a little faster and growing slowly towards you. They swell with the bass."
   ],
   [
    3,
@@ -3756,10 +3570,10 @@
    5,
    "Blue Gel",
    "Pentagon Kaleido",
-   "Geometry Pattern Maker",
-   "Outer Scale>low",
-   "Kaleidoscope",
-   "Pentagon sigils counter-rotating under the second gel, kaleidoscoped to four as the bible's blue-gel moment asks."
+   "Solid Color",
+   "",
+   "Shape Mask, Shape Mask, Infinite Zoom, Transform",
+   "Pentagon frames in bone colour, one inside the next, turning the other way and growing slowly towards you. They swell with the bass."
   ],
   [
    3,
@@ -3772,7 +3586,7 @@
    "Rings",
    "Size>low",
    "Bloom",
-   "Twenty-four thin bone rings that swell with every kick and bloom toward white, the web pulling at the seal."
+   "Twenty-four thin glowing rings in bone colour that swell with the bass."
   ],
   [
    3,
@@ -3784,8 +3598,8 @@
    "Bare Circle",
    "Rings",
    "Line Width>low",
-   "",
-   "One bare bone circle, closed, the web gone; its line breathes with the pulse."
+   "Shape Mask",
+   "One thin circle in bone colour, closed now. The bass makes it thicker."
   ],
   [
    3,
@@ -3798,7 +3612,7 @@
    "Solid Color",
    "",
    "",
-   "Explicit blank: the circle is empty, a near-invisible black so the grid has no hole."
+   "Almost nothing: the circle is gone."
   ],
   [
    3,
@@ -3811,7 +3625,7 @@
    "Rings",
    "Line Width>low",
    "",
-   "One chalk circle nine feet across with a 30-degree opening at the top, still being drawn; the line thickens with the pulse."
+   "One white chalk circle with a gap in it, not yet closed. The bass makes the line thicker."
   ],
   [
    3,
@@ -3824,7 +3638,7 @@
    "Checkered",
    "",
    "Transform",
-   "The three-by-three square of Saturn in verdigris, scaled by Transform to a small true square at the centre of the circle."
+   "The square of Saturn, three by three fields in dull green, in the middle."
   ],
   [
    3,
@@ -3837,7 +3651,7 @@
    "Checkered",
    "",
    "Transform, Edge Detection",
-   "The Kamea drawn as a verdigris line grid: Edge Detection reduces the tiles to their rules, the seal written rather than filled."
+   "The square of Saturn drawn in thin green lines."
   ],
   [
    3,
@@ -3846,11 +3660,11 @@
    "FIGURE",
    4,
    "Red Gel",
-   "Kamea Tilted",
-   "Checkered",
+   "Do Not Open",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
    "",
-   "Transform",
-   "The verdigris square tilted twelve degrees, the only colour the red gel cannot make, so it looks older than the light."
+   "The same thing in the same place, as a wire model; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    3,
@@ -3863,7 +3677,7 @@
    "Checkered",
    "",
    "Transform, Mirror Quad",
-   "The Kamea moved into the top-left quadrant and mirrored four ways, the seal multiplied to four and no further."
+   "The square of Saturn four times, once in each quarter of the picture."
   ],
   [
    3,
@@ -3876,7 +3690,7 @@
    "Spiral",
    "Zoom>low",
    "Trails",
-   "The verdigris seal set turning and branching, trailing, the one animated figure: the recipe is working."
+   "A green three-armed spiral that turns and leaves a trail: the seal at work. The bass makes it larger."
   ],
   [
    3,
@@ -3885,11 +3699,11 @@
    "FIGURE",
    7,
    "The Lamp Goes",
-   "Verdigris Point",
-   "Shaper",
-   "Scale>low",
+   "Going Out",
+   "3Dster",
+   "Drive>low, Explode>low",
    "",
-   "A single verdigris point at the centre that stays when the lamp goes, swelling only slightly with the kick."
+   "The same thing in the same place, as a cloud of points; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    3,
@@ -3902,7 +3716,7 @@
    "Solid Color",
    "",
    "",
-   "Explicit blank: the seal and the point have gone."
+   "Almost nothing: the seal is gone."
   ],
   [
    3,
@@ -3915,7 +3729,7 @@
    "Gradient",
    "",
    "Transform",
-   "The Lamp of the Art as a hard-stepped red disc pushed to the left edge, lit from the wrong side of the room."
+   "The lamp of the art: a hard-edged red light at the left."
   ],
   [
    3,
@@ -3928,7 +3742,7 @@
    "Stroboscope",
    "",
    "",
-   "A hard chalk flash with no fade, the hour as a blade; OFF phase transparent so the room stays."
+   "White light that slowly comes and goes: the hour strikes."
   ],
   [
    3,
@@ -3941,7 +3755,7 @@
    "Gradient",
    "Dither>high",
    "Transform",
-   "The lamp has moved to the right side of the room, a soft red pool; hiss dithers its edge."
+   "The lamp has moved: a soft red light at the right. The highs add grain to it."
   ],
   [
    3,
@@ -3954,7 +3768,7 @@
    "Gradient",
    "",
    "",
-   "A hard stepped cut: half the frame Argento red, half clear, dithered on the edge, the lamp on one side of the room."
+   "A hard edge down the middle: red on the left, clear on the right."
   ],
   [
    3,
@@ -3967,7 +3781,7 @@
    "Stroboscope",
    "Frequency>mid",
    "",
-   "Gel blue pulsing with a fade, roughly one flash per bar, quickening as the mids build."
+   "Blue light that slowly comes and goes. The mids make it quicker."
   ],
   [
    3,
@@ -3980,7 +3794,7 @@
    "Stroboscope",
    "Frequency>mid",
    "",
-   "Gel blue strobing on the bar while the red moves to AURA, one source per clip."
+   "Blue light that slowly comes and goes, quicker than before. The mids make it quicker still."
   ],
   [
    3,
@@ -3993,7 +3807,7 @@
    "Stroboscope",
    "",
    "Shape Mask",
-   "The lamp guttering: a fast faded red flicker masked to a soft off-centre circle at low opacity, the flicker-reel substitute."
+   "A round red light off the middle that comes and goes: the lamp is dying."
   ],
   [
    3,
@@ -4006,7 +3820,7 @@
    "Solid Color",
    "",
    "",
-   "Explicit blank: the lamp is out."
+   "Almost nothing: the lamp is out."
   ],
   [
    3,
@@ -4018,8 +3832,8 @@
    "Primo Tempo",
    "Text Block",
    "",
-   "",
-   "The Rome 1977 intertitle in Bodoni caps tracked wide, chalk, held at the top so it never sits on the circle."
+   "Drop Shadow, Drop Shadow",
+   "The Italian title card, in widely spaced capitals at the top."
   ],
   [
    3,
@@ -4031,8 +3845,8 @@
    "First Hour Card",
    "Text Block",
    "",
-   "",
-   "The planetary hour named in Engravers MT, two short chalk lines at the top of the frame."
+   "Drop Shadow, Drop Shadow",
+   "The day and the hour, in white at the top."
   ],
   [
    3,
@@ -4044,8 +3858,8 @@
    "Kamea Numbers",
    "Text Block",
    "",
-   "",
-   "The square that sums to fifteen every way, read as three chalk lines above the seal."
+   "Drop Shadow, Drop Shadow",
+   "The numbers of the square. They add up to fifteen in every direction."
   ],
   [
    3,
@@ -4057,8 +3871,8 @@
    "Non Aprire",
    "Text Block",
    "",
-   "",
-   "The Italian intertitle, DO NOT OPEN, Bodoni caps tracked wide, chalk never red."
+   "Drop Shadow, Drop Shadow",
+   "A warning in Italian: do not open."
   ],
   [
    3,
@@ -4070,8 +3884,8 @@
    "Red Then Blue",
    "Text Block",
    "",
-   "",
-   "The recipe's stage direction in Engravers MT, two chalk lines above the mirrored seal."
+   "Drop Shadow, Drop Shadow",
+   "The instruction for the lamp: first red, then blue."
   ],
   [
    3,
@@ -4083,8 +3897,8 @@
    "I Conjure Thee",
    "Text Block",
    "",
-   "",
-   "The only Text Animator in the deck: the conjuration typed on letter by letter in Perpetua Titling, chalk."
+   "Drop Shadow, Drop Shadow",
+   "The conjuration, in white capitals at the top."
   ],
   [
    3,
@@ -4096,8 +3910,8 @@
    "Non Guardare",
    "Text Block",
    "",
-   "",
-   "The warning and its Italian echo, DO NOT LOOK, in chalk above the dying lamp."
+   "Drop Shadow, Drop Shadow",
+   "The warning, and its Italian echo: do not look."
   ],
   [
    3,
@@ -4109,8 +3923,8 @@
    "Licence Fine",
    "Text Block",
    "",
-   "",
-   "The closing intertitle dead centre because nothing else is in the room: LICENCE TO DEPART with FINE beneath it."
+   "Drop Shadow, Drop Shadow",
+   "The closing card, in the middle: licence to depart, and the end."
   ],
   [
    3,
@@ -4123,7 +3937,7 @@
    "Solid Color",
    "",
    "",
-   "Explicit blank: no gel yet, a near-invisible crypt-black overlay that keeps the grid whole."
+   "Almost nothing: no coloured light yet."
   ],
   [
    3,
@@ -4136,7 +3950,7 @@
    "Solid Color",
    "",
    "",
-   "Explicit blank for the hour; the gels are not yet swapped in."
+   "Almost nothing: no coloured light yet."
   ],
   [
    3,
@@ -4149,7 +3963,7 @@
    "Solid Color",
    "",
    "",
-   "Explicit blank; the seal is lit by the lamp alone."
+   "Almost nothing: a trace of black."
   ],
   [
    3,
@@ -4162,7 +3976,7 @@
    "Solid Color",
    "",
    "",
-   "Gel red overlay at thirty-five percent, the whole room under the first gel."
+   "A red wash over the whole picture."
   ],
   [
    3,
@@ -4175,7 +3989,7 @@
    "Solid Color",
    "",
    "",
-   "Gel blue overlay at twenty-five percent, the counter-light from the wrong side."
+   "A blue wash over the whole picture."
   ],
   [
    3,
@@ -4188,7 +4002,7 @@
    "Gradient",
    "Dither>high",
    "",
-   "Gel red to gel blue at thirty percent, red and blue meeting in the middle of the frame only here."
+   "Red on the left and blue on the right, meeting in the middle. The highs add grain."
   ],
   [
    3,
@@ -4201,7 +4015,7 @@
    "Solid Color",
    "",
    "",
-   "The red gel wash held but dimmer than in Red Gel; the light is leaving the room."
+   "The red wash again, weaker."
   ],
   [
    3,
@@ -4214,7 +4028,7 @@
    "Solid Color",
    "",
    "",
-   "Explicit blank; no gel over the end card."
+   "Almost nothing: no coloured light over the last card."
   ],
   [
    3,
@@ -4227,7 +4041,7 @@
    "Static",
    "",
    "",
-   "Colour static at ten percent, the Rome print lab's grain over everything."
+   "Faint coloured grain, like an old film print."
   ],
   [
    3,
@@ -4240,7 +4054,7 @@
    "Static",
    "",
    "",
-   "Two-tone static at twenty percent for the one bar the hour sounds, the print roughened."
+   "Coarse black and white grain while the hour strikes."
   ],
   [
    3,
@@ -4253,7 +4067,7 @@
    "Checkered",
    "",
    "",
-   "A fine bone registration grid at six percent, the print lab's ruled sheet under the seal."
+   "A very fine grid in bone colour, like a printer's register sheet."
   ],
   [
    3,
@@ -4266,7 +4080,7 @@
    "Static",
    "",
    "",
-   "The print grain continues under the red gel."
+   "The coloured grain again, under the red."
   ],
   [
    3,
@@ -4279,7 +4093,7 @@
    "Static",
    "",
    "",
-   "The print grain continues under the blue gel."
+   "The coloured grain again, under the blue."
   ],
   [
    3,
@@ -4292,7 +4106,7 @@
    "Static",
    "",
    "",
-   "The print grain a touch rougher at the peak."
+   "The coloured grain, a little rougher."
   ],
   [
    3,
@@ -4305,7 +4119,7 @@
    "Static",
    "",
    "",
-   "Greyscale static as the colour drains from the print."
+   "Grey grain: the colour leaves the print."
   ],
   [
    3,
@@ -4318,7 +4132,7 @@
    "Static",
    "",
    "",
-   "The faintest greyscale grain, the reel running out behind FINE."
+   "The faintest grey grain: the reel runs out."
   ],
   [
    3,
@@ -4331,7 +4145,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "The bone oscilloscope at the bottom edge, the only element allowed to look like music."
+   "A wave in bone colour along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    3,
@@ -4344,7 +4158,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Same bone scope, lifted a hair for the strike."
+   "A wave in bone colour along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    3,
@@ -4357,7 +4171,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Same bone scope at the bottom edge."
+   "A wave in bone colour along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    3,
@@ -4370,7 +4184,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Same bone scope; it stays bone under the red gel."
+   "A wave in bone colour along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    3,
@@ -4383,7 +4197,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Same bone scope; it stays bone under the blue gel."
+   "A wave in bone colour along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    3,
@@ -4396,7 +4210,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Same bone scope at the peak."
+   "A wave in bone colour along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    3,
@@ -4409,7 +4223,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Same scope in a dimmer bone as the lamp goes."
+   "A wave in darker bone colour along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    3,
@@ -4422,7 +4236,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Frequency>high",
    "",
-   "Same bone scope, dropped to the very bottom edge under FINE."
+   "A wave in bone colour along the bottom. The mids make it swing wider, the highs draw its waves closer together."
   ],
   [
    4,
@@ -4431,11 +4245,11 @@
    "BED",
    1,
    "Sailing By",
-   "Night Swell",
-   "Line Scape",
-   "Height>low",
+   "Hills",
+   "Sine Wave",
    "",
-   "The North Sea as a slow wireframe floor; the sub band is a tide, never a flash."
+   "Transform, 3Dster FX",
+   "Rows of hills passing, in the deck's own colours. In front of it: a radio, in 3D, moved by the bass."
   ],
   [
    4,
@@ -4448,7 +4262,7 @@
    "Line Scape",
    "Height>low",
    "",
-   "The sea rising and jagged; the kick pushes the swell higher."
+   "The rising sea as jagged lines. The bass pushes the swell higher."
   ],
   [
    4,
@@ -4457,11 +4271,11 @@
    "BED",
    3,
    "Viking Utsire",
-   "Utsire Swell",
-   "Line Scape",
-   "Height>low",
+   "Zebra",
+   "Checkered",
    "",
-   "The litany begins; a steadier sea than the gale, still breathing on the sub."
+   "Wave Warp, Transform",
+   "Bands bent like a zebra's coat, in the deck's own colours."
   ],
   [
    4,
@@ -4470,11 +4284,11 @@
    "BED",
    4,
    "Dogger Fisher",
-   "Dogger Swell",
-   "Line Scape",
-   "",
-   "",
-   "A lower, shallower bank for the Dogger: the floor sits further down the frame."
+   "Ink",
+   "Sine Wave",
+   "Amplitude>low",
+   "Bendoscope, Transform, 3Dster FX",
+   "Waves folded into an ink blot, in the deck's own colours. In front of it: a ship, in 3D, moved by the bass."
   ],
   [
    4,
@@ -4486,8 +4300,8 @@
    "Bight Swell",
    "Line Scape",
    "Height>low",
-   "",
-   "The peak sea: steeper tilt, thicker line, the biggest push on the lows."
+   "3Dster FX",
+   "The sea again, in thicker lines. The bass pushes it up. In front of it: a lighthouse, in 3D, moved by the bass."
   ],
   [
    4,
@@ -4496,11 +4310,11 @@
    "BED",
    6,
    "Lundy Fastnet",
-   "Fastnet Swell",
-   "Line Scape",
-   "Height>low",
-   "",
-   "The comedown sea running a little diagonal, the swell easing."
+   "Strands",
+   "Sine Wave",
+   "Amplitude>low",
+   "Transform",
+   "Thick strands hanging and swaying, in the deck's own colours."
   ],
   [
    4,
@@ -4513,7 +4327,7 @@
    "Abstract Field",
    "Density>mid",
    "Tint",
-   "The wireframe sea gives way to a fog bank tinted long-wave black to swell grey, peaking at body so the fog-grey rock reads one step lighter; low-mids thicken it slowly."
+   "A bank of blue-grey fog. The mids make it denser."
   ],
   [
    4,
@@ -4522,11 +4336,11 @@
    "BED",
    8,
    "Fair Isle",
-   "Dawn Flat Sea",
-   "Line Scape",
+   "Silk",
+   "Abstract Field",
    "",
-   "",
-   "The sea gone flat at dawn; no sub drive, the tide has stopped."
+   "Tint, Kuwahara, Transform",
+   "A painted cloud, in the deck's own colours."
   ],
   [
    4,
@@ -4538,8 +4352,8 @@
    "Horizon Line",
    "Lines",
    "",
-   "",
-   "One still horizon so the lighthouse sweep is the only motion in the room."
+   "Shape Mask",
+   "One still grey line: the horizon."
   ],
   [
    4,
@@ -4552,7 +4366,7 @@
    "Sine Wave",
    "Amplitude>low, Fuzzyness>mid",
    "Wave Warp",
-   "Doubled line width, warped and stacking with the lows: the barograph in a gale."
+   "Two thick grey waves, bent out of shape: the barograph in a gale. The bass makes them swing wider, the mids blur them."
   ],
   [
    4,
@@ -4565,7 +4379,7 @@
    "Sine Wave",
    "Amplitude>low",
    "",
-   "The swell line and the barograph in one thin grey trace."
+   "Two thin grey waves. The bass makes them swing wider."
   ],
   [
    4,
@@ -4577,8 +4391,8 @@
    "Dogger Trace",
    "Sine Wave",
    "",
-   "",
-   "A tighter three-wave trace, the barograph reading a shorter sea."
+   "Shape Mask",
+   "Three thin grey waves, closer together: a shorter sea."
   ],
   [
    4,
@@ -4590,8 +4404,8 @@
    "Peak Barograph",
    "Sine Wave",
    "Amplitude>low",
-   "Trails",
-   "The swell at its tallest without swallowing the arcs or the title band; the pen leaves a shorter trace behind it."
+   "Trails, Shape Mask",
+   "Two grey waves that swing wider with the bass and leave a trail."
   ],
   [
    4,
@@ -4604,7 +4418,7 @@
    "Sine Wave",
    "Line Width>low",
    "",
-   "Four quieter waves; the lows thicken the pen rather than lift the sea."
+   "Four quiet grey waves. The bass makes them thicker."
   ],
   [
    4,
@@ -4613,11 +4427,11 @@
    "BODY",
    7,
    "Rockall Malin",
-   "Fog Swell",
-   "Sine Wave",
+   "Dark Sheet",
+   "Solid Color",
    "",
-   "",
-   "A faint, fuzzy swell half-lost in the fog; fader 2 is meant to drop here."
+   "Shape Mask, Transform",
+   "A dark sheet under the drawing, so that its lines and labels can be read over any pattern."
   ],
   [
    4,
@@ -4630,7 +4444,7 @@
    "Sine Wave",
    "",
    "",
-   "The bible's Blank: a nearly invisible flat trace so the grid has no hole."
+   "Almost nothing: a flat grey line."
   ],
   [
    4,
@@ -4639,11 +4453,11 @@
    "FIGURE",
    1,
    "Sailing By",
-   "Lamp Pulse Ring",
-   "Rings",
-   "Size>low",
+   "Long Wave",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
    "",
-   "A single fog ring swelling a hair on the lows, slow release: the lighthouse heard more than seen. Build: drop the FFT and put Size on the four-bar Timeline."
+   "The same thing in the same place, in outline; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    4,
@@ -4656,7 +4470,7 @@
    "Rings",
    "Size>low",
    "Trails",
-   "Four pulses leaving ghosts, swelling slowly on the lows, the lighthouse heard more than seen. Build: Size on the four-bar Timeline."
+   "Four grey rings that swell with the bass and leave a trail."
   ],
   [
    4,
@@ -4669,7 +4483,7 @@
    "Rings",
    "Size>low",
    "",
-   "Two fog rings for Viking and North Utsire, swelling slowly, the count starting. Build: Size on the four-bar Timeline."
+   "Two grey rings, one for Viking and one for North Utsire. They swell with the bass."
   ],
   [
    4,
@@ -4678,11 +4492,11 @@
    "FIGURE",
    4,
    "Dogger Fisher",
-   "Drifting Buoys",
-   "Metaballs",
-   "Size>low",
+   "Dogger, Fisher",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
    "",
-   "A few fog points drifting slowly across: the buoys on the card."
+   "The same thing in the same place, as a wire model; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    4,
@@ -4691,11 +4505,11 @@
    "FIGURE",
    5,
    "German Bight",
-   "Bight Pulse Arcs",
-   "Rings",
-   "Size>low",
+   "Lighthouse",
+   "3Dster",
+   "Turn>mid, Drive>low, Explode>low",
    "",
-   "Six fog rings opened into stepped arcs, swelling slowly: the pulse at full reach. Build: Size on the four-bar Timeline."
+   "The same thing in the same place, as a cloud of points; the bass throws it outwards. The crossfader fades from the thing to this."
   ],
   [
    4,
@@ -4708,7 +4522,7 @@
    "Rings",
    "Size>low",
    "",
-   "Alternating half-arcs swelling slowly, the light vessel's marks on the chart. Build: Size on the four-bar Timeline."
+   "Three grey half-rings, each turned against the next. They swell with the bass."
   ],
   [
    4,
@@ -4717,11 +4531,11 @@
    "FIGURE",
    7,
    "Rockall Malin",
-   "Rockall Rock",
-   "Shaper",
+   "Lighthouse Lens",
+   "Path Picture",
+   "Drive>low, Glow>low",
    "",
-   "Transform",
-   "A hatched fog shape squashed to 60% height: the rock that is not a sea area."
+   "A researched drawing of the real machine. Light runs through its lines, brighter with the bass."
   ],
   [
    4,
@@ -4734,7 +4548,7 @@
    "Solid Color",
    "",
    "",
-   "The bible's Blank: a 4% fog lift, nearly invisible, no hole in the grid."
+   "Almost nothing: a trace of fog."
   ],
   [
    4,
@@ -4744,10 +4558,10 @@
    1,
    "Sailing By",
    "Lighthouse Wedge",
-   "Rings",
+   "Solid Color",
    "",
-   "SearchLight",
-   "The lamp wedge, SearchLight for blur only. Build: drive Rings Rotation with a 10 s looping Timeline -180 to 180 for Fl(2) W 10s; static -90 in all four wedge columns so the lamp never jumps."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "The lamp of the lighthouse, turning."
   ],
   [
    4,
@@ -4760,7 +4574,7 @@
    "Stroboscope",
    "",
    "",
-   "The published character as a slow faded lamp flash with a long OFF phase. Rig: verify 0.02 fires slower than once per 5 s, raise only until it does. Build: Frequency on a 10 s Timeline, 0.5 for 1 s then 0 for 9 s, for Fl(2)."
+   "Warm light that rises and fades very slowly."
   ],
   [
    4,
@@ -4770,10 +4584,10 @@
    3,
    "Viking Utsire",
    "Utsire Wedge",
-   "Rings",
+   "Solid Color",
    "",
-   "",
-   "The lamp wedge, same -90 rest angle as column 1 so it does not jump. Build: Rings Rotation on the 10 s looping Timeline -180 to 180."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "The lamp of the lighthouse, turning."
   ],
   [
    4,
@@ -4786,7 +4600,7 @@
    "Stroboscope",
    "",
    "",
-   "The light vessel's character, slow and faded, long OFF phase. Rig: verify 0.02 fires slower than once per 5 s. Build: Frequency on a 10 s Timeline, 0.5 for 1 s then 0 for 9 s."
+   "The light vessel: warm light that rises and fades very slowly."
   ],
   [
    4,
@@ -4796,10 +4610,10 @@
    5,
    "German Bight",
    "Bight Beam",
-   "Rings",
+   "Solid Color",
    "",
-   "SearchLight",
-   "A slightly wider, brighter wedge at the peak, SearchLight for blur only, -90 rest angle. Build: Rings Rotation on the 10 s looping Timeline -180 to 180."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "The lamp of the lighthouse, turning, with a wider beam."
   ],
   [
    4,
@@ -4812,7 +4626,7 @@
    "Stroboscope",
    "",
    "",
-   "Fastnet's character as a faded lamp flash, long OFF phase. Rig: verify 0.02 fires slower than once per 5 s. Build: Frequency on a 10 s Timeline, 0.5 for 1 s then 0 for 9 s."
+   "The Fastnet light: warm light that rises and fades very slowly."
   ],
   [
    4,
@@ -4822,10 +4636,10 @@
    7,
    "Rockall Malin",
    "Fog Lamp",
-   "Rings",
+   "Solid Color",
    "",
-   "Blur",
-   "The wedge diffused by fog, same -90 rest angle: the lamp seen through weather. Build: Rings Rotation on the 10 s looping Timeline -180 to 180."
+   "Radar, Transform, Infinite Zoom, Transform",
+   "The lamp seen through fog: wide, slow and faint."
   ],
   [
    4,
@@ -4838,7 +4652,7 @@
    "Gradient",
    "",
    "",
-   "Lamp colour fading to clear at the bible's 6%: first light under the lighthouse, light only, no flash, no second warm thing."
+   "A very faint warm tone from the top: first light."
   ],
   [
    4,
@@ -4850,8 +4664,8 @@
    "At 0048 Long Wave",
    "Text Block",
    "",
-   "",
-   "The time and the band, low on the card, under the sea."
+   "Drop Shadow, Drop Shadow",
+   "The time and the waveband, low in the picture."
   ],
   [
    4,
@@ -4863,8 +4677,8 @@
    "Gale Card",
    "Text Block",
    "",
-   "",
-   "The only Text Block: wind, weather, sea, visibility in card white landing on the hit; the gale red lives in the layer 6 wash and nowhere else."
+   "Drop Shadow, Drop Shadow",
+   "The gale warning in the middle: wind, weather, sea and visibility."
   ],
   [
    4,
@@ -4876,8 +4690,8 @@
    "Viking Utsire",
    "Text Block",
    "",
-   "",
-   "First sea area, card white, high on the card off the figure."
+   "Drop Shadow, Drop Shadow",
+   "The first sea areas, at the top."
   ],
   [
    4,
@@ -4889,8 +4703,8 @@
    "Dogger Fisher",
    "Text Block",
    "",
-   "",
-   "Second sea area, low on the card so the buoys own the middle."
+   "Drop Shadow, Drop Shadow",
+   "The next sea areas, low in the picture."
   ],
   [
    4,
@@ -4902,8 +4716,8 @@
    "German Bight",
    "Text Block",
    "",
-   "",
-   "The title sea area, high on the card above the arcs."
+   "Drop Shadow, Drop Shadow",
+   "The sea area that gives the deck its name, at the top."
   ],
   [
    4,
@@ -4915,8 +4729,8 @@
    "Lundy Fastnet",
    "Text Block",
    "",
-   "",
-   "Sea area low on the card, the litany walking west."
+   "Drop Shadow, Drop Shadow",
+   "The next sea areas, further west, low in the picture."
   ],
   [
    4,
@@ -4928,8 +4742,8 @@
    "Rockall Malin",
    "Text Block",
    "",
-   "",
-   "Last full sea area, high on the card above the rock."
+   "Drop Shadow, Drop Shadow",
+   "The last sea areas, under the drawing."
   ],
   [
    4,
@@ -4941,8 +4755,8 @@
    "Losing Identity",
    "Text Block",
    "",
-   "",
-   "The last line of the night, low on the card, pressed on the last beat."
+   "Drop Shadow, Drop Shadow",
+   "The last line of the night, low in the picture."
   ],
   [
    4,
@@ -4955,7 +4769,7 @@
    "Gradient",
    "",
    "",
-   "A faint lift at the horizon and long-wave black at the edges closes the room."
+   "A faint grey light in the middle, dark at the edges."
   ],
   [
    4,
@@ -4968,7 +4782,7 @@
    "Solid Color",
    "",
    "",
-   "Storm cone red over the room at the bible's 6%: a warning, not blood."
+   "A faint red wash: a warning."
   ],
   [
    4,
@@ -4981,7 +4795,7 @@
    "Gradient",
    "",
    "",
-   "The horizon lift and dark edge of the opening, carried into the litany."
+   "A faint grey light in the middle, dark at the edges."
   ],
   [
    4,
@@ -4994,7 +4808,7 @@
    "Gradient",
    "Dither>high",
    "",
-   "Port red left, starboard green right at 10%; hi-hats dither it like hiss."
+   "Faint red on the left and green on the right, like a ship's lights. The highs add grain."
   ],
   [
    4,
@@ -5007,7 +4821,7 @@
    "Gradient",
    "Dither>high",
    "",
-   "Port and starboard a touch stronger at the peak; highs dither it."
+   "The red on the left and the green on the right, a little stronger. The highs add grain."
   ],
   [
    4,
@@ -5020,7 +4834,7 @@
    "Gradient",
    "",
    "",
-   "Port and starboard lights, the frame still sailing."
+   "Faint red on the left and green on the right, like a ship's lights."
   ],
   [
    4,
@@ -5033,7 +4847,7 @@
    "Gradient",
    "",
    "",
-   "A horizon lift matched to the others; the closing of the room is the bank-A Vignette effect the bible assigns to this moment, not this layer."
+   "A faint grey light in the middle, dark at the edges."
   ],
   [
    4,
@@ -5046,7 +4860,7 @@
    "Gradient",
    "",
    "",
-   "Pre-dawn blue-grey over long-wave black: the room opening to morning."
+   "Blue-grey light from the top: the sky before dawn."
   ],
   [
    4,
@@ -5059,7 +4873,7 @@
    "Static",
    "",
    "",
-   "198 kHz hiss as grey noise; no film grain in this deck."
+   "Faint grey noise: the hiss of long wave."
   ],
   [
    4,
@@ -5072,7 +4886,7 @@
    "Static",
    "",
    "",
-   "The hiss thickens with the gale."
+   "The hiss, louder in the gale."
   ],
   [
    4,
@@ -5085,7 +4899,7 @@
    "Static",
    "",
    "",
-   "Steady long-wave hiss under the reading."
+   "The hiss of long wave, under the reading."
   ],
   [
    4,
@@ -5098,7 +4912,7 @@
    "Lines",
    "Fuzzyness>high",
    "",
-   "Rain later: vertical soft lines swap in for the hiss, never both at once."
+   "Soft upright lines: rain. The highs blur them."
   ],
   [
    4,
@@ -5111,7 +4925,7 @@
    "Static",
    "",
    "",
-   "Hiss back in for the peak, a shade louder."
+   "The hiss again, a little louder."
   ],
   [
    4,
@@ -5124,7 +4938,7 @@
    "Static",
    "",
    "",
-   "Steady hiss for the comedown."
+   "The hiss of long wave."
   ],
   [
    4,
@@ -5137,7 +4951,7 @@
    "Lines",
    "Fuzzyness>high",
    "",
-   "Rain in the fog; hi-hats soften the lines in place like Dogger Rain, never re-space them, never hiss and rain together."
+   "Soft upright lines: rain in the fog. The highs blur them."
   ],
   [
    4,
@@ -5150,7 +4964,7 @@
    "Static",
    "",
    "",
-   "The hiss fading as the broadcast closes."
+   "The hiss, almost gone."
   ],
   [
    4,
@@ -5163,7 +4977,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Fuzzyness>high",
    "",
-   "The bridge-radar green readout pinned to the bottom edge, the one honest element; period fixed, hats fuzz the trace, never re-period it."
+   "The barograph: a green wave along the top. The mids make it swing wider, the highs blur it."
   ],
   [
    4,
@@ -5176,7 +4990,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Fuzzyness>high",
    "",
-   "Same readout, lifted a touch off the bottom edge for the gale; period fixed, hats fuzz the trace."
+   "The barograph: a green wave along the top. The mids make it swing wider, the highs blur it."
   ],
   [
    4,
@@ -5189,7 +5003,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Fuzzyness>high",
    "",
-   "The same green readout, unchanged, bottom edge."
+   "The barograph: a green wave along the top. The mids make it swing wider, the highs blur it."
   ],
   [
    4,
@@ -5202,7 +5016,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Fuzzyness>high",
    "",
-   "The same green readout, bottom edge."
+   "The barograph: a green wave along the top. The mids make it swing wider, the highs blur it."
   ],
   [
    4,
@@ -5215,7 +5029,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Fuzzyness>high",
    "",
-   "The same green readout, bottom edge."
+   "The barograph: a green wave along the top. The mids make it swing wider, the highs blur it."
   ],
   [
    4,
@@ -5228,7 +5042,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Fuzzyness>high",
    "",
-   "The same green readout, bottom edge."
+   "The barograph: a green wave along the top. The mids make it swing wider, the highs blur it."
   ],
   [
    4,
@@ -5241,7 +5055,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Fuzzyness>high",
    "",
-   "The same green readout, the only thing admitting there is music."
+   "The barograph: a green wave along the top. The mids make it swing wider, the highs blur it."
   ],
   [
    4,
@@ -5254,7 +5068,7 @@
    "Sine Wave",
    "Amplitude>mid, Line Width>low, Fuzzyness>high",
    "",
-   "The same green readout, dropped to the very bottom edge for dawn."
+   "The barograph: a green wave along the top. The mids make it swing wider, the highs blur it."
   ]
  ]
 }

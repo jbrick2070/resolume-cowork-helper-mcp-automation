@@ -199,4 +199,4 @@ private:
 };
 
 static CFFGLPluginInfo PluginInfo( PluginFactory< PathOne >, kSource ? "PONS" : "PONE", kSource ? "Path One Source" : "Path One", 2, 1, 1, 0,
-								   kSource ? FF_SOURCE : FF_EFFECT, "Five generators and three effects in one", "Path / Res_Fable" );
+								   kSource ? FF_SOURCE : FF_EFFECT, "Five generators and three effects in one", PATH_ABOUT );

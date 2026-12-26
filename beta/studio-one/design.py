@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+raise SystemExit("Kept here as a record of how this pack was made. It is not meant to be run from this repository.")
 """
 design.py - STUDIO ONE, a stock-only Avenue 7.28.1 instrument for the 1938
 Mercury War of the Worlds broadcast, from two of the performer's docs:
@@ -326,10 +327,10 @@ def deck1():
             "world": ("CBS Studio One, fourth floor, 485 Madison Avenue, 8:00 pm, Sunday 30 October 1938: "
                       "a windowless, double-height room of microphones, music stands and a foley table "
                       "that looks like a machine shop. Silver-gelatin newsreel light - charcoal blacks, "
-                      "ivory highlights, soft halation round the practical lamps - and one amber, the "
-                      "glow of the board behind the glass. The RCA 44-BX is the hero object, a chrome "
-                      "diamond that hears front and back and nothing at its sides. Typed copy in "
-                      "Courier, the network's serif for the opening."),
+                      "ivory highlights, soft halation round the practical lamps - and one amber, the glow "
+                      "of the board behind the glass. The RCA 44-BX is the hero object, drawn as an "
+                      "eight-sided grille of chrome bars; it hears front and back and nothing at its "
+                      "sides. Typed copy in Courier, the network's serif for the opening."),
             "palette": [{"role": "bed", "hex": "#121212", "why": "Charcoal: no daylight reaches this room."},
                         {"role": "body", "hex": "#e9e1cf", "why": "Ivory highlights on chrome and paper."},
                         {"role": "figure", "hex": "#8a857a", "why": "Warm grey for iron, wood and wool."},
@@ -341,12 +342,15 @@ def deck1():
                             "FIGURE-8", "JAR + IRON POT", "GIANT-CUBE MACHINE", "27 MUSICIANS",
                             "CONTROL BOOTH", "DEAD AIR", "MERCURY THEATRE", "STUDIO ONE"],
             "moments": [
-                "Roll it: Scene Launch 2 on the downbeat, tap the row-5 TEXT pad so ROLL IT retypes, and hold the "
-                "row-3 FIGURE pad so the lathe disc turns under Nora's arm.",
-                "Foley: Scene Launch 4 and turn Device knob 6 (ECHO) up so the jar lid leaves rings in the "
-                "iron pot; tap STUTTER on each scrape.",
-                "Dead air: walk UP to column 8 on the loudest moment of the track, let the room freeze for a full "
-                "phrase, then fire Scene Launch 1 to come back on air."],
+                "Roll it: pull fader 5 down and press Scene Launch 2. On the first hit of the track push "
+                "fader 5 up: ROLL IT, big, beside the microphone. Pull fader 1: the strands go; the "
+                "microphone, the rings and the words stay.",
+                "Foley table: Scene Launch 4. The dots swell with the bass. Turn Device knob 6 (ECHO) up: "
+                "they leave trails. Turn Device knob 4 up and press STUTTER: the picture moves in steps. "
+                "BANK LOCK (CLEAN) ends both.",
+                "Dead air: from The Glass press UP at the loudest moment. One grey microphone, three dots "
+                "and the amber line are left; pull fader 8 and the line goes too. Fader 8 up and PLAY: "
+                "back on air."],
             "clips": C}
 
 
@@ -445,11 +449,12 @@ def deck2():
           text(8, "FORTY PEOPLE\nMARTIAL LAW", size=0.8),
           blank(6, 8), grain(8), strip(8)]
     return {"name": "Grovers Mill", "slug": "grovers-mill", "theme": "account",
-            "world": ("The accounts, exactly as the soundtrack gives them: the observatory, the Wilmuth farm, "
-                      "the hum, the cap turning, the feelers in bad light, the heat ray from the mirror, the "
-                      "dead line, forty people. Every scene here is inside a reconstruction, so the optical "
-                      "soundtrack strip runs down the left edge. Night is charcoal-to-grey; the light is car "
-                      "headlights and one beam. The crowd is silhouettes; Phillips is never shown dead."),
+            "world": ("The accounts, exactly as the soundtrack gives them: the observatory, the Wilmuth "
+                      "farm, the hum, the cap turning, the feelers in bad light, the heat ray from the "
+                      "mirror, the dead line, forty people. Every scene here is inside a reconstruction, "
+                      "so the optical soundtrack strip, a cream line, runs along the top once PLAY has "
+                      "started it. Night is charcoal-to-grey; the light is car headlights and one beam. "
+                      "The crowd is only a row of dark heads, and Phillips is never shown dead."),
             "palette": [{"role": "bed", "hex": "#121212", "why": "New Jersey night."},
                         {"role": "body", "hex": "#e9e1cf", "why": "Headlights, the cylinder's pale ribs, the beam."},
                         {"role": "figure", "hex": "#8a857a", "why": "Feelers and smoke in warm grey."},
@@ -461,12 +466,13 @@ def deck2():
                             "SOMETHING'S WRIGGLING", "A JET OF FLAME", "UNABLE TO CONTINUE",
                             "FORTY PEOPLE", "MARTIAL LAW", "PRINCETON", "PIERSON", "PHILLIPS"],
             "moments": [
-                "The cap: Scene Launch 4, hold the row-3 FIGURE pad so the cap turns on the mids, and ride the "
-                "Device knob 3 (SPACE) with TUNNEL lit to pull the cylinder's ribs inward.",
-                "Heat ray: Scene Launch 5 then UP to Heat Ray on the drop; the beam's width follows the kick. "
-                "Tap STROBE on the hit only, never twice in a bar.",
-                "Field lost: UP to column 7 mid-phrase so the picture cuts to black under the strip, hold a full "
-                "bar of nothing, then Scene Launch 1 of deck 1 to return to the studio."],
+                "The cap: Scene Launch 4. The chequers twist tighter with the bass. Turn Device knob 3 "
+                "down, press TUNNEL and turn the knob up slowly: the picture runs down a tube. Press "
+                "TUNNEL again before the next caption.",
+                "Heat ray: Scene Launch 5, then UP on the drop. One white beam crosses the picture and "
+                "gets wider with every kick. Take it away with fader 3 and push it back for the next drop.",
+                "Field lost: UP from Heat Ray in the middle of a phrase. The picture goes black; the words "
+                "and the sound line stay. Leave it for a bar, then LEFT and PLAY: back to the studio."],
             "clips": C}
 
 
@@ -571,11 +577,12 @@ def deck3():
                why="Real time, never the play's time."),
           blank(6, 8), grain(8), vu(8, amp=0.07)]
     return {"name": "The Visitors", "slug": "visitors", "theme": "takeover",
-            "world": ("The r04 alternate history: the invasion is real, and two visitors with FCC credentials "
-                      "make the broadcasters call it theatre. They never speak, never hurry, never touch first; "
-                      "they knock while holding the keys. A black sedan at the curb, a brass revolving door, a "
-                      "card read with moving lips, a latch, a bare ridged hand on the board, and the red pencil. "
-                      "Red exists only on pencil marks: three clips in the whole composition."),
+            "world": ("The r04 alternate history: the invasion is real, and two visitors with FCC "
+                      "credentials make the broadcasters call it theatre. They never speak, never hurry, "
+                      "never touch first; they knock while holding the keys. A black sedan at the curb, a "
+                      "brass revolving door, a card read with moving lips, a latch, a bare ridged hand on "
+                      "the board, and the red pencil. Red exists only on pencil marks: in The Card, Red "
+                      "Line and Station Break, and once more in Next Week on the last deck."),
             "palette": [{"role": "bed", "hex": "#121212", "why": "Charcoal."},
                         {"role": "body", "hex": "#e9e1cf", "why": "Paper: cards, pages, the porthole."},
                         {"role": "figure", "hex": "#c41e1e", "why": "RED PENCIL ONLY. Three lines, nothing else."},
@@ -587,12 +594,14 @@ def deck3():
                             "YOU ARE LISTENING", "8:41 PM", "JOHN", "JOHN", "VISITORS' BOOK",
                             "FCC FIELD DIVISION", "CUSTODY", "REHEARSAL RACK", "NEXT WEEK"],
             "moments": [
-                "Red line: Scene Launch 6 with every effect off; hold the row-3 FIGURE pad so the red pencil "
-                "line appears only while you hold it, and let it go on the downbeat.",
-                "Station break: UP to column 7, pull fader 3 down to a third so the red line sits under "
-                "Doyle's microphone like a thought he cannot finish.",
-                "Clock held: column 8, push Track knob 8 (TIME) fully anticlockwise so every generator in "
-                "the room stops with the sweep hand; bring it back to centre to release."],
+                "Red line: Scene Launch 5, then UP, effects off. ACTIVATOR 2 takes the red pencil line "
+                "away, a second press brings it back: do that on the last word of a phrase. Leave the "
+                "button lit.",
+                "Station break: UP once more. The red line now lies under the microphone, on fader 3. Keep "
+                "it at a third while the voice is calm and push it up on the last word.",
+                "Clock held: UP to column 8. Almost nothing is left: a ring of dots, one grey clock hand, "
+                "8:41 PM and the amber line. Leave the effects off. Pull fader 8 for one phrase and the room "
+                "is nearly still. Then push it up again."],
             "clips": C}
 
 
@@ -677,11 +686,11 @@ def deck4():
           blank(6, 8), grain(8), strip(8, amp=0.05)]
     return {"name": "New York", "slug": "new-york", "theme": "account",
             "world": ("The second half's accounts: the battery in the Watchung Mountains, the bombers from "
-                      "Langham Field, the dive into the first machine, the roof of Broadcasting Building with "
-                      "smoke over the Hudson, fifty feet away, nineteen machines in Central Park with black "
-                      "birds wheeling, and the peaceful study. One column is not an account: The Window, the "
-                      "second proof - the avenue outside is wet, lit and untouched, so the strip gives way to "
-                      "the board's program line."),
+                      "Langham Field, the dive into the first machine, the roof of Broadcasting Building "
+                      "with smoke over the Hudson, fifty feet away, nineteen machines in Central Park, and "
+                      "the peaceful study. One column is not an account: The Window, the second proof - "
+                      "the avenue outside is wet, lit and untouched. Take the soundtrack strip out there "
+                      "with fader 8."),
             "palette": [{"role": "bed", "hex": "#121212", "why": "Night over the city."},
                         {"role": "body", "hex": "#8a857a", "why": "Machines, guns, skyline: grey."},
                         {"role": "figure", "hex": "#8a857a", "why": "Smoke and cowls."},
@@ -694,12 +703,14 @@ def deck4():
                             "NINETEEN MACHINES", "CENTRAL PARK", "PEACEFUL STUDY", "PRINCETON",
                             "THE HUDSON", "BAYONNE"],
             "moments": [
-                "The dive: Scene Launch 3 on the build and push Track knob 8 (TIME) past three-quarters so the "
-                "nose glazing rushes; drop it to centre on the impact.",
-                "The window: UP from The Roof to The Window on the drop - smoke cuts to a wet, lit, untouched "
-                "avenue. Hold it; that is the proof.",
-                "Nineteen: column 7, Device knob 3 (SPACE) at a third with MIRROR QUAD lit so the row of machines "
-                "multiplies; release on the line about the birds."],
+                "The dive: Scene Launch 3. Triangle and diamond rush at you and swell with the bass. Turn "
+                "Device knob 6 (ECHO) up through the build: the shapes leave trails. Back to zero on the "
+                "impact.",
+                "The window: Scene Launch 5 (Black Smoke), then UP on the drop: a row of eight amber "
+                "lamps, THE AVENUE UNTOUCHED. The avenue is real, so pull fader 8: no soundtrack strip "
+                "here. Push it up again for Nineteen.",
+                "Nineteen: UP to column 7. Turn Device knob 3 up and press MIRROR QUAD: four machines, "
+                "mirrored. Press it again and the caption can be read."],
             "clips": C}
 
 
@@ -798,12 +809,15 @@ def deck5():
                             "PRINTED, NOT BROADCAST", "EVERYONE FORGETS", "THE RECORD DOESN'T",
                             "NEXT WEEK", "CHASE AND SANBORN HOUR", "OCTOBER 31, 1938"],
             "moments": [
-                "Doors: Scene Launch 1 on the last hit of a track; the uniforms' edges shiver on the mids. "
-                "Tap STROBE once for the doors.",
-                "Headlines to two percent: Scene Launch 4, hold it for a phrase, then UP to Two Percent so the "
-                "front page collapses to one thin bar.",
-                "The disc: walk UP to column 7, pull every fader but 2, 3 and 8, and let the strip carry the "
-                "music out; then UP to Next Week and BLACKOUT on the last beat."],
+                "Doors: press PLAY on the last hit of a track. The picture goes dark: a white quarter of a "
+                "clock, a bright doorway, four dark figures. The door opens wider with the bass. After one "
+                "phrase press UP: the Switchboard fills the picture with lamps.",
+                "Headlines to two percent: Scene Launch 4, leave it for a phrase, then Scene Launch 5 on a "
+                "break. The front page is gone; one thin white bar stands for the two percent who "
+                "listened.",
+                "The disc: UP to column 7 and pull faders 1, 6 and 7: thin rings, the words and the sound "
+                "line stay. Then UP to Next Week: the page and its red line. RECORD on the last hit: "
+                "black."],
             "clips": C}
 
 
@@ -813,8 +827,8 @@ def deck5():
 # The columns the designer made deliberately deaf (Dead Air, Clock Held) stay still.
 KINETIC = True
 STILL_COLUMNS = {(0, 8), (2, 8)}                 # (deck from 0, column from 1) held still on purpose
-KINETIC_NOTE = (" Since the kinetic pass the room never stops: a texture on its own clock sits under every "
-                "deck, the lows push the figures a little, the highs shiver the scope, and the captions stay put.")
+KINETIC_NOTE = (" Most soft glows on AURA listen to the whole sound; captions and colours never follow the "
+                "music, and Dead Air hardly moves.")
 
 
 def main():
@@ -843,18 +857,17 @@ def main():
             {"effect": "Tunnel", "role": "Bank B: the cylinder's ribs pulled inward."},
             {"effect": "Mirror Quad", "role": "Bank D: nineteen machines multiplied."}],
         "fft_philosophy": (
-            "Sound is the whole subject, so the composition listens like the room did. The kick drives only "
-            "physical size - the RCA 44-BX diamond, the cylinder's ribs, the heat ray's width, the headlights - "
-            "so a hit reads as pressure on the ribbon. Mids drive the board's program line (SCOPE) and the cap "
-            "turning; highs only shiver the ribbon and the crowd's edges. Nothing about colour ever reacts: "
-            "charcoal, ivory, grey and one amber are fixed, and red appears only where a pencil drew it. Text "
-            "never moves. Dead Air, the Silent Mic and the Clock Held are deliberately deaf: the stillness is "
-            "the effect."),
+            "Bass makes things bigger: the backgrounds swell, the microphones and clocks grow, the heat "
+            "ray and the doorway get wider. Mids drive the sound line at the top (amber, or cream as the "
+            "soundtrack strip), the jar lid in Foley Table, the music stands and piano lines in Orchestra, "
+            "the patch cords in Gloves Off and the pen line in Peaceful Study. Highs do little: they blur "
+            "the ribbon in Facing Mics and pull the edges of the sound line apart."),
+        "full_centre": True,
         "wildcard_rationale": (
-            "Four decks walk the night: the room, the accounts it gave, the visitors who took it, and the city "
-            "it described. The fifth is what happened after 9 pm - the doors, the switchboard, the flashbulbs "
-            "and the headlines - and the correction: the panic was printed, not broadcast. The broadcast's "
-            "88th anniversary is Thursday 30 October 2026.")}
+            "Four decks walk the night: the room, the accounts it gave, the visitors who took it, and the "
+            "city it described. The fifth is what happened after 9 pm - the doors, the switchboard, the "
+            "flashbulbs and the headlines - and the correction: the panic was printed, not broadcast. The "
+            "broadcast's 88th anniversary was Friday 30 October 2026.")}
     bible.update(extra)
     if KINETIC:
         bible["fft_philosophy"] += KINETIC_NOTE
@@ -876,4 +889,9 @@ def main():
 
 
 if __name__ == "__main__":
+    import sys
+    if "--start-over" not in sys.argv:
+        raise SystemExit("decks.json now also holds the Spectral and graphics passes, which this file does not know.\n"
+                         "Edit decks.json, then: python -m resolume_build.rebuild_all --only studio-one --write\n"
+                         "To throw those passes away and write decks.json from here: --start-over")
     main()

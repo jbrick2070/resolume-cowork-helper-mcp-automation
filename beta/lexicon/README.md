@@ -1,15 +1,18 @@
 # Res React Lexicon — an APC40 wordplay instrument
 
 > **STATUS: BETA — awaiting a hardware test.**
-> Built and played on the rig 2026-07-31 (Avenue 7.27.1 + Resolume MCP 7.26). Everything
-> below was verified through the API and on the program output, but the **APC40 mkII itself
-> has not been in the loop yet** — no pad has been physically pressed, no LED colour
-> confirmed on hardware, no knob throw felt. Treat the controller map as designed-and-
-> serialized, not as controller-verified. It does not join the stable release until Jeffrey
-> plays it.
+> Built and played on the rig 2026-07-31 (Avenue 7.27.1 + Resolume MCP 7.26). What was in
+> the pack that day was verified through the API and on the program output. What came later
+> is not covered by that test: 110 of the 208 shortcuts, the moving Field row (photographed
+> in Avenue on 2026-12-25) and the dark edge of the words. The **APC40 mkII itself has not
+> been in the loop yet** — no pad has been physically pressed, no LED colour confirmed on
+> hardware, no knob throw felt. Treat the controller map as designed-and-serialized, not as
+> controller-verified. It does not join the stable release until it has been played on the
+> controller.
 
 The whole controller becomes a sentence machine: 40 pads, 40 words, 512 grammatical
-sentences. 100% native Text Block — no media, no FFGL, no Wire, nothing to install.
+sentences. 100% native Text Block — no media, no FFGL, nothing to install. Five of the
+Field clips also use Grid Cloner, a Wire effect that comes with Avenue.
 
 ## Contents
 
@@ -17,31 +20,39 @@ sentences. 100% native Text Block — no media, no FFGL, no Wire, nothing to ins
 beta/lexicon/
   compositions/  Res React Lexicon.avc          5 layers x 8 columns, 40 text clips,
                                                 40 embedded pad images, 320 dashboard links
-  controllers/   APC 40 MK II - Lexicon v1.xml  98 shortcuts, every physical control
-  tools/         build_lexicon.py               regenerates the .avc; word lists live here
-                 gen_preset.py                  regenerates the controller preset
+  controllers/   APC 40 MK II - Lexicon v1.xml  208 shortcuts, every physical control
+  tools/         build_lexicon.py               builds the .avc; word lists live here
+                 gen_preset.py                  writes the first 98 shortcuts of the preset
                  inject_thumbs.py               writes the pad images into the .avc
   thumbs/        L1C1..L5C8.png                 the 40 pad images, one per word
-  docs/          lexicon_pad_map.html           stage reference: word per pad + surface
+  docs/          lexicon_pad_map.html           the word on every pad (its SURFACE box is
+                                                out of date)
+                 APC40_MAP_Res_React_Lexicon.html   what every control does
 ```
 
 ## First test — what to check
 
 1. Copy the `.avc` to `Documents\Resolume Avenue\Compositions\` and the `.xml` to
    `Documents\Resolume Avenue\Shortcuts\MIDI\`.
-2. Preferences > MIDI: select the preset for **input AND output** (output lights the pads).
-3. General Prefs: turn ON **"Update clip panels on external triggers"** — without it the
+2. Start Resolume with the APC40 connected. Preferences > MIDI: enable `APC40 mkII` as MIDI
+   **input AND output** (output lights the pads). Then Shortcuts menu > Edit MIDI: choose
+   `APC 40 MK II - Lexicon v1` in the list of presets if it is not chosen already, and press
+   Escape to leave.
+3. Preferences > General: turn ON **"Update panels on external triggers"** — without it the
    track knobs will feel dead, because they follow the last-launched clip.
 4. Open the comp. Check in this order:
    - do all 40 pads light, and does each row show its own colour?
    - does the top pad row fire Subject and the bottom row fire Field?
-   - do the 5 faders control the 5 rows, top-to-bottom as expected?
+   - do faders 1-5 control Field, Subject, Verb, Object and Mark, in that order?
    - turn track knob 1 slowly — a word should swell toward full-frame.
    - with audio running, does the Field row breathe on the bass and the Mark row snap on
      the highs?
 
-Anything that misbehaves is a mapping question, not a rebuild — `gen_preset.py` regenerates
-the whole preset in one run.
+Anything that misbehaves is a mapping question, not a rebuild. To change the preset, edit
+`tools/gen_preset.py` and run `python ../tools/gen_preset.py` in `beta/lexicon/controllers/`.
+That replaces the preset there with its first 98 shortcuts. Then run the patch tool in
+[OPERATOR_STANDARD.md](../OPERATOR_STANDARD.md#who-follows-it): it reads that file and adds
+the other 110 in a new copy.
 
 ---
 
@@ -68,7 +79,7 @@ slot out of the sentence.
 
 The composition is **100% type**. Even the background layer is text: bands of repeating
 glyphs (`— — —`, `· · ·`, `▓▒░`, `/// `). No video files, no third-party plugins, no
-FFGL. It opens anywhere; 660 KB, almost all of that the 40 embedded pad images.
+FFGL. The file is under 1 MB, about half of that the 40 embedded pad images.
 
 ---
 
@@ -77,15 +88,13 @@ FFGL. It opens anywhere; 660 KB, almost all of that the 40 embedded pad images.
 | File | Goes to | Notes |
 |---|---|---|
 | `Res React Lexicon.avc` | `Documents\Resolume Avenue\Compositions\` | 5 layers x 8 columns, 40 text clips |
-| `APC 40 MK II - Lexicon v1.xml` | `Documents\Resolume Avenue\Shortcuts\MIDI\` | 98 shortcuts, whole surface |
-| `build_lexicon.py` | `Res_Fable\lexicon\` | regenerates the .avc; edit the word lists here |
-| `inject_thumbs.py` | `Res_Fable\lexicon\` | writes the 40 pad images into the .avc |
-| `thumbs\*.png` | `Res_Fable\lexicon\thumbs\` | the 40 pad images, one per word |
-| `gen_preset.py` | `Res_Fable\lexicon\` | regenerates the preset |
-| `lexicon_pad_map.html` | `Res_Fable\lexicon\` | stage reference: word per pad + whole surface |
+| `APC 40 MK II - Lexicon v1.xml` | `Documents\Resolume Avenue\Shortcuts\MIDI\` | 208 shortcuts, whole surface |
 
-Activate the preset in **Preferences > MIDI**, selecting it for **input AND output**
-(output is what lights the pads).
+The scripts, the pad images and the pad map stay where they are; see [Contents](#contents).
+
+Enable the APC40 mkII in **Preferences > MIDI** for **input AND output** (output is what
+lights the pads), and choose the preset in **Shortcuts > Edit MIDI**. All steps are in
+[INSTALL.md](../../INSTALL.md#install-a-pack-from-beta).
 
 ---
 
@@ -93,21 +102,23 @@ Activate the preset in **Preferences > MIDI**, selecting it for **input AND outp
 
 Layers, bottom to top. Bottom is the render base; top is the last thing drawn.
 
-| # | Layer | Blend | On-screen band | Colour | What it is |
-|---|---|---|---|---|---|
-| 1 | Field | Alpha | Y 0, size 2.2 | slate 7C8A9C | typographic ground |
-| 2 | Subject | Screen | Y -270 (top) | warm white FFF4E0 | who |
-| 3 | Verb | Screen | Y -50 | amber FFB020 | does what |
-| 4 | Object | Screen | Y +140 | cyan 46E0FF | to what |
-| 5 | Mark | Add | Y +330 (bottom) | magenta FF3CC8 | punctuation |
+| # | Layer | On-screen band | Colour | What it is |
+|---|---|---|---|---|
+| 1 | Field | Y 0, size up to 2.2 | slate 7C8A9C | typographic ground |
+| 2 | Subject | Y -270 (top) | warm white FFF4E0 | who |
+| 3 | Verb | Y -50 | amber FFB020 | does what |
+| 4 | Object | Y +140 | cyan 46E0FF | to what |
+| 5 | Mark | Y +330 (bottom) | magenta FF3CC8 | punctuation |
 
 Position Y is pixels from centre, **+Y is down** — verified on the rig, see section 5.
 
 Columns (scenes) 1-8: **Carrier · Drift · Grid · Chorus · Static · Dusk · Lattice · Null**
 
 Every clip is a Text Block source carrying a per-clip **Bloom** and a per-clip
-**WaveWarp** (amplitude 0 — silent until dialed). Layers 2-5 each carry their own Bloom
-at Amount 0, mapped to a device knob.
+**WaveWarp** (amplitude 0 — silent until dialed). The Field clips also carry effects that
+turn their glyphs into a moving wall, tunnel or ring, one look per column. The words on
+layers 2-5 have a thin black edge and a dark halo, so they can be read in front of that.
+Layers 2-5 each carry their own Bloom at Amount 0, mapped to a device knob.
 
 Composition FX rack, **all bypassed on load**: Hue Rotate, Shift RGB, LoRez, Invert RGB,
 Mirror Quad. Deliberately **no Trails and no Freeze at composition level** — that is the
@@ -137,21 +148,27 @@ where content started at row 3 — here row order **is** layer order **is** read
 |---|---|---|
 | Track Select 1-8 | note 51 ch1-8 | fire a whole sentence (column 1-8) |
 | Scene Launch 1-5 | notes 82-86 | drop that grammar slot out (layer clear), aligned with the rows |
-| Clip Stop 1-6 | note 52 ch1-6 | composition FX toggles: Hue, Shift RGB, LoRez, Invert, Mirror, All-FX |
-| Activator 1-5 | note 48 ch1-5 | mute a grammar slot |
-| Solo 1-5 | note 49 ch1-5 | isolate a grammar slot |
-| Faders 1-5 | CC7 ch1-5 | how present each slot is |
+| Clip Stop 1-5 | note 52 ch1-5 | composition FX toggles: Hue, Shift RGB, LoRez, Invert, Mirror |
+| Clip Stop 6-8 | note 52 ch6-8 | blackout · half speed · normal speed |
+| Record Arm 1-5 | note 48 ch1-5 | mute a grammar slot: Field, Subject, Verb, Object, Mark |
+| Solo 1-5 | note 49 ch1-5 | isolate a grammar slot, in the same order |
+| Activator 1-5 | note 50 ch1-5 | next word in a slot, in the same order |
+| Crossfade A/B 1-8 | note 66 ch1-8 | remix: every slot takes its word from another column |
+| Faders 1-5 | CC7 ch1-5 | how present each slot is, in the same order |
 | Master fader | CC14 | composition master |
-| Crossfader | CC15 | crossfader phase |
+| Crossfader | CC15 | changes nothing here: no layer is on a side |
 | Device knobs 1-4 | CC16-19 | Hue · RGB Shift · Pixel Size · Bit Reduction |
 | Device knobs 5-8 | CC20-23 | glow on Subject · Verb · Object · Mark |
 | Track knobs 1-8 | CC48-55 | the selected clip's own dials (canonical translationType 4) |
-| Big encoder | CC47 | selected clip transport position |
-| Tap / Resync | notes 99 / 91 | tempo |
+| Cue Level | CC47 | composition speed |
+| Tap / Metronome | notes 99 / 90 | tap tempo / tempo resync |
 | Stop All | note 81 | disconnect all |
-| Bank < > | notes 96 / 97 | previous / next column |
+| Right / Left, Up / Down | notes 96 / 97, 94 / 95 | next / previous column |
 
-98 shortcuts. Every physical control on the APC40 mkII is assigned.
+208 shortcuts. Every physical control on the APC40 mkII is assigned. The controls that work
+the same in every pack are in [OPERATOR_STANDARD.md](../OPERATOR_STANDARD.md). For the whole
+surface, download [the control map](docs/APC40_MAP_Res_React_Lexicon.html) and open it in a
+browser.
 
 ---
 
@@ -187,8 +204,9 @@ The blob format: `encoding="LZF"`, 320x240, bitdepth 32, base64 of LZF-compresse
 both a compressor and a decompressor and round-trip asserts every image before writing.
 
 > **Saving from Avenue overwrites the injected thumbnails** with Resolume's own
-> auto-generated set — including the 6 blanks. After any in-app save, re-run
-> `python inject_thumbs.py "<saved>.avc" "Res React Lexicon.avc" BGRA` to put them back.
+> auto-generated set — including the 6 blanks. After any in-app save, run this in
+> `beta/lexicon/` to put them back:
+> `python tools/inject_thumbs.py "<saved>.avc" "Res React Lexicon.avc" BGRA`
 
 ### Independence from the controller compositions
 
@@ -238,6 +256,10 @@ things memory had wrong:
 | 7 RIPPLE | WaveWarp Width | 0 – 1 | 0.00 |
 | 8 DRIFT | WaveWarp Speed | 0 – 1 | 0.15 |
 
+GLOW has the colour of the outline. On layers 2-5 that is black now, so there dial 2
+makes the dark halo wider, not the light. The light round the letters is the Bloom,
+dials 3 to 5.
+
 **Position Y is deliberately not on a knob.** Its range is ±32768, so the whole usable
 travel sits inside 0.492–0.508 of the throw — unplayable. The vertical band stays a design
 constant; faders and scene buttons already give per-row control.
@@ -247,7 +269,7 @@ point — a small move takes one word from a line of text to the entire screen. 
 live: dial 1 to 0.32 with a little WARP and BLOOM turns MISREADS into a full-frame amber
 ribbon field while the other three rows stay crisp.
 
-Turn on **General Prefs → "Update clip panels on external triggers"** so the knobs follow
+Turn on **Preferences > General > "Update panels on external triggers"** so the knobs follow
 the last-launched clip.
 
 ---
@@ -262,46 +284,40 @@ stays readable no matter what the music does.
 | Field | bass 0–0.33 | +6 dB | 800 ms (breath) | 0.55 |
 | Mark | highs 0.66–1.0 | +6 dB | 200 ms (snap) | 0.45 |
 
-Driven via clip `Opacity` on `/audioengine/externalfft`. Set Avenue's audio input (the
-VB-Cable chain). With no audio connected both rows simply sit at their sweep floor and
+Driven via clip `Opacity` on `/audioengine/externalfft`. Set Avenue's audio input in
+Preferences > Audio. With no audio connected both rows simply sit at their sweep floor and
 stay visible — nothing disappears.
 
 ---
 
 ## 8. One side effect worth knowing
 
-Launching Avenue caused it to rewrite the MIDI preset that was active at the time —
-`APC40MKII_ELECTRIC_ZENTROPA_BUTTONPULSE_FFT_v2.xml`. Avenue flushes the active preset
-about 20 seconds after startup; that is its own behaviour, not an edit made here, but it
-was triggered by the launch. The file is intact and valid — 203 shortcuts, name unchanged,
-182,325 bytes — but its bytes differ from before. If you want the exact prior version back,
-it is in OneDrive version history.
-
-Every other file is untouched: **all 65 pre-existing compositions and the other 31 MIDI
-presets are byte-identical to their pre-session SHA-256 hashes** (baselines kept in
-`_baseline_comps.csv` / `_baseline_midi.csv`, re-verifiable any time).
-
-Going forward this cannot recur for the old presets: the Lexicon comp requests
-`APC 40 MK II - Lexicon v1`, so that is the preset Avenue will flush from now on.
+About 20 seconds after startup Avenue rewrites the MIDI preset that is active. That is its
+own behaviour. When this was measured, every shortcut was still there but the file's bytes
+had changed, so keep a copy if you want to compare versions.
 
 ---
 
 ## 9. Changing the words
 
-All content lives in the `WORDS` table at the top of `build_lexicon.py` — five lists of
-eight `(pad label, on-screen text)` pairs. Edit, run `python build_lexicon.py`, copy the
-result over. The script validates XML, unique IDs, and clip/layer/column counts before it
-writes, and it never touches any other file.
+All content lives in the `WORDS` table at the top of `tools/build_lexicon.py` — five lists of
+eight `(pad label, on-screen text)` pairs. Pad labels are Title Case (what the deck grid
+shows); on-screen text is uppercase.
 
-Pad labels are Title Case (what the deck grid shows); on-screen text is uppercase.
-
-After editing words, the full cycle is:
+After editing words, run the full cycle in `beta/lexicon/`:
 
 ```
-python build_lexicon.py          # rebuild the composition
-python inject_thumbs.py "Res React Lexicon.avc" "Res React Lexicon.avc" BGRA
+python tools/build_lexicon.py
+python tools/inject_thumbs.py "Res React Lexicon.avc" "Res React Lexicon.avc" BGRA
+cd ../tools
+python -m resolume_build.type_walls "../lexicon/Res React Lexicon.avc"
 ```
 
-`inject_thumbs.py` reads `thumbs\LxCy.png`, so regenerate any pad image whose word
-changed. Both scripts validate XML, unique IDs and clip/layer/column counts before
-writing, and neither touches any other file.
+The first command builds the composition, the second puts the pad images in, the last one
+makes the Field row move and gives the words their dark edge. The new composition is
+`beta/lexicon/Res React Lexicon.avc`. Copy it to `Documents\Resolume Avenue\Compositions\`.
+The last two scripts need Pillow, and `type_walls` needs Windows and the font Arial Bold.
+
+`inject_thumbs.py` reads `thumbs/LxCy.png`, so redraw any pad image whose word changed. The
+first two scripts validate XML, unique IDs and clip/layer/column counts before writing, and
+neither touches any other file.

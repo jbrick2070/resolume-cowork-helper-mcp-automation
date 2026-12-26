@@ -27,6 +27,24 @@ float sdCurvedVein(vec2 p, vec2 a, vec2 b, float bow, float rA, float rB) {
     return length(p - pt) - rad;
 }
 
+// A fresh wing is a wet wad: short, its fan pressed together, every pleat on edge, hanging from the hinge. Unfurl opens it.
+// Takes a point seen from the hinge and gives the same point of the open wing. pleat runs 0 to 1 across each fold.
+vec2 unfold(vec2 q, float hang, float rest, out float pleat, out float shut) {
+    shut = 1.0 - smoothstep(0.0, 1.0, Unfurl);
+    float r = length(q);
+    float a = clamp((atan(q.y, q.x) - mix(rest, hang, shut)) / mix(1.0, 0.50, shut), -3.0, 3.0);
+    float open = r / mix(1.0, 0.80, shut);
+    // Creases run from hinge to margin and wander a little; across them the wing is squeezed like a paper fan
+    float wander = 0.30 * sin(open * 9.0 + 1.3) + 0.22 * sin(open * 17.0 + a * 2.0);
+    float fold = a * 3.4 + 0.25 + shut * wander;
+    pleat = abs(fract(fold) - 0.5) * 2.0;
+    // Kinks: the pressed wing also buckles along its length, so the veins run in zigzag
+    float kink = abs(fract(open * 5.0 + 0.35 * sin(a * 6.0)) - 0.5) * 2.0;
+    a += shut * (0.16 * (kink - 0.5) + 0.10 * (pleat - 0.5));
+    open *= 1.0 + shut * 0.20 * (pleat - 0.5);
+    return open * vec2(cos(a + rest), sin(a + rest));
+}
+
 // Authentic curved lepidopteran wing venation skeleton: returns vec4(veinMask, wingMask, rootMask, veinArclen)
 vec4 wingAnatomy(vec2 u, float layMode, float branches, float scale) {
     vec2 p = (u - 0.5) * vec2(1.7778, 1.0) * mix(1.32, 0.72, scale);
@@ -35,11 +53,13 @@ vec4 wingAnatomy(vec2 u, float layMode, float branches, float scale) {
     float root = 0.0;
     float arcDist = 0.0;
     int nFan = int(mix(5.0, 8.0, branches));
+    float pleat = 0.0, shut = 0.0;
 
     if (layMode < 0.34) {
         // Swept forewing + upper hindwing contour radiating organically from left thoracic hinge
         vec2 hinge = vec2(-0.82, -0.10);
-        vec2 q = p - hinge;
+        vec2 q = unfold(p - hinge, -0.28, 0.07, pleat, shut);
+        p = hinge + q;
         float r = length(q);
         float a = atan(q.y, q.x);
         // Sculpted curved lepidopteran forewing silhouette with gently scalloped termen
@@ -88,14 +108,16 @@ vec4 wingAnatomy(vec2 u, float layMode, float branches, float scale) {
         // Bilateral paired wings unfurling symmetrically from central thorax (forewing + hindwing lobes!)
         vec2 mp = vec2(abs(p.x), p.y);
         vec2 hinge = vec2(0.045, 0.02);
-        vec2 q = mp - hinge;
+        vec2 body = mp;                                    // the thorax does not fold
+        vec2 q = unfold(mp - hinge, -0.85, -0.10, pleat, shut);
+        mp = hinge + q;
         float r = length(q);
         float a = atan(q.y, q.x);
         // Sculpted twin-lobed butterfly silhouette (swept upper forewing + rounded lower hindwing)
         float foreLobe = 0.82 * exp(-pow((a - 0.36) * 1.45, 2.0));
         float hindLobe = 0.62 * exp(-pow((a + 0.68) * 1.55, 2.0));
         float maxR = max(foreLobe, hindLobe) + 0.015 * sin(a * 18.0);
-        inWing = smoothstep(0.025, -0.025, r - maxR) * smoothstep(0.02, 0.06, mp.x);
+        inWing = smoothstep(0.025, -0.025, r - maxR) * smoothstep(0.02, 0.06, body.x);
         arcDist = clamp(r / 0.82, 0.0, 1.0);
 
         // Forewing discal cell & curved costal arch (clipped cleanly inside wing outline)
@@ -124,8 +146,8 @@ vec4 wingAnatomy(vec2 u, float layMode, float branches, float scale) {
         // Clip internal veins cleanly to wing outline, then add border vein + thorax axis
         dVein = max(dVein, r - maxR - 0.003);
         float border = abs(r - maxR) - 0.005;
-        dVein = min(dVein, border + (1.0 - smoothstep(0.02, 0.06, mp.x)) * 0.5);
-        dVein = min(dVein, sdCurvedVein(mp, vec2(0.0, -0.24), vec2(0.0, 0.24), 0.0, 0.022, 0.016));
+        dVein = min(dVein, border + (1.0 - smoothstep(0.02, 0.06, body.x)) * 0.5);
+        dVein = min(dVein, sdCurvedVein(body, vec2(0.0, -0.24), vec2(0.0, 0.24), 0.0, 0.022, 0.016));
         root = exp(-dot(mp - hinge, mp - hinge) * 195.0);
     } else {
         // Anastomosing polygonal wing-vein lattice close-up (hierarchical primary + cross-veins)
@@ -153,7 +175,7 @@ vec4 wingAnatomy(vec2 u, float layMode, float branches, float scale) {
         root = vLocal * exp(-pow(u.x - 0.03, 2.0) * 520.0);
     }
 
-    float veinMask = smoothstep(0.009, -0.003, dVein);
+    float veinMask = smoothstep(0.009, -0.003, dVein * mix(1.0, 0.45, shut));   // the folds squeeze the veins: keep them as thick as before
     return vec4(veinMask, inWing, root, arcDist);
 }
 

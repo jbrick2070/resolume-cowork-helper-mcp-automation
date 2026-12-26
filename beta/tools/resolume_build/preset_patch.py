@@ -442,20 +442,30 @@ def _resolume_dir(*parts):
 
 MIDI = _resolume_dir("Shortcuts", "MIDI")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# In the public kit this folder is beta/tools, and the packs and older comps are its neighbours.
+IN_KIT = not os.path.isdir(os.path.join(ROOT, "packs"))
+BETA = os.path.dirname(ROOT) if IN_KIT else os.path.join(ROOT, "react-kit", "beta")
+PACKS = BETA if IN_KIT else os.path.join(ROOT, "packs")
+
+
+def _shipped(folder, name):
+    return os.path.join(BETA, *folder.split("/"), "controllers", "APC 40 MK II - %s.xml" % name)
+
+
 TARGETS = [
-    ("Lexicon v1", os.path.join(MIDI, "APC 40 MK II - Lexicon v1.xml"), "legacy", dict(decks=False, layers=5)),
-    ("Lexicon v2", os.path.join(MIDI, "APC 40 MK II - Lexicon v2.xml"), "legacy", dict(decks=True, layers=5)),
-    ("Nisei v1", os.path.join(MIDI, "APC 40 MK II - Nisei v1.xml"), "legacy", dict(decks=True, layers=5)),
-    ("TestCard v1", os.path.join(MIDI, "APC 40 MK II - TestCard v1.xml"), "legacy", dict(decks=True, layers=5)),
-    ("Telemetry v1", os.path.join(MIDI, "APC 40 MK II - Telemetry v1.xml"), "legacy", dict(decks=True, layers=5)),
-    ("Orbit v1", os.path.join(MIDI, "APC 40 MK II - Orbit v1.xml"), "legacy", dict(decks=True, layers=4)),
-    ("React v4.4", os.path.join(MIDI, "APC 40 MK II - React v4.4.xml"), "legacy", dict(decks=True, layers=4)),
-    ("SPECIMEN", os.path.join(MIDI, "APC 40 MK II - SPECIMEN.xml"), "legacy", dict(decks=True, layers=4)),
-    ("EarthSearch EP01", os.path.join(MIDI, "APC 40 MK II - EarthSearch EP01.xml"), "instrument",
-     dict(arrows=False, time_knob=False)),
-    ("Dead Air", os.path.join(ROOT, "packs", "dead-air", "APC 40 MK II - Dead Air.xml"), "instrument", {}),
-    ("Dew Line", os.path.join(ROOT, "packs", "dew-line", "APC 40 MK II - Dew Line.xml"), "instrument", {}),
+    ("Lexicon v1", _shipped("lexicon", "Lexicon v1"), "legacy", dict(decks=False, layers=5)),
+    ("Lexicon v2", _shipped("lexicon-ii", "Lexicon v2"), "legacy", dict(decks=True, layers=5)),
+    ("Nisei v1", _shipped("nisei", "Nisei v1"), "legacy", dict(decks=True, layers=5)),
+    ("TestCard v1", _shipped("testcard", "TestCard v1"), "legacy", dict(decks=True, layers=5)),
+    ("Telemetry v1", _shipped("telemetry", "Telemetry v1"), "legacy", dict(decks=True, layers=5)),
+    ("Orbit v1", _shipped(".", "Orbit v1"), "legacy", dict(decks=True, layers=4)),
+    ("React v4.4", _shipped(".", "React v4.4"), "legacy", dict(decks=True, layers=4)),
+    ("EarthSearch EP01", _shipped("earthsearch", "EarthSearch EP01"), "instrument", dict(arrows=False, time_knob=False)),
+    ("Dead Air", os.path.join(PACKS, "dead-air", "APC 40 MK II - Dead Air.xml"), "instrument", {}),
+    ("Dew Line", os.path.join(PACKS, "dew-line", "APC 40 MK II - Dew Line.xml"), "instrument", {}),
 ]
+if os.path.exists(os.path.join(MIDI, "APC 40 MK II - SPECIMEN.xml")):      # a preset of the performer's own, not in the kit
+    TARGETS.append(("SPECIMEN", os.path.join(MIDI, "APC 40 MK II - SPECIMEN.xml"), "legacy", dict(decks=True, layers=4)))
 
 
 def patch_file(src, profile, opts, out_dir):
@@ -480,13 +490,15 @@ def patch_file(src, profile, opts, out_dir):
 
 INSTRUMENT_PACKS = [("signal-lost", "Signal Lost"), ("studio-one", "Studio One"), ("library-hand", "The Library And The Hand"),
                     ("the-manual", "The Manual"), ("the-surface", "The Surface"), ("the-mixers", "The Mixers"),
-                    ("dead-air", "Dead Air"), ("dew-line", "Dew Line")]
+                    ("dead-air", "Dead Air"), ("dew-line", "Dew Line"), ("path-dependence", "Path Dependence"),
+                    ("ecdysis", "Ecdysis"), ("night-shift", "The Night Shift"), ("open-house", "Open House"),
+                    ("3dster-plus-pack", "3Dster Plus Pack"), ("studio-one", "Studio One FILM")]
 
 
 def run_check(a):
     rows = []
     files = [(a.file, a.file, {})] if a.file else (
-        [(s, os.path.join(ROOT, "packs", s, "APC 40 MK II - %s.xml" % f), {}) for s, f in INSTRUMENT_PACKS]
+        [(f if s == "studio-one" else s, os.path.join(PACKS, s, "APC 40 MK II - %s.xml" % f), {}) for s, f in INSTRUMENT_PACKS]
         + [(n, p, o) for n, p, prof, o in TARGETS if prof == "legacy" or "EarthSearch" in n])
     for name, path, opts in files:
         if not os.path.exists(path):

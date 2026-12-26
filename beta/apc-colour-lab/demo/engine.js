@@ -122,7 +122,11 @@
       tick(t) {
         const out = [];
         this.queue.sort((a, b) => (a[0] - b[0]) || (a[1] - b[1]));
-        while (this.queue.length && this.queue[0][0] <= t) out.push(this.queue.shift()[2]);
+        while (this.queue.length && this.queue[0][0] <= t) {
+          const msg = this.queue.shift()[2];
+          if (typeof msg === "number") this.sent[msg] = [this.sent[msg][0], null];   // a one-shot has run out on this pad
+          else out.push(msg);
+        }
         ALL_PADS.forEach((n) => { this._refresh(n, t).forEach((m) => out.push(m)); });
         return out;
       }
@@ -245,6 +249,9 @@
             plan.push([hash01(j + 50, this.presses) * (tc.spread !== undefined ? tc.spread : 0.35), m, cs[Math.floor(hash01(j + 90, this.presses) * cs.length)]]);
           }
         }
+        // A one-shot replaces the pad's animation, so the pad has to be sent again once it is over.
+        const length = DIV_BEATS[tc.div] * 60.0 / this.bpm;
+        plan.forEach(([delay, m]) => { this.seq += 1; this.queue.push([t + delay + length, this.seq, m]); });
         plan.sort((x, y) => (x[0] - y[0]) || (x[1] - y[1]));
         const out = [];
         plan.forEach(([delay, m, colour]) => {

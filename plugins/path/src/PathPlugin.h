@@ -1,6 +1,7 @@
 #pragma once
 #include <FFGLSDK.h>
 #include <chrono>
+#include <memory>
 #include <random>
 #include <string>
 #include <vector>
@@ -16,6 +17,8 @@ public:
 	FFResult InitGL( const FFGLViewportStruct* vp ) override;
 	FFResult DeInitGL() override;
 	FFResult ProcessOpenGL( ProcessOpenGLStruct* gl ) override;
+	/// For a plugin that draws inside another one, which has already put the host's state aside.
+	FFResult DrawHosted( ProcessOpenGLStruct* gl, int w, int h, double time );
 	FFResult SetFloatParameter( unsigned int index, float value ) override;
 	float GetFloatParameter( unsigned int index ) override;
 
@@ -26,8 +29,35 @@ public:
 		std::vector< std::string > choices = {};///< A menu instead of a slider: value is the index.
 		bool isSwitch = false;
 		std::string group = {}, label = {};     ///< The fold it is shown in, and its name there.
+		bool isButton = false;
+		bool isSound = false;                   ///< Takes the spectrum of the music. Resolume shows a menu there: where it comes from.
 	};
 	const std::vector< Param >& Params() const { return params; }
+
+	/// A linked shader program shared across instances in the same GL context, with cached uniform locations.
+	class Shader
+	{
+	public:
+		bool Compile( const char* vertex, const char* fragment );
+		bool Compile( const std::string& vertex, const std::string& fragment );
+		void Release();
+		/// False while the card's driver is still busy with it. good turns false when it did not compile.
+		bool Settled( bool& good ) const;
+		GLuint GetGLID() const;
+		GLint FindUniform( const char* name ) const;
+		void Set( const char* name, float v ) const;
+		void Set( const char* name, float v1, float v2 ) const;
+		void Set( const char* name, float v1, float v2, float v3 ) const;
+		void Set( const char* name, float v1, float v2, float v3, float v4 ) const;
+		void Set( const char* name, int v ) const;
+
+		struct Program;
+
+		static void Sweep( bool all );             ///< Deletes what was let go in this context: what the driver has finished, or all.
+
+	private:
+		std::shared_ptr< Program > program;
+	};
 
 protected:
 	PathPlugin( unsigned int inputs, std::vector< Param > params );
@@ -45,37 +75,65 @@ protected:
 		void Swap() { front = 1 - front; }
 	};
 
-	virtual bool Compile() = 0;                 ///< Build the shaders.
+	virtual bool Compile() = 0;                 ///< Build the shaders. The driver may still be at it when this returns.
+	virtual void Settle() {}                    ///< The shaders are finished: called once, before the first Draw().
+	bool Settled();                             ///< False while the driver compiles.
 	virtual bool Allocate( int w, int h );      ///< (Re)create targets. Called again when the size changes.
 	virtual void Free() {}                      ///< Release targets. Must be safe to call twice.
 	virtual void Draw() = 0;                    ///< Render one frame and finish on ToHost().
+	virtual bool Again() { return false; }          ///< A shader did not compile. True when there is another one to try instead.
+	virtual int TextureUnits() const { return 8; }///< Highest number of texture units Draw() touches.
 
 	float P( int index ) const { return params[ index ].value; }
+	void Turn( int index, float value );        ///< The plugin turns a knob itself and tells Resolume, which then shows it.
 	double Drift( int slot, double rate );      ///< Integrates rate over time, so moving a speed knob never jumps.
 	float Random() { return std::uniform_real_distribution< float >( 0.0f, 1.0f )( rng ); }
 	int StepsAt60();                            ///< Whole 60 Hz steps owed this frame, at most 4.
 
 	bool AtHome() const;                        ///< False when called from another GL context than InitGL was.
+	bool PreAllocate( const FFGLViewportStruct* vp );///< Allocate targets at InitGL time so frame 0 has no allocation spike.
 	bool Build( ffglex::FFGLShader& shader, const char* fragment );
+	bool Build( Shader& shader, const char* fragment );
+	bool Start( Shader& shader, const std::string& fragment );///< While clips run: the driver works on it in the background. Use it once it is Settled().
 	void Use( ffglex::FFGLShader& shader, int w, int h, float t );
+	void Use( const Shader& shader, int w, int h, float t );
 	void Texture( ffglex::FFGLShader& shader, const char* name, int unit, GLuint texture );
+	void Texture( const Shader& shader, const char* name, int unit, GLuint texture );
 	void Into( const Loop& loop );              ///< Draw to the loop's back texture.
 	void ToHost();                              ///< Draw to Resolume.
 	void Quad() { quad.Draw(); }
 
+	/// While one lives, pictures can be sent to the card as they lie in memory; the host's settings come back after it.
+	class Unpack
+	{
+	public:
+		Unpack();
+		~Unpack();
+		Unpack( const Unpack& ) = delete;
+
+	private:
+		GLint had[ 7 ] = {}, buffer = 0, unit = 0, picture = 0;
+	};
+
 	std::vector< ffglex::FFGLShader* > shaders; ///< Freed for you.
+	std::vector< Shader* > sharedShaders;       ///< Freed for you.
 	ProcessOpenGLStruct* frame = nullptr;
 	int width = 0, height = 0;
 	double dt = 0.0, clock = 0.0;
 	unsigned int frames = 0;
 
 private:
+	void Pass();                                ///< The input, unchanged, without a shader.
+	void Tick();
+	bool Fit( int w, int h );
 	void SetRamp( ffglex::FFGLShader& shader );
+	void SetRamp( const Shader& shader );
 	void FreeIdle();                            ///< Takes the targets back from instances that stopped drawing.
 	std::vector< Param > params;
 	std::chrono::steady_clock::time_point drawn;
 	void* home = nullptr;                       ///< The GL context this instance was made in.
 	int palette = -1;
+	bool settled = false, broken = false;       ///< broken: a shader did not compile.
 	double drift[ 4 ] = {};
 	double lastHost = -1.0, owed = 0.0;
 	ffglex::FFGLScreenQuad quad;
@@ -96,8 +154,9 @@ protected:
 	Loop input;
 
 private:
-	ffglex::FFGLShader copy;
+	Shader copy;
 };
 
+#define PATH_ABOUT "Path. Free, MIT licence" ///< What Resolume shows as the plugin's own text. 3Dster has its own.
 #define PATH_PLUGIN( Class, id, name, type, about )                                                        \
-	static CFFGLPluginInfo PluginInfo( PluginFactory< Class >, id, name, 2, 1, 1, 0, type, about, "Path / Res_Fable" );
+	static CFFGLPluginInfo PluginInfo( PluginFactory< Class >, id, name, 2, 1, 1, 0, type, about, PATH_ABOUT );

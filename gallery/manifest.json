@@ -24,7 +24,7 @@
     "title": "Electric Zentropa",
     "avc": "compositions/APC40MKII_Electric_Zentropa_Lost_Buttons.avc",
     "folder": "compositions",
-    "blurb": "The performance interface, built only from native Resolume sources (Lost Buttons edition; True Button Toggles shares the interface).",
+    "blurb": "An on-screen APC40 mkII made of animated video clips, in two editions: Lost Buttons and True Button Toggles. Both need 270 video clips that are not in this repository; without them the on-screen controls stay empty. [Which edition?](#electric-zentropa)",
     "decks": 3,
     "layers": 152,
     "columns": 2,
@@ -48,7 +48,7 @@
     "title": "Res React Live Gen",
     "avc": "beta/compositions/Res React Live Gen.avc",
     "folder": "beta/compositions",
-    "blurb": "An audio-reactive generative instrument: FFT-driven stock generators across six decks.",
+    "blurb": "An audio-reactive generative instrument: FFT-driven generators across six decks.",
     "decks": 6,
     "layers": 4,
     "columns": 8,
@@ -100,7 +100,7 @@
     "title": "Res React Orbit Gen",
     "avc": "beta/compositions/Res React Orbit Gen.avc",
     "folder": "beta/compositions",
-    "blurb": "Orbit: five FFT-reactive decks specified cell by cell in the manifests.",
+    "blurb": "Orbit: five FFT-reactive decks about space: Physics, Planets, Stellar, Galactic and Cosmic.",
     "decks": 5,
     "layers": 4,
     "columns": 9,
@@ -236,7 +236,7 @@
     "title": "Res React Test Card",
     "avc": "beta/testcard/compositions/Res React Test Card.avc",
     "folder": "beta/testcard",
-    "blurb": "Pure signal: every pad a typographic test pattern, all of them moving under live WaveWarp.",
+    "blurb": "Pure signal: every pad a typographic test pattern. The bottom row moves by itself; the other rows start almost still, so their words can be read.",
     "decks": 3,
     "layers": 5,
     "columns": 8,
@@ -334,6 +334,13 @@
         "column": "Festival"
       }
     ]
+  },
+  {
+    "slug": "telemetry",
+    "title": "Res React Telemetry",
+    "avc": "beta/telemetry/compositions/Res React Telemetry.avc",
+    "folder": "beta/telemetry",
+    "blurb": "Five fictional instruments that all measure the room: a heart monitor, a seismograph, VU meters, a polygraph and a Geiger counter. Opened in Avenue 7.29, not yet played to music."
   },
   {
     "slug": "earthsearch",
@@ -667,7 +674,7 @@
     "title": "The Surface - APC40 mkII + MIDI",
     "avc": "beta/the-surface/The Surface - APC40 mkII + MIDI.avc",
     "folder": "beta/the-surface",
-    "blurb": "The controller every pack here is played on, drawn as schematics, every number from Akai's protocol document.",
+    "blurb": "The controller every pack here is played on, drawn as schematics; its numbers come from Akai's protocol document.",
     "decks": 5,
     "layers": 8,
     "columns": 8,
@@ -857,16 +864,16 @@
         "column": "Seams"
       },
       {
+        "deck": "Downwind",
+        "column": "Signal"
+      },
+      {
         "deck": "Two Fusions",
         "column": "Double fusion"
       },
       {
         "deck": "Two Fusions",
         "column": "Germination"
-      },
-      {
-        "deck": "Downwind",
-        "column": "Signal"
       }
     ]
   },
@@ -875,7 +882,7 @@
     "title": "Ecdysis - Complete Metamorphosis",
     "avc": "beta/ecdysis/Ecdysis - Complete Metamorphosis.avc",
     "folder": "beta/ecdysis",
-    "blurb": "A caterpillar takes itself apart and becomes a moth. Drawn by eight shaders that Neon (Gemini 4) wrote.",
+    "blurb": "A caterpillar takes itself apart and becomes a Painted Lady butterfly. Drawn by eight shaders that Neon (Gemini 4) wrote.",
     "decks": 5,
     "layers": 8,
     "columns": 8,
@@ -890,31 +897,31 @@
       },
       {
         "deck": "Imaginal",
+        "column": "Eye Furrow"
+      },
+      {
+        "deck": "Imaginal",
         "column": "Hh Boundary"
       },
       {
-        "deck": "Instar",
-        "column": "20E Surge"
-      },
-      {
         "deck": "Histolysis",
-        "column": "Caspase Wave"
-      },
-      {
-        "deck": "Instar",
-        "column": "Murray Trunk"
-      },
-      {
-        "deck": "Histolysis",
-        "column": "Primordial"
+        "column": "Midgut Melt"
       },
       {
         "deck": "Instar",
         "column": "Cuticle Grid"
       },
       {
+        "deck": "Instar",
+        "column": "20E Surge"
+      },
+      {
+        "deck": "Instar",
+        "column": "Murray Trunk"
+      },
+      {
         "deck": "Eclosion",
-        "column": "Split Case"
+        "column": "Ommatidia"
       },
       {
         "deck": "Scales",
@@ -971,6 +978,58 @@
       {
         "deck": "Swarm",
         "column": "Contours"
+      }
+    ]
+  },
+  {
+    "slug": "3dster-plus-pack",
+    "title": "3Dster Plus Pack",
+    "avc": "beta/3dster-plus-pack/3Dster Plus Pack.avc",
+    "folder": "beta/3dster-plus-pack",
+    "blurb": "All 163 shaders and all 38 objects of the 3Dster plugin, one scene each: 28 decks in the order of its Shader menu.",
+    "decks": 28,
+    "layers": 8,
+    "columns": 8,
+    "rest_name": "3Dster Plus Pack",
+    "revealed_layers": 3,
+    "sampled": 24,
+    "rendered": true,
+    "frames": [
+      {
+        "deck": "Sound 1",
+        "column": "Ripe Microphone"
+      },
+      {
+        "deck": "TV 2",
+        "column": "Composite"
+      },
+      {
+        "deck": "TV 1",
+        "column": "Paper Birds"
+      },
+      {
+        "deck": "Sound 2",
+        "column": "Piano Teeth"
+      },
+      {
+        "deck": "TV 4",
+        "column": "Eight Windows"
+      },
+      {
+        "deck": "TV 2",
+        "column": "Wipe"
+      },
+      {
+        "deck": "TV 1",
+        "column": "Eye To Eye"
+      },
+      {
+        "deck": "TV 3",
+        "column": "Genlock"
+      },
+      {
+        "deck": "TV 1",
+        "column": "Counterfield"
       }
     ]
   }

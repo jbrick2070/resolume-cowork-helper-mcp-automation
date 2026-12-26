@@ -61,7 +61,7 @@ def default_motion(colour, dim=None):
 
 TRAVEL = {"effect": "Infinite Zoom",
           "params": {"Rotation Speed": 0.08, "Zoom": 0.0, "Range": 1.4, "Alpha": 0.75, "Num Slices": 3}}
-# a tunnel has no clock of its own and is rotation-symmetric, so it travels inward instead
+# turning does not show on a tunnel, so it travels inward instead
 TRAVEL_TUNNEL = {"effect": "Infinite Zoom",
                  "params": {"Rotation Speed": 0.04, "Zoom": 0.01, "Range": 1.4, "Alpha": 0.75, "Num Slices": 3}}
 

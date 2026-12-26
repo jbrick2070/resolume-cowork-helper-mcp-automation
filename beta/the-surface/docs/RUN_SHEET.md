@@ -2,52 +2,53 @@
 
 ## Before the first frame
 
-1. Install: `APC 40 MK II - The Surface.xml` -> `Documents\Resolume Avenue\Shortcuts\MIDI\`; `The Surface - APC40 mkII + MIDI.avc` -> `Documents\Resolume Avenue\Compositions\` (this rig's Documents is under OneDrive).
-2. **Audio in.** Preferences -> Audio -> Input device: `CABLE Output (VB-Audio Virtual Cable)`. Play your music into `CABLE Input`. The composition uses External FFT; with no input device every reactive parameter sits at its floor and the picture looks static.
-3. Preferences -> MIDI: `APC40 mkII` as input AND output (output drives the pad colours).
-4. Open the composition. It selects its own MIDI preset.
-5. Park the CROSSFADER in the centre and all eight faders up.
+1. **Install.** Copy `APC 40 MK II - The Surface.xml` into `Documents\Resolume Avenue\Shortcuts\MIDI\` and `The Surface - APC40 mkII + MIDI.avc` into `Documents\Resolume Avenue\Compositions\`. If Windows keeps your Documents in OneDrive, use that folder.
+2. **Plugins.** Copy the `.dll` files and the folders `models` and `pictures` from `plugins/path/bin` at the top of this repository (from the pack folder: `../../plugins/path/bin`) into `Documents/Resolume Avenue/Extra Effects`, and restart Avenue. Without them the 3D models and the schematics are missing; everything else plays. They are for 64-bit Windows only. If the `Extra Effects` folder is missing, create it.
+3. **Audio in.** Preferences > Audio: choose the input your music comes in on: line-in, microphone or a virtual cable such as VB-Audio. The composition listens to it through the external FFT; without an input nothing follows the music.
+4. **Controller.** Preferences > MIDI: `APC40 mkII` as input AND output (the output lights the pads).
+5. Open the composition. It selects its own MIDI preset.
+6. All eight faders up, the CROSSFADER in the centre.
 
 ## Opening
 
-* **PLAY** fires scene 1 of the current deck and arms the SCOPE.
-* Watch the SCOPE (layer 8, fader 8): if it is flat, the audio input is not set.
-* Track knobs 1-6 are depth / release for the three bands; turn depth up until the SCOPE breathes with the music, not with every hi-hat.
-* **FFT GAIN is the TEMPO knob**, on every composition: Avenue's global audio gain. Turn it up when the picture is too calm for the room, down when it slams. METRONOME puts it back to the middle.
+* **PLAY** fires scene 1 of the current deck and starts the SCOPE, the line on layer 8 (fader 8).
+* **Sound check:** Track knob 7 up until the SCOPE breathes with the music. If it does not follow the music, the audio input is not set.
+* Track knobs 1-6 shape ECHO (1 depth, 2 release), GLOW (3, 4) and FRINGE (5, 6) once Device knobs 5-7 are up.
+* **FFT GAIN is the TEMPO knob:** Avenue's global audio gain. Turn it up when the picture is too calm for the room, down when it slams. METRONOME puts it back to the middle.
 * **TIME is Track knob 8**: composition speed, 0 to 2x with 1x at the centre. TAP TEMPO puts it back to exactly 1x.
 
 ## Playing
 
-* Scenes with Scene Launch 1-5 and UP/DOWN; worlds with LEFT/RIGHT.
-* Pads mash the five playable layers across any scene.
+* Scenes with Scene Launch 1-5 and UP/DOWN (UP is the next scene); worlds with LEFT/RIGHT.
+* Pads mix the five playable layers across all eight scenes.
 * Effects: lit button = active. Device knobs 1-4 are the four banks' wetness, 5-8 the macros. CUE LEVEL nudges all four banks together (anticlockwise toward the clean picture).
-* **STOP** clears the pad layers only (beds and scope survive). **STOP ALL CLIPS** ejects everything. **RECORD** is blackout (press again to return). The footswitch is a momentary blackout.
+* **STOP ALL CLIPS** ejects everything. **RECORD** is blackout (press again to return). The footswitch is a momentary blackout.
+* **STOP** clears the five pad layers, BED included; AURA, GRAIN and SCOPE stay. Your APC40 mkII may not have this button: CLIP STOP 1-5 clear the same layers one by one.
 * **BANK LOCK = CLEAN.** Every effect dry, every macro off, picture untouched. Avenue has no soft-takeover: after CLEAN the physical knobs are where you left them, so the next knob you touch jumps. Sweep CUE LEVEL to come back smoothly.
 
 ## Signature moments, deck by deck
 
 **The Grid**
-- Note zero: Scene Launch 1 and press the real bottom-left pad; the picture is the pad.
-- Palette: column 4, tap the row-3 FIGURE pad on the beat so index 9 blinks amber over the 128-cell table.
-- Mode 1: UP to column 8 and let the SysEx bytes ride the mids; this is the message to send after every power-up.
+- Note Zero: Scene Launch 1. The green square is note 0, the pad at the bottom left. CLIP STOP 3 takes it out; the first pad in the third row from below brings it back.
+- Velocity Palette: Scene Launch 4, a wall of small squares in all colours. Press RECORD ARM 3 (DRIFT): the colours shift a little with the bass. Device knob 1 sets how much you see of it.
+- Mode 1: UP to scene 8. The thin red lines swing with the mids. The caption is the message that puts the controller into Mode 1; the pack does not send it.
 
 **The Strips**
-- Channel = track: Scene Launch 1, then press Clip Stop on strip 3 - the one lit button (layer 3) vanishes, because note 52 on channel 3 ejects layer 3; Scene Launch 1 brings it back.
-- Rec Arm: column 5, tap the real Record Arm buttons - they are FX bank 1, and the amber row is them.
-- Crossfader: column 8, sweep the real crossfader; the scene's layers split A from B (the green cap sits on FIGURE, side B, and goes dark at hard A). The cap's own travel is the lows, not CC15.
+- Clip Stop: Scene Launch 2. Press CLIP STOP 3: it ejects layer 3, and the green disc on the screen goes out. Scene Launch 2 brings it back.
+- Rec Arm: Scene Launch 5. The eight amber rings stand for RECORD ARM 1 to 8, the COLOUR effects. Press 5 (POSTERIZE) or 6 (NEGATIVE) and fade it with Device knob 1.
+- Crossfader: UP to scene 8. The green bar moves with the bass, not with your hand. The real crossfader takes it out at hard left; hard right keeps the bar and takes the pattern out.
 
 **Knobs + Transport**
-- Rings: column 2, turn Device knob 1 slowly; the amber ring on screen is the ring under your hand.
-- Cue level: column 4, sweep CUE LEVEL anticlockwise to CLEAN and back; the amber line is the four bank links moving together.
-- Gain: column 5, turn the TEMPO encoder; the red ticks are CC13 and the FFT gain moves with them.
-- Footswitch: column 8, stamp the pedal on the one; the red bar is CC64 going 0x7F.
+- Tempo: Scene Launch 5. Turn the TEMPO knob up: the thin red lines swing wider and the whole picture follows the music more strongly, because TEMPO is the FFT gain. METRONOME puts it back to the middle.
+- Cue Level: Scene Launch 4. Press DEVICE < (KALEIDO). CUE LEVEL anticlockwise fades the effect out, clockwise brings it back. It moves all four banks at once.
+- Blackout: UP to scene 6. The red disc stands for RECORD. Press the real RECORD and the picture goes black; press it again and it returns. The footswitch makes black only while it is down.
 
 **The Wire**
-- Baud: Scene Launch 2 and the bit stream rides the mids; on the five-pin wire every byte is ten bits (the APC rides USB, which packs them four bytes at a time).
-- Note on/off: column 4, hold a pad - the green pad lives while you hold it, the flash is the note off.
-- Monitor: column 8 with Preferences > MIDI open on the second screen; the scrolling line is what the monitor shows.
+- 31,250 Baud: Scene Launch 2. The drawing is one Note On, bit by bit. Light runs along the signal, brighter with the bass. Track fader 3 fades the drawing.
+- Note On / Off: Scene Launch 4. CLIP STOP 2 takes the green square out. The fourth pad in the second row from below lights it again, and it stays when you let go.
+- Control Change: Scene Launch 5. The white upright line runs with the bass. Track fader 2 fades it: that is CC7 on channel 2, from 0 to 127.
 
 **SE-500 Mixer**
-- T-bar: Scene Launch 3 and ride the real crossfader slowly end to end; the amber T-bar is your hand.
-- Wipe to PIP: UP from Wipe to PIP on a downbeat with Device knob 3 (SPACE) at a quarter and MIRROR QUAD lit so the window tiles.
-- The older wire: column 8, tap any APC button on the beat; the red pins flash - the same note-on, on five pins instead of USB.
+- T-Bar: Scene Launch 3. The amber bar moves with the bass. The real crossfader takes it out at hard left and brings it back in the centre.
+- Wipe to PIP: Scene Launch 4, then UP. The broad green bar becomes a small window at the top right. Press DEVICE LOCK (GRID CLONE): nine small copies of the whole picture. Press it again to return.
+- MIDI + RS-232: UP to scene 8. Track fader 3 fades the five pins, track fader 2 the round socket around them.

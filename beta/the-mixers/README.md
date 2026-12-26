@@ -2,7 +2,7 @@
 
 *Three mixers, a VCR, an edit controller and the APC40. LEFT and RIGHT walk between them.*
 
-A procedural live instrument for **Resolume Avenue 7.29** and an **Akai APC40 mkII**. Every one of its 384 clips is a stock Resolume generator with hand-set parameters - no media files, no third-party plugins - and 272 of its parameters listen to the music through Resolume's external FFT.
+A live instrument for **Resolume Avenue 7.29** and an **Akai APC40 mkII**: 384 clips, stock Resolume generators, 3D models and schematics drawn by our own plugins. 396 parameters follow the music through Resolume's external FFT.
 
 | | |
 |---|---|
@@ -12,6 +12,8 @@ A procedural live instrument for **Resolume Avenue 7.29** and an **Akai APC40 mk
 | `docs/CONTROL_MAP.md` | every button, pad, knob and fader |
 | `docs/DECKS.md` | the six worlds, scene by scene |
 | `BUILD_REPORT.txt` | what the builder repaired, if anything |
+
+**Install first:** copy the `.dll` files and the folders `models` and `pictures` from `plugins/path/bin` at the top of this repository (from the pack folder: `../../plugins/path/bin`) into `Documents/Resolume Avenue/Extra Effects`, and restart Avenue. Without them the 3D models and the schematics are missing; everything else plays. They are for 64-bit Windows only. If the `Extra Effects` folder is missing, create it.
 
 ## The six worlds
 
@@ -35,23 +37,27 @@ Scenes: The Original -> Take-Bar -> Numbered -> Quad Preview -> Film Look -> Chr
 
 Scenes: The Deck -> Jog -> Shuttle -> Heads -> TBC + 3-DNR -> S-VHS ET -> RM-G850E -> Perform
 
-**6. Patch Bay** (how they talk) - The deck that joins the others: a mixer's four inputs beside Resolume's eight layers, the T-bar beside the crossfader, a composite wire beside a USB cable, and the four verbs every box here shares: dissolve, wipe, key, freeze.
+**6. Patch Bay** (how they talk) - The deck that joins the others: a mixer's four inputs beside Resolume's eight layers, the T-bar beside the crossfader, a composite picture on its tube, and the four verbs every box here shares: dissolve, wipe, key, freeze.
 
 Scenes: Four Into Eight -> T-Bar / Crossfader -> Composite / USB -> Dissolve -> Wipe -> Key -> Freeze -> The Shared Words
 
 ## How it plays
 
 * **Decks are worlds.** LEFT / RIGHT walk the six deck tabs.
-* **Columns are scenes.** Scene Launch 1-5 fire scenes 1-5; UP / DOWN walk all eight. A scene fires all eight layers at once, composed as one picture.
-* **Pads are the five playable layers.** Bottom row = BED, then BODY, FIGURE, LIGHT, TEXT. Mix any pad with any other; the three non-pad layers (AURA, GRAIN, SCOPE) only change with a scene.
-* **The crossfader** is environment <-> figures: hard left shows only BED, BODY and AURA; hard right only FIGURE, LIGHT and TEXT; centre is everything, at full brightness.
-* **The rack** is 30 stock effects in four banks on the button rows (RECORD ARM, CROSSFADE A/B, the DEVICE row, and PAN/SENDS/USER/NUDGE/SESSION REC), each bank's wetness on Device knobs 1-4, plus four always-armed macros on knobs 5-8: GLOW, ECHO, FRINGE and the fourth (VOID or SILK). BANK LOCK is CLEAN - every link to zero.
-* **FFT** lives on the Track Control knobs: depth and release for the low, mid and high anchors, SCOPE depth, and TIME (composition speed 0-2x) on knob 8.
+* **Columns are scenes.** Scene Launch 1-5 fire scenes 1-5; UP / DOWN walk all eight. A scene fires seven layers at once, composed as one picture; the SCOPE starts with PLAY or SHIFT and then keeps running.
+* **Pads are the five playable layers.** Bottom row = BED, then BODY, FIGURE, LIGHT, TEXT. Mix any pad with any other; AURA and GRAIN only change with a scene.
+* **The crossfader:** hard left takes out FIGURE and LIGHT, hard right takes out BED, BODY and AURA. TEXT, GRAIN and SCOPE are on no side and stay up. The centre shows everything at full brightness.
+* **The rack** is 30 effects in four banks on the button rows (RECORD ARM, CROSSFADE A/B, the DEVICE row, and PAN/SENDS/USER/NUDGE/SESSION REC), each bank's wetness on Device knobs 1-4, plus four always-armed macros on knobs 5-8: GLOW, ECHO, FRINGE, VOID. BANK LOCK is CLEAN - every link to zero.
+* **FFT** lives on the Track knobs: depth and release of ECHO (lows, knobs 1-2), GLOW (mids, 3-4) and FRINGE (highs, 5-6), and the depth of the SCOPE (7). Knob 8 is TIME, the composition speed (0-2x).
+
+## Sources
+
+The facts in the captions of decks 2 to 5 come from the makers' manuals, their product pages and reviews. They are listed with their links in `docs/SOURCES_V-4.md`, `docs/SOURCES_MXPRO.md`, `docs/SOURCES_MX-1.md` and `docs/SOURCES_JVC.md`.
 
 ## FFT philosophy
 
-The hardware is the subject and the music is what it plays, so the reactivity stays mechanical: lows push T-bars and turn the head drum, mids move wipe edges and the shuttle's scan, highs only jitter uncorrected tape lines and the MIDI pins. Since the kinetic pass the room never stops: every deck has a moving texture under it, pads drift, knobs turn with the mids, figures punch on the kick and leave trails, and light blooms with the lows. Colour never reacts. Captions never move. Every number on screen is from the sources in docs/.
+Bass pushes almost every background pattern, swells the pads, buttons, discs and small pictures, moves the amber bars, the nine fader caps and the 3D things. Mids open the big dials, swell the red PERFORM disc, move the amber line in Shuttle and the Wipe edge, and swing the SCOPE line. Highs blur the loose tape lines in TBC + 3-DNR, move a faint texture in the JVC deck and split the colours of the SCOPE a little. Captions never react, and colours only if you light DRIFT.
 
-## Built from the running application
+## Where the names come from
 
-Every source, effect, parameter name, range, choice and blend-mode id in this pack was harvested from Avenue 7.28.1 itself through its REST API (`harvest/`), and the composition was opened on the rig and every parameter read back before it shipped. Shape Shifter 3D is excluded: it crashed Avenue on save, twice.
+The names, ranges and choices of Avenue's own sources and effects were read from the REST API of Avenue 7.29; the lists are in `beta/tools/harvest/`. Shape Shifter 3D is left out because it crashed Avenue 7.28.1 on save.
