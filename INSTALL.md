@@ -14,8 +14,8 @@ On the front page of this repository on GitHub, press the green **Code** button
 and choose **Download ZIP** (about 250 MB). Unpack the file. All paths below
 start in the unpacked folder.
 
-Only want the 3Dster plugin? Then you need just two files; its
-[guide](plugins/path/3DSTER.md#install) says which.
+Only want the 3Dster plugin or the 3Dster Plus Pack? Each has its own small
+download at the top of the [front page](README.md).
 
 ## 2. Install the composition
 

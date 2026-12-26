@@ -13,6 +13,8 @@ Quick guide: [English](guide/en.md), [日本語](guide/ja.md), [中文](guide/zh
 
 ## Install
 
+[**Download 3Dster 1.0.0**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip) (47 MB) and unpack it.
+
 Close Resolume. Copy both files into `Documents/Resolume Avenue/Extra Effects` (or `Resolume Arena`). Start Resolume.
 **3Dster** is under Sources, **3Dster FX** under Effects.
 

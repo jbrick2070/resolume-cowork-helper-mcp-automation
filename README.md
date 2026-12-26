@@ -1,31 +1,73 @@
 # apc40mkii-kit
 
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip"><img src="gallery/3dster/install.png" alt="Install 3Dster: free, for Resolume on Windows" width="560"></a>
+
+**3Dster: drop in any 3D model and it plays along with your music.** For Resolume
+Avenue and Arena 7.4 or newer, on Windows.
+
+1. Press the button (47 MB) and unpack the file.
+2. Close Resolume. Press **Windows + R**, paste this line and press Enter. Your plugin folder opens:
+
+   ```
+   shell:Personal\Resolume Avenue\Extra Effects
+   ```
+
+3. Copy `3Dster.dll` and `3DsterFX.dll` into it and start Resolume.
+   Drag **3Dster** from Sources onto an empty clip.
+
+<sub>Arena: write `Resolume Arena` in that line. Folder not found? Open
+`shell:Personal\Resolume Avenue` and make a folder called `Extra Effects`. The files are
+not signed, so Windows may warn about them.</sub>
+
+**Do you play an Akai APC40 mkII?** Take this one instead. It holds the plugin, a show with every
+shader and every model, and the preset for the controller. Three folders to copy, and
+`START HERE.txt` says where. It needs Avenue 7.29.
+
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-Plus-Pack-1.0.0-win64.zip"><img src="gallery/3dster/install-plus-pack.png" alt="3Dster Plus Pack: plugin, show and APC40 preset" width="560"></a>
+
+### Or ask your AI
+
+If your AI assistant can work with the files on your computer, paste this:
+
+```
+Install the free Resolume plugin 3Dster on this Windows PC.
+1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip
+   Its SHA-256 must be 2d053ef9c9f7c776a8dae20b300e38a601d5572a6a1bd0e158b69adf31e63171. If it is not, stop.
+2. If Resolume is running, ask me to close it.
+3. Copy 3Dster.dll and 3DsterFX.dll from the zip into the folder "Extra Effects" in my Resolume Avenue
+   folder in Documents (Resolume Arena if I use that). Documents may be inside OneDrive.
+   Make "Extra Effects" if it is missing.
+4. Change nothing else. Then tell me how to find 3Dster in Resolume.
+```
+
+### Your own 3D models
+
+![An own logo is loaded into 3Dster in Resolume, turns to chrome and blueprint, comes apart and becomes many](gallery/3dster/your-own-model.gif)
+
+Recorded in Resolume. Drop your logo, a scan or a download onto **File**: `.glb`, `.gltf`, `.fbx`,
+`.obj` or `.stl`. `.glb` is the safest choice. [Tips for your files](plugins/path/3DSTER.md#your-own-models)
+
+### What it does
+
+- **Follows the music by itself**: bass, mids, highs or everything.
+- **Inside:** [38 models](gallery/3dster/models.jpg), [163 shaders](gallery/3dster/shaders.jpg) and 76 scenes that set
+  everything with one press. The shaders also play without a model.
+- **Changes any model**: eleven looks such as chrome, glass and blueprint, twelve skins, explode, twist, up to 40 copies.
+- **Two plugins**: 3Dster is a source, 3Dster FX puts the model in front of any clip.
+- **Free and open source** (MIT), made with the help of AI tools. [Guide in 13 languages](plugins/path/3DSTER.md)
+
+## The rest of this kit
+
 **An AI agent can build your Resolume compositions and customized controller
 shortcut layouts.** The stable release is a complete APC40 mkII visual twin:
 148 native Text Animator clips ("witnesses"), one for each control, driven by
 a verified 203-shortcut MIDI preset. The repository also includes 21
 experimental compositions that follow the music (`beta/`), FFGL plugins,
-reusable prompts and control maps.
+reusable prompts and control maps. [How to install them](INSTALL.md)
 
 > Tested on Windows 11. The visual twin: Resolume Avenue 7.27.1 and Resolume
 > MCP 7.26. The newer packs in `beta/`: opened and photographed in Avenue 7.29.0.
 > Version drift is real; pin your expectations here.
-
-## 3Dster
-
-[![3Dster: 3D models that play your music](gallery/3dster/cover.jpg)](plugins/path/3DSTER.md)
-
-A free plugin for Resolume Avenue and Arena on Windows. Drop in any 3D model and
-it plays along with your music. [38 models](gallery/3dster/models.jpg) and
-[163 shaders](gallery/3dster/shaders.jpg) are inside, and it opens your own
-`.glb`, `.gltf`, `.fbx`, `.obj` and `.stl` files.
-
-**Install:** close Resolume, copy
-[`3Dster.dll`](plugins/path/bin/3Dster.dll) and
-[`3DsterFX.dll`](plugins/path/bin/3DsterFX.dll) into
-`Documents\Resolume Avenue\Extra Effects`, start Resolume. The
-[guide](plugins/path/3DSTER.md) comes in 13 languages. The
-[3Dster Plus Pack](beta/3dster-plus-pack) plays all of it from an APC40 mkII.
 
 <!-- gallery:start -->
 ## The compositions
