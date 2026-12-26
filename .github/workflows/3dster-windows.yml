@@ -43,7 +43,7 @@ jobs:
           cmake --build plugins/path/build --config Release --parallel --target PathModel PathModelFX PathPlayer PathRead
 
       - name: Read 3D files, also damaged ones
-        run: python plugins/path/tools/formats/test.py
+        run: python plugins/path/tools/formats/test.py --no-webp
 
       - name: Put the downloads together
         run: |

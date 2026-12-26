@@ -3,6 +3,7 @@
     cmake --build build --config Release --target PathRead
     python tools/formats/test.py            compares, then reads 200 damaged copies: none may crash or hang
     python tools/formats/test.py --keep     writes expected.txt anew: look at the changes before you save them
+    python tools/formats/test.py --no-webp  leaves out the samples with WebP pictures: Windows Server has no reader for them
 """
 import pathlib, random, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -10,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = pathlib.Path(__file__).parent
 READ = HERE.parents[1] / "build/bin/Release/PathRead.exe"
 KINDS = {".glb", ".gltf", ".fbx", ".obj", ".stl"}
-SAMPLES = sorted(p for p in (HERE / "files").rglob("*") if p.suffix in KINDS)
+SAMPLES = sorted(p for p in (HERE / "files").rglob("*") if p.suffix in KINDS and not ("--no-webp" in sys.argv and "webp" in p.name))
 
 
 def read(files):
@@ -43,7 +44,7 @@ now = "\n".join(map(said, lines)) + "\n"
 expected = HERE / "expected.txt"
 if "--keep" in sys.argv:
     expected.write_text(now, encoding="utf-8", newline="\n")
-old = expected.read_text(encoding="utf-8")
+old = "".join(line for line in expected.read_text(encoding="utf-8").splitlines(True) if not ("--no-webp" in sys.argv and "webp" in line.split(" | ")[0]))
 bad = code != 0 or now != old
 for a, b in zip(old.splitlines(), now.splitlines()):
     if a != b:
