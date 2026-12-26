@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>3Dster: how to install it</title>
+<style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box }
+body { margin: 0; width: 210mm; height: 297mm; font: 13pt/1.42 Montserrat, "Segoe UI", sans-serif; color: #17181b; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+.top { display: block; width: 210mm; height: 76mm; object-fit: cover; object-position: 50% 72% }
+main { padding: 7mm 16mm 0 }
+h2 { font-size: 16pt; margin: 0 0 3mm; font-weight: 800 }
+ol { margin: 0 0 7mm; padding: 0; list-style: none; counter-reset: n }
+li { counter-increment: n; position: relative; padding: 0 0 2.6mm 13mm }
+li::before { content: counter(n); position: absolute; left: 0; top: .2mm; width: 8.5mm; height: 8.5mm; border-radius: 50%; background: #e87400; color: #fff; font-weight: 800; font-size: 13pt; line-height: 8.5mm; text-align: center }
+code { font: 600 12pt Consolas, monospace; background: #f1efea; padding: .3mm 1.4mm; border-radius: 1mm; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+.pair { display: flex; gap: 6mm; align-items: flex-start }
+.pair img { width: 86mm; border-radius: 2mm }
+.pair p { margin: 0 0 3mm }
+footer { position: absolute; left: 16mm; right: 16mm; top: 279mm; font-size: 10.5pt; color: #55585f }
+</style></head><body>
+<img class="top" src="1_cover.jpg" alt="3Dster">
+<main>
+<h2>Install</h2>
+<ol>
+<li>Close Resolume.</li>
+<li>Copy <b>both</b> files, <code>3Dster.dll</code> and <code>3DsterFX.dll</code>, into <code>Documents\Resolume Avenue\Extra Effects</code>. With Arena the folder is <code>Resolume Arena</code>. If <code>Extra Effects</code> is missing, create it. <code>Documents</code> may be inside OneDrive.</li>
+<li>Start Resolume. <b>3Dster</b> is under Sources, <b>3Dster FX</b> under Effects.</li>
+</ol>
+<h2>The first minute</h2>
+<div class="pair"><ol>
+<li>Drag <b>3Dster</b> onto an empty clip. Set <b>Sound From</b> to <b>External</b> and it moves with your sound input. For music in a clip leave it at <b>Composition</b>.</li>
+<li>Press <b>Next Scene</b>. Each of the 76 scenes sets look, light and motion together.</li>
+<li>Press <b>Next Model</b>, or drag your own 3D file (<code>.glb</code>, <code>.gltf</code>, <code>.fbx</code>, <code>.obj</code>, <code>.stl</code>) onto <b>File</b>.</li>
+<li>Press <b>Next Shader</b> for one of 163 moving pictures behind it.</li>
+</ol><img src="2_looks.jpg" alt="One model in four looks"></div>
+<p style="margin:0"><b>Not following the music?</b> Under Preferences &gt; Audio choose the Audio Input Device and the External Audio FFT Input.
+<b>No built-in models in 3Dster FX?</b> Both files must lie in the same folder and keep their names.</p>
+</main>
+<footer>3Dster 1.0.0 for 64-bit Windows, Resolume Avenue and Arena 7.4 or newer. Free, MIT licence. To remove it, delete both files and <code style="font-size:9pt">%LOCALAPPDATA%\3Dster</code>. Quick guide in 13 languages: <b>GUIDE.html</b>. All knobs, help and news: github.com/jbrick2070/resolume-cowork-helper-mcp-automation</footer>
+</body></html>

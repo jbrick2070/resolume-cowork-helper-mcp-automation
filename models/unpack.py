@@ -1,7 +1,6 @@
-"""python models/unpack.py [3Dster.dll] [folder]: takes the built-in models out of the plugin and writes them as .glb files.
+"""python models/unpack.py [3Dster.dll] [folder]: takes the built-in models out of a finished plugin and writes them as .glb files.
 
-The kit holds the 29 built-in models only once, inside 3Dster.dll. To build the plugin with them, or to open one in Blender,
-unpack them first; without arguments they go where plugins/path/CMakeLists.txt looks for them."""
+The models also lie in models/built_in, where plugins/path/CMakeLists.txt looks for them. This is for looking into a 3Dster.dll you have."""
 import ctypes
 import os
 import sys

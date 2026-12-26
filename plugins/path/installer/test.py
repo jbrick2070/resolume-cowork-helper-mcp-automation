@@ -1,7 +1,10 @@
-"""python plugins/path/installer/test.py: runs the setup without a window in throwaway Documents folders and looks at what it left there."""
+"""python plugins/path/installer/test.py [SETUP.exe FOLDER]: runs the setup without a window in throwaway Documents folders and looks at what it left there.
+
+FOLDER is what the setup was made from; without the two it takes the finished downloads in brand/out."""
 import concurrent.futures
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -9,10 +12,15 @@ import tempfile
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXE = os.path.join(ROOT, "brand", "out", "3Dster-1.0.0-setup.exe")
 sha = lambda b: hashlib.sha256(b).hexdigest()
-with zipfile.ZipFile(os.path.join(ROOT, "brand", "out", "3Dster-Plus-Pack-1.0.0-win64.zip")) as z:
-    WANT = {n.replace("/", os.sep): sha(z.read(n)) for n in z.namelist() if n.startswith(("Extra", "Comp", "Short"))}
+if len(sys.argv) > 2:
+    EXE = os.path.abspath(sys.argv[1])
+    WANT = {os.path.relpath(os.path.join(r, f), sys.argv[2]): sha(open(os.path.join(r, f), "rb").read()) for r, _, fs in os.walk(sys.argv[2]) for f in fs}
+else:
+    VERSION = re.search(r"set\(DSTER_VERSION ([\d.]+)\)", open(os.path.join(ROOT, "CMakeLists.txt"), encoding="utf-8").read())[1]
+    EXE = os.path.join(ROOT, "brand", "out", "3Dster-%s-setup.exe" % VERSION)
+    with zipfile.ZipFile(os.path.join(ROOT, "brand", "out", "3Dster-Plus-Pack-%s-win64.zip" % VERSION)) as z:
+        WANT = {n.replace("/", os.sep): sha(z.read(n)) for n in z.namelist() if n.startswith(("Extra", "Comp", "Short"))}
 DLLS = {k: v for k, v in WANT.items() if k.startswith("Extra")}
 AVC, XML = (next(k for k in WANT if k.endswith(e)) for e in (".avc", ".xml"))
 TOP = tempfile.mkdtemp(prefix="3dster_setup_")

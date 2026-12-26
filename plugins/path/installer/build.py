@@ -1,20 +1,20 @@
-"""python plugins/path/installer/build.py: makes brand/out/3Dster-1.0.0-setup.exe from the two tested downloads. Needs Visual Studio and Pillow.
+"""python plugins/path/installer/build.py [FOLDER]: makes 3Dster-<version>-setup.exe. Needs Visual Studio with C++.
 
-The files are taken out of the downloads themselves, so the setup installs the same bytes. Work files go to plugins/path/build/installer."""
+FOLDER holds "Extra Effects", "Compositions" and "Shortcuts/MIDI", as Resolume keeps them; the setup is put beside it. Without FOLDER the files are taken
+out of the finished Plus Pack download in brand/out, so that the setup installs the same bytes. Work files go to plugins/path/build/installer."""
 import ctypes
-import glob
 import hashlib
 import os
+import re
+import shutil
 import subprocess
 import sys
 import zipfile
 
-from PIL import Image, ImageDraw, ImageFont
-
-VERSION = "1.0.0"
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "brand", "out")
 WORK = os.path.join(os.path.dirname(HERE), "build", "installer")
+VERSION = re.search(r"set\(DSTER_VERSION ([\d.]+)\)", open(os.path.join(os.path.dirname(HERE), "CMakeLists.txt"), encoding="utf-8").read())[1]
 PRESET = "APC 40 MK II - 3Dster Plus Pack.xml"
 # name in the Plus Pack download, folder under Resolume Avenue, name, part of the Plus Pack, ending of a copy that is kept
 FILES = (("Extra Effects/3Dster.dll", "Extra Effects", "3Dster.dll", 0, None), ("Extra Effects/3DsterFX.dll", "Extra Effects", "3DsterFX.dll", 0, None),
@@ -32,21 +32,17 @@ def lzms(data):
     return out.raw[:n.value]
 
 
-def icon(path):
-    im = Image.new("RGBA", (1024, 1024))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((16, 16, 1008, 1008), 210, fill=(255, 152, 38, 255))
-    f = glob.glob(os.environ["LOCALAPPDATA"] + "/Microsoft/Windows/Fonts/Montserrat-Bold.*") + glob.glob("C:/Windows/Fonts/Montserrat-Bold.*") + ["C:/Windows/Fonts/seguibl.ttf"]
-    d.text((505, 520), "3D", font=ImageFont.truetype(f[0], 590), fill="black", anchor="mm", stroke_width=10, stroke_fill="black")
-    im.save(path, sizes=[(s, s) for s in (16, 24, 32, 48, 64, 128, 256)])
-
-
 def main():
     os.makedirs(WORK, exist_ok=True)
     rows, rc = [], ['#include <winver.h>', '1 ICON "setup.ico"', '1 24 "%s"' % os.path.join(HERE, "setup.manifest").replace("\\", "/")]
-    with zipfile.ZipFile(os.path.join(OUT, "3Dster-Plus-Pack-%s-win64.zip" % VERSION)) as z:
+    source = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else os.path.join(OUT, "3Dster-Plus-Pack-%s-win64.zip" % VERSION)
+    with open(os.devnull) if os.path.isdir(source) else zipfile.ZipFile(source) as z:
         for i, (inside, folder, name, plus, keep) in enumerate(FILES):
-            data = z.read(inside)
+            if os.path.isdir(source):
+                with open(os.path.join(source, inside), "rb") as f:
+                    data = f.read()
+            else:
+                data = z.read(inside)
             packed = os.path.join(WORK, "%d.lzms" % (101 + i))
             with open(packed, "wb") as f:
                 f.write(lzms(data))
@@ -64,10 +60,10 @@ def main():
               'END END BLOCK "VarFileInfo" BEGIN VALUE "Translation", 0x409, 1200 END END' % (v, v, VERSION, VERSION, VERSION))
     with open(os.path.join(WORK, "setup.rc"), "w") as f:
         f.write("\n".join(rc) + "\n")
-    icon(os.path.join(WORK, "setup.ico"))
+    shutil.copy(os.path.join(HERE, "setup.ico"), WORK)
     where = subprocess.run([os.environ["ProgramFiles(x86)"] + "/Microsoft Visual Studio/Installer/vswhere.exe", "-latest", "-prerelease", "-products", "*", "-property", "installationPath"],
                            capture_output=True, text=True).stdout.strip()
-    exe = os.path.join(OUT, "3Dster-%s-setup.exe" % VERSION)
+    exe = os.path.join(os.path.dirname(source), "3Dster-%s-setup.exe" % VERSION)
     with open(os.path.join(WORK, "make.cmd"), "w") as f:
         f.write('@call "%s\\VC\\Auxiliary\\Build\\vcvars64.bat" >nul || exit /b 1\nrc /nologo setup.rc || exit /b 1\n'
                 'cl /nologo /std:c++17 /O2 /MT /W4 /EHsc /utf-8 /I. "%s" setup.res /Fe:"%s" /link /SUBSYSTEM:WINDOWS /MANIFEST:NO /DYNAMICBASE /NXCOMPAT /GUARD:CF '

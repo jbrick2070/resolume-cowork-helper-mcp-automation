@@ -1,0 +1,70 @@
+# Builds everything that people download of 3Dster for Windows from the source in this repository, and tests it.
+# The finished files are under "Artifacts" of a run. Nothing is published from here.
+name: 3Dster for Windows
+
+on:
+  push:
+    branches: [main, windows-build]
+    paths: [".github/workflows/3dster-windows.yml", "plugins/path/**", "!plugins/path/bin/**", "models/built_in/**", "beta/3dster-plus-pack/**"]
+  pull_request:
+    paths: [".github/workflows/3dster-windows.yml", "plugins/path/**", "!plugins/path/bin/**", "models/built_in/**", "beta/3dster-plus-pack/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: 3dster-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    env:
+      PYTHONUTF8: "1"
+    steps:
+      - name: Keep the line ends as they are in the repository
+        run: git config --global core.autocrlf false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: The FFGL SDK by Resolume
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: resolume/ffgl
+          ref: b1afaf9399ff4ed75ff42611ce99db68a124869b
+          path: ffgl
+
+      - name: Build
+        run: |
+          cmake -S plugins/path -B plugins/path/build -G "Visual Studio 17 2022" -A x64
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          cmake --build plugins/path/build --config Release --parallel --target PathModel PathModelFX PathPlayer PathRead
+
+      - name: Read 3D files, also damaged ones
+        run: python plugins/path/tools/formats/test.py
+
+      - name: Put the downloads together
+        run: |
+          python plugins/path/brand/release.py
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $v = [regex]::Match((Get-Content plugins/path/CMakeLists.txt -Raw), 'DSTER_VERSION ([\d.]+)').Groups[1].Value
+          python plugins/path/brand/pluspack.py "plugins/path/brand/out/3Dster-Plus-Pack-$v-win64.zip"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python plugins/path/installer/build.py
+
+      - name: Install, update and remove it in throwaway folders
+        run: python plugins/path/installer/test.py
+
+      - name: Sizes and SHA-256
+        run: Get-ChildItem plugins/path/brand/out/*.zip, plugins/path/brand/out/*.exe | ForEach-Object { "{0}  {1}  {2}" -f (Get-FileHash $_ -Algorithm SHA256).Hash.ToLower(), $_.Length, $_.Name }
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: 3Dster-windows-unsigned
+          path: |
+            plugins/path/brand/out/*.zip
+            plugins/path/brand/out/*.exe
+          if-no-files-found: error
+          retention-days: 30
