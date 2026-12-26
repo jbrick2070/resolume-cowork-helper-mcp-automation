@@ -133,7 +133,7 @@ def damaged():
     subprocess.run(["ditto", APP, app], check=True)
     with open(os.path.join(app, "Contents/Resources/payload/Extra Effects/3Dster.bundle/Contents/MacOS/3Dster"), "r+b") as f:
         f.seek(500000); b = f.read(1); f.seek(500000); f.write(bytes([b[0] ^ 255]))
-    return run(d, app=app) == 4 and not tree(d)
+    return run(d, app=app) in (4, -9) and not tree(d)  # Once Apple knows the installer, macOS kills a changed one before it can say so.
 
 
 def running():
