@@ -67,7 +67,7 @@ On a Mac:
 ```
 Install the free Resolume plugin 3Dster on this Mac.
 1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-mac.zip
-   Its SHA-256 must be @ZIP@. If it is not, stop.
+   Its SHA-256 must be 7626eb39824b5d439782e8ffec71ad6aec00ff038d334f26e0aa7d6e02a9d321. If it is not, stop.
 2. If Resolume is running, ask me to close it.
 3. Unpack it with ditto and copy 3Dster.bundle and 3DsterFX.bundle into the folder "Extra Effects" in my
    Resolume Avenue folder in Documents (Resolume Arena if I use that). Make "Extra Effects" if it is missing.
