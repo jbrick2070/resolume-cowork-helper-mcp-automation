@@ -1,0 +1,300 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5080 Laptop GPU/PCIe/SSE2",
+  "gl": "4.1.0 NVIDIA 621.47",
+  "moderngl": "5.13.0",
+  "numpy": "2.5.5",
+  "timing": {
+    "size": [
+      1920,
+      1080
+    ],
+    "warmup": 48,
+    "draws": 120,
+    "method": "GL_TIME_ELAPSED per draw only, dynamic spectrum"
+  },
+  "ab": "Mean and max absolute RGB8 change vs loud at 21s, frozen Last. Wrap tests relocate the same history.",
+  "motion": {
+    "size": [
+      384,
+      216
+    ],
+    "fps": 60,
+    "seconds_each": 8,
+    "input": "Silence from 0s, dynamic from 17s, 6 Hz full on/off from 37s. Black Last at each start.",
+    "proxy": "Linear Y. Jumps are single steps >=0.10. Crossings accumulate >=0.10 since opposite extreme. Pair opposite crossings within 15 frames per pixel without reuse. Flag >3 pair completions covering >=25% each in any rolling 60 frames. Screening only."
+  },
+  "shaders": {
+    "01_borrowed_sky": {
+      "sha256": "884b8ffd7ab459f49c9902b03af953afe3eed1c21786eab3933dbb9a8c19e489",
+      "median_ms": 0.64288,
+      "p95_ms": 0.67156,
+      "rgb8_delta": {
+        "repeat": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "wrap_63_to_0": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "rotated_31": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "silence": {
+          "mae": 2.980093,
+          "max": 251
+        },
+        "mute_Bass": {
+          "mae": 1.016875,
+          "max": 251
+        },
+        "mute_Mids": {
+          "mae": 0.976181,
+          "max": 251
+        },
+        "mute_Highs": {
+          "mae": 0.304491,
+          "max": 192
+        },
+        "erase_past_keep_newest": {
+          "mae": 2.547152,
+          "max": 251
+        }
+      },
+      "motion": {
+        "silence": {
+          "mean_abs_dY": 0.0025312,
+          "peak_mean_abs_dY": 0.0029541,
+          "peak_jump_fraction": 0.0064019,
+          "peak_crossing_fraction": 0.0075955,
+          "peak_pair_fraction": 0.0032673,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        },
+        "dynamic": {
+          "mean_abs_dY": 0.004234,
+          "peak_mean_abs_dY": 0.0078308,
+          "peak_jump_fraction": 0.0200497,
+          "peak_crossing_fraction": 0.0243417,
+          "peak_pair_fraction": 0.0113932,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        },
+        "pulse": {
+          "mean_abs_dY": 0.0050759,
+          "peak_mean_abs_dY": 0.0109342,
+          "peak_jump_fraction": 0.0349875,
+          "peak_crossing_fraction": 0.037025,
+          "peak_pair_fraction": 0.0182171,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        }
+      }
+    },
+    "02_gilded_loss": {
+      "sha256": "bb4179d481d4a9c458ad08bd555c1fc2cc7314f5bb48595f2dff70f1f545df40",
+      "median_ms": 0.31803,
+      "p95_ms": 0.3348,
+      "rgb8_delta": {
+        "repeat": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "wrap_63_to_0": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "rotated_31": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "silence": {
+          "mae": 5.048925,
+          "max": 251
+        },
+        "mute_Bass": {
+          "mae": 2.281574,
+          "max": 240
+        },
+        "mute_Mids": {
+          "mae": 1.689855,
+          "max": 209
+        },
+        "mute_Highs": {
+          "mae": 0.116578,
+          "max": 37
+        },
+        "erase_past_keep_newest": {
+          "mae": 4.333829,
+          "max": 250
+        }
+      },
+      "motion": {
+        "silence": {
+          "mean_abs_dY": 0.0142918,
+          "peak_mean_abs_dY": 0.0167347,
+          "peak_jump_fraction": 0.0493465,
+          "peak_crossing_fraction": 0.0470679,
+          "peak_pair_fraction": 0.0229673,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        },
+        "dynamic": {
+          "mean_abs_dY": 0.0158671,
+          "peak_mean_abs_dY": 0.0203221,
+          "peak_jump_fraction": 0.059727,
+          "peak_crossing_fraction": 0.0638744,
+          "peak_pair_fraction": 0.0291401,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        },
+        "pulse": {
+          "mean_abs_dY": 0.0157982,
+          "peak_mean_abs_dY": 0.0197983,
+          "peak_jump_fraction": 0.0634524,
+          "peak_crossing_fraction": 0.0612341,
+          "peak_pair_fraction": 0.0284168,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        }
+      }
+    },
+    "03_cantilever": {
+      "sha256": "07a0b92cbf89b06f0b43eb53dad874fab7287e66a8b379b9d0700a013ffcd055",
+      "median_ms": 0.85984,
+      "p95_ms": 0.93307,
+      "rgb8_delta": {
+        "repeat": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "wrap_63_to_0": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "rotated_31": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "silence": {
+          "mae": 12.101624,
+          "max": 253
+        },
+        "mute_Bass": {
+          "mae": 3.640025,
+          "max": 251
+        },
+        "mute_Mids": {
+          "mae": 0.34065,
+          "max": 199
+        },
+        "mute_Highs": {
+          "mae": 0.076933,
+          "max": 100
+        },
+        "erase_past_keep_newest": {
+          "mae": 11.713703,
+          "max": 251
+        }
+      },
+      "motion": {
+        "silence": {
+          "mean_abs_dY": 0.0080518,
+          "peak_mean_abs_dY": 0.0111931,
+          "peak_jump_fraction": 0.0334322,
+          "peak_crossing_fraction": 0.0386646,
+          "peak_pair_fraction": 0.0137201,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        },
+        "dynamic": {
+          "mean_abs_dY": 0.0122814,
+          "peak_mean_abs_dY": 0.0170807,
+          "peak_jump_fraction": 0.0529514,
+          "peak_crossing_fraction": 0.0466098,
+          "peak_pair_fraction": 0.0224368,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        },
+        "pulse": {
+          "mean_abs_dY": 0.0097318,
+          "peak_mean_abs_dY": 0.0171966,
+          "peak_jump_fraction": 0.0557485,
+          "peak_crossing_fraction": 0.0480324,
+          "peak_pair_fraction": 0.0218943,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        }
+      }
+    },
+    "04_aftercurrent": {
+      "sha256": "a74d55359781075a7a2fdd57a42c8c37be73251b8d962e8f664fcbdbd48489e3",
+      "median_ms": 0.26731,
+      "p95_ms": 0.2697,
+      "rgb8_delta": {
+        "repeat": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "wrap_63_to_0": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "rotated_31": {
+          "mae": 0.0,
+          "max": 0
+        },
+        "silence": {
+          "mae": 6.564203,
+          "max": 203
+        },
+        "mute_Bass": {
+          "mae": 1.567657,
+          "max": 108
+        },
+        "mute_Mids": {
+          "mae": 1.431414,
+          "max": 117
+        },
+        "mute_Highs": {
+          "mae": 0.525895,
+          "max": 54
+        },
+        "erase_past_keep_newest": {
+          "mae": 5.511776,
+          "max": 207
+        }
+      },
+      "motion": {
+        "silence": {
+          "mean_abs_dY": 0.0033112,
+          "peak_mean_abs_dY": 0.0063368,
+          "peak_jump_fraction": 0.0113571,
+          "peak_crossing_fraction": 0.0173732,
+          "peak_pair_fraction": 0.006414,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        },
+        "dynamic": {
+          "mean_abs_dY": 0.0065943,
+          "peak_mean_abs_dY": 0.0130774,
+          "peak_jump_fraction": 0.030828,
+          "peak_crossing_fraction": 0.0351683,
+          "peak_pair_fraction": 0.0156129,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        },
+        "pulse": {
+          "mean_abs_dY": 0.0086359,
+          "peak_mean_abs_dY": 0.0152288,
+          "peak_jump_fraction": 0.0351201,
+          "peak_crossing_fraction": 0.0374228,
+          "peak_pair_fraction": 0.019483,
+          "peak_quarter_frame_pairs_in_1s": 0,
+          "violating_1s_windows": 0
+        }
+      }
+    }
+  }
+}

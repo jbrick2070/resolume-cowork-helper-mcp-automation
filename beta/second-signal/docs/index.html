@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Second Signal · Four live shaders</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#f4f1e9;--dim:#aaa9a5;--rule:#39393b;--hot:#ff835c;--base:#121214}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.5 "Segoe UI",sans-serif}
+button,a,input{font:inherit;color:inherit;cursor:pointer}
+a{text-decoration:none}
+button{padding:0;border:none;background:none}
+button:disabled{cursor:default;opacity:.4}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{width:min(94%,1650px,calc(165vh + 4rem));margin:auto}
+header,.identity,.tools,.modes,.sub,.bar,.links,.title{display:flex;align-items:center}
+header,.sub,.bar{justify-content:space-between}
+header{padding:23px 0 20px;border-bottom:1px solid var(--rule);margin-bottom:26px}
+h1,h2,p{margin:0}
+h1{font-size:27px;line-height:1.1;letter-spacing:-1px;font-weight:670}
+.identity{gap:14px}
+.identity svg{fill:var(--hot)}
+.micro,time{font:12px/1.45 Consolas,monospace;letter-spacing:1px}
+.micro{color:var(--dim);text-transform:uppercase}
+.links{gap:24px;font-size:14px;color:var(--dim)}
+a:hover,button:hover:not(:disabled){color:var(--hot)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(234px,23%);gap:clamp(22px,2.7vw,48px)}
+#stage{position:relative;aspect-ratio:16/9;background:#080809;overflow:hidden;isolation:isolate}
+#stage:fullscreen{display:grid;place-items:center;width:100vw;height:100vh;background:#000}
+#plate{position:relative;width:100%;aspect-ratio:16/9}
+#stage:fullscreen #plate{width:min(100vw,177.77778vh)}
+canvas,#compare,#compare img{width:100%;height:100%;display:block;position:absolute;inset:0}
+#compare{--slice:50%}
+#loud{clip-path:inset(0 0 0 var(--slice))}
+#seam{position:absolute;inset:0 auto 0 var(--slice);width:2px;background:white;box-shadow:0 0 4px black}
+#seam::after{content:'↔';background:white;color:black;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;text-align:center;line-height:33px;font-size:22px;border-radius:50%}
+.tag{position:absolute;top:14px;background:#090909d6;font-weight:bold;padding:4px 10px;font-size:14px}
+#slider{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+#compare:focus-within{outline:2px solid var(--hot);outline-offset:-2px}
+#expand{position:absolute;bottom:12px;right:12px;background:#111c;width:40px;height:38px;display:grid;place-content:center;border-radius:4px}
+#stage:fullscreen #expand{opacity:0}
+#stage:fullscreen #expand:hover{opacity:1}
+.bar{padding:14px 0;border-bottom:1px solid var(--rule);gap:10px;flex-wrap:wrap}
+.tools,.modes{gap:6px}
+.tools button,.modes button,select{font-weight:600;font-size:14px;border-radius:4px;padding:7px 12px;min-height:36px}
+select{cursor:pointer;color:var(--dim);background:var(--base);border:1px solid var(--rule);padding-inline:6px}
+.tools button{border:1px solid var(--rule)}
+.modes{background:#242426;padding:2px;border-radius:6px;gap:0}
+.modes button{color:#c4c2bb}
+.modes button[aria-pressed=true],.tools button[aria-pressed=true]{color:#141414!important;background:var(--ink)}
+#toggle{width:38px;border:0;background:var(--hot);color:#151515;display:grid;place-items:center}
+#toggle:hover{color:#151515}
+time{padding:0 8px;min-width:75px}
+.sub{padding:21px 0 8px;gap:12px}
+.title{gap:14px}
+h2{font-size:clamp(27px,2.3vw,40px);font-weight:560;line-height:1.12;letter-spacing:-1.3px}
+#number,#source{color:var(--hot)}
+#source{white-space:nowrap;font-size:14px}
+#source:hover{text-decoration:underline}
+#story{font-size:17px;color:#cbc9c3;max-width:70ch;line-height:1.6}
+#status{color:var(--hot);font-size:14px}
+nav{display:grid;grid-template-columns:1fr}
+nav button{display:flex;gap:14px;align-items:center;text-align:left;border-bottom:1px solid var(--rule);padding:16px 0}
+nav button img{width:42%;aspect-ratio:1.6;object-fit:cover;filter:saturate(.77)}
+nav button[aria-pressed=true] img{outline:2px solid var(--hot);outline-offset:2px;filter:none}
+nav button[aria-pressed=true] b{color:var(--hot)}
+nav span,nav b{display:block}nav b{letter-spacing:-.4px;line-height:1.18;margin:3px 0;font-size:clamp(16px,1.18vw,21px)}
+.notes{margin-top:26px}
+.notes p{color:#c9c7c1;margin:9px 0 18px;font-size:15px}
+#meter{display:flex;gap:8px;margin-top:18px}
+#meter div{flex:1}
+#meter i{display:block;background:var(--rule);height:3px;margin-top:6px}
+#meter em{display:block;width:100%;height:100%;background:var(--hot);transform-origin:left;transform:scaleX(0)}
+footer{margin:24px 0 14px;border-top:1px solid var(--rule);padding:14px 0;display:flex;flex-wrap:wrap;gap:22px;color:var(--dim);font-size:13px}
+@media(max-width:1040px){
+main{grid-template-columns:1fr;gap:20px}nav{grid-template-columns:repeat(4,1fr);gap:14px}nav button{display:block;padding:10px 0}nav button img{width:100%;aspect-ratio:16/9}.notes{margin-top:14px}
+}
+@media(max-width:660px){
+header{padding:15px 0;margin-bottom:16px}.links{gap:12px;font-size:13px}.links a:first-child{display:none}h1{font-size:22px}.identity{gap:8px}
+.tools{flex-wrap:wrap}.tools button,.modes button,select{font-size:13px;padding:6px 7px}time{min-width:48px;padding:0 2px}.sub{padding-top:15px}#story{font-size:15px}nav{grid-template-columns:repeat(2,1fr)}#expand{bottom:5px;right:5px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="identity">
+<svg width="41" height="30" viewBox="0 0 41 30" aria-hidden="true"><path d="M0 0H22L11 15H0L11 0M19 0H41L30 15H19L30 0M11 15H22L11 30H0ZM30 15H41L30 30H19Z"/></svg>
+<h1>Second Signal</h1>
+</div>
+<div class="links"><a href="../renders/phases.png">Contact sheet ↗</a><a href="../renders/second-signal.mp4">Watch reel ↗</a></div>
+</header>
+<main>
+<section>
+<div id="stage">
+<div id="plate">
+<canvas id="view" width="1920" height="1080" aria-label="Live shader preview"></canvas>
+<div id="compare" hidden>
+<img id="quiet" alt="Silence"><img id="loud" alt="Loud response">
+<span id="seam"></span><span class="tag" style="left:14px">Silence</span><span class="tag" style="right:14px">Loud</span>
+<input id="slider" type="range" min="0" max="100" value="50" step=".1" aria-label="Reveal quiet and loud frames">
+</div>
+<button id="expand" title="Fullscreen (F)" aria-label="Fullscreen"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9 M15 3H21V9 M3 15V21H9 M15 21H21V15"/></svg></button>
+</div>
+</div>
+<div class="bar">
+<div class="tools"><button id="toggle" title="Pause or play (Space)" aria-label="Pause">Ⅱ</button><time id="time">0.0 s</time>
+<button id="wipe" aria-pressed="false">Compare</button><button id="mesh" aria-pressed="false">3D object</button>
+<select id="quality" title="Live resolution" aria-label="Live resolution">
+<option value="auto">Auto</option><option>288p</option><option>540p</option><option>720p</option><option>1080p</option>
+</select></div>
+<div class="modes" aria-label="Audio input"><button id="silent">Silence</button><button id="demo">Demo FFT</button><button id="mic" title="Enable local microphone analysis">Mic</button></div>
+</div>
+<div class="sub"><div class="title"><span id="number" class="micro"></span><h2 id="name"></h2></div><a id="source" download>GLSL ↓</a></div>
+<p id="story"></p>
+<p id="status" role="status"></p>
+</section>
+<aside>
+<div class="micro">Four studies &nbsp; / &nbsp; 01–04</div>
+<nav id="works" aria-label="Select a shader"></nav>
+<div class="notes"><h3 class="micro" id="tech"></h3><p id="notes"></p>
+<div id="meter" aria-hidden="true"><div class="micro">Bass<i><em></em></i></div><div class="micro">Mids<i><em></em></i></div><div class="micro">Highs<i><em></em></i></div></div>
+</div>
+</aside>
+</main>
+<footer><span>1–4 &nbsp; Select</span><span>Space &nbsp; Play / pause</span><span>C &nbsp; Compare stills</span><span>F &nbsp; Fullscreen</span><span>Demo FFT uses simulated levels. Mic audio stays on this device.</span></footer>
+</div>
+<script src="sources.js"></script>
+<script src="player.js"></script>
+</body></html>
