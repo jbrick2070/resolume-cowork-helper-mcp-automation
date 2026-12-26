@@ -113,14 +113,14 @@ void main() {
     vec2 pa = vp - pt1, ba = pt2 - pt1;
     float hLine = clamp(dot(pa, ba) / max(dot(ba, ba), 1e-6), 0.0, 0.5);
     float dSpline = length(pa - ba * hLine);
-    float packet = exp(-pow((hLine * 2.0 - fract(Time * 0.38 + rHash)) / 0.14, 2.0));
+    float packet = exp(-dot((hLine * 2.0 - fract(Time * 0.38 + rHash)) / 0.14,(hLine * 2.0 - fract(Time * 0.38 + rHash)) / 0.14));
     float spurFade = smoothstep(0.035, 0.095, edge);
     vec3 routeCol = mix(tCol, neonHue(hash21(id2)), hLine * 1.4);
-    col += routeCol * spurFade * (smoothstep(0.022, 0.004, dSpline) * 0.30 + exp(-pow(dSpline / 0.018, 2.0)) * packet * (0.42 + 0.38 * regionSig));
+    col += routeCol * spurFade * (smoothstep(0.022, 0.004, dSpline) * 0.30 + exp(-dot(dSpline / 0.018,dSpline / 0.018)) * packet * (0.42 + 0.38 * regionSig));
 
     // Hand-bent glowing glass neon tubes along Voronoi borders
     float tubeCore = smoothstep(0.022, 0.006, edge);
-    float tubeHalo = exp(-pow(edge / 0.055, 2.0));
+    float tubeHalo = exp(-dot(edge / 0.055,edge / 0.055));
     // Dark mounting bracket recess beneath glass tube
     float trench = smoothstep(0.056, 0.024, edge) * (1.0 - tubeCore);
     col *= 1.0 - 0.72 * trench;

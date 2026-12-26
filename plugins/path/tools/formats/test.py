@@ -9,7 +9,7 @@ import pathlib, random, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).parent
-READ = HERE.parents[1] / "build/bin/Release/PathRead.exe"
+READ = HERE.parents[1] / ("build-mac/bin/PathRead" if sys.platform == "darwin" else "build/bin/Release/PathRead.exe")
 KINDS = {".glb", ".gltf", ".fbx", ".obj", ".stl"}
 SAMPLES = sorted(p for p in (HERE / "files").rglob("*") if p.suffix in KINDS and not ("--no-webp" in sys.argv and "webp" in p.name))
 

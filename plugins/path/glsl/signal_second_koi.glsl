@@ -17,7 +17,7 @@ float hash(vec2 p) {
     a += dot(a,a.yzx+19.19);
     return fract((a.x+a.y)*a.z);
 }
-float noise2(vec2 p) {
+float grain2(vec2 p) {
     vec2 k=floor(p), u=fract(p);
     u=u*u*(3.-2.*u);
     return mix(mix(hash(k), hash(k+vec2(1,0)), u.x),
@@ -47,7 +47,7 @@ float fan(float z,float rate){
 
 vec3 pool(vec2 p) {
     vec2 w=p+vec2(.021*sin(p.y*11.+.44*Time),.015*cos(p.x*14.-.37*Time));
-    float depth=noise2(w*4.+Time*.027)+.31*noise2(w*11.-Time*.069);
+    float depth=grain2(w*4.+Time*.027)+.31*grain2(w*11.-Time*.069);
     vec3 c=mix(deep,vec3(.008,.316,.36),.84*depth);
     float s=length(w*vec2(1.,1.41));
     float eddy=s+.048*depth+.017*sin(20.*s-Time*.67);
@@ -108,9 +108,9 @@ vec3 carp(vec3 c,vec2 p,float phase,float who) {
     if(abs(y)>.29) return c;
     float flank=abs(y), side=sign(y);
     vec3 fin=mix(bone,vec3(.93,.517,.093),who);
-    float radius=.129*sqrt(sat(1.-pow(max(0.,1.-x/.213),2.)));
+    float radius=.129*sqrt(sat(1.-dot(max(0.,1.-x/.213),max(0.,1.-x/.213))));
     radius*=1.-.84*smoothstep(.20,.81,x);
-    float contour=max(max(flank-radius,-x),x-.806+.031*pow(sat(flank/.023),2.));
+    float contour=max(max(flank-radius,-x),x-.806+.031*dot(sat(flank/.023),sat(flank/.023)));
     c*=1.-.56*exp(-25.*max(contour,0.));
     // The split caudal fin has a longer outer lobe and a narrow gorge.
     float u=(x-.716)/.46;
@@ -137,7 +137,7 @@ vec3 carp(vec3 c,vec2 p,float phase,float who) {
     if(contour>px) return c;
     float z=flank/max(radius,.001);
     vec2 skin=vec2(x,y)*vec2(8.,10.)+who*11.;
-    float islands=.65*noise2(skin)+.26*noise2(skin*2.7)+.09*noise2(skin*9.3);
+    float islands=.65*grain2(skin)+.26*grain2(skin*2.7)+.09*grain2(skin*9.3);
     vec3 ground=mix(bone,vec3(.036,.106,.19),who);
     vec3 stain=mix(red,gold,who);
     float patchiness=smoothstep(.464,.51,islands+.24*bell((x-.094)*25.)*bell(y*13.));

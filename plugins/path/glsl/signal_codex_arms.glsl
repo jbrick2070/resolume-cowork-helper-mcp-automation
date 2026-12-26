@@ -141,7 +141,7 @@ void main()
     vec2 floorUV = vec2(p.x / (0.42 + 1.8 * max(-p.y - 0.31, 0.0)), p.y);
     float joints = shape(abs(fract(floorUV.x * 3.17 + 0.5) - 0.5) - 0.006, 4.5 * aa);
     rgb -= 0.033 * joints * smoothstep(0.0, 0.015, -p.y - 0.31);
-    float shadow = exp(-5.8 * abs(p.x - slip) - 610.0 * pow(p.y + 0.383, 2.0));
+    float shadow = exp(-5.8 * abs(p.x - slip) - 610.0 * dot(p.y + 0.383,p.y + 0.383));
     rgb *= 1.0 - 0.62 * shadow;
 
     plinth(rgb, p, footL, 1.0, leftPaint, aa);
@@ -189,7 +189,7 @@ void main()
     float bevel = shape(casing, aa) - shape(casing + 0.006, aa);
     vec3 caseColor = vec3(0.32, 0.40, 0.38) * (0.56 + 0.23 * brushed + 0.21 * smoothstep(-0.060, 0.044, local.y));
     caseColor += bevel * vec3(0.40, 0.45, 0.37);
-    float core = exp(-900.0 * pow(local.y - 0.003, 2.0));
+    float core = exp(-900.0 * dot(local.y - 0.003,local.y - 0.003));
     vec3 inside = vec3(0.058, 0.078, 0.069) + core * vec3(0.14, 0.071, 0.021) * (0.82 + 0.18 * Mids);
     rgb = mix(rgb, mix(caseColor, inside, inner), shape(casing, aa));
     drawPin(rgb, p, earL, 0.011, leftPaint, 2.5, aa);

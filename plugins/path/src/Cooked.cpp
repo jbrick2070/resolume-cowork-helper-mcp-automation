@@ -131,9 +131,14 @@ template< class A, class T > void Go( A& a, T& v )
 
 fs::path Folder()
 {
+#ifdef _WIN32
 	wchar_t place[ MAX_PATH ] = L"";
 	const DWORD n = GetEnvironmentVariableW( L"LOCALAPPDATA", place, MAX_PATH );
 	return n == 0 || n >= MAX_PATH ? fs::path() : fs::path( place ) / L"3Dster" / L"ready";
+#else
+	const char* const home = std::getenv( "HOME" );
+	return home && home[ 0 ] == '/' ? fs::path( home ) / "Library" / "Caches" / "3Dster" / "ready" : fs::path();
+#endif
 }
 
 /// Makes room for new ones. Only our own files are touched.
@@ -225,7 +230,7 @@ std::wstring Lowered( std::wstring text )
 /// What lies beside a model that keeps its colours, its pictures or its shape in files of their own: another one, another mark.
 std::string Company( const fs::path& model )
 {
-	const std::wstring kind = model.extension().wstring();
+	const std::wstring kind = Wide( model.extension() );
 	if( _wcsicmp( kind.c_str(), L".obj" ) != 0 && _wcsicmp( kind.c_str(), L".fbx" ) != 0 && _wcsicmp( kind.c_str(), L".gltf" ) != 0 )
 		return {};
 	uint64_t all = 0;
@@ -236,9 +241,9 @@ std::string Company( const fs::path& model )
 		for( fs::directory_iterator i( place, failed ), end; !failed && i != end && ++seen < 2000; i.increment( failed ) )
 		{
 			std::error_code none;//The order they come in does not count, and what no model can use does not either.
-			const std::wstring kind = Lowered( i->path().extension().wstring() ) + L".";
+			const std::wstring kind = Lowered( Wide( i->path().extension() ) ) + L".";
 			if( kind.size() > 1 && std::wcsstr( L".mtl.bin.png.jpg.jpeg.tga.bmp.tif.tiff.webp.psd.gif.dds.ktx2.", kind.c_str() ) && i->is_regular_file( none ) )
-				all += std::hash< std::wstring >()( i->path().filename().wstring() + L"|" + std::to_wstring( i->file_size( none ) ) + L"|" + std::to_wstring( i->last_write_time( none ).time_since_epoch().count() ) );
+				all += std::hash< std::wstring >()( Wide( i->path().filename() ) + L"|" + std::to_wstring( i->file_size( none ) ) + L"|" + std::to_wstring( static_cast< long long >( i->last_write_time( none ).time_since_epoch().count() ) ) );
 		}
 	}
 	return "|" + std::to_string( all );
@@ -258,7 +263,7 @@ std::shared_ptr< Model > LoadCooked( const std::string& name )
 			mark = ( mark ^ uint8_t( c ) ) * 1099511628211ull;
 		wchar_t number[ 32 ];
 		swprintf_s( number, L"-%016llx.ready", static_cast< unsigned long long >( mark ) );
-		ready = folder / ( ( IsInside( path ) ? L"built in" : from.stem().wstring().substr( 0, 60 ) ) + number );
+		ready = folder / ( ( IsInside( path ) ? L"built in" : Wide( from.stem() ).substr( 0, 60 ) ) + number );
 		const std::vector< char > bytes = ReadFileBytes( ready.u8string() );
 		if( bytes.size() > sizeof( kKind ) && std::memcmp( bytes.data(), kKind, sizeof( kKind ) ) == 0 )
 		{
@@ -287,7 +292,7 @@ std::shared_ptr< Model > LoadCooked( const std::string& name )
 		return model;
 	//Written under another name first: whoever looks for it finds all of it or nothing.
 	fs::create_directories( folder, failed );
-	const fs::path half = folder / ( ready.stem().wstring() + L"-" + std::to_wstring( GetCurrentProcessId() ) + L"-" + std::to_wstring( GetCurrentThreadId() ) + L".part" );
+	const fs::path half = folder / ( Wide( ready.stem() ) + L"-" + std::to_wstring( GetCurrentProcessId() ) + L"-" + std::to_wstring( GetCurrentThreadId() ) + L".part" );
 	bool whole = false;
 	{
 		Writer out{ std::ofstream( half, std::ios::binary ) };

@@ -1,5 +1,11 @@
 cmake_minimum_required(VERSION 3.20)
-project(Path CXX RC)
+if(APPLE)
+	set(CMAKE_OSX_DEPLOYMENT_TARGET 11.0 CACHE STRING "The oldest macOS it runs on")
+endif()
+project(Path CXX)
+if(WIN32)
+	enable_language(RC)
+endif()
 set(DSTER_VERSION 1.0.0) # Of 3Dster. The zip takes it from here, too.
 
 set(CMAKE_CXX_STANDARD 17)
@@ -60,6 +66,58 @@ set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/built_in.rc PROPERTIES O
 set(SDK ${FFGL}/source/lib)
 file(GLOB SDK_FILES ${SDK}/ffgl/*.cpp ${SDK}/ffglex/FFGLShader.cpp ${SDK}/ffglex/FFGLScreenQuad.cpp ${SDK}/ffglex/FFGLScoped*.cpp ${SDK}/ffglex/FFGLUtilities.cpp)
 
+# What other people wrote: readers for .fbx and .obj, and for packed .glb files.
+file(GLOB_RECURSE DRACO third_party/draco/*.cc)
+file(GLOB MESHOPT third_party/meshoptimizer/*.cpp)
+add_library(PathFormats STATIC ${DRACO} ${MESHOPT} third_party/ufbx/ufbx.c)
+set_source_files_properties(third_party/ufbx/ufbx.c PROPERTIES LANGUAGE CXX)
+target_include_directories(PathFormats PUBLIC third_party/draco)
+target_compile_definitions(PathFormats PRIVATE UFBX_NO_SUBDIVISION UFBX_NO_TESSELLATION UFBX_NO_GEOMETRY_CACHE _CRT_SECURE_NO_WARNINGS NOMINMAX)
+if(MSVC)
+	target_compile_options(PathFormats PRIVATE /w /MP /bigobj)
+else()
+	target_compile_options(PathFormats PRIVATE -w)
+endif()
+
+# On the Mac: 3Dster and its effect as bundles, and the tests. The other plugins and the player are for Windows.
+#   cmake -S . -B build-mac -DCMAKE_BUILD_TYPE=Release && cmake --build build-mac -j
+if(APPLE)
+	foreach(PLUGIN 3Dster 3DsterFX)
+		file(MAKE_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/${PLUGIN})
+		configure_file(brand/${PLUGIN}.thumbnail ${PLUGIN}/thumbnail COPYONLY)
+		set(INSIDE ${CMAKE_CURRENT_BINARY_DIR}/${PLUGIN}/thumbnail)
+		if(PLUGIN STREQUAL 3Dster) # The effect looks into the bundle of this name beside it.
+			list(APPEND INSIDE ${MODEL_FILES})
+		endif()
+		set_source_files_properties(${INSIDE} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
+		add_library(${PLUGIN} MODULE src/PathModel.cpp src/PathPlugin.cpp src/Model.cpp src/Foreign.cpp src/Files.cpp src/Blocks.cpp src/Cooked.cpp ${SDK_FILES} ${INSIDE})
+		target_include_directories(${PLUGIN} PRIVATE ${SDK} ${CMAKE_CURRENT_BINARY_DIR})
+		target_compile_definitions(${PLUGIN} PRIVATE GL_SILENCE_DEPRECATION PATH_VERSION="${DSTER_VERSION}")
+		target_link_libraries(${PLUGIN} PRIVATE PathFormats "-framework OpenGL" "-framework Accelerate" "-framework ImageIO" "-framework CoreGraphics" "-framework CoreFoundation"
+			-Wl,-exported_symbol,_plugMain -Wl,-exported_symbol,_SetLogCallback -Wl,-dead_strip) # Whatever else is seen from outside, macOS would share between our two bundles.
+		set_target_properties(${PLUGIN} PROPERTIES BUNDLE TRUE BUNDLE_EXTENSION bundle LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
+			MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/src/Info.plist.in MACOSX_BUNDLE_GUI_IDENTIFIER io.github.jbrick2070.${PLUGIN}
+			MACOSX_BUNDLE_BUNDLE_NAME ${PLUGIN} MACOSX_BUNDLE_SHORT_VERSION_STRING ${DSTER_VERSION} MACOSX_BUNDLE_BUNDLE_VERSION ${DSTER_VERSION})
+	endforeach()
+	target_compile_definitions(3DsterFX PRIVATE PATH_MODEL_EFFECT)
+	add_library(PathCells MODULE src/PathCells.cpp src/PathPlugin.cpp ${SDK_FILES}) # Only for --test: the picture the effect is tried on.
+	target_include_directories(PathCells PRIVATE ${SDK} ${CMAKE_CURRENT_BINARY_DIR})
+	target_compile_definitions(PathCells PRIVATE GL_SILENCE_DEPRECATION)
+	target_link_libraries(PathCells PRIVATE "-framework OpenGL" -Wl,-exported_symbol,_plugMain -Wl,-exported_symbol,_SetLogCallback)
+	set_target_properties(PathCells PROPERTIES BUNDLE TRUE BUNDLE_EXTENSION bundle LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+	add_executable(PathTest player/Mac.cpp player/Host.cpp player/Audio.cpp player/Tools.cpp)
+	target_include_directories(PathTest PRIVATE ${SDK})
+	target_compile_definitions(PathTest PRIVATE GL_SILENCE_DEPRECATION)
+	target_link_libraries(PathTest PRIVATE objc "-framework OpenGL" "-framework ImageIO" "-framework CoreGraphics" "-framework CoreFoundation")
+	configure_file(looks.txt bin/looks.txt COPYONLY)
+	# Reads 3D files without drawing them: tools/formats/test.py. Not built unless asked for.
+	add_executable(PathRead EXCLUDE_FROM_ALL player/Read.cpp src/Model.cpp src/Foreign.cpp src/Files.cpp src/Blocks.cpp)
+	target_compile_definitions(PathRead PRIVATE GL_SILENCE_DEPRECATION)
+	target_link_libraries(PathRead PRIVATE PathFormats "-framework OpenGL" "-framework Accelerate" "-framework ImageIO" "-framework CoreGraphics" "-framework CoreFoundation")
+	set_target_properties(PathTest PathRead PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
+	return()
+endif()
+
 foreach(PLUGIN Field Cells Escape Reaction Swarm Signal Model ModelFX Picture Echo Sort Relief One OneSource)
 	string(REPLACE OneSource One FILE ${PLUGIN})
 	string(REPLACE ModelFX Model FILE ${FILE})
@@ -86,14 +144,6 @@ foreach(PLUGIN Model ModelFX)
 endforeach()
 set_target_properties(PathModel PROPERTIES OUTPUT_NAME 3Dster) # The effect looks for the models in a file of this name.
 set_target_properties(PathModelFX PROPERTIES OUTPUT_NAME 3DsterFX)
-# What other people wrote: readers for .fbx and .obj, and for packed .glb files.
-file(GLOB_RECURSE DRACO third_party/draco/*.cc)
-file(GLOB MESHOPT third_party/meshoptimizer/*.cpp)
-add_library(PathFormats STATIC ${DRACO} ${MESHOPT} third_party/ufbx/ufbx.c)
-set_source_files_properties(third_party/ufbx/ufbx.c PROPERTIES LANGUAGE CXX)
-target_include_directories(PathFormats PUBLIC third_party/draco)
-target_compile_definitions(PathFormats PRIVATE UFBX_NO_SUBDIVISION UFBX_NO_TESSELLATION UFBX_NO_GEOMETRY_CACHE _CRT_SECURE_NO_WARNINGS NOMINMAX)
-target_compile_options(PathFormats PRIVATE /w /MP /bigobj)
 foreach(PLUGIN Model ModelFX)
 	target_sources(Path${PLUGIN} PRIVATE src/Model.cpp src/Foreign.cpp src/Files.cpp src/Blocks.cpp src/Cooked.cpp)
 	target_link_libraries(Path${PLUGIN} PRIVATE PathFormats)

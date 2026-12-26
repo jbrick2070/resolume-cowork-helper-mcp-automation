@@ -72,7 +72,7 @@ void main()
 		float cap = max( abs( c.x ) - 0.043 + 0.012 * smoothstep( 0.03, 0.055, c.y ), abs( c.y ) - 0.048 );
 		float thread = sin( c.y * 330.0 + c.x * 14.0 );
 		vec3 cn = normalize( vec3( c.x / 0.046, 0.35 * thread, 0.75 ) );
-		vec3 brass = vec3( 0.42, 0.24, 0.075 ) * ( 0.05 + 0.5 * pow( max( dot( cn, normalize( vec3( -0.6, 0.35, 0.7 ) ) ), 0.0 ), 2.0 ) ) + vec3( 0.8, 0.5, 0.2 ) * glow * 0.06 * max( -cn.y + 0.5, 0.0 );
+		vec3 brass = vec3( 0.42, 0.24, 0.075 ) * ( 0.05 + 0.5 * dot( max( dot( cn, normalize( vec3( -0.6, 0.35, 0.7 ) ) ), 0.0 ), max( dot( cn, normalize( vec3( -0.6, 0.35, 0.7 ) ) ), 0.0 ) ) ) + vec3( 0.8, 0.5, 0.2 ) * glow * 0.06 * max( -cn.y + 0.5, 0.0 );
 		brass += vec3( 1.0, 0.8, 0.5 ) * 0.25 * smoothstep( 0.90, 1.0, dot( cn, normalize( vec3( -0.45, 0.2, 0.85 ) ) ) );
 		//The glass. It bends the wall a little, holds a window, and shines at its rim.
 		float g = bulbAt( q );

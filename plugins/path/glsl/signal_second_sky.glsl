@@ -17,7 +17,7 @@ float hash(vec2 p) {
     a += dot(a,a.yzx+19.19);
     return fract((a.x+a.y)*a.z);
 }
-float noise2(vec2 p) {
+float grain2(vec2 p) {
     vec2 k=floor(p), u=fract(p);
     u=u*u*(3.-2.*u);
     return mix(mix(hash(k), hash(k+vec2(1,0)), u.x),
@@ -78,18 +78,18 @@ vec3 cathedral(vec3 c,vec2 p,float pos,float base,float s) {
 
 vec3 city(vec2 p){
     float t=Time;
-    float grain=noise2(p*vec2(70.,480.));
+    float grain=grain2(p*vec2(70.,480.));
     vec2 sun=vec2(-.305+.15*sin(.059*t),.37+.051*sin(.137*t));
     float r=distance(p,sun);
     vec3 sky=mix(vec3(1.,.32,.203),vec3(1.,.629,.334),smoothstep(.03,.33,p.y));
     sky=mix(sky,vec3(.197,.17,.408),smoothstep(.27,.785,p.y+.05*p.x));
     sky+=exp(-5.*r)*vec3(.32,.18,.04);
     vec2 w=vec2(p.x*3.-.038*t,p.y*31.);
-    float scud=noise2(w)+.42*noise2(w*2.31)+.2*noise2(w*5.7);
+    float scud=grain2(w)+.42*grain2(w*2.31)+.2*grain2(w*5.7);
     sky=mix(sky,vec3(.99,.365,.178),smoothstep(.88,1.23,scud+.09*grain)*.72);
     sky=mix(sky,vec3(1.,.925,.652),ink(r-.178)*(.98-.13*smoothstep(1.,1.38,scud)));
-    float ridge=noise2(vec2(p.x*3.,7.))*.12+noise2(vec2(p.x*16.,9.))*.047
-                 +noise2(vec2(p.x*50.,8.))*.012+.145;
+    float ridge=grain2(vec2(p.x*3.,7.))*.12+grain2(vec2(p.x*16.,9.))*.047
+                 +grain2(vec2(p.x*50.,8.))*.012+.145;
     sky=mix(sky,vec3(.773,.302,.292),ink(p.y-ridge)*.7);
     sky=towerRow(sky,p,7.,.024,.155,vec3(.61,.22,.286));
     sky=cathedral(sky,p,.283,.229,1.19);
@@ -150,8 +150,8 @@ void main(){
     float low=held(3,4), mid=held(12,16), air=held(25,31);
     float bass=.93*low+.07*Bass, bend=.92*mid+.08*Mids;
     float water=1.-smoothstep(-px,px,p.y);
-    float ripple=noise2(vec2(p.x*16.,p.y*172.+Time*1.12))-.5;
-    float chop=noise2(vec2(p.x*71.+Time,p.y*480.))-.5;
+    float ripple=grain2(vec2(p.x*16.,p.y*172.+Time*1.12))-.5;
+    float chop=grain2(vec2(p.x*71.+Time,p.y*480.))-.5;
     vec2 sampleAt=vec2(p.x,abs(p.y));
     sampleAt+=water*(.21+abs(p.y)*3.9)*vec2(.082*ripple,.048*chop+.06*ripple);
     vec2 blockSize=vec2(.021,.014);

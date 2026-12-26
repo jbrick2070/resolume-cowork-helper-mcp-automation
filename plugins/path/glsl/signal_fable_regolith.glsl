@@ -22,7 +22,7 @@ float sq( float v ) { return v * v; }
 float hash( uint n ) { n ^= n >> 16; n *= 0x7feb352dU; n ^= n >> 15; n *= 0x846ca68bU; n ^= n >> 16; return float( n ) * ( 1.0 / 4294967296.0 ); }
 float hash2( ivec2 p ) { return hash( uint( p.x ) * 1973U + uint( p.y ) * 9277U + 0x9e3779b9U ); }
 float hash3( ivec3 p ) { return hash( uint( p.x ) * 1973U + uint( p.y ) * 9277U + uint( p.z ) * 26699U + 0x9e3779b9U ); }
-float noise3( vec3 p )
+float grain3( vec3 p )
 {
 	ivec3 i = ivec3( floor( p ) );
 	vec3 f = p - floor( p );
@@ -103,10 +103,10 @@ vec3 shape( float R )
 void face( vec3 b, vec2 m, vec3 s, out vec3 slope, out float tone, out float seen )
 {
 	const mat3 SKEW = mat3( 0.36, 0.48, -0.8, -0.8, 0.6, 0.0, 0.48, 0.64, 0.6 );
-	vec3 q3 = SKEW * b, bent = q3 + 0.45 * vec3( noise3( 2.1 * q3 + 1.0 ), noise3( 2.1 * q3 + 7.0 ), noise3( 2.1 * q3 + 13.0 ) );
-	float plain = smoothstep( 0.52, 0.62, 0.5 * noise3( 1.5 * bent + 3.7 ) + 0.3 * noise3( 3.3 * bent + 1.2 ) + 0.2 * noise3( 7.1 * bent ) );
+	vec3 q3 = SKEW * b, bent = q3 + 0.45 * vec3( grain3( 2.1 * q3 + 1.0 ), grain3( 2.1 * q3 + 7.0 ), grain3( 2.1 * q3 + 13.0 ) );
+	float plain = smoothstep( 0.52, 0.62, 0.5 * grain3( 1.5 * bent + 3.7 ) + 0.3 * grain3( 3.3 * bent + 1.2 ) + 0.2 * grain3( 7.1 * bent ) );
 	slope = vec3( 0.0 );
-	tone = 0.9 * MARE * plain + 0.16 * ( noise3( 1.9 * bent + 11.0 ) - 0.5 ) + 0.10 * ( noise3( 4.3 * q3 + 5.0 ) - 0.5 );
+	tone = 0.9 * MARE * plain + 0.16 * ( grain3( 1.9 * bent + 11.0 ) - 0.5 ) + 0.10 * ( grain3( 4.3 * q3 + 5.0 ) - 0.5 );
 	seen = smoothstep( -0.03, 0.05, dot( b, s ) );
 	for( int o = 0; o < 4; ++o )
 	{

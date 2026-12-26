@@ -80,8 +80,8 @@ vec3 swim(vec3 bg,vec2 P,float scale,float i,float phase,float lit,float lam,flo
     d=min(d,min(tips,tail));
     float lip=.002/scale;
     float body=1.-smoothstep(-lip,lip,d);
-    float lamella=42.*(u+.25*sat(v)*u+.27*pow(1.-sat(v),2.)*(1.-u));
-    float bone=exp(-29.*pow(abs(fract(lamella)-.5),2.));
+    float lamella=42.*(u+.25*sat(v)*u+.27*dot(1.-sat(v),1.-sat(v))*(1.-u));
+    float bone=exp(-29.*dot(abs(fract(lamella)-.5),abs(fract(lamella)-.5)));
     float drum=.5+.5*cos(18.*v+18.*u-2.*phase);
     float ridge=bell(u*10.);
     float gill=bell((u-.124)*23.)*bell((p.y+.019)*5.)*pow(.5+.5*cos(119.*p.y+21.*u),3.);

@@ -49,7 +49,7 @@ void main()
 			continue;
 		//A bubble is a hole in the drink: dark at its rim, bright where the light goes straight through, and a star on it.
 		vec3 n = vec3( b.xy, b.z );
-		float rim = pow( 1.0 - b.z, 2.0 ), star = smoothstep( 0.90, 0.985, dot( n, lamp ) ), under = smoothstep( 0.55, 1.0, dot( b.xy, vec2( 0.35, -0.75 ) ) );
+		float rim = dot( 1.0 - b.z, 1.0 - b.z ), star = smoothstep( 0.90, 0.985, dot( n, lamp ) ), under = smoothstep( 0.55, 1.0, dot( b.xy, vec2( 0.35, -0.75 ) ) );
 		vec3 seen = mix( col * mix( 1.15, 1.30, in2 ), mix( vec3( 0.20, 0.070, 0.006 ), vec3( 0.55, 0.27, 0.05 ), in2 ), 0.80 * rim ) + vec3( 1.0, 0.80, 0.42 ) * 0.75 * under + vec3( 1.0, 0.97, 0.88 ) * 1.5 * star;
 		col = mix( col, seen, cover * ( layer == 2 ? 0.75 : 1.0 ) );
 	}

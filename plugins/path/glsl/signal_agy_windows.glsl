@@ -136,7 +136,7 @@ void main() {
         // Oculus ring framing + delicate radial skylight spokes
         float spoke = smoothstep(0.04, 0.0, abs(sin(theta * 6.0))) * smoothstep(0.02, oculusR, r);
         col += toLight(vec3(0.18, 0.22, 0.30)) * spoke * 0.35;
-        col += toLight(vec3(0.96, 0.88, 0.70)) * exp(-pow((r - oculusR) / 0.014, 2.0)) * (0.45 + 0.35 * Highs * 0.5);
+        col += toLight(vec3(0.96, 0.88, 0.70)) * exp(-dot((r - oculusR) / 0.014,(r - oculusR) / 0.014)) * (0.45 + 0.35 * Highs * 0.5);
     }
 
     // Fine steel oculus collar

@@ -1,15 +1,19 @@
 #include "Audio.h"
+#ifdef _WIN32
 #include <Windows.h>
 #include <audioclient.h>
 #include <mmdeviceapi.h>
+#endif
 #include <algorithm>
 #include <cmath>
 #include <complex>
 #include <cstring>
 #include <filesystem>
 #include <fstream>
+#ifdef _WIN32
 #include <wrl/client.h>
 using Microsoft::WRL::ComPtr;
+#endif
 
 namespace
 {
@@ -82,6 +86,7 @@ Bands Follow( const Bands& now, double dt, float gain, Bands& peak, Bands& smoot
 	return smooth;
 }
 
+#ifdef _WIN32
 double Now()
 {
 	LARGE_INTEGER t, f;
@@ -89,7 +94,10 @@ double Now()
 	QueryPerformanceFrequency( &f );
 	return double( t.QuadPart ) / double( f.QuadPart );
 }
+#endif
 }// namespace
+
+#ifdef _WIN32//The tests on the Mac hear a file, never the computer.
 
 Audio::Audio() :
 	ring( WINDOW, 0.0f ), thread( &Audio::Listen, this )
@@ -178,6 +186,7 @@ Bands Audio::Read( double dt, float gain )
 {
 	return Follow( Analyse(), dt, gain, peak, smooth );
 }
+#endif
 
 bool Song::Open( const std::string& file )
 {

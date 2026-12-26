@@ -255,7 +255,11 @@ void Library::LoadFolder( const std::wstring& folder )
 	std::error_code ignored;
 	for( const auto& entry : std::filesystem::directory_iterator( folder, ignored ) )
 	{
+#ifdef _WIN32
 		if( entry.path().extension() != L".dll" )
+#else
+		if( entry.path().extension() != L".bundle" )
+#endif
 			continue;
 		std::string error;
 		if( auto plugin = Plugin::Load( entry.path().wstring(), error ) )

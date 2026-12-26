@@ -156,7 +156,7 @@ void main()
         vec3 backing = mix(vec3(0.667, 0.628, 0.513), vec3(0.873, 0.793, 0.621),
                            exp(-2.2 * dot(panP, panP)));
         backing -= 0.102 * coverage(abs(pan + 0.006) - 0.003, aa);
-        float sheetShade = 0.87 + 0.13 * (1.0 - pow(2.0 * margin, 2.0));
+        float sheetShade = 0.87 + 0.13 * (1.0 - dot(2.0 * margin,2.0 * margin));
         vec3 salvaged = plate(vec2((mapX + 0.32) * 1.33, q.y), aa * 1.7) * sheetShade;
         c = mix(c, mix(backing, salvaged, hasTile), coverage(pan, aa));
     }

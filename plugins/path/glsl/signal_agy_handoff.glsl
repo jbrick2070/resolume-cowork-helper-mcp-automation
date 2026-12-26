@@ -145,7 +145,7 @@ void main() {
         vec2 stations[3] = vec2[3](ec + vec2(-0.16, 0.06), ec + vec2(0.02, 0.11), ec + vec2(0.17, 0.04));
         for (int i = 0; i < 3; ++i) {
             float sd = length(p - stations[i]);
-            float ring = exp(-pow((sd - fract(Time * 0.45 + float(i) * 0.33) * 0.055) / 0.004, 2.0));
+            float ring = exp(-dot((sd - fract(Time * 0.45 + float(i) * 0.33) * 0.055) / 0.004,(sd - fract(Time * 0.45 + float(i) * 0.33) * 0.055) / 0.004));
             globe += (i == 0 ? coralArc : (i == 1 ? goldCity : cyanArc)) * (ring * 0.55 + exp(-sd * sd * 6500.0) * (0.7 + 0.4 * Bass));
         }
 
@@ -176,7 +176,7 @@ void main() {
         int ageU = int(up.y * 44.0);
         float pValU = soundTap(i * 10 + 4, ageU);
         float barU = smoothstep(0.0085, 0.001, up.x);
-        float glowU = exp(-pow(up.x / 0.016, 2.0));
+        float glowU = exp(-dot(up.x / 0.016,up.x / 0.016));
         float packetU = 0.35 + 0.65 * smoothstep(0.15, 0.85, sin(up.y * 36.0 - Time * 4.2 + float(i) * 2.0));
         col += satCols[i] * (barU * (0.45 + 0.55 * pValU) * packetU + glowU * 0.18);
 
@@ -187,7 +187,7 @@ void main() {
         vec3 mixCol = mix(satCols[i], satCols[(i + 1) % 3], ob.y);
         float packetO = 0.35 + 0.65 * sin(ob.y * 44.0 - Time * 3.8);
         col += mixCol * (smoothstep(0.006, 0.001, ob.x) * (0.35 + 0.65 * pValO) * sat(packetO)
-                        + exp(-pow(ob.x / 0.015, 2.0)) * 0.14);
+                        + exp(-dot(ob.x / 0.015,ob.x / 0.015)) * 0.14);
     }
 
     // Draw articulated satellites (bus + twin solar wings + transponder glint)

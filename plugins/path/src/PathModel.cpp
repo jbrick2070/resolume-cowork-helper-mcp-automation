@@ -2677,11 +2677,21 @@ const struct Thumbnail
 	std::unique_ptr< CFFGLThumbnailInfo > info;
 	Thumbnail()
 	{
+#ifdef _WIN32
 		HMODULE self = nullptr;
 		GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, reinterpret_cast< LPCWSTR >( &Knobs ), &self );
 		const HRSRC found = FindResourceW( self, L"THUMBNAIL", L"#10" );//10: plain data
 		if( const HGLOBAL held = found && SizeofResource( self, found ) == 160 * 120 * 4 ? LoadResource( self, found ) : nullptr )
 			info = std::make_unique< CFFGLThumbnailInfo >( 160, 120, static_cast< const CFFGLColor* >( LockResource( held ) ) );
+#else
+		const std::vector< char > dots = ReadFileBytes( InBundle( "thumbnail" ) );
+		std::vector< CFFGLColor > colours( 160 * 120 );
+		if( dots.size() == colours.size() * sizeof( CFFGLColor ) )
+		{
+			std::memcpy( static_cast< void* >( colours.data() ), dots.data(), dots.size() );
+			info = std::make_unique< CFFGLThumbnailInfo >( 160, 120, std::move( colours ) );
+		}
+#endif
 	}
 } thumbnail;
 

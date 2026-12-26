@@ -31,7 +31,7 @@ float noise( vec2 p )
 	f = f * f * ( 3.0 - 2.0 * f );
 	return mix( mix( hash2( i ), hash2( i + ivec2( 1, 0 ) ), f.x ), mix( hash2( i + ivec2( 0, 1 ) ), hash2( i + ivec2( 1, 1 ) ), f.x ), f.y );
 }
-float noise3( vec3 p )
+float grain3( vec3 p )
 {
 	ivec3 i = ivec3( floor( p ) );
 	vec3 f = p - floor( p );
@@ -129,11 +129,11 @@ float flight( float R, uint seed ) { return lucky( R, seed ) ? 10.0 + ( FAR - 10
 // have long gone round, and faint darker provinces. Nothing on it is crisp and nothing is bright.
 vec2 ancient( vec3 b, vec2 m )
 {
-	vec3 q3 = SKEW * b, bent = q3 + 0.45 * vec3( noise3( 2.1 * q3 + 1.0 ), noise3( 2.1 * q3 + 7.0 ), noise3( 2.1 * q3 + 13.0 ) );
-	float h = 0.0045 * ( noise3( 2.3 * q3 + 7.1 ) - 0.5 ) + 0.0025 * ( noise3( 5.1 * q3 + 3.3 ) - 0.5 ) + 0.0012 * ( noise3( 11.0 * q3 ) - 0.5 );
-	h += 0.0011 * sq( 1.0 - abs( 2.0 * noise3( 6.3 * q3 + 1.9 ) - 1.0 ) );
-	float tone = 0.16 * ( noise3( 1.9 * bent + 11.0 ) - 0.5 ) + 0.12 * ( noise3( 4.3 * q3 + 5.0 ) - 0.5 ) + 0.06 * ( noise3( 12.0 * q3 + 2.0 ) - 0.5 );
-	tone -= 0.19 * smoothstep( 0.42, 0.70, 0.5 * noise3( 1.5 * bent + 23.0 ) + 0.3 * noise3( 3.3 * bent + 41.0 ) + 0.2 * noise3( 7.1 * bent + 3.0 ) );
+	vec3 q3 = SKEW * b, bent = q3 + 0.45 * vec3( grain3( 2.1 * q3 + 1.0 ), grain3( 2.1 * q3 + 7.0 ), grain3( 2.1 * q3 + 13.0 ) );
+	float h = 0.0045 * ( grain3( 2.3 * q3 + 7.1 ) - 0.5 ) + 0.0025 * ( grain3( 5.1 * q3 + 3.3 ) - 0.5 ) + 0.0012 * ( grain3( 11.0 * q3 ) - 0.5 );
+	h += 0.0011 * sq( 1.0 - abs( 2.0 * grain3( 6.3 * q3 + 1.9 ) - 1.0 ) );
+	float tone = 0.16 * ( grain3( 1.9 * bent + 11.0 ) - 0.5 ) + 0.12 * ( grain3( 4.3 * q3 + 5.0 ) - 0.5 ) + 0.06 * ( grain3( 12.0 * q3 + 2.0 ) - 0.5 );
+	tone -= 0.19 * smoothstep( 0.42, 0.70, 0.5 * grain3( 1.5 * bent + 23.0 ) + 0.3 * grain3( 3.3 * bent + 41.0 ) + 0.2 * grain3( 7.1 * bent + 3.0 ) );
 	for( int o = 0; o < 4; ++o )
 	{
 		float size = 0.56 * pow( 0.5, float( o ) );
@@ -482,7 +482,7 @@ void main()
 		//The floor of a large one is no clean dish: it is broken ground, so that lava will find its own shore.
 		float bowl = B.x + dot( B.yz, on ) + profile( xr, sh, R );
 		if( big > 0.0 )
-			bowl += big * sh.x * ( 0.50 * ( noise3( b * ( 2.6 / R ) + 9.0 * B.w ) - 0.5 ) + 0.22 * ( noise3( b * ( 7.0 / R ) + 5.0 * B.w ) - 0.5 ) ) * ( 1.0 - smoothstep( 0.75, 1.25, xr ) );
+			bowl += big * sh.x * ( 0.50 * ( grain3( b * ( 2.6 / R ) + 9.0 * B.w ) - 0.5 ) + 0.22 * ( grain3( b * ( 7.0 / R ) + 5.0 * B.w ) - 0.5 ) ) * ( 1.0 - smoothstep( 0.75, 1.25, xr ) );
 		h = bowl + ( h - bowl ) * pow( 1.0 - min( inside, 0.985 ), more );
 		//Fresh rock: the bowl and its crest, a soft collar that thins quickly, and the long bands of the lucky. Some dig up
 		//brighter rock than others. The age is kept so that the picture shows just this much brightness now, and less of
@@ -516,7 +516,7 @@ void main()
 		{
 			float wet = smoothstep( 0.0, 2.0e-5, under );
 			h += min( 0.07 * under, 3.0e-5 );//It creeps in: a crater dug into flowing lava is drowned in a few seconds, not at once.
-			tone += ( MARE * ( 0.85 + 0.30 * noise3( b * ( 1.8 / A.z ) + 31.0 * B.z ) ) - tone ) * 0.035 * wet;
+			tone += ( MARE * ( 0.85 + 0.30 * grain3( b * ( 1.8 / A.z ) + 31.0 * B.z ) ) - tone ) * 0.035 * wet;
 			age += ( 1.0 - age ) * 0.035 * wet;
 		}
 	}

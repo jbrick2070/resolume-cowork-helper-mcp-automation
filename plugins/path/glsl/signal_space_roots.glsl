@@ -67,7 +67,7 @@ void main() {
     float inner=mist(p*vec2(14.,42.))*.43+mist(p*vec2(38.,117.))*.57;
     ink += vec3(.26,.54,.76)*layer.r*(1.12*pow(rib,3.)+.67*inner*inner+.23*grain);
     ink += vec3(.79,.941,1.)*layer.g*(.166+.73*grain+.36*rim);
-    ink += vec3(.66,.76,.82)*pow(abs(rim),2.)*mix(.1,1.,smoothstep(-.7,.7,rim));
+    ink += vec3(.66,.76,.82)*dot(abs(rim),abs(rim))*mix(.1,1.,smoothstep(-.7,.7,rim));
     ink += vec3(.62,.83,.91)*pow(grit,6.)*(layer.g*.52+layer.r*.37);
     ink += vec3(.90,.36,.05)*(haze.b+layer.b*.62);
     ink=mix(ink,vec3(.19,.067,.023),smoothstep(.38,.59,layer.b));

@@ -1,5 +1,8 @@
 #pragma once
 #include <FFGLSDK.h>
+#ifndef _WIN32
+#include "Mac.h"
+#endif
 #include <chrono>
 #include <memory>
 #include <random>

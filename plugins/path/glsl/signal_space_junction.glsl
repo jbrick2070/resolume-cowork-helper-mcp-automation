@@ -153,7 +153,7 @@ void main(){
     block+=gold*glare(box-.101,.002);
     vec2 pellet=abs(p)-vec2(.05);
     float d=length(pellet);
-    float depth=sqrt(max(0.,1.-pow(d/.038,2.)));
+    float depth=sqrt(max(0.,1.-dot(d/.038,d/.038)));
     float marbling=mist(p*71.+3.7*mist(p*56.));
     vec3 fuel=thermal(.55+.45*depth)*(.69+.15*grain+.17*marbling);
     fuel+=gold*.25*glare(d-.031,.0016);

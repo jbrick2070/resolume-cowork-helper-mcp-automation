@@ -143,7 +143,7 @@ vec3 auditorium(vec2 p,float t,float back,float aa,float bass,float depth,float 
     float edge=abs(frame-.024);
     float string=fract(((x>.51&&p.y<.366&&p.y>-.2)?p.y:x)*28.+.5)-.5;
     float bulb=length(vec2(string/28.,edge));
-    float chase=.32+.47*pow(.5+.5*cos(.86*t+7.*x+3.*p.y),2.);
+    float chase=.32+.47*dot(.5+.5*cos(.86*t+7.*x+3.*p.y),.5+.5*cos(.86*t+7.*x+3.*p.y));
     c+=gilt*exp(-101.*bulb)*chase;
     c=timber(c,hot*min(1.,chase+.41),bulb-.0053,aa);
     // Stage apron catches the house lights.
@@ -171,10 +171,10 @@ void main(){
         float mid=env(11+2*n,3.+9.*j);
         float key=env(22+n,17.+6.*j);
         float part=.447-.23*bass-.081*cos(.427*t+j*1.36)-.051*mid;
-        part-=.062*pow(abs(3.1*p.y-.096),2.);
+        part-=.062*dot(abs(3.1*p.y-.096),abs(3.1*p.y-.096));
         part=clamp(part,.08,.507);
         float travel=abs(p.x)-part;
-        float hem=.328-.12*pow(sat(x/.55),2.)-.035*cos(.37*t);
+        float hem=.328-.12*dot(sat(x/.55),sat(x/.55))-.035*cos(.37*t);
         float drape=min(-travel,hem-p.y);
         // Folds slide slowly against a moving hem.
         float fold=abs(p.x)-part*.31-.018*sin(.42*t);
@@ -201,7 +201,7 @@ void main(){
             layer=mix(layer,seats,show);
             thru*=1.-show;
         }
-        float lobe=exp(-19.*pow(abs(p.x-.43*sin(.482*t)-.4*p.y),2.));
+        float lobe=exp(-19.*dot(abs(p.x-.43*sin(.482*t)-.4*p.y),abs(p.x-.43*sin(.482*t)-.4*p.y)));
         layer+=vec3(.121,.061,.043)*lobe*(.42+.4*mid+.18*Mids);
         layer+=gilt*.017*Highs+vec3(.008)*Bass;
         layer+=vec3(.28,.14,.064)*.15*j;

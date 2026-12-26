@@ -102,7 +102,7 @@ vec3 rockets( vec2 p, float wide )
 		float loud = 0.55 + 0.9 * warmth( 2.0 + 28.0 * h2.y, 0.3 );
 		if( a < 0.9 )
 		{
-			float y = mix( -0.55, at.y, 1.0 - pow( 1.0 - a / 0.9, 2.0 ) );
+			float y = mix( -0.55, at.y, 1.0 - dot( 1.0 - a / 0.9, 1.0 - a / 0.9 ) );
 			col += vec3( 1.0, 0.62, 0.25 ) * 0.0010 / ( 0.0003 + dot( p - vec2( at.x, y ), p - vec2( at.x, y ) ) * 6.0 ) * smoothstep( y + 0.012, y - 0.004, p.y ) * exp( -90.0 * abs( p.x - at.x ) - 9.0 * max( y - p.y, 0.0 ) );
 			continue;
 		}

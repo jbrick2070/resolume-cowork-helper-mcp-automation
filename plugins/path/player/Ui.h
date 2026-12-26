@@ -1,5 +1,9 @@
 #pragma once
+#ifdef _WIN32
 #include <GL/glew.h>
+#else
+#include "Mac.h"
+#endif
 #include <string>
 #include <vector>
 

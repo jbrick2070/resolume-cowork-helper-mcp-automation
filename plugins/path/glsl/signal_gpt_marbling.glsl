@@ -83,7 +83,7 @@ void main(){
            1.23+1.43*cos(.235*t));
     q.x+=.041*sin(14.*q.y+3.8*q.x-.37*t);
     q.y+=.055*sin(7.*q.x+.38*t)+.016*sin(21.*q.x-.46*t+q.y*7.);
-    float inside=exp(-16.*pow(abs(q.x+.12+.10*sin(t*.165)),2.));
+    float inside=exp(-16.*dot(abs(q.x+.12+.10*sin(t*.165)),abs(q.x+.12+.10*sin(t*.165))));
     float throat=.94-.54*inside+.13*cos(3.4*q.x-.42*t)-.087*load*inside;
     q.y/=max(.14,throat);
     // Successively narrower ripples are advected with the very same parcel.

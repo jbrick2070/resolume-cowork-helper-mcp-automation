@@ -303,13 +303,14 @@ struct Reading
 	/// Every smaller copy, made here and not by the graphics card, which would stop the show for it. Colours are averaged as light.
 	static Model::Texture Shrink( Image full, bool colour )
 	{
-		static const std::vector< float > light = [] {
+		//Never taken apart: a thread may still be reading when the program ends.
+		static const std::vector< float >& light = *new std::vector< float >( [] {
 			std::vector< float > t( 256 );
 			for( int i = 0; i < 256; ++i )
 				t[ i ] = i <= 10 ? i / 255.0f / 12.92f : std::pow( ( i / 255.0f + 0.055f ) / 1.055f, 2.4f );
 			return t;
-		}();
-		static const std::vector< unsigned char > paint = [] {
+		}() );
+		static const std::vector< unsigned char >& paint = *new std::vector< unsigned char >( [] {
 			std::vector< unsigned char > t( 4097 );
 			for( int i = 0; i <= 4096; ++i )
 			{
@@ -317,7 +318,7 @@ struct Reading
 				t[ i ] = ( unsigned char )( std::lround( 255.0f * ( v <= 0.0031308f ? 12.92f * v : 1.055f * std::pow( v, 1.0f / 2.4f ) - 0.055f ) ) );
 			}
 			return t;
-		}();
+		}() );
 		Model::Texture out;
 		out.colour = colour;
 		int w = full.width, h = full.height;

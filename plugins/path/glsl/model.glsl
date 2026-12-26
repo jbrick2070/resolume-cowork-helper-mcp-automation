@@ -211,7 +211,7 @@ void main()
 		}
 #endif
 		c = mix( c, dot( c, GREY ) * 1.6 * DyeTint, Dye.y );
-		float faces = dot( n, v ), edge = pow( 1.0 - abs( faces ), 2.0 );
+		float faces = dot( n, v ), edge = dot( 1.0 - abs( faces ), 1.0 - abs( faces ) );
 		vec3 light = c * Studio * ( 0.85 + 0.8 * Lamp.w );
 		for( int i = 0; i < Orbs; ++i )
 		{
@@ -273,7 +273,7 @@ void main()
 		drawn = mix( drawn, Look == 4 ? 0.10 + 0.42 * turned * turned : 0.0, tiny ); // too small to be lines: a faint skin, brighter where it turns away
 		if( Look == 3 )
 		{
-			float scan = 0.5 + 0.5 * sin( at.y * 95.0 - 6.0 * Time ), band = exp( -40.0 * pow( fract( 0.5 * at.y - 0.12 * Time ) - 0.5, 2.0 ) );
+			float scan = 0.5 + 0.5 * sin( at.y * 95.0 - 6.0 * Time ), off = fract( 0.5 * at.y - 0.12 * Time ) - 0.5, band = exp( -40.0 * off * off );
 			float light = 0.05 + 0.36 * pow( turned, 2.2 ) + 0.10 * drawn + 0.06 * band;
 			light = light * ( 0.72 + 0.28 * scan ) + 0.5 * lips + 0.5 * laser;
 			picture = vec4( ( ink + 0.10 ) * 1.7 * light * Lamp.y, light ) * ( Image.x > 0.0 ? there : 1.0 );

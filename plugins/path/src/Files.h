@@ -1,5 +1,9 @@
 #pragma once
+#ifdef _WIN32
 #include <Windows.h>
+#else
+#include "Mac.h"
+#endif
 #include <algorithm>
 #include <deque>
 #include <filesystem>
@@ -27,6 +31,8 @@ std::vector< char > ReadFileBytes( const std::string& path );
 
 /// The file of this name. Names come in UTF-8; one that is not, from an old exporter, is read as this computer writes them.
 std::filesystem::path PathOf( const std::string& name );
+/// The other way round, for looking at a name. It never throws.
+std::wstring Wide( const std::filesystem::path& path );
 
 /// Whether there is such a file. A drive on the network that does not answer counts as empty after a second, until it does.
 bool IsThere( const std::filesystem::path& file );
@@ -43,6 +49,11 @@ size_t FileSize( const std::string& path );
 std::string ForCrowd( const std::string& path );
 bool IsForCrowd( const std::string& name );
 std::string FileOf( const std::string& name );
+
+#ifndef _WIN32
+/// The path of a file in Contents/Resources of this bundle.
+std::string InBundle( const std::string& name );
+#endif
 
 /// Tells two versions of the same file apart.
 std::string Stamp( const std::string& path );
@@ -184,7 +195,11 @@ private:
 	};
 	static State& Shared()
 	{
+#ifdef _WIN32
 		static State state;
+#else
+		static State& state = *new State;//Never taken apart: when Resolume ends, a thread may still be reading.
+#endif
 		return state;
 	}
 	static Job Ready( const Result& result )

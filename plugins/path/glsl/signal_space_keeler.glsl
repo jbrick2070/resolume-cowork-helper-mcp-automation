@@ -122,7 +122,7 @@ void main(){
     dust*=dense*(.79+.42*flecks+.19*(frost-.5));
     // Low incidence rake light on the crests and their projected shadows.
     float blade=exp(-.52*delta);
-    float shadow=exp(-.071*pow(abs(delta-4.-7.*lift),2.));
+    float shadow=exp(-.071*dot(abs(delta-4.-7.*lift),abs(delta-4.-7.*lift)));
     dust*=1.-.62*shadow*strength*(.54+.46*lift);
     dust+=vec3(.98,.88,.72)*(.54+.43*lift)*blade*(.69+.31*flecks);
     dust+=vec3(.82,.90,1.)*smoothstep(.75,.95,flecks)*(.29+.28*Highs);

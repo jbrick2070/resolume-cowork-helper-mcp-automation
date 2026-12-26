@@ -89,8 +89,8 @@ void main()
     float wa = 70.0 * aa;
     float warping = softness(abs(lane.x) - warpWidth, wa);
     float wefting = softness(abs(lane.y) - weftWidth, wa);
-    float warpArc = sqrt(max(0.0, 1.0 - pow(lane.x / warpWidth, 2.0)));
-    float weftArc = sqrt(max(0.0, 1.0 - pow(lane.y / weftWidth, 2.0)));
+    float warpArc = sqrt(max(0.0, 1.0 - dot(lane.x / warpWidth,lane.x / warpWidth)));
+    float weftArc = sqrt(max(0.0, 1.0 - dot(lane.y / weftWidth,lane.y / weftWidth)));
 
     // The slot behind the shuttle accumulates stitches, then loses them from the oldest edge.
     // Both envelopes return to zero at the cycle boundary.

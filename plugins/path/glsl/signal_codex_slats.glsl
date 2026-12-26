@@ -46,7 +46,7 @@ float tline(vec2 p,vec2 a,vec2 b){
     vec2 e=b-a;
     return length(p-a-e*sat(dot(e,p-a)/dot(e,e)));
 }
-float noise2(vec2 p){
+float grain2(vec2 p){
     vec2 i=floor(p),x=fract(p);
     x=x*x*(3.-2.*x);
     return mix(mix(hash(i),hash(i+vec2(1,0)),x.x),
@@ -72,7 +72,7 @@ vec3 pyramid(vec3 c,vec2 p,float size,float key){
 vec3 desert(vec2 p,float time,float h){
     p.x+=.039*sin(.25*time);
     vec3 c=mix(ochre,wine,smoothstep(-.077,.654,p.y));
-    float clouds=noise2(p*vec2(1.85,21.)-vec2(.091*time,0.));
+    float clouds=grain2(p*vec2(1.85,21.)-vec2(.091*time,0.));
     c+=gold*.22*smoothstep(.46,.84,clouds);
     vec2 ray=p-vec2(.334,.215+.061*sin(.35*time));
     float r=length(ray);
@@ -82,7 +82,7 @@ vec3 desert(vec2 p,float time,float h){
     c+=gold*(.45*band(r-disk-.014,.0018)+.26*band(r-disk-.028,.001));
     c+=gold*.27*pow(.5+.5*cos(68.*a),5.)*g(r-disk-.023,.031);
     c=mix(c,ivory,cut(r-disk));
-    float m=-.074+.03*sin(7.*p.x)+.12*noise2(p*vec2(4.,0.));
+    float m=-.074+.03*sin(7.*p.x)+.12*grain2(p*vec2(4.,0.));
     c=mix(c,clay,cut(p.y-m));
     c=pyramid(c,p-vec2(.677,-.175),.289,.88);
     c=pyramid(c,p-vec2(.199,-.226),.386,.97);
@@ -131,24 +131,24 @@ vec3 nightRiver(vec2 p,float time,float h){
     c=mix(c,lapis,cut(length(m-vec2(.054,.021))-.151));
     for(int i=0;i<3;i++){
         float k=float(i);
-        float st=.113-.035*k+.038*sin(4.*p.x+4.1*k)+.09*noise2(z*vec2(4.+k*3.,0.)+k);
+        float st=.113-.035*k+.038*sin(4.*p.x+4.1*k)+.09*grain2(z*vec2(4.+k*3.,0.)+k);
         c=mix(c,mix(lapis,black,.43*k),cut(z.y-st));
     }
     for(int k=0;k<5;k++)
         c=obelisk(c,z-vec2(.434*float(k-2),0.),.41+.086*sin(8.91*float(k)));
     c*=1.-wet*(.46+.31*hash(vec2(floor(p.y*360.),12.)));
-    c+=vec3(.253,.815,.984)*wet*g(m.x,.164)*pow(.5+.5*sin(214.*r+1.3*time+12.*noise2(p*12.)),4.)*.56;
+    c+=vec3(.253,.815,.984)*wet*g(m.x,.164)*pow(.5+.5*sin(214.*r+1.3*time+12.*grain2(p*12.)),4.)*.56;
     c+=gold*band(r,.0019);
     return c;
 }
 vec3 marble(vec2 p,float time,float h){
     vec2 z=p;
     z.x+=.13*sin(.223*time);
-    float n=noise2(p*vec2(5.,20.)-vec2(.16*time,0.));
+    float n=grain2(p*vec2(5.,20.)-vec2(.16*time,0.));
     vec3 c=mix(vec3(.921,.675,.541),sea,smoothstep(-.212,.438,z.y));
     c+=ivory*.38*smoothstep(.61,.85,n);
     // Two distant banks and a sunlit sea behind the colonnade.
-    float land=-.138+.084*noise2(vec2(4.*z.x,0.))+.034*sin(12.*z.x+.9);
+    float land=-.138+.084*grain2(vec2(4.*z.x,0.))+.034*sin(12.*z.x+.9);
     c=mix(c,lapis*.94,cut(z.y-land));
     c=mix(c,sea*(.52+.4*n)+vec3(.04,.163,.047),cut(z.y+.111));
     c+=ivory*cut(z.y+.128)*g(z.x+.41,.34)*pow(.5+.5*sin(z.y*257.+12.*n+1.42*time),4.)*.79;
@@ -159,7 +159,7 @@ vec3 marble(vec2 p,float time,float h){
     float width=.069-.028*(z.y+.27);
     float q=x/width;
     float f=asin(clamp(q,-1.,1.))/pi;
-    float vein=noise2(z*vec2(36.,15.));
+    float vein=grain2(z*vec2(36.,15.));
     float flute=sq(sin(11.*pi*f));
     float light=sat(.74-.25*q-.29*q*q+.138*flute);
     vec3 column=mix(vec3(.144,.174,.335),ivory,(.72+.23*vein)*light);

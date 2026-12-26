@@ -25,8 +25,12 @@ const size_t kMostPicture = size_t( 256 ) << 20;
 std::string Number( double v )
 {
 	char text[ 40 ];//Not printf: it writes a comma where the computer is set to.
-	const auto end = std::to_chars( text, text + sizeof( text ), std::isfinite( float( v ) ) ? float( v ) : 0.0f );
-	return std::string( text, end.ptr );
+	const float clean = std::isfinite( float( v ) ) ? float( v ) : 0.0f;
+#ifdef _WIN32
+	return std::string( text, std::to_chars( text, text + sizeof( text ), clean ).ptr );
+#else
+	return std::string( text, mac::ToText( text, text + sizeof( text ), clean ) );
+#endif
 }
 template< class T >
 std::string Numbers( const T* v, size_t count )
@@ -626,7 +630,11 @@ std::vector< char > FromStl( const std::vector< char >& bytes, std::string& erro
 				{
 					p = std::find_if_not( p, end, []( char c ) { return c == ' ' || c == '\t' || c == '+'; } );
 					float v = std::numeric_limits< float >::quiet_NaN();
+#ifdef _WIN32
 					p = std::from_chars( p, end, v ).ptr;
+#else
+					p = mac::FromText( p, end, v );
+#endif
 					loop.push_back( v );
 				}
 			else if( word == "endloop" || word == "endfacet" )
@@ -831,7 +839,7 @@ bool UnpackMeshopt( cgltf_data* data, cgltf_buffer_view& view )
 std::vector< fs::path > Homes( const fs::path& model )
 {
 	const fs::path folder = model.parent_path();
-	std::vector< fs::path > all = { folder, folder / ( model.stem().wstring() + L".fbm" ) };
+	std::vector< fs::path > all = { folder, folder / ( Wide( model.stem() ) + L".fbm" ) };
 	for( const wchar_t* name : { L"textures", L"tex", L"maps", L"images" } )
 		all.push_back( folder / name ), all.push_back( folder.parent_path() / name );
 	return all;

@@ -51,7 +51,7 @@ float square(vec2 p,vec2 b,float r){
     return length(max(q,0.))+min(max(q.x,q.y),0.)-r;
 }
 float glint(float x,float center,float w){
-    return exp(-pow(abs((x-center)/w),2.));
+    return exp(-dot(abs((x-center)/w),abs((x-center)/w)));
 }
 vec3 metal(float x){
     float bands=.52+.25*sin(x*7.-.1)+.14*sin(x*14.+1.)+.15*cos(x*23.);

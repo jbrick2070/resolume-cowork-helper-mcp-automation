@@ -119,7 +119,7 @@ void main()
     vec3 clothDye = mix(vec3(0.115, 0.057, 0.125), vec3(0.315, 0.144, 0.234),
                        lightField * (0.36 + 0.64 * relief));
     clothDye *= 0.77 + 0.23 * micro;
-    clothDye += vec3(0.234, 0.084, 0.091) * pow(relief, 2.0) * (0.25 + 0.49 * lightField);
+    clothDye += vec3(0.234, 0.084, 0.091) * dot(relief,relief) * (0.25 + 0.49 * lightField);
     clothDye += vec3(0.15, 0.059, 0.085) * stitchedHem;
     rgb = mix(rgb, clothDye, cloth);
 

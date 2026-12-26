@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <atomic>
 #include <cmath>
+#include <cstdlib>
 #include <cstring>
 #include <map>
 #include <mutex>
@@ -95,6 +96,11 @@ Compiler Driver()
 					return true;
 		return false;
 	}();
+#ifdef __APPLE__//There the driver cannot be told, so the tests tell the plugin.
+	static const bool tested = std::getenv( "PATH_AT_ONCE" ) != nullptr;
+	if( tested )
+		return Compiler::AtOnce;
+#endif
 	if( !known )
 		return Compiler::Waits;
 	GLint threads = 0;
@@ -236,6 +242,33 @@ struct PathPlugin::Shader::Program
 	}
 };
 
+#ifdef __APPLE__
+namespace
+{
+/// Apple's driver never gives back what it holds for a program, about 0.2 MB, not even after glDeleteProgram. So each one
+/// is made once and stays for the next clip that wants it. The context is held too: another one at the same address would
+/// find programs in the cache that it does not have. Both stay until nobody else holds the context.
+void Keep( const std::shared_ptr< PathPlugin::Shader::Program >& program, void* context )
+{
+	static auto& kept = *new std::vector< std::shared_ptr< PathPlugin::Shader::Program > >;
+	static auto& contexts = *new std::vector< void* >;
+	//Nobody but us holds this one any more: it goes, and what was made in it goes with it.
+	contexts.erase( std::remove_if( contexts.begin(), contexts.end(), [ context ]( void* old ) {
+		if( old == context || CGLGetContextRetainCount( static_cast< CGLContextObj >( old ) ) > 1 )
+			return false;
+		kept.erase( std::remove_if( kept.begin(), kept.end(), [ old ]( const auto& p ) { return p->context == old; } ), kept.end() );
+		for( auto i = programCache.begin(); i != programCache.end(); )
+			i = i->first.first == old ? programCache.erase( i ) : std::next( i );
+		CGLReleaseContext( static_cast< CGLContextObj >( old ) );
+		return true;
+	} ), contexts.end() );
+	kept.push_back( program );
+	if( std::find( contexts.begin(), contexts.end(), context ) == contexts.end() )
+		contexts.push_back( CGLRetainContext( static_cast< CGLContextObj >( context ) ) );
+}
+}// namespace
+#endif
+
 /// To delete a program that is being compiled would wait for the driver, a third of a second for a long one. So it stays
 /// until it is finished, and whoever asks for the same shader meanwhile gets it back.
 void PathPlugin::Shader::Release()
@@ -278,6 +311,8 @@ bool PathPlugin::Shader::Compile( const char* vertex, const char* fragment )
 	if( !vertex || !vertex[ 0 ] || !fragment || !fragment[ 0 ] )
 		return false;
 	void* ctx = wglGetCurrentContext();
+	if( !ctx )
+		return false;
 	std::string key;
 	key.reserve( std::strlen( vertex ) + std::strlen( fragment ) + 1 );
 	key.append( vertex );
@@ -285,10 +320,11 @@ bool PathPlugin::Shader::Compile( const char* vertex, const char* fragment )
 	key.append( fragment );
 	{
 		std::lock_guard< std::mutex > hold( programLock );
-		if( auto found = programCache[ { ctx, key } ].lock() )
+		//One that failed is not handed on: the next clip tries again.
+		if( auto found = programCache[ { ctx, key } ].lock(); found && ( !found->settled || found->good ) )
 		{
 			program = std::move( found );
-			return !program->settled || program->good;
+			return true;
 		}
 	}
 
@@ -303,6 +339,9 @@ bool PathPlugin::Shader::Compile( const char* vertex, const char* fragment )
 	{
 		std::lock_guard< std::mutex > hold( programLock );
 		programCache[ { ctx, key } ] = made;
+#ifdef __APPLE__
+		Keep( made, ctx );
+#endif
 	}
 	program = std::move( made );
 	return true;
@@ -404,7 +443,7 @@ void PathPlugin::FreeIdle()
 	std::lock_guard< std::mutex > hold( liveLock );
 	drawn = std::chrono::steady_clock::now();
 	for( PathPlugin* p : live )
-		if( p->width > 0 && p->home == home && drawn - p->drawn > kIdle )
+		if( p->home == home && p->width > 0 && drawn - p->drawn > kIdle )
 		{
 			p->Free();
 			p->width = p->height = 0;//It allocates again if it is ever drawn again.
@@ -413,7 +452,10 @@ void PathPlugin::FreeIdle()
 
 FFResult PathPlugin::InitGL( const FFGLViewportStruct* vp )
 {
-	home = wglGetCurrentContext();
+	{
+		std::lock_guard< std::mutex > hold( liveLock );
+		home = wglGetCurrentContext();
+	}
 	settled = broken = false;
 	if( !quad.Initialise() || !Compile() || ( Settled() && broken ) )
 	{
@@ -467,6 +509,8 @@ FFResult PathPlugin::DeInitGL()
 	if( !AtHome() )
 	{
 		shaders.clear();
+		std::lock_guard< std::mutex > hold( liveLock );
+		home = nullptr;//FreeIdle leaves it alone from here on.
 		width = height = 0;
 		return FF_SUCCESS;
 	}
@@ -481,6 +525,7 @@ FFResult PathPlugin::DeInitGL()
 		std::lock_guard< std::mutex > hold( liveLock );
 		for( const PathPlugin* p : live )
 			last = last && ( p == this || p->home != home );
+		home = nullptr;
 	}
 	Shader::Sweep( last );//The context may be gone after this.
 	return FF_SUCCESS;
@@ -488,7 +533,7 @@ FFResult PathPlugin::DeInitGL()
 
 bool PathPlugin::AtHome() const
 {
-	return wglGetCurrentContext() == home;
+	return home && wglGetCurrentContext() == home;
 }
 
 bool PathPlugin::PreAllocate( const FFGLViewportStruct* vp )

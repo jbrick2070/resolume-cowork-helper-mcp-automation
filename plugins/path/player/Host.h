@@ -1,6 +1,10 @@
 #pragma once
+#ifdef _WIN32
 #include <Windows.h>//Before the SDK, which switches most of it off.
 #include <GL/glew.h>
+#else
+#include "Mac.h"
+#endif
 #include <ffgl/FFGL.h>
 #include <map>
 #include <memory>

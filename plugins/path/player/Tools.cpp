@@ -10,8 +10,10 @@
 #include <fstream>
 #include <functional>
 #include <iomanip>
+#ifdef _WIN32
 #include <io.h>
 #include <psapi.h>
+#endif
 #include <random>
 #include <sstream>
 #include <thread>
@@ -502,6 +504,9 @@ int Again( const Library& library, const std::string& text, int times, int width
 	double first = 0.0, last = 0.0, now = 100.0;
 	for( int i = 0; i <= warm + times; ++i )
 	{
+#ifdef __APPLE__
+		const Pool pool;
+#endif
 		if( i == warm )
 			first = held();
 		last = i % std::max( 1, times / 5 ) == 0 || i == warm + times ? held() : last;
@@ -532,7 +537,7 @@ int Compare( const Library& library, const std::wstring& looksFile )
 {
 	//Path One has to draw exactly what the separate plugins draw: every look, then random settings of every control.
 	std::vector< std::string > lines;
-	std::ifstream file( looksFile );
+	std::ifstream file{ std::filesystem::path( looksFile ) };
 	for( std::string line; std::getline( file, line ); )
 		if( !line.empty() && line[ 0 ] != '#' && line[ 0 ] != '\r' )
 			lines.push_back( line );
@@ -780,8 +785,26 @@ int Test( const Library& library )
 		}
 		look.reset();
 		GLint alive = 0;
+		const auto programs = [] {
+			GLint n = 0;
+			for( GLuint name = 1; name < 4096; ++name )
+				n += glIsProgram( name );
+			return n;
+		};
 		for( GLuint name = 1; name < 4096; ++name )
-			alive += glIsTexture( name ) + glIsFramebuffer( name ) + glIsProgram( name ) + glIsBuffer( name ) + glIsVertexArray( name );
+			alive += glIsTexture( name ) + glIsFramebuffer( name ) + glIsBuffer( name ) + glIsVertexArray( name );
+#ifdef __APPLE__
+		//There the plugin keeps every program on purpose. But the next clip has to take the same ones.
+		const GLint kept = programs();
+		for( int i = 0; i < 2; ++i )
+		{
+			const auto again = library.Parse( source + plugin->name, 97, 333, error );
+			run( *again, 3, nullptr );
+		}
+		alive += programs() - kept;
+#else
+		alive += programs();
+#endif
 		check( alive == 0, ( std::to_string( alive ) + " GL objects leaked" ).c_str() );
 		std::printf( "%s: tested\n", plugin->name.c_str() );
 		std::fflush( stdout );

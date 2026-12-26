@@ -81,7 +81,7 @@ void main(){
     float strand=cloud(vec2(.5*along,347.*b));
     float silk=.62*plume+.38*strand;
     float body=1.-smoothstep(.328,.434,abs(local));
-    float roll=sqrt(max(0.,1.-pow(min(abs(local)/.416,1.),2.)));
+    float roll=sqrt(max(0.,1.-dot(min(abs(local)/.416,1.),min(abs(local)/.416,1.))));
     float fine=tracer(23.*thread,.108);
     float spine=tracer(thread,.019);
     float weft=tracer(3.*thread,.035);

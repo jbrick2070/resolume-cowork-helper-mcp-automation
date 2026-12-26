@@ -7,7 +7,7 @@ vec4 leafAt( vec2 p, float px, out float bright )
 	float side = p.y < 0.0 ? 1.0 : 0.0, v = abs( p.y ), x = p.x - 0.52 * v - 0.42 * v * v + 0.040 * side;
 	const float GAP = 0.170;
 	float k = floor( x / GAP + 0.5 ), jitter = 0.020 * ( hash1( vec2( k, side ) ) - 0.5 );
-	float rib = abs( x - k * GAP - jitter - 0.008 * sin( 14.0 * v + k ) ) / sqrt( 1.0 + pow( 0.52 + 0.84 * v, 2.0 ) );
+	float rib = abs( x - k * GAP - jitter - 0.008 * sin( 14.0 * v + k ) ) / sqrt( 1.0 + dot( 0.52 + 0.84 * v, 0.52 + 0.84 * v ) );
 	float mid = v - 0.0135 + 0.0035 * ( p.x + 0.9 );
 	float ribWide = 0.0055 * ( 1.0 - 0.75 * smoothstep( 0.0, 0.75, v ) ) + 0.0008;
 	//Bridges from rib to rib, then the nets.

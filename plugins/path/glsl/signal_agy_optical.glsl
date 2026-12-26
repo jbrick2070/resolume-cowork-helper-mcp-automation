@@ -197,12 +197,12 @@ void main() {
     float beamX = 0.24 * sin(Time * 0.21) + 0.055 * (soundSlice(0.2) - 0.3) * sin(fp.y * 9.0 + Time * 1.4);
     float beamWarp = 0.018 * Mids * sin(fp.y * 18.0 - Time * 2.2);
     float bx = abs(fp.x - (beamX + beamWarp));
-    float beamGlow = exp(-pow(bx / 0.038, 2.0));
-    float beamCore = exp(-pow(bx / 0.0045, 2.0));
+    float beamGlow = exp(-dot(bx / 0.038,bx / 0.038));
+    float beamCore = exp(-dot(bx / 0.0045,bx / 0.0045));
     float beamScan = 0.85 + 0.15 * sin(fp.y * 220.0 * PI);
     // Subtle dark-indigo contrast halo so the electronic beam reads cleanly over bright tungsten
     gateCol = mix(gateCol, toLight(vec3(0.08, 0.14, 0.24)), beamGlow * 0.55);
-    gateCol += toLight(vec3(0.32, 0.84, 0.96)) * exp(-pow(bx / 0.014, 2.0)) * 0.62 * beamScan;
+    gateCol += toLight(vec3(0.32, 0.84, 0.96)) * exp(-dot(bx / 0.014,bx / 0.014)) * 0.62 * beamScan;
     gateCol += toLight(vec3(0.96, 0.99, 1.0)) * beamCore * 0.85;
 
     // Gentle internal frame-gate vignette

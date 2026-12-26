@@ -374,7 +374,7 @@ float view( int which, vec2 q, float scale, float knob )
 	gain = knob;
 	// The far wall: a pool of light opposite the key, a little above the horizon. Then the floor near the record player.
 	vec3 far = spin( ray, turn );
-	float behind = 0.05 * pow( clamp( 0.5 - 0.5 * dot( normalize( far.xz + 1e-6 ), normalize( KEY.xz ) ), 0.0, 1.0 ), 2.0 ) * exp( -pow( ( far.y - 0.10 ) / 0.30, 2.0 ) );
+	float behind = 0.05 * dot( clamp( 0.5 - 0.5 * dot( normalize( far.xz + 1e-6 ), normalize( KEY.xz ) ), 0.0, 1.0 ), clamp( 0.5 - 0.5 * dot( normalize( far.xz + 1e-6 ), normalize( KEY.xz ) ), 0.0, 1.0 ) ) * exp( -dot( ( far.y - 0.10 ) / 0.30, ( far.y - 0.10 ) / 0.30 ) );
 	if( ray.y < 0.0 )
 	{
 		vec3 p = eye + ( FLOOR - eye.y ) / ray.y * ray;
@@ -544,7 +544,7 @@ void main()
 	// smeared a little to the right, as a slow amplifier smears it
 	float rows = 1.0 - 0.12 * ( 0.5 - 0.5 * cos( 2.0 * PI * gl_FragCoord.y / line ) );
 	vec2 corner = 2.0 * uv - 1.0;
-	c *= rows * ( 1.0 - 0.22 * pow( 0.5 * dot( corner, corner ), 2.0 ) );
+	c *= rows * ( 1.0 - 0.22 * dot( 0.5 * dot( corner, corner ), 0.5 * dot( corner, corner ) ) );
 	if( loop )
 		c = mix( c, texture( Past, uv - vec2( SMEAR * Size.y / 1080.0 / Size.x, 0.0 ) ).rgb, 0.4 );
 	color = vec4( c + ( hash2( ivec2( gl_FragCoord.xy ) ) - 0.5 ) / 255.0, 1.0 );

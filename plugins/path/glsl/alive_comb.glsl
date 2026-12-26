@@ -66,7 +66,7 @@ vec3 rail(vec2 p,float n,float roll,float delay){
     float w=.012+.024*taper;
     float perp=side/w;
     float dx=(phase-index)/43.-.0057*sq(perp)*tilt;
-    float fringe=pow(.5+.5*cos(465.*side+tilt),2.);
+    float fringe=dot(.5+.5*cos(465.*side+tilt),.5+.5*cos(465.*side+tilt));
     float blade=ink(abs(side),w)*(1.-smoothstep(.0018,.0071,abs(dx)));
     float drive=.5+.5*cos(beat-.68);
     float glint=.5+.5*sin(beat+.32*perp);

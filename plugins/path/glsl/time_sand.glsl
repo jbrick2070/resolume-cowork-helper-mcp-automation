@@ -51,7 +51,7 @@ void main()
 	{
 		// Thick glass: it bends what lies behind it
 		float bend = clamp( edge / 26.0, 0.0, 1.0 );
-		vec3 c = mix( vec3( 0.62, 0.86, 0.86 ), vec3( 0.16, 0.44, 0.52 ), pow( 1.0 - bend, 2.0 ) * 0.75 );
+		vec3 c = mix( vec3( 0.62, 0.86, 0.86 ), vec3( 0.16, 0.44, 0.52 ), dot( 1.0 - bend, 1.0 - bend ) * 0.75 );
 		// between two necks it takes a little of both colours
 		float side = g.x / float( World.x ) * 9.0 - float( who ) - 0.5;
 		int next = clamp( who + ( side > 0.0 ? 1 : -1 ), 0, 8 );

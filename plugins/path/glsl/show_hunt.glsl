@@ -53,7 +53,7 @@ void main()
 		for( int i = 0; i < 3; ++i )
 		{
 			float turn = 2.1 * float( i ) + 0.5 * sin( 0.7 * T + float( i ) ) + 6.0 * luck.x + 0.25 * T;
-			lobes += exp( -pow( length( d - 0.36 * R * vec2( cos( turn ), sin( turn ) ) ) / ( 0.30 * R ), 2.0 ) * 1.6 );
+			lobes += exp( -dot( length( d - 0.36 * R * vec2( cos( turn ), sin( turn ) ) ) / ( 0.30 * R ), length( d - 0.36 * R * vec2( cos( turn ), sin( turn ) ) ) / ( 0.30 * R ) ) * 1.6 );
 		}
 		float core = smoothstep( 0.42, 0.60, lobes );
 		body = mix( body, vec3( 0.46, 0.10, 0.80 ) * ( 0.75 + 0.45 * grain ) + vec3( 0.80, 0.40, 1.00 ) * 0.40 * Bass, core * 0.92 );

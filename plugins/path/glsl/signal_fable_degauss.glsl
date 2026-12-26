@@ -62,7 +62,7 @@ vec2 bend( vec2 p, bool remembers, float warm )
 		float t = Time * 0.05;
 		d = 3.0 * vec2( noise( p * 2.3 + vec2( t, 11.0 ) ) - 0.5, noise( p * 2.3 + vec2( 57.0, -t ) ) - 0.5 );
 		vec2 q = ( p - vec2( WIDE * ( 0.2 + 0.6 * wander( Time / 9.0, 3U ) ), 0.2 + 0.6 * wander( Time / 7.0, 4U ) ) ) / 0.35;
-		d += ( 0.5 + 1.2 * Bass ) * 3.0 * q / pow( 1.0 + dot( q, q ), 2.0 ) * sin( Time * 2.6 );
+		d += ( 0.5 + 1.2 * Bass ) * 3.0 * q / dot( 1.0 + dot( q, q ), 1.0 + dot( q, q ) ) * sin( Time * 2.6 );
 	}
 	return d + ( p - vec2( 0.5 * WIDE, 0.5 ) ) * warm * 1.1;//The mask swells as it warms, and the edges go wrong first.
 }

@@ -173,21 +173,9 @@ void main()
 	// Hours and minutes on one line, the seconds on a second one
 	bool two = many == 8;
 	float wide = 0.0;
-	vec2 at[ 8 ];
-	for( int i = 0; i < many; ++i )
-	{
-		at[ i ] = vec2( wide, two ? 0.68 : 0.0 );
+	for( int i = 0; i < min( many, 5 ); ++i )
 		wide += show[ i ] == 10 ? 0.44 : 1.02;
-		if( two && i == 4 )
-			break;
-	}
 	wide -= 0.42;                                          // the last one needs no room after it
-	if( two )
-	{
-		at[ 5 ] = vec2( -9.0 );
-		at[ 6 ] = vec2( 0.5 * wide - 0.81, -0.68 );
-		at[ 7 ] = vec2( 0.5 * wide + 0.21, -0.68 );
-	}
 	float tall = min( ( aspect * 0.90 ) / ( wide + 2.0 * BOLD ), two ? 0.345 : 0.70 );
 	tall *= 1.0 + 0.030 * Bass;
 	vec2 q = p / tall + vec2( 0.5 * wide, 0.5 );
@@ -217,7 +205,13 @@ void main()
 		int kind = ( int( mod( turned[ i ], 13.0 ) ) * 5 + i * 4 ) % 13;
 		bool moves = after || turned[ i ] == turned[ many - 1 ] || many < 3;
 		float jump = ( moves && i == many - 1 ) || after ? exp( -7.0 * tick ) * 0.10 : 0.0;
-		vec2 f = q - at[ i ] - vec2( 0.0, jump );
+		// Where it stands. Added up anew for each one: kept in a table, Apple's graphics put all but the first in one place.
+		vec2 at = vec2( 0.0, two ? 0.68 : 0.0 );
+		for( int k = 0; k < min( i, 5 ); ++k )
+			at.x += show[ k ] == 10 ? 0.44 : 1.02;
+		if( i > 4 )
+			at = i == 5 ? vec2( -9.0 ) : vec2( 0.5 * wide + ( i == 6 ? -0.81 : 0.21 ), -0.68 );
+		vec2 f = q - at - vec2( 0.0, jump );
 		if( f.x < -0.5 || f.x > 1.1 || f.y < -0.6 || f.y > 1.3 )
 			continue;
 		const vec2 back = vec2( 0.115, -0.115 );

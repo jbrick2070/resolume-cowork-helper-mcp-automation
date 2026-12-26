@@ -106,7 +106,7 @@ void main(){
     float x=q.x+depth*z;
     float angle=tilt-omega;
     float cutterY=.193;
-    float cutterX=needle-depth*sqrt(1.-pow(cutterY/radius,2.));
+    float cutterX=needle-depth*sqrt(1.-dot(cutterY/radius,cutterY/radius));
     vec2 tip=vec2(cutterX,cutterY);
     float grit=grain(gl_FragCoord.xy);
     float ray=pulp(p*vec2(26.,108.));

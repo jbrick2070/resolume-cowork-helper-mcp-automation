@@ -135,7 +135,7 @@ void main() {
         float gap=.0076+.0084*smoothstep(.005,.10,-y);
         rail=mix(rail,shell,housing);
         rail*=1.-.89*pulse(socket,gap);
-        float receive=dot(accepted,1./(1.+pow(fromGate/.019,vec2(2.))));
+        float receive=dot(accepted,1./(1.+((fromGate/.019)*(fromGate/.019))));
         float feed=bloom(x,.0061);
         float flow=.76+.26*sin(87.*y-3.*t+.77*sin(32.*y));
         rail+=(lime+paper*.52)*flow*feed+vec3(.167,.068,.51)*bloom(x,.038);

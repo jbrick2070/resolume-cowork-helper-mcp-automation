@@ -160,7 +160,7 @@ vec3 groove()
 	// Two lamps, one for each wall, and light that breaks into colours on the fine lines
 	float left_ = max( dot( n, normalize( vec3( 0.9, 0.25, 0.45 ) ) ), 0.0 ), right_ = max( dot( n, normalize( vec3( -0.9, 0.25, 0.45 ) ) ), 0.0 );
 	float s = at.y + 0.55 * T, fresh = exp( -3.0 * max( NEEDLE - at.y, 0.0 ) ) * step( abs( at.x ), 0.18 );
-	vec3 c = vec3( 0.012, 0.012, 0.016 ) + 0.9 * ink( 0.48 ) * pow( left_, 2.0 ) + 0.9 * ink( 0.80 ) * pow( right_, 2.0 );
+	vec3 c = vec3( 0.012, 0.012, 0.016 ) + 0.9 * ink( 0.48 ) * dot( left_, left_ ) + 0.9 * ink( 0.80 ) * dot( right_, right_ );
 	c *= 0.25 + 0.75 * smoothstep( -0.13, 0.0, h );                      // the bottom lies in the shade
 	c += ( 0.5 + 0.5 * cos( TAU * ( 1.6 * back.x + 0.9 * back.y + vec3( 0.0, 0.33, 0.67 ) ) ) ) * 0.10 * smoothstep( 0.2, 1.0, back.z );
 	float flat_ = smoothstep( 0.98, 1.0, n.z );
@@ -306,7 +306,7 @@ vec3 bay()
 		c *= 1.0 - 0.35 * shadow;
 		float round_ = sqrt( max( 1.0 - d * d / 0.000324, 0.0 ) );
 		float loud = note( ( 1.5 + 2.6 * n ) / 32.0, 0.55 * along );  // what sounded a moment ago is further along
-		loud = max( loud, Drive * exp( -40.0 * pow( along - fract( 0.45 * Travel + 0.618 * n ), 2.0 ) ) );
+		loud = max( loud, Drive * exp( -40.0 * dot( along - fract( 0.45 * Travel + 0.618 * n ), along - fract( 0.45 * Travel + 0.618 * n ) ) ) );
 		c = mix( c, skin * ( 0.30 + 0.45 * round_ + 0.9 * loud ), on( d - 0.018 ) );
 		c += skin * 0.35 * loud * glow( d, 0.02 );
 		float plug = min( box( p - a, vec2( 0.024, 0.040 ), 0.01 ), box( p - b, vec2( 0.024, 0.040 ), 0.01 ) );
@@ -429,7 +429,8 @@ vec3 schematic()
 	float drawn = smoothstep( 0.0, 0.10, 1.1 * T - 1.75 - p.x + 0.15 * p.y ), tip = drawn * ( 1.0 - drawn ) * 4.0;
 	float place = clamp( ( p.x + 1.45 ) / 2.45, 0.0, 1.0 ), ago = 0.55 * place;
 	float signal = max( note( 0.08, ago ), max( 0.9 * note( 0.36, ago ), 0.8 * note( 0.62, ago ) ) );
-	signal = max( signal, 0.30 * exp( -22.0 * pow( fract( place * 0.8 - 0.35 * T ) - 0.5, 2.0 ) ) );
+	float off = fract( place * 0.8 - 0.35 * T ) - 0.5;
+	signal = max( signal, 0.30 * exp( -22.0 * off * off ) );
 	float ink_ = max( line( d, 0.0065 ), max( line( e, 0.0045 ), on( joint ) ) );
 	c += drawn * pen * ( 0.95 * line( d, 0.0065 ) + 0.62 * max( line( e, 0.0045 ), on( joint ) ) ) * ( 1.0 - 0.75 * signal * line( d, 0.0065 ) );
 	c += drawn * hot * signal * ( 1.25 * line( d, 0.0085 ) + 0.55 * glow( d, 0.020 ) );
@@ -515,7 +516,7 @@ vec4 cores()
 	vec2 q = rot( lean * 0.785 ) * f;
 	vec2 oval = q * vec2( 1.0, 2.1 );  // a ring that stands on its edge
 	float l = length( oval ), ring = abs( l - 0.33 ) - 0.115, front = step( q.y, 0.0 );
-	float shade_ = sqrt( max( 1.0 - pow( ( l - 0.33 ) / 0.115, 2.0 ), 0.0 ) );
+	float shade_ = sqrt( max( 1.0 - dot( ( l - 0.33 ) / 0.115, ( l - 0.33 ) / 0.115 ), 0.0 ) );
 	vec3 iron = vec3( 0.30, 0.29, 0.32 ) * ( 0.30 + 0.9 * shade_ ) + 0.35 * pow( max( dot( normalize( vec3( oval * sign( l - 0.33 ), 0.6 ) ), normalize( vec3( -0.4, 0.7, 0.7 ) ) ), 0.0 ), 8.0 );
 	iron = mix( iron, ink( 0.52 + 0.42 * pitch ) * ( 0.35 + 0.95 * shade_ ) + 0.12, bit );
 	float body = smoothstep( e, -e, ring );
@@ -660,7 +661,7 @@ vec3 speaker()
 			x = ( p.x - ( h - 0.45 ) * sa ) / ca, h = head( vec2( x, y ) );
 		float hx = head( vec2( x + 0.014, y ) ), hy = head( vec2( x, y + 0.014 ) );
 		vec3 n = normalize( vec3( h - hx, h - hy, 0.014 ) );
-		float there = smoothstep( 0.02, 0.10, h ), light = there * ( 0.10 + 0.95 * max( dot( n, normalize( vec3( -0.55 - sa, 0.50, 0.62 ) ) ), 0.0 ) + 0.25 * pow( 1.0 - n.z, 2.0 ) );
+		float there = smoothstep( 0.02, 0.10, h ), light = there * ( 0.10 + 0.95 * max( dot( n, normalize( vec3( -0.55 - sa, 0.50, 0.62 ) ) ), 0.0 ) + 0.25 * dot( 1.0 - n.z, 1.0 - n.z ) );
 		float far_ = 0.35 * abs( p.x ), pitch = 0.05 + 0.90 * ( y * 0.5 + 0.5 );      // a soft edge where a note begins
 		float pull = ( note( pitch, far_ ) + note( pitch, far_ + 0.04 ) + note( pitch, far_ + 0.08 ) + note( pitch, far_ + 0.12 ) ) * 0.25 * exp( -0.9 * abs( p.x ) );
 		float up = LIFT * h + 0.055 * pull * sin( 26.0 * p.x + 5.0 * T + k ) * ( 1.0 - 0.75 * there );

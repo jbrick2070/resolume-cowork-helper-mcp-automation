@@ -53,7 +53,7 @@ void main()
 			vec2 q = p + sun.xy / length( sun.xy ) * t - stones[ i ].xy;
 			if( dot( q, q ) > 0.25 )
 				continue;
-			float top = 0.95 * stones[ i ].z * sqrt( max( 1.0 - pow( outline( q, stones[ i ].w ) / stones[ i ].z, 2.0 ), 0.0 ) );
+			float top = 0.95 * stones[ i ].z * sqrt( max( 1.0 - dot( outline( q, stones[ i ].w ) / stones[ i ].z, outline( q, stones[ i ].w ) / stones[ i ].z ), 0.0 ) );
 			shadow = min( shadow, 1.0 - 0.85 * smoothstep( -0.02, 0.05, top - t * 0.42 ) );
 		}
 	vec3 warm = vec3( 1.55, 0.86, 0.42 ), sky = vec3( 0.13, 0.17, 0.33 );

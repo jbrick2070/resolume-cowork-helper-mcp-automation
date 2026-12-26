@@ -89,7 +89,7 @@ vec4 drawKoi(vec2 wp, float t, float speed, float yBase, float phase, float size
 
     // Forked flowing tail fin
     float ts = sat((s - 0.74) / 0.36);
-    float tailW = (0.014 + 0.056 * ts) * (1.0 - 0.32 * exp(-pow(yOff / max(0.022 * ts, 0.004), 2.0)));
+    float tailW = (0.014 + 0.056 * ts) * (1.0 - 0.32 * exp(-dot(yOff / max(0.022 * ts, 0.004),yOff / max(0.022 * ts, 0.004))));
     float inTail = smoothstep(tailW + 0.004, tailW - 0.004, abs(yOff)) * smoothstep(0.73, 0.78, s) * smoothstep(1.12, 0.96, s);
 
     // Pectoral fins
@@ -100,7 +100,7 @@ vec4 drawKoi(vec2 wp, float t, float speed, float yBase, float phase, float size
     float patchVal = sin(s * 14.0 + phase * 7.0) * cos(yOff * 42.0 - s * 4.0);
     vec3 skin = mix(bodyA, bodyB, smoothstep(-0.15, 0.35, patchVal));
     // Dorsal highlight & scale shimmer
-    float dorsal = exp(-pow(yOff / max(bodyW * 0.5, 0.005), 2.0));
+    float dorsal = exp(-dot(yOff / max(bodyW * 0.5, 0.005),yOff / max(bodyW * 0.5, 0.005)));
     skin *= 0.68 + 0.45 * dorsal;
     // Eye
     float eye = smoothstep(0.007, 0.003, length(vec2(q.x - 0.072, abs(yOff) - 0.016)));
