@@ -1,9 +1,11 @@
 # apc40mkii-kit
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip"><img src="gallery/3dster/install.png" alt="Install 3Dster: free, for Resolume on Windows" width="560"></a>
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster: free, for Resolume on Windows" width="560"></a>
 
 **3Dster: drop in any 3D model and it plays along with your music.** For Resolume
 Avenue and Arena 7.4 or newer, on Windows.
+
+### [See the film and the pictures on the 3Dster page](https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/)
 
 1. Press the button (47 MB) and unpack the file.
 2. Close Resolume. Press **Windows + R**, paste this line and press Enter. Your plugin folder opens:
@@ -23,7 +25,7 @@ not signed, so Windows may warn about them.</sub>
 shader and every model, and the preset for the controller. Three folders to copy, and
 `START HERE.txt` says where. It needs Avenue 7.29.
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-Plus-Pack-1.0.0-win64.zip"><img src="gallery/3dster/install-plus-pack.png" alt="3Dster Plus Pack: plugin, show and APC40 preset" width="560"></a>
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-Plus-Pack-1.0.0-win64.zip"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-plus-pack.png" alt="3Dster Plus Pack: plugin, show and APC40 preset" width="560"></a>
 
 ### Or ask your AI
 

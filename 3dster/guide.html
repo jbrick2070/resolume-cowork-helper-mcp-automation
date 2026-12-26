@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>3Dster: quick guide</title><meta name="viewport" content="width=device-width">
+<style>
+:root { color-scheme: light dark; --paper: light-dark(#fff, #101114); --ink: light-dark(#17181b, #f1f1f3); --soft: light-dark(#f1efea, #24262b); --line: light-dark(#d9d6ce, #3a3d44) }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 "Segoe UI", "Yu Gothic UI", "Microsoft YaHei UI", "Malgun Gothic", "Leelawadee UI", sans-serif }
+nav { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 6px; padding: 12px max(16px, 50vw - 390px); background: #000 }
+nav a { color: #fff; font-weight: 600; text-decoration: none; padding: 4px 12px; border-radius: 6px; border: 1px solid #555 }
+nav a[aria-current] { background: #ff9622; border-color: #ff9622; color: #101114 }
+nav a:focus-visible { outline: 3px solid #00c8d8; outline-offset: 2px }
+article { scroll-margin-top: 200px; max-width: 812px; margin: 0 auto; padding: 24px 16px 64px }
+h1 { font-size: 34px; line-height: 1.2; margin: 12px 0 16px } h2 { font-size: 23px; margin: 36px 0 10px }
+li { margin: 6px 0 } ul, ol { padding-inline-start: 1.5em }
+table { border-collapse: collapse; width: 100% } td, th { text-align: start; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line) } td:first-child { width: 38% }
+code { font: 600 .92em Consolas, monospace; background: var(--soft); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; unicode-bidi: isolate }
+b { unicode-bidi: isolate }
+</style></head><body>
+<nav><a href="#en" lang="en">English</a> <a href="#ja" lang="ja">日本語</a> <a href="#zh" lang="zh">中文</a> <a href="#ko" lang="ko">한국어</a> <a href="#de" lang="de">Deutsch</a> <a href="#fr" lang="fr">Français</a> <a href="#es" lang="es">Español</a> <a href="#pt" lang="pt">Português</a> <a href="#it" lang="it">Italiano</a> <a href="#nl" lang="nl">Nederlands</a> <a href="#tr" lang="tr">Türkçe</a> <a href="#th" lang="th">ไทย</a> <a href="#ar" lang="ar">العربية</a></nav>
+<article id="en" lang="en">
+<h1>3Dster: quick guide</h1>
+<p><b>Drop in any 3D model and it plays along with your music.</b> Free, for Resolume Avenue and Arena 7.4 or newer on Windows. The names of the knobs are English in every country; this page says what they do.</p>
+<h2>Install</h2>
+<ol>
+<li>Close Resolume.</li>
+<li>Copy <code dir="ltr">3Dster.dll</code> and <code dir="ltr">3DsterFX.dll</code> into <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code>. With Arena the folder is <code dir="ltr">Resolume Arena</code>. If <code dir="ltr">Extra Effects</code> is missing, create it.</li>
+<li>Start Resolume. <b>3Dster</b> is under Sources, <b>3Dster FX</b> under Effects.</li>
+</ol>
+<h2>The first minute</h2>
+<ol>
+<li>Drag <b>3Dster</b> onto an empty clip. It turns by itself. Set <b>Sound From</b> to <b>External</b> and it moves with your sound input. For music that plays in a clip of Resolume, leave it at <b>Composition</b>.</li>
+<li>Press <b>Next Scene</b>. Each of the 76 scenes sets look, light and motion together.</li>
+<li>Press <b>Next Model</b> for one of 38 models, or drag your own 3D file onto <b>File</b>.</li>
+<li>Press <b>Next Shader</b> for one of 163 moving pictures behind it. With <b>No Model</b> in the Model menu you see the shader alone.</li>
+<li>Choose the model <b>Robot</b> and the scene <b>Dance Floor</b>. It finds the beat and dances.</li>
+</ol>
+<h2>The knobs</h2>
+<table>
+<tr><th>knob</th><th>what it does</th></tr>
+<tr><td><b>Drive</b></td><td>pushes the model by hand, by fader or by a band of the sound</td></tr>
+<tr><td><b>Music</b>, <b>Listen To</b>, <b>Sound From</b></td><td>how much it follows the sound by itself, what it listens to (bass, mids, highs or everything), and where the sound comes from</td></tr>
+<tr><td><b>Auto</b></td><td>goes on by itself through shaders, models or scenes when the music comes back in</td></tr>
+<tr><td><b>Look</b>, <b>Skin</b></td><td>the material, from chrome and glass to blueprint, and a pattern from science on top</td></tr>
+<tr><td><b>Size</b>, <b>Spin</b></td><td>how large, and which way it turns. Spin stands still in the middle</td></tr>
+<tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>take the shape apart and bend it</td></tr>
+<tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>up to 40 copies, how they stand, and the beat running through them</td></tr>
+<tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>which dance, how fast, and how softly it moves</td></tr>
+<tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>light and colour</td></tr>
+<tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>a polished stage, how much of the shader the metal shows, and how bright the shader is</td></tr>
+</table>
+<h2>Your own models</h2>
+<ul>
+<li><code dir="ltr">.glb</code> is the safest choice: colours, pictures, bones and dances come along.</li>
+<li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> and <code dir="ltr">.obj</code> bring their colours too, when their pictures lie beside them. <code dir="ltr">.stl</code> is the shape alone.</li>
+<li>Turn text and curves into a mesh before you export, and hide the studio floor.</li>
+<li>A material whose name contains <code dir="ltr">screen</code> shows the clip or the shader.</li>
+<li>When a file cannot be read, the reason stands beside <b>File</b>.</li>
+</ul>
+<h2>New Year's Eve</h2>
+<p>The six shaders of the pack <b>Countdown</b> count down to midnight on New Year's Eve and then wish a happy new year. They use the clock of your computer: check that it is right.</p>
+<h2>Good to know</h2>
+<ul>
+<li><b>It does not follow the music?</b> In Resolume under Preferences, Audio, choose your device at <b>Audio Input Device</b> and its channels at <b>External Audio FFT Input</b>. Then set <b>Sound From</b> to <b>External</b>, or turn up <b>Music</b>.</li>
+<li><b>The first time:</b> a shader that has never run on this computer may hitch for a moment. Press once through your scenes before the show, and it runs smoothly from then on.</li>
+<li><b>3Dster FX</b> needs both files in the same folder.</li>
+<li><b>Another computer:</b> put your model files into a folder called <code dir="ltr">models</code> beside the two plugin files.</li>
+<li><b>Removing it:</b> delete both files and the folder <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
+<li><b>Flashes:</b> 3Dster is made to stay under three flashes a second over a quarter of the picture. We check this with our own meter, not with a certified one.</li>
+</ul>
+<h2>In short</h2>
+<p>3D models + shaders that play your music. Drop in your own file, or start with the 38 models inside. 163 shaders, 76 scenes, 11 looks, six figures that dance on the beat. Free and open source.</p>
+</article>
+<article id="ja" lang="ja">
+<h1>3Dster：かんたんガイド</h1>
+<p><b>好きな3Dモデルを入れるだけで、音楽に合わせて動きます。</b> 無料。Windows版のResolume AvenueとArena 7.4以降で使えます。つまみの名前はどの国でも英語です。このページでその働きを説明します。</p>
+<h2>インストール</h2>
+<ol>
+<li>Resolumeを終了します。</li>
+<li><code dir="ltr">3Dster.dll</code> と <code dir="ltr">3DsterFX.dll</code> を <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code> にコピーします。Arenaではフォルダ名が <code dir="ltr">Resolume Arena</code> です。<code dir="ltr">Extra Effects</code> がなければ作ってください。</li>
+<li>Resolumeを起動します。<b>3Dster</b> はSources、<b>3Dster FX</b> はEffectsにあります。</li>
+</ol>
+<h2>最初の1分</h2>
+<ol>
+<li><b>3Dster</b> を空のクリップにドラッグします。モデルがひとりでに回ります。<b>Sound From</b> を <b>External</b> にすると、音声入力の音に合わせて動きます。Resolumeのクリップで鳴らす音楽なら、<b>Composition</b> のままにしてください。</li>
+<li><b>Next Scene</b> を押します。76のシーンが、見た目・光・動きをまとめて切り替えます。</li>
+<li><b>Next Model</b> で38のモデルから選ぶか、自分の3Dファイルを <b>File</b> にドラッグします。</li>
+<li><b>Next Shader</b> で、背景に163の動く映像を出せます。Modelメニューで <b>No Model</b> を選ぶと、シェーダーだけが映ります。</li>
+<li>モデル <b>Robot</b> とシーン <b>Dance Floor</b> を選んでください。ビートを見つけて踊ります。</li>
+</ol>
+<h2>つまみ</h2>
+<table>
+<tr><th>つまみ</th><th>働き</th></tr>
+<tr><td><b>Drive</b></td><td>モデルを動かす力。手、フェーダー、または音の帯域で</td></tr>
+<tr><td><b>Music</b>、<b>Listen To</b>、<b>Sound From</b></td><td>自動で音に反応する強さ、聞く音域（低音、中音、高音、すべて）、どこからの音を使うか</td></tr>
+<tr><td><b>Auto</b></td><td>音楽が入り直すところで、シェーダー、モデル、シーンを自動で切り替える</td></tr>
+<tr><td><b>Look</b>、<b>Skin</b></td><td>クロームやガラスから設計図までの質感と、その上に重ねる科学の模様</td></tr>
+<tr><td><b>Size</b>、<b>Spin</b></td><td>大きさと回る向き。Spinは真ん中で止まる</td></tr>
+<tr><td><b>Explode</b>、<b>Shards</b>、<b>Split</b>、<b>Twist</b>、<b>Ripple</b>、<b>Lathe</b>、<b>Hole</b></td><td>形をばらばらにしたり、曲げたりする</td></tr>
+<tr><td><b>Copies</b>、<b>Array</b>、<b>Echo</b></td><td>最大40個のコピー、その並べ方、コピーを順に伝わるビート</td></tr>
+<tr><td><b>Dance</b>、<b>Play</b>、<b>Smooth</b></td><td>踊りの種類、速さ、動きのなめらかさ</td></tr>
+<tr><td><b>Light</b>、<b>Bright</b>、<b>Gel</b>、<b>Lamps</b>、<b>Glow</b>、<b>Hue</b></td><td>光と色</td></tr>
+<tr><td><b>Floor</b>、<b>Mirror</b>、<b>Level</b></td><td>鏡のような床、金属に映るシェーダーの量、シェーダーの明るさ</td></tr>
+</table>
+<h2>自分のモデル</h2>
+<ul>
+<li>いちばん確実なのは <code dir="ltr">.glb</code> です。色、画像、ボーン、踊りがすべて入ります。</li>
+<li><code dir="ltr">.gltf</code>、<code dir="ltr">.fbx</code>、<code dir="ltr">.obj</code> も、画像がとなりにあれば色つきで読めます。<code dir="ltr">.stl</code> は形だけです。</li>
+<li>書き出す前に、文字とカーブをメッシュに変換し、スタジオの床を隠してください。</li>
+<li>名前に <code dir="ltr">screen</code> を含むマテリアルには、クリップまたはシェーダーが映ります。</li>
+<li>ファイルが読めないときは、<b>File</b> の横に理由が出ます。</li>
+</ul>
+<h2>大みそか</h2>
+<p><b>Countdown</b> パックの6つのシェーダーは、大みそかの午前0時まで秒読みし、そのあと新年を祝います。パソコンの時計を使うので、正しいか確かめてください。</p>
+<h2>知っておくと便利</h2>
+<ul>
+<li><b>音楽に合わせて動かないとき：</b> ResolumeのPreferences、Audioを開き、<b>Audio Input Device</b> で機器を、<b>External Audio FFT Input</b> でそのチャンネルを選びます。次に <b>Sound From</b> を <b>External</b> にするか、<b>Music</b> を上げてください。</li>
+<li><b>初めて使うとき：</b> そのパソコンで初めて動くシェーダーは、一瞬引っかかることがあります。本番の前に、使うシーンをひと通り押しておいてください。そのあとは滑らかに動きます。</li>
+<li><b>3Dster FX</b> には、同じフォルダに両方のファイルが必要です。</li>
+<li><b>別のパソコンで使う：</b> モデルを、2つのプラグインファイルのとなりの <code dir="ltr">models</code> というフォルダに入れてください。</li>
+<li><b>削除：</b> 2つのファイルと、フォルダ <code dir="ltr">%LOCALAPPDATA%\3Dster</code> を消してください。</li>
+<li><b>点滅：</b> 3Dsterは、画面の4分の1で1秒に3回未満の点滅におさまるように作られています。確認には自作の測定器を使っており、認証されたものではありません。</li>
+</ul>
+<h2>ひとことで</h2>
+<p>音楽を奏でる3Dモデルとシェーダー。自分のファイルを入れても、内蔵の38モデルから始めてもOK。163のシェーダー、76のシーン、11の質感、ビートで踊る6体のキャラクター。無料のオープンソースです。</p>
+</article>
+<article id="zh" lang="zh">
+<h1>3Dster：快速指南</h1>
+<p><b>放入任意 3D 模型，它就会随着你的音乐动起来。</b> 免费，适用于 Windows 上的 Resolume Avenue 和 Arena 7.4 或更新版本。旋钮名称在所有国家都是英文，本页说明它们的作用。</p>
+<h2>安装</h2>
+<ol>
+<li>关闭 Resolume。</li>
+<li>把 <code dir="ltr">3Dster.dll</code> 和 <code dir="ltr">3DsterFX.dll</code> 复制到 <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code>。如果用的是 Arena，文件夹名为 <code dir="ltr">Resolume Arena</code>。如果没有 <code dir="ltr">Extra Effects</code>，请新建一个。</li>
+<li>启动 Resolume。<b>3Dster</b> 在 Sources 下，<b>3Dster FX</b> 在 Effects 下。</li>
+</ol>
+<h2>第一分钟</h2>
+<ol>
+<li>把 <b>3Dster</b> 拖到一个空的 Clip 上。模型会自己转动。把 <b>Sound From</b> 设为 <b>External</b>，它就会跟着声音输入动起来。如果音乐在 Resolume 的 Clip 里播放，就保留 <b>Composition</b>。</li>
+<li>按 <b>Next Scene</b>。76 个场景会同时设定外观、灯光和动作。</li>
+<li>按 <b>Next Model</b> 从 38 个模型中选择，或把你自己的 3D 文件拖到 <b>File</b> 上。</li>
+<li>按 <b>Next Shader</b> 在背后放上 163 个动态画面之一。在 Model 菜单中选 <b>No Model</b>，就只显示着色器。</li>
+<li>选择模型 <b>Robot</b> 和场景 <b>Dance Floor</b>。它会找到节拍并跳起舞来。</li>
+</ol>
+<h2>旋钮</h2>
+<table>
+<tr><th>旋钮</th><th>作用</th></tr>
+<tr><td><b>Drive</b></td><td>推动模型：用手、推杆或声音的某个频段</td></tr>
+<tr><td><b>Music</b>、<b>Listen To</b>、<b>Sound From</b></td><td>自动跟随声音的程度，听哪一段（低音、中音、高音或全部），以及声音从哪里来</td></tr>
+<tr><td><b>Auto</b></td><td>音乐重新进入时，自动换到下一个着色器、模型或场景</td></tr>
+<tr><td><b>Look</b>、<b>Skin</b></td><td>材质，从铬和玻璃到蓝图，以及叠在上面的科学图案</td></tr>
+<tr><td><b>Size</b>、<b>Spin</b></td><td>大小和旋转方向。Spin 在中间时静止</td></tr>
+<tr><td><b>Explode</b>、<b>Shards</b>、<b>Split</b>、<b>Twist</b>、<b>Ripple</b>、<b>Lathe</b>、<b>Hole</b></td><td>把形体拆开、弯曲</td></tr>
+<tr><td><b>Copies</b>、<b>Array</b>、<b>Echo</b></td><td>最多 40 个副本、排列方式，以及依次穿过它们的节拍</td></tr>
+<tr><td><b>Dance</b>、<b>Play</b>、<b>Smooth</b></td><td>跳哪种舞、多快、动作多柔和</td></tr>
+<tr><td><b>Light</b>、<b>Bright</b>、<b>Gel</b>、<b>Lamps</b>、<b>Glow</b>、<b>Hue</b></td><td>灯光和颜色</td></tr>
+<tr><td><b>Floor</b>、<b>Mirror</b>、<b>Level</b></td><td>镜面舞台、金属反射着色器的多少，以及着色器的亮度</td></tr>
+</table>
+<h2>你自己的模型</h2>
+<ul>
+<li><code dir="ltr">.glb</code> 最稳妥：颜色、贴图、骨骼和舞蹈都包含在内。</li>
+<li><code dir="ltr">.gltf</code>、<code dir="ltr">.fbx</code> 和 <code dir="ltr">.obj</code> 也能带上颜色，只要贴图放在旁边。<code dir="ltr">.stl</code> 只有形状。</li>
+<li>导出前请把文字和曲线转换成网格，并隐藏摄影棚的地面。</li>
+<li>名称中含有 <code dir="ltr">screen</code> 的材质会显示 Clip 或着色器。</li>
+<li>如果文件无法读取，原因会显示在 <b>File</b> 旁边。</li>
+</ul>
+<h2>跨年夜</h2>
+<p><b>Countdown</b> 包中的六个着色器会倒数到跨年夜零点，然后祝大家新年快乐。它们使用你电脑的时钟，请先确认时间准确。</p>
+<h2>小提示</h2>
+<ul>
+<li><b>不跟着音乐动？</b> 打开 Resolume 的 Preferences、Audio，在 <b>Audio Input Device</b> 选择设备，在 <b>External Audio FFT Input</b> 选择它的声道。然后把 <b>Sound From</b> 设为 <b>External</b>，或调高 <b>Music</b>。</li>
+<li><b>第一次使用：</b> 从未在这台电脑上运行过的着色器可能会卡顿一下。演出前请把要用的场景都按一遍，之后就会流畅运行。</li>
+<li><b>3Dster FX</b> 需要两个文件放在同一个文件夹里。</li>
+<li><b>换一台电脑：</b> 把模型文件放进两个插件文件旁边名为 <code dir="ltr">models</code> 的文件夹。</li>
+<li><b>卸载：</b> 删除这两个文件和文件夹 <code dir="ltr">%LOCALAPPDATA%\3Dster</code>。</li>
+<li><b>闪烁：</b> 3Dster 的设计目标是在画面四分之一的范围内每秒闪烁少于三次。我们用自己的测量工具检查，并非经过认证的工具。</li>
+</ul>
+<h2>一句话介绍</h2>
+<p>随你的音乐起舞的 3D 模型和着色器。放入自己的文件，或从内置的 38 个模型开始。163 个着色器、76 个场景、11 种外观、六个踩着节拍跳舞的角色。免费且开源。</p>
+</article>
+<article id="ko" lang="ko">
+<h1>3Dster: 빠른 안내</h1>
+<p><b>어떤 3D 모델이든 넣으면 음악에 맞춰 함께 움직입니다.</b> 무료이며 Windows용 Resolume Avenue와 Arena 7.4 이상에서 작동합니다. 노브 이름은 어느 나라에서나 영어입니다. 이 페이지에서 각각의 역할을 설명합니다.</p>
+<h2>설치</h2>
+<ol>
+<li>Resolume을 종료하세요.</li>
+<li><code dir="ltr">3Dster.dll</code>과 <code dir="ltr">3DsterFX.dll</code>을 <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code>에 복사하세요. Arena에서는 폴더 이름이 <code dir="ltr">Resolume Arena</code>입니다. <code dir="ltr">Extra Effects</code>가 없으면 만드세요.</li>
+<li>Resolume을 실행하세요. <b>3Dster</b>는 Sources에, <b>3Dster FX</b>는 Effects에 있습니다.</li>
+</ol>
+<h2>처음 1분</h2>
+<ol>
+<li><b>3Dster</b>를 빈 클립으로 끌어다 놓으세요. 모델이 저절로 돕니다. <b>Sound From</b>을 <b>External</b>로 바꾸면 소리 입력에 맞춰 움직입니다. Resolume의 클립에서 재생하는 음악이라면 <b>Composition</b>으로 그대로 두세요.</li>
+<li><b>Next Scene</b>을 누르세요. 76개의 장면이 모습, 조명, 움직임을 한꺼번에 바꿉니다.</li>
+<li><b>Next Model</b>을 눌러 38개 모델 중에서 고르거나, 자신의 3D 파일을 <b>File</b> 위로 끌어다 놓으세요.</li>
+<li><b>Next Shader</b>를 누르면 뒤에 163개의 움직이는 화면 중 하나가 나옵니다. Model 메뉴에서 <b>No Model</b>을 고르면 셰이더만 보입니다.</li>
+<li>모델 <b>Robot</b>과 장면 <b>Dance Floor</b>를 고르세요. 비트를 찾아 춤을 춥니다.</li>
+</ol>
+<h2>노브</h2>
+<table>
+<tr><th>노브</th><th>하는 일</th></tr>
+<tr><td><b>Drive</b></td><td>손, 페이더 또는 소리의 한 대역으로 모델을 밀어 줍니다</td></tr>
+<tr><td><b>Music</b>, <b>Listen To</b>, <b>Sound From</b></td><td>스스로 소리를 따라가는 정도, 듣는 대역(저음, 중음, 고음 또는 전체), 소리가 오는 곳</td></tr>
+<tr><td><b>Auto</b></td><td>음악이 다시 들어올 때 셰이더, 모델, 장면을 스스로 넘깁니다</td></tr>
+<tr><td><b>Look</b>, <b>Skin</b></td><td>크롬과 유리부터 청사진까지의 재질과 그 위에 입히는 과학 무늬</td></tr>
+<tr><td><b>Size</b>, <b>Spin</b></td><td>크기와 도는 방향. Spin은 가운데에서 멈춥니다</td></tr>
+<tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>형태를 흩어 놓고 구부립니다</td></tr>
+<tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>최대 40개의 복사본, 배치 방식, 복사본 사이를 지나가는 비트</td></tr>
+<tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>어떤 춤을, 얼마나 빠르게, 얼마나 부드럽게 출지</td></tr>
+<tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>빛과 색</td></tr>
+<tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>거울 같은 무대, 금속에 비치는 셰이더의 양, 셰이더의 밝기</td></tr>
+</table>
+<h2>나만의 모델</h2>
+<ul>
+<li><code dir="ltr">.glb</code>가 가장 안전합니다. 색, 이미지, 뼈대, 춤이 모두 들어 있습니다.</li>
+<li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code>, <code dir="ltr">.obj</code>도 이미지가 옆에 있으면 색까지 가져옵니다. <code dir="ltr">.stl</code>은 형태만 있습니다.</li>
+<li>내보내기 전에 글자와 곡선을 메시로 바꾸고 스튜디오 바닥은 숨기세요.</li>
+<li>이름에 <code dir="ltr">screen</code>이 들어간 재질에는 클립이나 셰이더가 나옵니다.</li>
+<li>파일을 읽을 수 없으면 <b>File</b> 옆에 이유가 표시됩니다.</li>
+</ul>
+<h2>새해 전야</h2>
+<p><b>Countdown</b> 팩의 셰이더 여섯 개는 12월 31일 자정까지 카운트다운을 하고 새해 인사를 전합니다. 컴퓨터의 시계를 사용하므로 시간이 맞는지 확인하세요.</p>
+<h2>알아 두면 좋은 점</h2>
+<ul>
+<li><b>음악을 따라 움직이지 않나요?</b> Resolume의 Preferences, Audio를 열고 <b>Audio Input Device</b>에서 장치를, <b>External Audio FFT Input</b>에서 그 채널을 고르세요. 그런 다음 <b>Sound From</b>을 <b>External</b>로 바꾸거나 <b>Music</b>을 올리세요.</li>
+<li><b>처음 쓸 때:</b> 이 컴퓨터에서 한 번도 돌아간 적이 없는 셰이더는 잠깐 끊길 수 있습니다. 공연 전에 쓸 장면을 한 번씩 눌러 두세요. 그다음부터는 부드럽게 움직입니다.</li>
+<li><b>3Dster FX</b>를 쓰려면 두 파일이 같은 폴더에 있어야 합니다.</li>
+<li><b>다른 컴퓨터:</b> 모델 파일을 두 플러그인 파일 옆의 <code dir="ltr">models</code> 폴더에 넣으세요.</li>
+<li><b>제거:</b> 두 파일과 <code dir="ltr">%LOCALAPPDATA%\3Dster</code> 폴더를 지우세요.</li>
+<li><b>깜빡임:</b> 3Dster는 화면의 4분의 1에서 1초에 세 번 미만으로 깜빡이도록 만들었습니다. 인증된 장비가 아닌 자체 측정기로 확인합니다.</li>
+</ul>
+<h2>한마디로</h2>
+<p>음악을 연주하는 3D 모델 + 셰이더. 내 파일을 넣거나 들어 있는 38개 모델로 시작하세요. 셰이더 163개, 장면 76개, 모습 11가지, 비트에 맞춰 춤추는 캐릭터 여섯. 무료 오픈 소스입니다.</p>
+</article>
+<article id="de" lang="de">
+<h1>3Dster: Kurzanleitung</h1>
+<p><b>Zieh ein beliebiges 3D-Modell hinein, und es spielt zu deiner Musik mit.</b> Kostenlos, für Resolume Avenue und Arena ab 7.4 unter Windows. Die Regler heißen in jedem Land englisch; diese Seite sagt, was sie tun.</p>
+<h2>Installieren</h2>
+<ol>
+<li>Schließe Resolume.</li>
+<li>Kopiere <code dir="ltr">3Dster.dll</code> und <code dir="ltr">3DsterFX.dll</code> nach <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code>. Bei Arena heißt der Ordner <code dir="ltr">Resolume Arena</code>. Fehlt <code dir="ltr">Extra Effects</code>, lege den Ordner an.</li>
+<li>Starte Resolume. <b>3Dster</b> steht unter Sources, <b>3Dster FX</b> unter Effects.</li>
+</ol>
+<h2>Die erste Minute</h2>
+<ol>
+<li>Zieh <b>3Dster</b> auf einen leeren Clip. Es dreht sich von selbst. Stell <b>Sound From</b> auf <b>External</b>, dann bewegt es sich zu deinem Toneingang. Für Musik, die in einem Clip von Resolume läuft, lass es auf <b>Composition</b>.</li>
+<li>Drück <b>Next Scene</b>. Jede der 76 Szenen stellt Aussehen, Licht und Bewegung zusammen ein.</li>
+<li>Drück <b>Next Model</b> für eines von 38 Modellen, oder zieh deine eigene 3D-Datei auf <b>File</b>.</li>
+<li>Drück <b>Next Shader</b> für eines von 163 bewegten Bildern dahinter. Mit <b>No Model</b> im Menü Model siehst du den Shader allein.</li>
+<li>Wähle das Modell <b>Robot</b> und die Szene <b>Dance Floor</b>. Er findet den Beat und tanzt.</li>
+</ol>
+<h2>Die Regler</h2>
+<table>
+<tr><th>Regler</th><th>was er tut</th></tr>
+<tr><td><b>Drive</b></td><td>treibt das Modell an: von Hand, mit einem Fader oder mit einem Band des Tons</td></tr>
+<tr><td><b>Music</b>, <b>Listen To</b>, <b>Sound From</b></td><td>wie stark es dem Ton von selbst folgt, worauf es hört (Bässe, Mitten, Höhen oder alles) und woher der Ton kommt</td></tr>
+<tr><td><b>Auto</b></td><td>geht von selbst durch Shader, Modelle oder Szenen weiter, wenn die Musik wieder einsetzt</td></tr>
+<tr><td><b>Look</b>, <b>Skin</b></td><td>das Material, von Chrom und Glas bis Blaupause, und darauf ein Muster aus der Wissenschaft</td></tr>
+<tr><td><b>Size</b>, <b>Spin</b></td><td>wie groß, und wohin es sich dreht. In der Mitte steht Spin still</td></tr>
+<tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>zerlegen und verbiegen die Form</td></tr>
+<tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>bis zu 40 Kopien, ihre Anordnung, und der Beat, der durch sie läuft</td></tr>
+<tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>welcher Tanz, wie schnell, und wie weich es sich bewegt</td></tr>
+<tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>Licht und Farbe</td></tr>
+<tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>eine spiegelnde Bühne, wie viel vom Shader das Metall zeigt, und wie hell der Shader ist</td></tr>
+</table>
+<h2>Eigene Modelle</h2>
+<ul>
+<li><code dir="ltr">.glb</code> ist die sicherste Wahl: Farben, Bilder, Knochen und Tänze kommen mit.</li>
+<li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> und <code dir="ltr">.obj</code> bringen ihre Farben auch mit, wenn ihre Bilder daneben liegen. <code dir="ltr">.stl</code> ist nur die Form.</li>
+<li>Wandle Text und Kurven vor dem Export in ein Mesh um, und blende den Studioboden aus.</li>
+<li>Ein Material, dessen Name <code dir="ltr">screen</code> enthält, zeigt den Clip oder den Shader.</li>
+<li>Lässt sich eine Datei nicht lesen, steht der Grund neben <b>File</b>.</li>
+</ul>
+<h2>Silvester</h2>
+<p>Die sechs Shader des Packs <b>Countdown</b> zählen bis Mitternacht an Silvester herunter und wünschen dann ein frohes neues Jahr. Sie nehmen die Uhr deines Computers: Prüfe, ob sie richtig geht.</p>
+<h2>Gut zu wissen</h2>
+<ul>
+<li><b>Es folgt der Musik nicht?</b> Wähle in Resolume unter Preferences, Audio dein Gerät bei <b>Audio Input Device</b> und seine Kanäle bei <b>External Audio FFT Input</b>. Stell dann <b>Sound From</b> auf <b>External</b>, oder dreh <b>Music</b> auf.</li>
+<li><b>Beim ersten Mal:</b> Ein Shader, der auf diesem Computer noch nie lief, kann einen Moment haken. Drück vor dem Auftritt einmal durch deine Szenen, danach läuft es flüssig.</li>
+<li><b>3Dster FX</b> braucht beide Dateien im selben Ordner.</li>
+<li><b>Anderer Computer:</b> Leg deine Modelle in einen Ordner namens <code dir="ltr">models</code> neben die beiden Plugin-Dateien.</li>
+<li><b>Entfernen:</b> Lösche beide Dateien und den Ordner <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
+<li><b>Blitze:</b> 3Dster ist so gebaut, dass es unter drei Blitzen pro Sekunde auf einem Viertel des Bildes bleibt. Wir prüfen das mit einem eigenen Messgerät, nicht mit einem zertifizierten.</li>
+</ul>
+<h2>Kurz gesagt</h2>
+<p>3D-Modelle + Shader, die deine Musik spielen. Zieh deine eigene Datei hinein oder fang mit den 38 Modellen an, die dabei sind. 163 Shader, 76 Szenen, 11 Looks, sechs Figuren, die auf den Beat tanzen. Kostenlos und Open Source.</p>
+</article>
+<article id="fr" lang="fr">
+<h1>3Dster : guide rapide</h1>
+<p><b>Déposez n'importe quel modèle 3D : il joue avec votre musique.</b> Gratuit, pour Resolume Avenue et Arena 7.4 ou plus récent, sous Windows. Les noms des réglages sont en anglais dans tous les pays ; cette page explique ce qu'ils font.</p>
+<h2>Installer</h2>
+<ol>
+<li>Fermez Resolume.</li>
+<li>Copiez <code dir="ltr">3Dster.dll</code> et <code dir="ltr">3DsterFX.dll</code> dans <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code>. Avec Arena, le dossier s'appelle <code dir="ltr">Resolume Arena</code>. Si <code dir="ltr">Extra Effects</code> n'existe pas, créez-le.</li>
+<li>Lancez Resolume. <b>3Dster</b> se trouve sous Sources, <b>3Dster FX</b> sous Effects.</li>
+</ol>
+<h2>La première minute</h2>
+<ol>
+<li>Faites glisser <b>3Dster</b> sur un clip vide. Il tourne tout seul. Réglez <b>Sound From</b> sur <b>External</b> et il bouge avec votre entrée audio. Pour une musique jouée dans un clip de Resolume, laissez <b>Composition</b>.</li>
+<li>Appuyez sur <b>Next Scene</b>. Chacune des 76 scènes règle ensemble l'aspect, la lumière et le mouvement.</li>
+<li>Appuyez sur <b>Next Model</b> pour l'un des 38 modèles, ou faites glisser votre propre fichier 3D sur <b>File</b>.</li>
+<li>Appuyez sur <b>Next Shader</b> pour l'une des 163 images animées derrière lui. Avec <b>No Model</b> dans le menu Model, on voit le shader seul.</li>
+<li>Choisissez le modèle <b>Robot</b> et la scène <b>Dance Floor</b>. Il trouve le rythme et danse.</li>
+</ol>
+<h2>Les réglages</h2>
+<table>
+<tr><th>réglage</th><th>ce qu'il fait</th></tr>
+<tr><td><b>Drive</b></td><td>pousse le modèle : à la main, avec un fader ou avec une bande du son</td></tr>
+<tr><td><b>Music</b>, <b>Listen To</b>, <b>Sound From</b></td><td>à quel point il suit le son tout seul, ce qu'il écoute (basses, médiums, aigus ou tout) et d'où vient le son</td></tr>
+<tr><td><b>Auto</b></td><td>passe tout seul aux shaders, modèles ou scènes suivants quand la musique reprend</td></tr>
+<tr><td><b>Look</b>, <b>Skin</b></td><td>la matière, du chrome et du verre au plan technique, et par-dessus un motif venu des sciences</td></tr>
+<tr><td><b>Size</b>, <b>Spin</b></td><td>la taille et le sens de rotation. Au milieu, Spin s'arrête</td></tr>
+<tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>démontent et déforment l'objet</td></tr>
+<tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>jusqu'à 40 copies, leur disposition, et le rythme qui les traverse</td></tr>
+<tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>quelle danse, à quelle vitesse, et avec quelle douceur</td></tr>
+<tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>lumière et couleur</td></tr>
+<tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>une scène polie, ce que le métal reflète du shader, et la luminosité du shader</td></tr>
+</table>
+<h2>Vos propres modèles</h2>
+<ul>
+<li><code dir="ltr">.glb</code> est le choix le plus sûr : couleurs, images, squelette et danses sont inclus.</li>
+<li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> et <code dir="ltr">.obj</code> gardent aussi leurs couleurs si leurs images se trouvent à côté. <code dir="ltr">.stl</code> ne contient que la forme.</li>
+<li>Convertissez les textes et les courbes en maillage avant l'export, et masquez le sol du studio.</li>
+<li>Un matériau dont le nom contient <code dir="ltr">screen</code> montre le clip ou le shader.</li>
+<li>Si un fichier ne peut pas être lu, la raison s'affiche à côté de <b>File</b>.</li>
+</ul>
+<h2>Le réveillon</h2>
+<p>Les six shaders du pack <b>Countdown</b> comptent jusqu'à minuit le 31 décembre, puis souhaitent la bonne année. Ils utilisent l'horloge de votre ordinateur : vérifiez qu'elle est à l'heure.</p>
+<h2>Bon à savoir</h2>
+<ul>
+<li><b>Il ne suit pas la musique ?</b> Dans Resolume, sous Preferences, Audio, choisissez votre appareil dans <b>Audio Input Device</b> et ses canaux dans <b>External Audio FFT Input</b>. Réglez ensuite <b>Sound From</b> sur <b>External</b>, ou montez <b>Music</b>.</li>
+<li><b>La première fois :</b> un shader qui n'a jamais tourné sur cet ordinateur peut accrocher un instant. Passez une fois vos scènes en revue avant le spectacle, et tout reste fluide ensuite.</li>
+<li><b>3Dster FX</b> a besoin des deux fichiers dans le même dossier.</li>
+<li><b>Autre ordinateur :</b> mettez vos modèles dans un dossier nommé <code dir="ltr">models</code> à côté des deux fichiers du plugin.</li>
+<li><b>Désinstaller :</b> supprimez les deux fichiers et le dossier <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
+<li><b>Flashs :</b> 3Dster est conçu pour rester sous trois flashs par seconde sur un quart de l'image. Nous le vérifions avec notre propre outil de mesure, qui n'est pas certifié.</li>
+</ul>
+<h2>En bref</h2>
+<p>Des modèles 3D + des shaders qui jouent votre musique. Déposez votre propre fichier ou commencez avec les 38 modèles inclus. 163 shaders, 76 scènes, 11 aspects, six personnages qui dansent en rythme. Gratuit et open source.</p>
+</article>
+<article id="es" lang="es">
+<h1>3Dster: guía rápida</h1>
+<p><b>Suelta cualquier modelo 3D y tocará con tu música.</b> Gratis, para Resolume Avenue y Arena 7.4 o posterior en Windows. Los controles tienen nombres en inglés en todos los países; esta página explica qué hacen.</p>
+<h2>Instalar</h2>
+<ol>
+<li>Cierra Resolume.</li>
+<li>Copia <code dir="ltr">3Dster.dll</code> y <code dir="ltr">3DsterFX.dll</code> en <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code>. Con Arena la carpeta se llama <code dir="ltr">Resolume Arena</code>. Si falta <code dir="ltr">Extra Effects</code>, créala.</li>
+<li>Abre Resolume. <b>3Dster</b> está en Sources y <b>3Dster FX</b> en Effects.</li>
+</ol>
+<h2>El primer minuto</h2>
+<ol>
+<li>Arrastra <b>3Dster</b> a un clip vacío. Gira por sí solo. Pon <b>Sound From</b> en <b>External</b> y se moverá con tu entrada de sonido. Si la música suena en un clip de Resolume, déjalo en <b>Composition</b>.</li>
+<li>Pulsa <b>Next Scene</b>. Cada una de las 76 escenas ajusta a la vez el aspecto, la luz y el movimiento.</li>
+<li>Pulsa <b>Next Model</b> para ver uno de los 38 modelos, o arrastra tu propio archivo 3D a <b>File</b>.</li>
+<li>Pulsa <b>Next Shader</b> para poner detrás una de las 163 imágenes en movimiento. Con <b>No Model</b> en el menú Model se ve solo el shader.</li>
+<li>Elige el modelo <b>Robot</b> y la escena <b>Dance Floor</b>. Encuentra el ritmo y baila.</li>
+</ol>
+<h2>Los controles</h2>
+<table>
+<tr><th>control</th><th>qué hace</th></tr>
+<tr><td><b>Drive</b></td><td>empuja el modelo: a mano, con un fader o con una banda del sonido</td></tr>
+<tr><td><b>Music</b>, <b>Listen To</b>, <b>Sound From</b></td><td>cuánto sigue el sonido por sí solo, qué escucha (graves, medios, agudos o todo) y de dónde viene el sonido</td></tr>
+<tr><td><b>Auto</b></td><td>pasa solo a los siguientes shaders, modelos o escenas cuando vuelve a entrar la música</td></tr>
+<tr><td><b>Look</b>, <b>Skin</b></td><td>el material, del cromo y el vidrio al plano técnico, y encima un patrón de la ciencia</td></tr>
+<tr><td><b>Size</b>, <b>Spin</b></td><td>el tamaño y hacia dónde gira. En el centro, Spin se detiene</td></tr>
+<tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>desarman y deforman la figura</td></tr>
+<tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>hasta 40 copias, cómo se colocan, y el ritmo que las recorre</td></tr>
+<tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>qué baile, a qué velocidad y con qué suavidad se mueve</td></tr>
+<tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>luz y color</td></tr>
+<tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>un escenario pulido, cuánto refleja el metal del shader, y el brillo del shader</td></tr>
+</table>
+<h2>Tus propios modelos</h2>
+<ul>
+<li><code dir="ltr">.glb</code> es la opción más segura: incluye colores, imágenes, huesos y bailes.</li>
+<li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> y <code dir="ltr">.obj</code> también traen sus colores si sus imágenes están al lado. <code dir="ltr">.stl</code> es solo la forma.</li>
+<li>Convierte los textos y las curvas en malla antes de exportar, y oculta el suelo del estudio.</li>
+<li>Un material cuyo nombre contiene <code dir="ltr">screen</code> muestra el clip o el shader.</li>
+<li>Si un archivo no se puede leer, el motivo aparece junto a <b>File</b>.</li>
+</ul>
+<h2>Nochevieja</h2>
+<p>Los seis shaders del pack <b>Countdown</b> cuentan hasta la medianoche de Nochevieja y después desean un feliz año nuevo. Usan el reloj de tu ordenador: comprueba que esté en hora.</p>
+<h2>Conviene saber</h2>
+<ul>
+<li><b>¿No sigue la música?</b> En Resolume, en Preferences, Audio, elige tu dispositivo en <b>Audio Input Device</b> y sus canales en <b>External Audio FFT Input</b>. Después pon <b>Sound From</b> en <b>External</b>, o sube <b>Music</b>.</li>
+<li><b>La primera vez:</b> un shader que nunca ha funcionado en este ordenador puede dar un tirón. Pasa una vez por tus escenas antes del show y después irá fluido.</li>
+<li><b>3Dster FX</b> necesita los dos archivos en la misma carpeta.</li>
+<li><b>Otro ordenador:</b> pon tus modelos en una carpeta llamada <code dir="ltr">models</code> junto a los dos archivos del plugin.</li>
+<li><b>Quitarlo:</b> borra los dos archivos y la carpeta <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
+<li><b>Destellos:</b> 3Dster está hecho para no llegar a tres destellos por segundo en un cuarto de la imagen. Lo comprobamos con nuestro propio medidor, que no está certificado.</li>
+</ul>
+<h2>En pocas palabras</h2>
+<p>Modelos 3D + shaders que tocan tu música. Suelta tu propio archivo o empieza con los 38 modelos incluidos. 163 shaders, 76 escenas, 11 aspectos, seis personajes que bailan al ritmo. Gratis y de código abierto.</p>
+</article>
+<article id="pt" lang="pt">
+<h1>3Dster: guia rápido</h1>
+<p><b>Solte qualquer modelo 3D e ele toca junto com a sua música.</b> Grátis, para Resolume Avenue e Arena 7.4 ou mais recente, no Windows. Os nomes dos controles são em inglês em todos os países; esta página explica o que eles fazem.</p>
+<h2>Instalar</h2>
+<ol>
+<li>Feche o Resolume.</li>
+<li>Copie <code dir="ltr">3Dster.dll</code> e <code dir="ltr">3DsterFX.dll</code> para <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code>. No Arena, a pasta se chama <code dir="ltr">Resolume Arena</code>. Se <code dir="ltr">Extra Effects</code> não existir, crie-a.</li>
+<li>Abra o Resolume. <b>3Dster</b> está em Sources e <b>3Dster FX</b> em Effects.</li>
+</ol>
+<h2>O primeiro minuto</h2>
+<ol>
+<li>Arraste <b>3Dster</b> para um clipe vazio. Ele gira sozinho. Ponha <b>Sound From</b> em <b>External</b> e ele se move com a sua entrada de som. Para música que toca num clipe do Resolume, deixe em <b>Composition</b>.</li>
+<li>Aperte <b>Next Scene</b>. Cada uma das 76 cenas ajusta visual, luz e movimento de uma vez.</li>
+<li>Aperte <b>Next Model</b> para ver um dos 38 modelos, ou arraste o seu próprio arquivo 3D para <b>File</b>.</li>
+<li>Aperte <b>Next Shader</b> para pôr atrás uma das 163 imagens em movimento. Com <b>No Model</b> no menu Model, aparece só o shader.</li>
+<li>Escolha o modelo <b>Robot</b> e a cena <b>Dance Floor</b>. Ele encontra a batida e dança.</li>
+</ol>
+<h2>Os controles</h2>
+<table>
+<tr><th>controle</th><th>o que faz</th></tr>
+<tr><td><b>Drive</b></td><td>empurra o modelo: com a mão, com um fader ou com uma faixa do som</td></tr>
+<tr><td><b>Music</b>, <b>Listen To</b>, <b>Sound From</b></td><td>quanto ele segue o som sozinho, o que ele ouve (graves, médios, agudos ou tudo) e de onde vem o som</td></tr>
+<tr><td><b>Auto</b></td><td>passa sozinho para os próximos shaders, modelos ou cenas quando a música volta</td></tr>
+<tr><td><b>Look</b>, <b>Skin</b></td><td>o material, de cromo e vidro a desenho técnico, e por cima um padrão da ciência</td></tr>
+<tr><td><b>Size</b>, <b>Spin</b></td><td>o tamanho e para que lado gira. No meio, Spin fica parado</td></tr>
+<tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>desmontam e deformam o objeto</td></tr>
+<tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>até 40 cópias, como ficam dispostas, e a batida que passa por elas</td></tr>
+<tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>qual dança, com que velocidade e com que suavidade se move</td></tr>
+<tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>luz e cor</td></tr>
+<tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>um palco polido, quanto do shader o metal reflete, e o brilho do shader</td></tr>
+</table>
+<h2>Seus próprios modelos</h2>
+<ul>
+<li><code dir="ltr">.glb</code> é a escolha mais segura: cores, imagens, ossos e danças vêm junto.</li>
+<li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> e <code dir="ltr">.obj</code> também trazem as cores, se as imagens estiverem ao lado. <code dir="ltr">.stl</code> é só a forma.</li>
+<li>Converta textos e curvas em malha antes de exportar, e esconda o chão do estúdio.</li>
+<li>Um material cujo nome contém <code dir="ltr">screen</code> mostra o clipe ou o shader.</li>
+<li>Se um arquivo não puder ser lido, o motivo aparece ao lado de <b>File</b>.</li>
+</ul>
+<h2>Réveillon</h2>
+<p>Os seis shaders do pacote <b>Countdown</b> contam até a meia-noite do dia 31 de dezembro e depois desejam um feliz ano novo. Eles usam o relógio do seu computador: veja se está certo.</p>
+<h2>Bom saber</h2>
+<ul>
+<li><b>Não segue a música?</b> No Resolume, em Preferences, Audio, escolha o seu aparelho em <b>Audio Input Device</b> e os canais dele em <b>External Audio FFT Input</b>. Depois ponha <b>Sound From</b> em <b>External</b>, ou aumente <b>Music</b>.</li>
+<li><b>Na primeira vez:</b> um shader que nunca rodou neste computador pode engasgar por um instante. Passe uma vez pelas suas cenas antes do show, e depois tudo roda liso.</li>
+<li><b>3Dster FX</b> precisa dos dois arquivos na mesma pasta.</li>
+<li><b>Outro computador:</b> ponha os seus modelos numa pasta chamada <code dir="ltr">models</code> ao lado dos dois arquivos do plugin.</li>
+<li><b>Remover:</b> apague os dois arquivos e a pasta <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
+<li><b>Flashes:</b> o 3Dster é feito para ficar abaixo de três flashes por segundo em um quarto da imagem. Verificamos isso com o nosso próprio medidor, que não é certificado.</li>
+</ul>
+<h2>Em resumo</h2>
+<p>Modelos 3D + shaders que tocam a sua música. Solte o seu próprio arquivo ou comece com os 38 modelos incluídos. 163 shaders, 76 cenas, 11 visuais, seis personagens que dançam na batida. Grátis e de código aberto.</p>
+</article>
+<article id="it" lang="it">
+<h1>3Dster: guida rapida</h1>
+<p><b>Trascina un modello 3D qualsiasi e suonerà con la tua musica.</b> Gratuito, per Resolume Avenue e Arena 7.4 o successivo su Windows. I nomi dei controlli sono in inglese in tutti i paesi; questa pagina spiega che cosa fanno.</p>
+<h2>Installazione</h2>
+<ol>
+<li>Chiudi Resolume.</li>
+<li>Copia <code dir="ltr">3Dster.dll</code> e <code dir="ltr">3DsterFX.dll</code> in <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code>. Con Arena la cartella si chiama <code dir="ltr">Resolume Arena</code>. Se <code dir="ltr">Extra Effects</code> manca, creala.</li>
+<li>Avvia Resolume. <b>3Dster</b> è sotto Sources, <b>3Dster FX</b> sotto Effects.</li>
+</ol>
+<h2>Il primo minuto</h2>
+<ol>
+<li>Trascina <b>3Dster</b> su una clip vuota. Gira da solo. Imposta <b>Sound From</b> su <b>External</b> e si muove con il tuo ingresso audio. Per la musica che suona in una clip di Resolume, lascialo su <b>Composition</b>.</li>
+<li>Premi <b>Next Scene</b>. Ognuna delle 76 scene regola insieme aspetto, luce e movimento.</li>
+<li>Premi <b>Next Model</b> per uno dei 38 modelli, o trascina il tuo file 3D su <b>File</b>.</li>
+<li>Premi <b>Next Shader</b> per una delle 163 immagini in movimento sullo sfondo. Con <b>No Model</b> nel menu Model vedi solo lo shader.</li>
+<li>Scegli il modello <b>Robot</b> e la scena <b>Dance Floor</b>. Trova il ritmo e balla.</li>
+</ol>
+<h2>I controlli</h2>
+<table>
+<tr><th>controllo</th><th>che cosa fa</th></tr>
+<tr><td><b>Drive</b></td><td>spinge il modello: a mano, con un fader o con una banda del suono</td></tr>
+<tr><td><b>Music</b>, <b>Listen To</b>, <b>Sound From</b></td><td>quanto segue il suono da solo, che cosa ascolta (bassi, medi, alti o tutto) e da dove viene il suono</td></tr>
+<tr><td><b>Auto</b></td><td>passa da solo ai prossimi shader, modelli o scene quando la musica riparte</td></tr>
+<tr><td><b>Look</b>, <b>Skin</b></td><td>il materiale, da cromo e vetro al disegno tecnico, e sopra un motivo preso dalla scienza</td></tr>
+<tr><td><b>Size</b>, <b>Spin</b></td><td>quanto è grande e da che parte gira. Al centro Spin sta fermo</td></tr>
+<tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>smontano e deformano l'oggetto</td></tr>
+<tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>fino a 40 copie, come sono disposte, e il ritmo che le attraversa</td></tr>
+<tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>quale ballo, a che velocità e con quanta morbidezza si muove</td></tr>
+<tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>luce e colore</td></tr>
+<tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>un palco lucido, quanto dello shader si vede nel metallo, e la luminosità dello shader</td></tr>
+</table>
+<h2>I tuoi modelli</h2>
+<ul>
+<li><code dir="ltr">.glb</code> è la scelta più sicura: colori, immagini, ossa e balli sono compresi.</li>
+<li>Anche <code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> e <code dir="ltr">.obj</code> portano i colori, se le loro immagini sono lì accanto. <code dir="ltr">.stl</code> è solo la forma.</li>
+<li>Converti testi e curve in mesh prima di esportare, e nascondi il pavimento dello studio.</li>
+<li>Un materiale il cui nome contiene <code dir="ltr">screen</code> mostra la clip o lo shader.</li>
+<li>Se un file non si può leggere, il motivo compare accanto a <b>File</b>.</li>
+</ul>
+<h2>Capodanno</h2>
+<p>I sei shader del pacchetto <b>Countdown</b> contano fino alla mezzanotte di San Silvestro e poi augurano buon anno. Usano l'orologio del computer: controlla che sia giusto.</p>
+<h2>Buono a sapersi</h2>
+<ul>
+<li><b>Non segue la musica?</b> In Resolume, sotto Preferences, Audio, scegli il tuo dispositivo in <b>Audio Input Device</b> e i suoi canali in <b>External Audio FFT Input</b>. Poi imposta <b>Sound From</b> su <b>External</b>, o alza <b>Music</b>.</li>
+<li><b>La prima volta:</b> uno shader che non ha mai girato su questo computer può incepparsi per un attimo. Passa una volta tutte le tue scene prima dello show, poi resta fluido.</li>
+<li><b>3Dster FX</b> ha bisogno dei due file nella stessa cartella.</li>
+<li><b>Un altro computer:</b> metti i tuoi modelli in una cartella chiamata <code dir="ltr">models</code> accanto ai due file del plugin.</li>
+<li><b>Rimuoverlo:</b> elimina i due file e la cartella <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
+<li><b>Lampi:</b> 3Dster è fatto per restare sotto i tre lampi al secondo su un quarto dell'immagine. Lo controlliamo con un nostro misuratore, non con uno certificato.</li>
+</ul>
+<h2>In breve</h2>
+<p>Modelli 3D + shader che suonano la tua musica. Trascina il tuo file o comincia con i 38 modelli inclusi. 163 shader, 76 scene, 11 aspetti, sei personaggi che ballano a ritmo. Gratuito e open source.</p>
+</article>
+<article id="nl" lang="nl">
+<h1>3Dster: korte handleiding</h1>
+<p><b>Sleep er een 3D-model in en het speelt mee met je muziek.</b> Gratis, voor Resolume Avenue en Arena 7.4 of nieuwer op Windows. De namen van de knoppen zijn in elk land Engels; deze pagina legt uit wat ze doen.</p>
+<h2>Installeren</h2>
+<ol>
+<li>Sluit Resolume.</li>
+<li>Kopieer <code dir="ltr">3Dster.dll</code> en <code dir="ltr">3DsterFX.dll</code> naar <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code>. Bij Arena heet de map <code dir="ltr">Resolume Arena</code>. Bestaat <code dir="ltr">Extra Effects</code> niet, maak de map dan aan.</li>
+<li>Start Resolume. <b>3Dster</b> staat onder Sources, <b>3Dster FX</b> onder Effects.</li>
+</ol>
+<h2>De eerste minuut</h2>
+<ol>
+<li>Sleep <b>3Dster</b> op een lege clip. Het draait vanzelf. Zet <b>Sound From</b> op <b>External</b> en het beweegt mee met je geluidsingang. Voor muziek die in een clip van Resolume speelt, laat je het op <b>Composition</b> staan.</li>
+<li>Druk op <b>Next Scene</b>. Elk van de 76 scènes stelt uiterlijk, licht en beweging samen in.</li>
+<li>Druk op <b>Next Model</b> voor een van de 38 modellen, of sleep je eigen 3D-bestand op <b>File</b>.</li>
+<li>Druk op <b>Next Shader</b> voor een van de 163 bewegende beelden erachter. Met <b>No Model</b> in het menu Model zie je alleen de shader.</li>
+<li>Kies het model <b>Robot</b> en de scène <b>Dance Floor</b>. Hij vindt de beat en danst.</li>
+</ol>
+<h2>De knoppen</h2>
+<table>
+<tr><th>knop</th><th>wat hij doet</th></tr>
+<tr><td><b>Drive</b></td><td>duwt het model aan: met de hand, met een fader of met een band van het geluid</td></tr>
+<tr><td><b>Music</b>, <b>Listen To</b>, <b>Sound From</b></td><td>hoe sterk het vanzelf het geluid volgt, waarnaar het luistert (lage, midden- of hoge tonen, of alles) en waar het geluid vandaan komt</td></tr>
+<tr><td><b>Auto</b></td><td>gaat vanzelf verder door shaders, modellen of scènes als de muziek weer inzet</td></tr>
+<tr><td><b>Look</b>, <b>Skin</b></td><td>het materiaal, van chroom en glas tot blauwdruk, met daarop een patroon uit de wetenschap</td></tr>
+<tr><td><b>Size</b>, <b>Spin</b></td><td>hoe groot, en welke kant het op draait. In het midden staat Spin stil</td></tr>
+<tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>halen de vorm uit elkaar en buigen hem</td></tr>
+<tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>tot 40 kopieën, hoe ze staan, en de beat die erdoorheen loopt</td></tr>
+<tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>welke dans, hoe snel, en hoe soepel het beweegt</td></tr>
+<tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>licht en kleur</td></tr>
+<tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>een spiegelend podium, hoeveel van de shader het metaal toont, en hoe helder de shader is</td></tr>
+</table>
+<h2>Je eigen modellen</h2>
+<ul>
+<li><code dir="ltr">.glb</code> is de veiligste keuze: kleuren, beelden, botten en dansen komen mee.</li>
+<li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> en <code dir="ltr">.obj</code> brengen ook hun kleuren mee, als hun beelden ernaast staan. <code dir="ltr">.stl</code> is alleen de vorm.</li>
+<li>Zet tekst en curves om in een mesh voordat je exporteert, en verberg de studiovloer.</li>
+<li>Een materiaal met <code dir="ltr">screen</code> in de naam toont de clip of de shader.</li>
+<li>Kan een bestand niet worden gelezen, dan staat de reden naast <b>File</b>.</li>
+</ul>
+<h2>Oudejaarsavond</h2>
+<p>De zes shaders van het pack <b>Countdown</b> tellen af naar middernacht op oudejaarsavond en wensen daarna een gelukkig nieuwjaar. Ze gebruiken de klok van je computer: controleer of die goed staat.</p>
+<h2>Goed om te weten</h2>
+<ul>
+<li><b>Volgt het de muziek niet?</b> Kies in Resolume onder Preferences, Audio je apparaat bij <b>Audio Input Device</b> en de kanalen ervan bij <b>External Audio FFT Input</b>. Zet daarna <b>Sound From</b> op <b>External</b>, of draai <b>Music</b> open.</li>
+<li><b>De eerste keer:</b> een shader die nog nooit op deze computer heeft gedraaid, kan even haperen. Druk vóór de show één keer door je scènes heen, daarna loopt het soepel.</li>
+<li><b>3Dster FX</b> heeft beide bestanden in dezelfde map nodig.</li>
+<li><b>Andere computer:</b> zet je modellen in een map met de naam <code dir="ltr">models</code> naast de twee pluginbestanden.</li>
+<li><b>Verwijderen:</b> wis beide bestanden en de map <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
+<li><b>Flitsen:</b> 3Dster is gemaakt om onder drie flitsen per seconde op een kwart van het beeld te blijven. We controleren dat met een eigen meter, niet met een gecertificeerde.</li>
+</ul>
+<h2>Kortom</h2>
+<p>3D-modellen + shaders die je muziek spelen. Sleep je eigen bestand erin of begin met de 38 modellen die erbij zitten. 163 shaders, 76 scènes, 11 looks, zes figuren die op de beat dansen. Gratis en open source.</p>
+</article>
+<article id="tr" lang="tr">
+<h1>3Dster: kısa kılavuz</h1>
+<p><b>Herhangi bir 3B modeli bırakın, müziğinize eşlik etsin.</b> Ücretsiz; Windows'ta Resolume Avenue ve Arena 7.4 veya daha yenisi için. Ayarların adları her ülkede İngilizcedir; bu sayfa ne yaptıklarını anlatır.</p>
+<h2>Kurulum</h2>
+<ol>
+<li>Resolume'u kapatın.</li>
+<li><code dir="ltr">3Dster.dll</code> ve <code dir="ltr">3DsterFX.dll</code> dosyalarını <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code> klasörüne kopyalayın. Arena'da klasörün adı <code dir="ltr">Resolume Arena</code>. <code dir="ltr">Extra Effects</code> yoksa oluşturun.</li>
+<li>Resolume'u açın. <b>3Dster</b> Sources altında, <b>3Dster FX</b> Effects altındadır.</li>
+</ol>
+<h2>İlk dakika</h2>
+<ol>
+<li><b>3Dster</b>'ı boş bir klibe sürükleyin. Kendiliğinden döner. <b>Sound From</b> ayarını <b>External</b> yapın, ses girişinizle birlikte hareket eder. Müzik bir Resolume klibinde çalıyorsa <b>Composition</b> olarak bırakın.</li>
+<li><b>Next Scene</b> düğmesine basın. 76 sahnenin her biri görünümü, ışığı ve hareketi birlikte ayarlar.</li>
+<li>38 modelden biri için <b>Next Model</b> düğmesine basın ya da kendi 3B dosyanızı <b>File</b> üzerine sürükleyin.</li>
+<li>Arkadaki 163 hareketli görüntüden biri için <b>Next Shader</b> düğmesine basın. Model menüsünde <b>No Model</b> seçilince yalnızca shader görünür.</li>
+<li><b>Robot</b> modelini ve <b>Dance Floor</b> sahnesini seçin. Ritmi bulur ve dans eder.</li>
+</ol>
+<h2>Ayarlar</h2>
+<table>
+<tr><th>ayar</th><th>ne yapar</th></tr>
+<tr><td><b>Drive</b></td><td>modeli iter: elle, bir fader ile ya da sesin bir bandıyla</td></tr>
+<tr><td><b>Music</b>, <b>Listen To</b>, <b>Sound From</b></td><td>sesi kendiliğinden ne kadar izlediği, neyi dinlediği (bas, orta, tiz ya da hepsi) ve sesin nereden geldiği</td></tr>
+<tr><td><b>Auto</b></td><td>müzik yeniden girince kendiliğinden sonraki shader, model ya da sahneye geçer</td></tr>
+<tr><td><b>Look</b>, <b>Skin</b></td><td>krom ve camdan teknik çizime kadar malzeme ve üzerinde bilimden bir desen</td></tr>
+<tr><td><b>Size</b>, <b>Spin</b></td><td>ne kadar büyük olduğu ve hangi yöne döndüğü. Spin ortada durur</td></tr>
+<tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>biçimi parçalar ve büker</td></tr>
+<tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>40'a kadar kopya, dizilişleri ve aralarından geçen ritim</td></tr>
+<tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>hangi dans, ne kadar hızlı ve ne kadar yumuşak</td></tr>
+<tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>ışık ve renk</td></tr>
+<tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>parlak bir sahne zemini, metalin shader'ı ne kadar yansıttığı ve shader'ın parlaklığı</td></tr>
+</table>
+<h2>Kendi modelleriniz</h2>
+<ul>
+<li>En güvenli seçim <code dir="ltr">.glb</code>: renkler, resimler, kemikler ve danslar birlikte gelir.</li>
+<li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> ve <code dir="ltr">.obj</code> da, resimleri yanlarında duruyorsa renkleriyle gelir. <code dir="ltr">.stl</code> yalnızca biçimdir.</li>
+<li>Dışa aktarmadan önce yazıları ve eğrileri mesh'e çevirin ve stüdyo zeminini gizleyin.</li>
+<li>Adında <code dir="ltr">screen</code> geçen bir malzeme klibi ya da shader'ı gösterir.</li>
+<li>Bir dosya okunamazsa nedeni <b>File</b> yanında yazar.</li>
+</ul>
+<h2>Yılbaşı gecesi</h2>
+<p><b>Countdown</b> paketindeki altı shader yılbaşı gecesi gece yarısına kadar geri sayar, sonra mutlu yıllar diler. Bilgisayarınızın saatini kullanırlar: doğru olduğundan emin olun.</p>
+<h2>Bilmekte yarar var</h2>
+<ul>
+<li><b>Müziği izlemiyor mu?</b> Resolume'da Preferences, Audio altında <b>Audio Input Device</b> için aygıtınızı, <b>External Audio FFT Input</b> için kanallarını seçin. Sonra <b>Sound From</b> ayarını <b>External</b> yapın ya da <b>Music</b> ayarını yükseltin.</li>
+<li><b>İlk seferinde:</b> bu bilgisayarda hiç çalışmamış bir shader bir an takılabilir. Gösteriden önce sahnelerinizin hepsinden bir kez geçin, sonrasında akıcı çalışır.</li>
+<li><b>3Dster FX</b> için iki dosya da aynı klasörde olmalı.</li>
+<li><b>Başka bir bilgisayar:</b> modellerinizi iki eklenti dosyasının yanındaki <code dir="ltr">models</code> adlı klasöre koyun.</li>
+<li><b>Kaldırma:</b> iki dosyayı ve <code dir="ltr">%LOCALAPPDATA%\3Dster</code> klasörünü silin.</li>
+<li><b>Yanıp sönme:</b> 3Dster, görüntünün dörtte birinde saniyede üç parlamanın altında kalacak şekilde yapılmıştır. Bunu sertifikalı bir aletle değil, kendi ölçerimizle denetliyoruz.</li>
+</ul>
+<h2>Kısaca</h2>
+<p>Müziğinizi çalan 3B modeller + shader'lar. Kendi dosyanızı bırakın ya da içindeki 38 modelle başlayın. 163 shader, 76 sahne, 11 görünüm, ritimle dans eden altı figür. Ücretsiz ve açık kaynak.</p>
+</article>
+<article id="th" lang="th">
+<h1>3Dster: คู่มือฉบับย่อ</h1>
+<p><b>ใส่โมเดล 3 มิติอะไรก็ได้ แล้วมันจะเล่นไปกับเพลงของคุณ</b> ใช้ฟรีกับ Resolume Avenue และ Arena 7.4 ขึ้นไปบน Windows ชื่อปุ่มปรับเป็นภาษาอังกฤษในทุกประเทศ หน้านี้อธิบายว่าแต่ละปุ่มทำอะไร</p>
+<h2>การติดตั้ง</h2>
+<ol>
+<li>ปิด Resolume</li>
+<li>คัดลอก <code dir="ltr">3Dster.dll</code> และ <code dir="ltr">3DsterFX.dll</code> ไปที่ <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code> ถ้าใช้ Arena โฟลเดอร์จะชื่อ <code dir="ltr">Resolume Arena</code> ถ้าไม่มี <code dir="ltr">Extra Effects</code> ให้สร้างขึ้นใหม่</li>
+<li>เปิด Resolume โดย <b>3Dster</b> อยู่ใน Sources และ <b>3Dster FX</b> อยู่ใน Effects</li>
+</ol>
+<h2>นาทีแรก</h2>
+<ol>
+<li>ลาก <b>3Dster</b> ไปวางบนคลิปว่าง โมเดลจะหมุนเอง ตั้ง <b>Sound From</b> เป็น <b>External</b> แล้วมันจะขยับตามช่องเสียงเข้าของคุณ ถ้าเพลงเล่นอยู่ในคลิปของ Resolume ให้คงไว้ที่ <b>Composition</b></li>
+<li>กด <b>Next Scene</b> ฉากทั้ง 76 แบบจะตั้งค่ารูปลักษณ์ แสง และการเคลื่อนไหวพร้อมกัน</li>
+<li>กด <b>Next Model</b> เพื่อเลือกจาก 38 โมเดล หรือลากไฟล์ 3 มิติของคุณเองไปวางบน <b>File</b></li>
+<li>กด <b>Next Shader</b> เพื่อใส่ภาพเคลื่อนไหวหนึ่งใน 163 แบบไว้ด้านหลัง ถ้าเลือก <b>No Model</b> ในเมนู Model จะเห็นเฉพาะเชดเดอร์</li>
+<li>เลือกโมเดล <b>Robot</b> และฉาก <b>Dance Floor</b> มันจะจับจังหวะแล้วเต้น</li>
+</ol>
+<h2>ปุ่มปรับ</h2>
+<table>
+<tr><th>ปุ่ม</th><th>หน้าที่</th></tr>
+<tr><td><b>Drive</b></td><td>ผลักโมเดลด้วยมือ ด้วยเฟเดอร์ หรือด้วยย่านเสียงหนึ่งย่าน</td></tr>
+<tr><td><b>Music</b>, <b>Listen To</b>, <b>Sound From</b></td><td>ให้ตามเสียงเองมากแค่ไหน ฟังย่านใด (เบส เสียงกลาง เสียงแหลม หรือทั้งหมด) และเสียงมาจากไหน</td></tr>
+<tr><td><b>Auto</b></td><td>เปลี่ยนเชดเดอร์ โมเดล หรือฉากเองเมื่อดนตรีกลับเข้ามา</td></tr>
+<tr><td><b>Look</b>, <b>Skin</b></td><td>วัสดุ ตั้งแต่โครเมียมและแก้วไปจนถึงพิมพ์เขียว และลวดลายจากวิทยาศาสตร์บนผิว</td></tr>
+<tr><td><b>Size</b>, <b>Spin</b></td><td>ขนาดและทิศทางการหมุน เมื่ออยู่ตรงกลาง Spin จะหยุดนิ่ง</td></tr>
+<tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>แยกชิ้นส่วนและบิดรูปทรง</td></tr>
+<tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>สำเนาได้ถึง 40 ชิ้น วิธีจัดเรียง และจังหวะที่ไล่ผ่านทีละชิ้น</td></tr>
+<tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>เต้นท่าไหน เร็วแค่ไหน และนุ่มนวลแค่ไหน</td></tr>
+<tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>แสงและสี</td></tr>
+<tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>พื้นเวทีเงาวับ ปริมาณเชดเดอร์ที่สะท้อนบนโลหะ และความสว่างของเชดเดอร์</td></tr>
+</table>
+<h2>โมเดลของคุณเอง</h2>
+<ul>
+<li><code dir="ltr">.glb</code> ปลอดภัยที่สุด มีทั้งสี ภาพ กระดูก และท่าเต้นอยู่ในไฟล์เดียว</li>
+<li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> และ <code dir="ltr">.obj</code> ก็มีสีมาด้วย ถ้าไฟล์ภาพวางอยู่ข้างกัน ส่วน <code dir="ltr">.stl</code> มีเฉพาะรูปทรง</li>
+<li>แปลงตัวอักษรและเส้นโค้งเป็นเมชก่อนส่งออก และซ่อนพื้นสตูดิโอ</li>
+<li>วัสดุที่มีคำว่า <code dir="ltr">screen</code> ในชื่อจะแสดงคลิปหรือเชดเดอร์</li>
+<li>ถ้าอ่านไฟล์ไม่ได้ เหตุผลจะแสดงอยู่ข้าง <b>File</b></li>
+</ul>
+<h2>คืนส่งท้ายปีเก่า</h2>
+<p>เชดเดอร์ทั้งหกในชุด <b>Countdown</b> นับถอยหลังสู่เที่ยงคืนของวันสิ้นปี แล้วอวยพรปีใหม่ โดยใช้นาฬิกาของคอมพิวเตอร์ จึงควรตรวจว่าเวลาถูกต้อง</p>
+<h2>เรื่องน่ารู้</h2>
+<ul>
+<li><b>ไม่ขยับตามเพลง?</b> ใน Resolume ที่ Preferences, Audio เลือกอุปกรณ์ที่ <b>Audio Input Device</b> และเลือกช่องสัญญาณที่ <b>External Audio FFT Input</b> จากนั้นตั้ง <b>Sound From</b> เป็น <b>External</b> หรือเพิ่ม <b>Music</b></li>
+<li><b>ครั้งแรก:</b> เชดเดอร์ที่ยังไม่เคยทำงานบนคอมพิวเตอร์เครื่องนี้อาจสะดุดชั่วครู่ ก่อนโชว์ให้กดไล่ฉากที่จะใช้ให้ครบหนึ่งรอบ หลังจากนั้นจะลื่นไหล</li>
+<li><b>3Dster FX</b> ต้องมีไฟล์ทั้งสองอยู่ในโฟลเดอร์เดียวกัน</li>
+<li><b>ใช้กับคอมพิวเตอร์เครื่องอื่น:</b> ใส่ไฟล์โมเดลไว้ในโฟลเดอร์ชื่อ <code dir="ltr">models</code> ข้างไฟล์ปลั๊กอินทั้งสอง</li>
+<li><b>การถอนออก:</b> ลบไฟล์ทั้งสองและโฟลเดอร์ <code dir="ltr">%LOCALAPPDATA%\3Dster</code></li>
+<li><b>แสงกะพริบ:</b> 3Dster ออกแบบให้กะพริบน้อยกว่าสามครั้งต่อวินาทีในพื้นที่หนึ่งในสี่ของภาพ เราตรวจด้วยเครื่องวัดของเราเอง ซึ่งไม่ได้ผ่านการรับรอง</li>
+</ul>
+<h2>สรุปสั้น ๆ</h2>
+<p>โมเดล 3 มิติ + เชดเดอร์ที่เล่นไปกับเพลงของคุณ ใส่ไฟล์ของคุณเองหรือเริ่มจาก 38 โมเดลที่มีให้ เชดเดอร์ 163 แบบ ฉาก 76 ฉาก รูปลักษณ์ 11 แบบ และตัวละครหกตัวที่เต้นตามจังหวะ ใช้ฟรีและเป็นโอเพนซอร์ส</p>
+</article>
+<article id="ar" lang="ar" dir="rtl">
+<h1>3Dster: دليل سريع</h1>
+<p><b>ضع أي نموذج ثلاثي الأبعاد وسيتحرك مع موسيقاك.</b> مجاني، لبرنامجي Resolume Avenue وArena الإصدار 7.4 أو أحدث على Windows. أسماء عناصر التحكم بالإنجليزية في كل البلدان، وهذه الصفحة تشرح عملها.</p>
+<h2>التثبيت</h2>
+<ol>
+<li>أغلق Resolume.</li>
+<li>انسخ <code dir="ltr">3Dster.dll</code> و<code dir="ltr">3DsterFX.dll</code> إلى <code dir="ltr">Documents\Resolume Avenue\Extra Effects</code>. مع Arena يكون اسم المجلد <code dir="ltr">Resolume Arena</code>. إذا لم تجد <code dir="ltr">Extra Effects</code> فأنشئه.</li>
+<li>شغّل Resolume. ستجد <b>3Dster</b> ضمن Sources و<b>3Dster FX</b> ضمن Effects.</li>
+</ol>
+<h2>الدقيقة الأولى</h2>
+<ol>
+<li>اسحب <b>3Dster</b> إلى مقطع فارغ. سيدور من تلقاء نفسه. اضبط <b>Sound From</b> على <b>External</b> ليتحرك مع مدخل الصوت لديك. وإن كانت الموسيقى تُعزف في مقطع داخل Resolume فاتركه على <b>Composition</b>.</li>
+<li>اضغط <b>Next Scene</b>. كل مشهد من المشاهد الـ76 يضبط المظهر والضوء والحركة معًا.</li>
+<li>اضغط <b>Next Model</b> لاختيار أحد النماذج الـ38، أو اسحب ملفك الثلاثي الأبعاد إلى <b>File</b>.</li>
+<li>اضغط <b>Next Shader</b> لوضع إحدى الصور المتحركة الـ163 في الخلفية. ومع <b>No Model</b> في قائمة Model يظهر الشيدر وحده.</li>
+<li>اختر النموذج <b>Robot</b> والمشهد <b>Dance Floor</b>. سيلتقط الإيقاع ويرقص.</li>
+</ol>
+<h2>عناصر التحكم</h2>
+<table>
+<tr><th>العنصر</th><th>ماذا يفعل</th></tr>
+<tr><td><b>Drive</b></td><td>يدفع النموذج: باليد أو بمنزلق أو بنطاق من الصوت</td></tr>
+<tr><td><b>Music</b>، <b>Listen To</b>، <b>Sound From</b></td><td>مقدار تتبّعه للصوت من تلقاء نفسه، وما الذي يسمعه (الجهير أو المتوسط أو الحاد أو الكل)، ومن أين يأتي الصوت</td></tr>
+<tr><td><b>Auto</b></td><td>ينتقل من تلقاء نفسه إلى الشيدر أو النموذج أو المشهد التالي عندما تعود الموسيقى</td></tr>
+<tr><td><b>Look</b>، <b>Skin</b></td><td>الخامة، من الكروم والزجاج إلى المخطط الهندسي، وفوقها نقش من العلوم</td></tr>
+<tr><td><b>Size</b>، <b>Spin</b></td><td>الحجم واتجاه الدوران. في الوسط يتوقف Spin</td></tr>
+<tr><td><b>Explode</b>، <b>Shards</b>، <b>Split</b>، <b>Twist</b>، <b>Ripple</b>، <b>Lathe</b>، <b>Hole</b></td><td>تفكك الشكل وتلويه</td></tr>
+<tr><td><b>Copies</b>، <b>Array</b>، <b>Echo</b></td><td>حتى 40 نسخة، وطريقة ترتيبها، والإيقاع الذي يمر عبرها</td></tr>
+<tr><td><b>Dance</b>، <b>Play</b>، <b>Smooth</b></td><td>أي رقصة، وبأي سرعة، وبأي نعومة</td></tr>
+<tr><td><b>Light</b>، <b>Bright</b>، <b>Gel</b>، <b>Lamps</b>، <b>Glow</b>، <b>Hue</b></td><td>الضوء واللون</td></tr>
+<tr><td><b>Floor</b>، <b>Mirror</b>، <b>Level</b></td><td>مسرح مصقول، ومقدار ما يعكسه المعدن من الشيدر، ومدى سطوع الشيدر</td></tr>
+</table>
+<h2>نماذجك الخاصة</h2>
+<ul>
+<li><code dir="ltr">.glb</code> هو الخيار الأكثر أمانًا: الألوان والصور والعظام والرقصات كلها داخله.</li>
+<li>ملفات <code dir="ltr">.gltf</code> و<code dir="ltr">.fbx</code> و<code dir="ltr">.obj</code> تحمل ألوانها أيضًا إذا كانت صورها بجانبها. أما <code dir="ltr">.stl</code> فهو الشكل وحده.</li>
+<li>حوّل النصوص والمنحنيات إلى شبكة (mesh) قبل التصدير، وأخفِ أرضية الاستوديو.</li>
+<li>أي خامة يحتوي اسمها على <code dir="ltr">screen</code> تعرض المقطع أو الشيدر.</li>
+<li>إذا تعذّرت قراءة ملف، يظهر السبب بجانب <b>File</b>.</li>
+</ul>
+<h2>ليلة رأس السنة</h2>
+<p>الشيدرات الستة في حزمة <b>Countdown</b> تعدّ تنازليًا حتى منتصف ليلة رأس السنة، ثم تهنئ بالعام الجديد. وهي تستخدم ساعة حاسوبك، فتأكد من أنها مضبوطة.</p>
+<h2>من المفيد أن تعرف</h2>
+<ul>
+<li><b>لا يتبع الموسيقى؟</b> في Resolume، من Preferences ثم Audio، اختر جهازك في <b>Audio Input Device</b> وقنواته في <b>External Audio FFT Input</b>. ثم اضبط <b>Sound From</b> على <b>External</b>، أو ارفع <b>Music</b>.</li>
+<li><b>في المرة الأولى:</b> قد يتعثر للحظة شيدر لم يعمل من قبل على هذا الحاسوب. مرّ على مشاهدك مرة واحدة قبل العرض، وبعدها يعمل بسلاسة.</li>
+<li><b>3Dster FX</b> يحتاج إلى الملفين في المجلد نفسه.</li>
+<li><b>حاسوب آخر:</b> ضع ملفات نماذجك في مجلد اسمه <code dir="ltr">models</code> بجانب ملفي الإضافة.</li>
+<li><b>الإزالة:</b> احذف الملفين والمجلد <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
+<li><b>الوميض:</b> صُمّم 3Dster ليبقى دون ثلاث ومضات في الثانية على ربع الصورة. نتحقق من ذلك بمقياسنا الخاص، وهو غير معتمد.</li>
+</ul>
+<h2>باختصار</h2>
+<p>نماذج ثلاثية الأبعاد + شيدرات تعزف موسيقاك. ضع ملفك أو ابدأ بالنماذج الـ38 المرفقة. 163 شيدر، و76 مشهدًا، و11 مظهرًا، وست شخصيات ترقص على الإيقاع. مجاني ومفتوح المصدر.</p>
+</article>
+<script>
+const pages = [...document.querySelectorAll("article")], links = [...document.querySelectorAll("nav a")];
+function show(id) {
+  if (!pages.some(p => p.id === id)) id = "en";
+  pages.forEach(p => p.hidden = p.id !== id);
+  links.forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+  document.documentElement.lang = id; scrollTo(0, 0);
+}
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+show(location.hash.slice(1) || (navigator.languages || []).map(l => l.slice(0, 2)).find(l => pages.some(p => p.id === l)));
+</script>
+</body></html>
