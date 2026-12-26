@@ -64,6 +64,18 @@ Recorded in Resolume. Drop your logo, a scan or a download onto **File**: `.glb`
 - **Two plugins**: 3Dster is a source, 3Dster FX puts the model in front of any clip.
 - **Free and open source** (MIT), made with the help of AI tools. [Guide in 13 languages](plugins/path/3DSTER.md)
 
+### Code signing policy
+
+3Dster is applying for free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
+[SignPath Foundation](https://signpath.org). Until that is in place, the Windows files are not signed.
+
+- **What is signed:** only `3Dster.dll`, `3DsterFX.dll` and the installer, [built by GitHub](.github/workflows/3dster-windows.yml) from this repository.
+- **Who is responsible:** [jbrick2070](https://github.com/jbrick2070) writes and reviews the code and approves every release by hand.
+- **Privacy:** this program will not transfer any information to other networked systems unless specifically requested by
+  the user or the person installing or operating it. 3Dster has no network code.
+- **Remove it:** open the installer again and press **Remove**. Copies it prepared of your own models stay in
+  `%LOCALAPPDATA%\3Dster`; you can delete that folder.
+
 ## The rest of this kit
 
 **An AI agent can build your Resolume compositions and customized controller
