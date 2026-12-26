@@ -39,7 +39,7 @@ p { margin: 0 0 16px }
 .hero .wrap { display: grid; grid-template-columns: 1.55fr 1fr; align-items: center; gap: 24px; min-height: min(760px, 92vh) }
 .hero h1 img { width: min(620px, 100%); margin-left: -8px }
 .hero .say { font-size: clamp(30px, 4.6vw, 52px); font-weight: 800; line-height: 1.12; margin: 6px 0 18px; text-wrap: balance }
-.hero .mic img { width: auto; max-width: 100%; max-height: min(760px, 92vh); margin: 0 auto }
+.hero .art img { width: auto; max-width: 100%; max-height: min(760px, 92vh); margin: 0 auto }
 .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin: 26px 0 16px }
 .b { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 12px 26px; border-radius: 14px; border: 3px solid var(--orange); font-weight: 800; font-size: 20px; line-height: 1.2; text-decoration: none; color: #fff; background: #000 }
 .b.main { background: var(--orange); color: #000 }
@@ -82,8 +82,8 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
 
 @media (max-width: 900px) {
   .hero .wrap { grid-template-columns: 1fr; min-height: 0; padding: 28px 0 0; gap: 0 }
-  .hero .mic { height: 300px; overflow: hidden }
-  .hero .mic img { max-height: none; width: 250px }
+  .hero .art { height: 380px; overflow: hidden }
+  .hero .art img { max-height: none; width: 310px }
   .steps, .two, .does { grid-template-columns: 1fr }
   .nums { grid-template-columns: repeat(3, 1fr) }
   .wall > *, .wall > .half { grid-column: span 3 }
@@ -106,7 +106,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
     </div>
     <p class="small">Free and open source. For Windows, Resolume 7.4 or newer. 46 MB. <a href="#install">How to install</a></p>
   </div>
-  <div class="mic"><img src="mic.jpg" width="567" height="1080" alt="A studio microphone, lit cyan and orange, with a ring of light around it"></div>
+  <div class="art"><img src="hero.jpg" width="700" height="1044" alt="An astronaut waves in front of an old television. A line of light runs through both: left of it they are finished, right of it glowing wireframe"></div>
 </div></header>
 
 <section id="film" class="lit"><div class="wrap">
