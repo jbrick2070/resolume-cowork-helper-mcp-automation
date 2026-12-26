@@ -1,31 +1,37 @@
 # apc40mkii-kit
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster: free, for Resolume on Windows" width="560"></a>
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-setup.exe"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster: free, for Resolume on Windows" width="560"></a>
 
 **3Dster: drop in any 3D model and it plays along with your music.** For Resolume
 Avenue and Arena 7.4 or newer, on Windows.
 
 ### [See the film and the pictures on the 3Dster page](https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/)
 
-1. Press the button (47 MB) and unpack the file.
-2. Close Resolume. Press **Windows + R**, paste this line and press Enter. Your plugin folder opens:
+1. Press the button (46 MB) and close Resolume.
+2. Open the file and press **Install**. It finds your Resolume folder by itself. The file is not signed yet, so
+   Windows may show a blue warning: press **More info**, then **Run anyway**.
+3. Start Resolume and drag **3Dster** from Sources onto an empty clip.
 
-   ```
-   shell:Personal\Resolume Avenue\Extra Effects
-   ```
+**Do you have an Akai APC40 mkII?** Tick the box in the installer. It adds the
+[3Dster Plus Pack](beta/3dster-plus-pack), a show with every shader and every model, and the preset for the controller.
+The pack needs Avenue 7.29.
 
-3. Copy `3Dster.dll` and `3DsterFX.dll` into it and start Resolume.
-   Drag **3Dster** from Sources onto an empty clip.
+<details><summary>Copy the files yourself instead</summary>
 
-<sub>Arena: write `Resolume Arena` in that line. Folder not found? Open
-`shell:Personal\Resolume Avenue` and make a folder called `Extra Effects`. The files are
-not signed, so Windows may warn about them.</sub>
+Download [3Dster-1.0.0-win64.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-1.0.0-win64.zip) and unpack it. Close Resolume. Press
+**Windows + R**, paste this line and press Enter. Your plugin folder opens:
 
-**Do you play an Akai APC40 mkII?** Take this one instead. It holds the plugin, a show with every
-shader and every model, and the preset for the controller. Three folders to copy, and
-`START HERE.txt` says where. It needs Avenue 7.29.
+```
+shell:Personal\Resolume Avenue\Extra Effects
+```
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-Plus-Pack-1.0.0-win64.zip"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-plus-pack.png" alt="3Dster Plus Pack: plugin, show and APC40 preset" width="560"></a>
+Copy `3Dster.dll` and `3DsterFX.dll` into it. With Arena, write `Resolume Arena` in that line. Folder not
+found? Open `shell:Personal\Resolume Avenue` and make a folder called `Extra Effects`.
+
+The Plus Pack has [its own download](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.0.0/3Dster-Plus-Pack-1.0.0-win64.zip); `START HERE.txt` in it says where the
+three folders go.
+
+</details>
 
 ### Or ask your AI
 
