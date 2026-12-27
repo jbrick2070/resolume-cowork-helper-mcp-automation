@@ -9,6 +9,11 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAMES = {"en": "English", "ja": "日本語", "zh": "中文", "ko": "한국어", "de": "Deutsch", "fr": "Français", "es": "Español", "pt": "Português",
          "it": "Italiano", "nl": "Nederlands", "tr": "Türkçe", "th": "ไทย", "ar": "العربية"}
+TALK = os.environ.get("TALK", "b4tr0RL_wtc")                  # the eleven letters of the talk film on YouTube. Empty: no film in the guide.
+STORY = {"en": "Film: the story of 3Dster (33 minutes)", "ja": "映像：3Dsterの物語（33分、英語）", "zh": "影片：3Dster 的故事（33 分钟，英语）", "ko": "영상: 3Dster 이야기 (33분, 영어)",
+         "de": "Film: die Geschichte von 3Dster (33 Minuten, Englisch)", "fr": "Film : l’histoire de 3Dster (33 minutes, en anglais)", "es": "Película: la historia de 3Dster (33 minutos, en inglés)",
+         "pt": "Filme: a história do 3Dster (33 minutos, em inglês)", "it": "Film: la storia di 3Dster (33 minuti, in inglese)", "nl": "Film: het verhaal van 3Dster (33 minuten, Engels)",
+         "tr": "Film: 3Dster'ın hikâyesi (33 dakika, İngilizce)", "th": "ภาพยนตร์: เรื่องราวของ 3Dster (33 นาที ภาษาอังกฤษ)", "ar": "فيلم: قصة 3Dster (33 دقيقة، بالإنجليزية)"}
 PAGE = """<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>3Dster: quick guide</title><meta name="viewport" content="width=device-width">
 <style>
@@ -25,6 +30,8 @@ li { margin: 6px 0 } ul, ol { padding-inline-start: 1.5em }
 table { border-collapse: collapse; width: 100%% } td, th { text-align: start; vertical-align: top; padding: 9px 12px; border-bottom: 1px solid var(--line) } td:first-child { width: 38%% }
 code { font: 600 .92em Consolas, monospace; background: var(--soft); padding: 1px 6px; border-radius: 4px; overflow-wrap: anywhere; unicode-bidi: isolate }
 b { unicode-bidi: isolate }
+.film { margin: 24px 0 } .film iframe { display: block; width: 100%%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; margin-bottom: 10px }
+.film a { color: inherit; font-weight: 600 }
 </style></head><body>
 <nav>%s</nav>
 %s
@@ -35,6 +42,15 @@ function show(id) {
   pages.forEach(p => p.hidden = p.id !== id);
   links.forEach(a => a.hash === "#" + id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
   document.documentElement.lang = id; scrollTo(0, 0);
+  // The player stands in the open language only, and only on the web: YouTube refuses pages opened from a disk. There the link is left.
+  document.querySelectorAll(".film iframe").forEach(f => f.remove());
+  const film = document.querySelector("article:not([hidden]) .film");
+  if (film && location.protocol.startsWith("http")) {
+    const f = document.createElement("iframe");
+    f.src = "https://www.youtube-nocookie.com/embed/" + film.dataset.id; f.title = film.textContent.trim(); f.loading = "lazy";
+    f.allow = "fullscreen; picture-in-picture"; f.allowFullscreen = true; f.referrerPolicy = "strict-origin-when-cross-origin";
+    film.prepend(f);
+  }
 }
 addEventListener("hashchange", () => show(location.hash.slice(1)));
 show(location.hash.slice(1) || (navigator.languages || []).map(l => l.slice(0, 2)).find(l => pages.some(p => p.id === l)));
@@ -76,6 +92,17 @@ def page(text):
     return "\n".join(out)
 
 
+def film(code):
+    """The talk film, after the first lines of the guide."""
+    return '<div class="film" data-id="%s"><a href="https://www.youtube.com/watch?v=%s">%s</a></div>' % (TALK, TALK, html.escape(STORY[code])) if TALK else ""
+
+
+def article(code, text):
+    body = page(text)
+    cut = body.index("<h2>")
+    return '<article id="%s" lang="%s"%s>\n%s\n</article>' % (code, code, ' dir="rtl"' if code == "ar" else "", body[:cut] + film(code) + "\n" * bool(TALK) + body[cut:])
+
+
 def main():
     texts = {}
     for path in glob.glob(os.path.join(os.path.dirname(HERE), "guide", "*.md")):
@@ -90,7 +117,7 @@ def main():
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="\n") as f:
         f.write(PAGE % (" ".join('<a href="#%s" lang="%s">%s</a>' % (c, c, n) for c, n in NAMES.items()),
-                        "\n".join('<article id="%s" lang="%s"%s>\n%s\n</article>' % (c, c, ' dir="rtl"' if c == "ar" else "", page(texts[c])) for c in NAMES)))
+                        "\n".join(article(c, texts[c]) for c in NAMES)))
     return out
 
 
