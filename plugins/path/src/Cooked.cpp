@@ -11,7 +11,7 @@ namespace fs = std::filesystem;
 
 namespace
 {
-const char kKind[ 8 ] = { 'P', 'a', 't', 'h', 'M', 'd', 'l', 'B' };///< Count it up when Model or its making changes.
+const char kKind[ 8 ] = { 'P', 'a', 't', 'h', 'M', 'd', 'l', 'C' };///< Count it up when Model or its making changes.
 const uintmax_t kMostKept = uintmax_t( 3 ) << 30;                   ///< Bytes in the folder. The oldest go first.
 
 /// One list of fields for both directions, so that writing and reading cannot drift apart.
@@ -121,6 +121,7 @@ template< class A > void Go( A& a, Model& m )
 	Go( a, m.dots );
 	Go( a, m.dotCount );
 	Go( a, m.closed );
+	Go( a, m.core );
 	Go( a, m.warning );
 }
 template< class A, class T > void Go( A& a, T& v )

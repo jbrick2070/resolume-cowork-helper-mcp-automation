@@ -27,13 +27,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>The first minute</h2>
 <ol>
-<li>Drag <b>3Dster</b> onto an empty clip. It turns by itself. Set <b>Sound From</b> to <b>External</b> and it moves with your sound input. For music that plays in a clip of Resolume, leave it at <b>Composition</b>.</li>
+<li>Drag <b>3Dster</b> onto an empty clip. It turns by itself. Set <b>Sound From</b> (in the fold <b>Sound</b>) to <b>External</b> and it moves with your sound input. For music that plays in a clip of Resolume, leave it at <b>Composition</b>.</li>
 <li>Press <b>Next Scene</b>. Each of the 76 scenes sets look, light and motion together.</li>
 <li>Press <b>Next Model</b> for one of 38 models, or drag your own 3D file onto <b>File</b>.</li>
 <li>Press <b>Next Shader</b> for one of 163 moving pictures behind it. With <b>No Model</b> in the Model menu you see the shader alone.</li>
 <li>Choose the model <b>Robot</b> and the scene <b>Dance Floor</b>. It finds the beat and dances.</li>
 </ol>
 <h2>The knobs</h2>
+<p>Most knobs are in folds, such as <b>Sound</b> and <b>Look</b>. Click a fold to open it.</p>
 <table>
 <tr><th>knob</th><th>what it does</th></tr>
 <tr><td><b>Drive</b></td><td>pushes the model by hand, by fader or by a band of the sound</td></tr>
@@ -43,6 +44,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>, <b>Spin</b></td><td>how large, and which way it turns. Spin stands still in the middle</td></tr>
 <tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>take the shape apart and bend it</td></tr>
 <tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>up to 40 copies, how they stand, and the beat running through them</td></tr>
+<tr><td><b>Object Turn</b>, <b>Object Spin</b>, <b>Copy Step</b></td><td>turn every copy on its own axis, keep it turning, and turn each copy a little further than the last</td></tr>
+<tr><td><b>Scene Turn</b>, <b>Scene Spin</b>, <b>Face Camera</b>, <b>Solo</b></td><td>go round the whole scene, keep every copy facing you, and show one copy alone, up front</td></tr>
+<tr><td><b>Text</b>, <b>Font</b>, <b>Depth</b></td><td>words as a solid model: what they say, the font, and how thick they are</td></tr>
 <tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>which dance, how fast, and how softly it moves</td></tr>
 <tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>light and colour</td></tr>
 <tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>a polished stage, how much of the shader the metal shows, and how bright the shader is</td></tr>
@@ -55,6 +59,13 @@ b { unicode-bidi: isolate }
 <li>A material whose name contains <code dir="ltr">screen</code> shows the clip or the shader.</li>
 <li>When a file cannot be read, the reason stands beside <b>File</b>.</li>
 </ul>
+<h2>Words and shapes</h2>
+<ul>
+<li>Choose <b>Your Words</b> in the Model menu and type into <b>Text</b>. <code dir="ltr">|</code> starts a new line. <b>Font</b> takes the name of a font on your computer.</li>
+<li><b>Shader Letters</b> are the same words, filled with the shader, or with the clip in <b>3Dster FX</b>.</li>
+<li>A star, a heart, a ring, a bolt, a block, an arrow and a hexagon stand at the end of the menu.</li>
+<li>An <code dir="ltr">.svg</code> drawing on <b>File</b> becomes a solid shape. Turn its text into paths first.</li>
+</ul>
 <h2>New Year's Eve</h2>
 <p>The six shaders of the pack <b>Countdown</b> count down to midnight on New Year's Eve and then wish a happy new year. They use the clock of your computer: check that it is right.</p>
 <h2>Good to know</h2>
@@ -63,6 +74,7 @@ b { unicode-bidi: isolate }
 <li><b>The first time:</b> a shader that has never run on this computer may hitch for a moment. Press once through your scenes before the show, and it runs smoothly from then on.</li>
 <li><b>3Dster FX</b> needs both files in the same folder.</li>
 <li><b>Another computer:</b> put your model files into a folder called <code dir="ltr">models</code> beside the two plugin files.</li>
+<li><b>Updates:</b> once a day 3Dster asks GitHub for a newer version. It sends only its version number. As with any page, GitHub also sees your internet address. Nothing is downloaded by itself. To switch it off, open <b>Updates</b> and press <b>Check: On</b>.</li>
 <li><b>Removing it:</b> delete both files and the folder <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
 <li><b>Flashes:</b> 3Dster is made to stay under three flashes a second over a quarter of the picture. We check this with our own meter, not with a certified one.</li>
 </ul>
@@ -80,13 +92,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>最初の1分</h2>
 <ol>
-<li><b>3Dster</b> を空のクリップにドラッグします。モデルがひとりでに回ります。<b>Sound From</b> を <b>External</b> にすると、音声入力の音に合わせて動きます。Resolumeのクリップで鳴らす音楽なら、<b>Composition</b> のままにしてください。</li>
+<li><b>3Dster</b> を空のクリップにドラッグします。モデルがひとりでに回ります。<b>Sound From</b>（<b>Sound</b> グループ内）を <b>External</b> にすると、音声入力の音に合わせて動きます。Resolumeのクリップで鳴らす音楽なら、<b>Composition</b> のままにしてください。</li>
 <li><b>Next Scene</b> を押します。76のシーンが、見た目・光・動きをまとめて切り替えます。</li>
 <li><b>Next Model</b> で38のモデルから選ぶか、自分の3Dファイルを <b>File</b> にドラッグします。</li>
 <li><b>Next Shader</b> で、背景に163の動く映像を出せます。Modelメニューで <b>No Model</b> を選ぶと、シェーダーだけが映ります。</li>
 <li>モデル <b>Robot</b> とシーン <b>Dance Floor</b> を選んでください。ビートを見つけて踊ります。</li>
 </ol>
 <h2>つまみ</h2>
+<p>ほとんどのつまみは <b>Sound</b> や <b>Look</b> などの折りたたみ式のグループの中にあります。クリックすると開きます。</p>
 <table>
 <tr><th>つまみ</th><th>働き</th></tr>
 <tr><td><b>Drive</b></td><td>モデルを動かす力。手、フェーダー、または音の帯域で</td></tr>
@@ -96,6 +109,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>、<b>Spin</b></td><td>大きさと回る向き。Spinは真ん中で止まる</td></tr>
 <tr><td><b>Explode</b>、<b>Shards</b>、<b>Split</b>、<b>Twist</b>、<b>Ripple</b>、<b>Lathe</b>、<b>Hole</b></td><td>形をばらばらにしたり、曲げたりする</td></tr>
 <tr><td><b>Copies</b>、<b>Array</b>、<b>Echo</b></td><td>最大40個のコピー、その並べ方、コピーを順に伝わるビート</td></tr>
+<tr><td><b>Object Turn</b>、<b>Object Spin</b>、<b>Copy Step</b></td><td>コピーをそれぞれの軸で回す、回し続ける、1つごとに少しずつ多く回す</td></tr>
+<tr><td><b>Scene Turn</b>、<b>Scene Spin</b>、<b>Face Camera</b>、<b>Solo</b></td><td>シーン全体のまわりを回る、すべてのコピーをこちらに向ける、1つだけを手前に見せる</td></tr>
+<tr><td><b>Text</b>、<b>Font</b>、<b>Depth</b></td><td>立体の文字。書く言葉、フォント、厚み</td></tr>
 <tr><td><b>Dance</b>、<b>Play</b>、<b>Smooth</b></td><td>踊りの種類、速さ、動きのなめらかさ</td></tr>
 <tr><td><b>Light</b>、<b>Bright</b>、<b>Gel</b>、<b>Lamps</b>、<b>Glow</b>、<b>Hue</b></td><td>光と色</td></tr>
 <tr><td><b>Floor</b>、<b>Mirror</b>、<b>Level</b></td><td>鏡のような床、金属に映るシェーダーの量、シェーダーの明るさ</td></tr>
@@ -108,6 +124,13 @@ b { unicode-bidi: isolate }
 <li>名前に <code dir="ltr">screen</code> を含むマテリアルには、クリップまたはシェーダーが映ります。</li>
 <li>ファイルが読めないときは、<b>File</b> の横に理由が出ます。</li>
 </ul>
+<h2>文字と図形</h2>
+<ul>
+<li>Modelメニューで <b>Your Words</b> を選び、<b>Text</b> に入力します。<code dir="ltr">|</code> で改行します。<b>Font</b> にはパソコンに入っているフォントの名前を書きます。</li>
+<li><b>Shader Letters</b> は同じ言葉をシェーダーで満たしたものです。<b>3Dster FX</b> ではクリップが入ります。</li>
+<li>星、ハート、輪、稲妻、ブロック、矢印、六角形はメニューの最後にあります。</li>
+<li><code dir="ltr">.svg</code> の図を <b>File</b> に入れると立体になります。中の文字は先にパスに変換してください。</li>
+</ul>
 <h2>大みそか</h2>
 <p><b>Countdown</b> パックの6つのシェーダーは、大みそかの午前0時まで秒読みし、そのあと新年を祝います。パソコンの時計を使うので、正しいか確かめてください。</p>
 <h2>知っておくと便利</h2>
@@ -116,6 +139,7 @@ b { unicode-bidi: isolate }
 <li><b>初めて使うとき：</b> そのパソコンで初めて動くシェーダーは、一瞬引っかかることがあります。本番の前に、使うシーンをひと通り押しておいてください。そのあとは滑らかに動きます。</li>
 <li><b>3Dster FX</b> には、同じフォルダに両方のファイルが必要です。</li>
 <li><b>別のパソコンで使う：</b> モデルを、2つのプラグインファイルのとなりの <code dir="ltr">models</code> というフォルダに入れてください。</li>
+<li><b>更新：</b> 3Dsterは1日に1回、新しいバージョンがあるかGitHubに問い合わせます。送るのは自分のバージョン番号だけです。どのウェブページでも同じですが、GitHubにはインターネットアドレスも見えます。勝手にダウンロードされるものはありません。止めるには <b>Updates</b> を開き、<b>Check: On</b> を押してください。</li>
 <li><b>削除：</b> 2つのファイルと、フォルダ <code dir="ltr">%LOCALAPPDATA%\3Dster</code> を消してください。</li>
 <li><b>点滅：</b> 3Dsterは、画面の4分の1で1秒に3回未満の点滅におさまるように作られています。確認には自作の測定器を使っており、認証されたものではありません。</li>
 </ul>
@@ -133,13 +157,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>第一分钟</h2>
 <ol>
-<li>把 <b>3Dster</b> 拖到一个空的 Clip 上。模型会自己转动。把 <b>Sound From</b> 设为 <b>External</b>，它就会跟着声音输入动起来。如果音乐在 Resolume 的 Clip 里播放，就保留 <b>Composition</b>。</li>
+<li>把 <b>3Dster</b> 拖到一个空的 Clip 上。模型会自己转动。把 <b>Sound From</b>（在 <b>Sound</b> 栏中）设为 <b>External</b>，它就会跟着声音输入动起来。如果音乐在 Resolume 的 Clip 里播放，就保留 <b>Composition</b>。</li>
 <li>按 <b>Next Scene</b>。76 个场景会同时设定外观、灯光和动作。</li>
 <li>按 <b>Next Model</b> 从 38 个模型中选择，或把你自己的 3D 文件拖到 <b>File</b> 上。</li>
 <li>按 <b>Next Shader</b> 在背后放上 163 个动态画面之一。在 Model 菜单中选 <b>No Model</b>，就只显示着色器。</li>
 <li>选择模型 <b>Robot</b> 和场景 <b>Dance Floor</b>。它会找到节拍并跳起舞来。</li>
 </ol>
 <h2>旋钮</h2>
+<p>大多数旋钮在折叠栏里，例如 <b>Sound</b> 和 <b>Look</b>。点击即可展开。</p>
 <table>
 <tr><th>旋钮</th><th>作用</th></tr>
 <tr><td><b>Drive</b></td><td>推动模型：用手、推杆或声音的某个频段</td></tr>
@@ -149,6 +174,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>、<b>Spin</b></td><td>大小和旋转方向。Spin 在中间时静止</td></tr>
 <tr><td><b>Explode</b>、<b>Shards</b>、<b>Split</b>、<b>Twist</b>、<b>Ripple</b>、<b>Lathe</b>、<b>Hole</b></td><td>把形体拆开、弯曲</td></tr>
 <tr><td><b>Copies</b>、<b>Array</b>、<b>Echo</b></td><td>最多 40 个副本、排列方式，以及依次穿过它们的节拍</td></tr>
+<tr><td><b>Object Turn</b>、<b>Object Spin</b>、<b>Copy Step</b></td><td>让每个副本绕自己的轴转动、持续旋转，并让每个副本比前一个多转一点</td></tr>
+<tr><td><b>Scene Turn</b>、<b>Scene Spin</b>、<b>Face Camera</b>、<b>Solo</b></td><td>绕整个场景转动、让每个副本始终面向你，并只在前面显示其中一个</td></tr>
+<tr><td><b>Text</b>、<b>Font</b>、<b>Depth</b></td><td>立体文字：写什么、用什么字体、有多厚</td></tr>
 <tr><td><b>Dance</b>、<b>Play</b>、<b>Smooth</b></td><td>跳哪种舞、多快、动作多柔和</td></tr>
 <tr><td><b>Light</b>、<b>Bright</b>、<b>Gel</b>、<b>Lamps</b>、<b>Glow</b>、<b>Hue</b></td><td>灯光和颜色</td></tr>
 <tr><td><b>Floor</b>、<b>Mirror</b>、<b>Level</b></td><td>镜面舞台、金属反射着色器的多少，以及着色器的亮度</td></tr>
@@ -161,6 +189,13 @@ b { unicode-bidi: isolate }
 <li>名称中含有 <code dir="ltr">screen</code> 的材质会显示 Clip 或着色器。</li>
 <li>如果文件无法读取，原因会显示在 <b>File</b> 旁边。</li>
 </ul>
+<h2>文字和图形</h2>
+<ul>
+<li>在 Model 菜单中选择 <b>Your Words</b>，然后在 <b>Text</b> 中输入。<code dir="ltr">|</code> 表示换行。<b>Font</b> 填写你电脑上某个字体的名称。</li>
+<li><b>Shader Letters</b> 是同样的文字，里面填充着色器；在 <b>3Dster FX</b> 中填充的是 Clip。</li>
+<li>星形、心形、圆环、闪电、方块、箭头和六边形在菜单的最后。</li>
+<li>把 <code dir="ltr">.svg</code> 图形放到 <b>File</b> 上，它会变成立体形状。请先把其中的文字转换成路径。</li>
+</ul>
 <h2>跨年夜</h2>
 <p><b>Countdown</b> 包中的六个着色器会倒数到跨年夜零点，然后祝大家新年快乐。它们使用你电脑的时钟，请先确认时间准确。</p>
 <h2>小提示</h2>
@@ -169,6 +204,7 @@ b { unicode-bidi: isolate }
 <li><b>第一次使用：</b> 从未在这台电脑上运行过的着色器可能会卡顿一下。演出前请把要用的场景都按一遍，之后就会流畅运行。</li>
 <li><b>3Dster FX</b> 需要两个文件放在同一个文件夹里。</li>
 <li><b>换一台电脑：</b> 把模型文件放进两个插件文件旁边名为 <code dir="ltr">models</code> 的文件夹。</li>
+<li><b>更新：</b> 3Dster 每天向 GitHub 询问一次是否有新版本。它只发送自己的版本号。和访问任何网页一样，GitHub 也会看到你的网络地址。不会自动下载任何东西。要关闭，请打开 <b>Updates</b> 并按下 <b>Check: On</b>。</li>
 <li><b>卸载：</b> 删除这两个文件和文件夹 <code dir="ltr">%LOCALAPPDATA%\3Dster</code>。</li>
 <li><b>闪烁：</b> 3Dster 的设计目标是在画面四分之一的范围内每秒闪烁少于三次。我们用自己的测量工具检查，并非经过认证的工具。</li>
 </ul>
@@ -186,13 +222,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>처음 1분</h2>
 <ol>
-<li><b>3Dster</b>를 빈 클립으로 끌어다 놓으세요. 모델이 저절로 돕니다. <b>Sound From</b>을 <b>External</b>로 바꾸면 소리 입력에 맞춰 움직입니다. Resolume의 클립에서 재생하는 음악이라면 <b>Composition</b>으로 그대로 두세요.</li>
+<li><b>3Dster</b>를 빈 클립으로 끌어다 놓으세요. 모델이 저절로 돕니다. <b>Sound From</b>(<b>Sound</b> 그룹 안)을 <b>External</b>로 바꾸면 소리 입력에 맞춰 움직입니다. Resolume의 클립에서 재생하는 음악이라면 <b>Composition</b>으로 그대로 두세요.</li>
 <li><b>Next Scene</b>을 누르세요. 76개의 장면이 모습, 조명, 움직임을 한꺼번에 바꿉니다.</li>
 <li><b>Next Model</b>을 눌러 38개 모델 중에서 고르거나, 자신의 3D 파일을 <b>File</b> 위로 끌어다 놓으세요.</li>
 <li><b>Next Shader</b>를 누르면 뒤에 163개의 움직이는 화면 중 하나가 나옵니다. Model 메뉴에서 <b>No Model</b>을 고르면 셰이더만 보입니다.</li>
 <li>모델 <b>Robot</b>과 장면 <b>Dance Floor</b>를 고르세요. 비트를 찾아 춤을 춥니다.</li>
 </ol>
 <h2>노브</h2>
+<p>대부분의 노브는 <b>Sound</b>, <b>Look</b> 같은 접고 펼치는 그룹에 있습니다. 클릭하면 열립니다.</p>
 <table>
 <tr><th>노브</th><th>하는 일</th></tr>
 <tr><td><b>Drive</b></td><td>손, 페이더 또는 소리의 한 대역으로 모델을 밀어 줍니다</td></tr>
@@ -202,6 +239,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>, <b>Spin</b></td><td>크기와 도는 방향. Spin은 가운데에서 멈춥니다</td></tr>
 <tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>형태를 흩어 놓고 구부립니다</td></tr>
 <tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>최대 40개의 복사본, 배치 방식, 복사본 사이를 지나가는 비트</td></tr>
+<tr><td><b>Object Turn</b>, <b>Object Spin</b>, <b>Copy Step</b></td><td>복사본을 각자의 축으로 돌리고, 계속 돌게 하고, 하나마다 앞의 것보다 조금씩 더 돌립니다</td></tr>
+<tr><td><b>Scene Turn</b>, <b>Scene Spin</b>, <b>Face Camera</b>, <b>Solo</b></td><td>장면 전체의 둘레를 돌고, 모든 복사본이 보는 사람을 향하게 하고, 하나만 앞에 보여 줍니다</td></tr>
+<tr><td><b>Text</b>, <b>Font</b>, <b>Depth</b></td><td>입체 글자: 쓸 말, 글꼴, 두께</td></tr>
 <tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>어떤 춤을, 얼마나 빠르게, 얼마나 부드럽게 출지</td></tr>
 <tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>빛과 색</td></tr>
 <tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>거울 같은 무대, 금속에 비치는 셰이더의 양, 셰이더의 밝기</td></tr>
@@ -214,6 +254,13 @@ b { unicode-bidi: isolate }
 <li>이름에 <code dir="ltr">screen</code>이 들어간 재질에는 클립이나 셰이더가 나옵니다.</li>
 <li>파일을 읽을 수 없으면 <b>File</b> 옆에 이유가 표시됩니다.</li>
 </ul>
+<h2>글자와 도형</h2>
+<ul>
+<li>Model 메뉴에서 <b>Your Words</b>를 고르고 <b>Text</b>에 입력하세요. <code dir="ltr">|</code>는 줄을 바꿉니다. <b>Font</b>에는 컴퓨터에 있는 글꼴의 이름을 씁니다.</li>
+<li><b>Shader Letters</b>는 같은 글자를 셰이더로 채운 것입니다. <b>3Dster FX</b>에서는 클립으로 채웁니다.</li>
+<li>별, 하트, 고리, 번개, 블록, 화살표, 육각형은 메뉴 끝에 있습니다.</li>
+<li><code dir="ltr">.svg</code> 그림을 <b>File</b>에 놓으면 입체 도형이 됩니다. 그림 속 글자는 먼저 패스로 바꾸세요.</li>
+</ul>
 <h2>새해 전야</h2>
 <p><b>Countdown</b> 팩의 셰이더 여섯 개는 12월 31일 자정까지 카운트다운을 하고 새해 인사를 전합니다. 컴퓨터의 시계를 사용하므로 시간이 맞는지 확인하세요.</p>
 <h2>알아 두면 좋은 점</h2>
@@ -222,6 +269,7 @@ b { unicode-bidi: isolate }
 <li><b>처음 쓸 때:</b> 이 컴퓨터에서 한 번도 돌아간 적이 없는 셰이더는 잠깐 끊길 수 있습니다. 공연 전에 쓸 장면을 한 번씩 눌러 두세요. 그다음부터는 부드럽게 움직입니다.</li>
 <li><b>3Dster FX</b>를 쓰려면 두 파일이 같은 폴더에 있어야 합니다.</li>
 <li><b>다른 컴퓨터:</b> 모델 파일을 두 플러그인 파일 옆의 <code dir="ltr">models</code> 폴더에 넣으세요.</li>
+<li><b>업데이트:</b> 3Dster는 하루에 한 번 GitHub에 새 버전이 있는지 묻습니다. 자신의 버전 번호만 보냅니다. 다른 웹페이지와 마찬가지로 GitHub는 인터넷 주소도 볼 수 있습니다. 저절로 내려받는 것은 없습니다. 끄려면 <b>Updates</b>를 열고 <b>Check: On</b>을 누르세요.</li>
 <li><b>제거:</b> 두 파일과 <code dir="ltr">%LOCALAPPDATA%\3Dster</code> 폴더를 지우세요.</li>
 <li><b>깜빡임:</b> 3Dster는 화면의 4분의 1에서 1초에 세 번 미만으로 깜빡이도록 만들었습니다. 인증된 장비가 아닌 자체 측정기로 확인합니다.</li>
 </ul>
@@ -239,13 +287,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>Die erste Minute</h2>
 <ol>
-<li>Zieh <b>3Dster</b> auf einen leeren Clip. Es dreht sich von selbst. Stell <b>Sound From</b> auf <b>External</b>, dann bewegt es sich zu deinem Toneingang. Für Musik, die in einem Clip von Resolume läuft, lass es auf <b>Composition</b>.</li>
+<li>Zieh <b>3Dster</b> auf einen leeren Clip. Es dreht sich von selbst. Stell <b>Sound From</b> (in der Gruppe <b>Sound</b>) auf <b>External</b>, dann bewegt es sich zu deinem Toneingang. Für Musik, die in einem Clip von Resolume läuft, lass es auf <b>Composition</b>.</li>
 <li>Drück <b>Next Scene</b>. Jede der 76 Szenen stellt Aussehen, Licht und Bewegung zusammen ein.</li>
 <li>Drück <b>Next Model</b> für eines von 38 Modellen, oder zieh deine eigene 3D-Datei auf <b>File</b>.</li>
 <li>Drück <b>Next Shader</b> für eines von 163 bewegten Bildern dahinter. Mit <b>No Model</b> im Menü Model siehst du den Shader allein.</li>
 <li>Wähle das Modell <b>Robot</b> und die Szene <b>Dance Floor</b>. Er findet den Beat und tanzt.</li>
 </ol>
 <h2>Die Regler</h2>
+<p>Die meisten Regler liegen in aufklappbaren Gruppen, zum Beispiel <b>Sound</b> und <b>Look</b>. Ein Klick öffnet sie.</p>
 <table>
 <tr><th>Regler</th><th>was er tut</th></tr>
 <tr><td><b>Drive</b></td><td>treibt das Modell an: von Hand, mit einem Fader oder mit einem Band des Tons</td></tr>
@@ -255,6 +304,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>, <b>Spin</b></td><td>wie groß, und wohin es sich dreht. In der Mitte steht Spin still</td></tr>
 <tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>zerlegen und verbiegen die Form</td></tr>
 <tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>bis zu 40 Kopien, ihre Anordnung, und der Beat, der durch sie läuft</td></tr>
+<tr><td><b>Object Turn</b>, <b>Object Spin</b>, <b>Copy Step</b></td><td>drehen jede Kopie um ihre eigene Achse, lassen sie weiterdrehen, und drehen jede Kopie etwas weiter als die vorige</td></tr>
+<tr><td><b>Scene Turn</b>, <b>Scene Spin</b>, <b>Face Camera</b>, <b>Solo</b></td><td>führen um die ganze Szene herum, halten jede Kopie zu dir gewandt, und zeigen eine Kopie allein, ganz vorn</td></tr>
+<tr><td><b>Text</b>, <b>Font</b>, <b>Depth</b></td><td>Wörter als festes Modell: was dasteht, die Schrift, und wie dick sie sind</td></tr>
 <tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>welcher Tanz, wie schnell, und wie weich es sich bewegt</td></tr>
 <tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>Licht und Farbe</td></tr>
 <tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>eine spiegelnde Bühne, wie viel vom Shader das Metall zeigt, und wie hell der Shader ist</td></tr>
@@ -267,6 +319,13 @@ b { unicode-bidi: isolate }
 <li>Ein Material, dessen Name <code dir="ltr">screen</code> enthält, zeigt den Clip oder den Shader.</li>
 <li>Lässt sich eine Datei nicht lesen, steht der Grund neben <b>File</b>.</li>
 </ul>
+<h2>Wörter und Formen</h2>
+<ul>
+<li>Wähle <b>Your Words</b> im Menü Model und tippe in <b>Text</b>. <code dir="ltr">|</code> beginnt eine neue Zeile. <b>Font</b> nimmt den Namen einer Schrift auf deinem Computer.</li>
+<li><b>Shader Letters</b> sind dieselben Wörter, gefüllt mit dem Shader, oder in <b>3Dster FX</b> mit dem Clip.</li>
+<li>Stern, Herz, Ring, Blitz, Block, Pfeil und Sechseck stehen am Ende des Menüs.</li>
+<li>Eine <code dir="ltr">.svg</code>-Zeichnung auf <b>File</b> wird zu einer festen Form. Wandle ihren Text vorher in Pfade um.</li>
+</ul>
 <h2>Silvester</h2>
 <p>Die sechs Shader des Packs <b>Countdown</b> zählen bis Mitternacht an Silvester herunter und wünschen dann ein frohes neues Jahr. Sie nehmen die Uhr deines Computers: Prüfe, ob sie richtig geht.</p>
 <h2>Gut zu wissen</h2>
@@ -275,6 +334,7 @@ b { unicode-bidi: isolate }
 <li><b>Beim ersten Mal:</b> Ein Shader, der auf diesem Computer noch nie lief, kann einen Moment haken. Drück vor dem Auftritt einmal durch deine Szenen, danach läuft es flüssig.</li>
 <li><b>3Dster FX</b> braucht beide Dateien im selben Ordner.</li>
 <li><b>Anderer Computer:</b> Leg deine Modelle in einen Ordner namens <code dir="ltr">models</code> neben die beiden Plugin-Dateien.</li>
+<li><b>Updates:</b> Einmal am Tag fragt 3Dster bei GitHub nach einer neueren Version. Es sendet nur seine Versionsnummer. Wie bei jeder Webseite sieht GitHub auch deine Internetadresse. Nichts wird von selbst heruntergeladen. Zum Abschalten öffne <b>Updates</b> und drück auf <b>Check: On</b>.</li>
 <li><b>Entfernen:</b> Lösche beide Dateien und den Ordner <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
 <li><b>Blitze:</b> 3Dster ist so gebaut, dass es unter drei Blitzen pro Sekunde auf einem Viertel des Bildes bleibt. Wir prüfen das mit einem eigenen Messgerät, nicht mit einem zertifizierten.</li>
 </ul>
@@ -292,13 +352,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>La première minute</h2>
 <ol>
-<li>Faites glisser <b>3Dster</b> sur un clip vide. Il tourne tout seul. Réglez <b>Sound From</b> sur <b>External</b> et il bouge avec votre entrée audio. Pour une musique jouée dans un clip de Resolume, laissez <b>Composition</b>.</li>
+<li>Faites glisser <b>3Dster</b> sur un clip vide. Il tourne tout seul. Réglez <b>Sound From</b> (dans le volet <b>Sound</b>) sur <b>External</b> et il bouge avec votre entrée audio. Pour une musique jouée dans un clip de Resolume, laissez <b>Composition</b>.</li>
 <li>Appuyez sur <b>Next Scene</b>. Chacune des 76 scènes règle ensemble l'aspect, la lumière et le mouvement.</li>
 <li>Appuyez sur <b>Next Model</b> pour l'un des 38 modèles, ou faites glisser votre propre fichier 3D sur <b>File</b>.</li>
 <li>Appuyez sur <b>Next Shader</b> pour l'une des 163 images animées derrière lui. Avec <b>No Model</b> dans le menu Model, on voit le shader seul.</li>
 <li>Choisissez le modèle <b>Robot</b> et la scène <b>Dance Floor</b>. Il trouve le rythme et danse.</li>
 </ol>
 <h2>Les réglages</h2>
+<p>La plupart des réglages se trouvent dans des volets, comme <b>Sound</b> et <b>Look</b>. Cliquez sur un volet pour l'ouvrir.</p>
 <table>
 <tr><th>réglage</th><th>ce qu'il fait</th></tr>
 <tr><td><b>Drive</b></td><td>pousse le modèle : à la main, avec un fader ou avec une bande du son</td></tr>
@@ -308,6 +369,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>, <b>Spin</b></td><td>la taille et le sens de rotation. Au milieu, Spin s'arrête</td></tr>
 <tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>démontent et déforment l'objet</td></tr>
 <tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>jusqu'à 40 copies, leur disposition, et le rythme qui les traverse</td></tr>
+<tr><td><b>Object Turn</b>, <b>Object Spin</b>, <b>Copy Step</b></td><td>tournent chaque copie sur son propre axe, la laissent tourner en continu, et tournent chaque copie un peu plus que la précédente</td></tr>
+<tr><td><b>Scene Turn</b>, <b>Scene Spin</b>, <b>Face Camera</b>, <b>Solo</b></td><td>font le tour de toute la scène, gardent chaque copie face à vous, et montrent une seule copie, au premier plan</td></tr>
+<tr><td><b>Text</b>, <b>Font</b>, <b>Depth</b></td><td>des mots en volume : ce qu'ils disent, la police, et leur épaisseur</td></tr>
 <tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>quelle danse, à quelle vitesse, et avec quelle douceur</td></tr>
 <tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>lumière et couleur</td></tr>
 <tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>une scène polie, ce que le métal reflète du shader, et la luminosité du shader</td></tr>
@@ -320,6 +384,13 @@ b { unicode-bidi: isolate }
 <li>Un matériau dont le nom contient <code dir="ltr">screen</code> montre le clip ou le shader.</li>
 <li>Si un fichier ne peut pas être lu, la raison s'affiche à côté de <b>File</b>.</li>
 </ul>
+<h2>Mots et formes</h2>
+<ul>
+<li>Choisissez <b>Your Words</b> dans le menu Model et écrivez dans <b>Text</b>. <code dir="ltr">|</code> commence une nouvelle ligne. <b>Font</b> prend le nom d'une police de votre ordinateur.</li>
+<li><b>Shader Letters</b> montre les mêmes mots, remplis par le shader, ou par le clip dans <b>3Dster FX</b>.</li>
+<li>Une étoile, un cœur, un anneau, un éclair, un bloc, une flèche et un hexagone se trouvent à la fin du menu.</li>
+<li>Un dessin <code dir="ltr">.svg</code> déposé sur <b>File</b> devient une forme en volume. Convertissez d'abord son texte en tracés.</li>
+</ul>
 <h2>Le réveillon</h2>
 <p>Les six shaders du pack <b>Countdown</b> comptent jusqu'à minuit le 31 décembre, puis souhaitent la bonne année. Ils utilisent l'horloge de votre ordinateur : vérifiez qu'elle est à l'heure.</p>
 <h2>Bon à savoir</h2>
@@ -328,6 +399,7 @@ b { unicode-bidi: isolate }
 <li><b>La première fois :</b> un shader qui n'a jamais tourné sur cet ordinateur peut accrocher un instant. Passez une fois vos scènes en revue avant le spectacle, et tout reste fluide ensuite.</li>
 <li><b>3Dster FX</b> a besoin des deux fichiers dans le même dossier.</li>
 <li><b>Autre ordinateur :</b> mettez vos modèles dans un dossier nommé <code dir="ltr">models</code> à côté des deux fichiers du plugin.</li>
+<li><b>Mises à jour :</b> une fois par jour, 3Dster demande à GitHub s'il existe une version plus récente. Il n'envoie que son numéro de version. Comme pour toute page web, GitHub voit aussi votre adresse internet. Rien n'est téléchargé tout seul. Pour l'arrêter, ouvrez <b>Updates</b> et appuyez sur <b>Check: On</b>.</li>
 <li><b>Désinstaller :</b> supprimez les deux fichiers et le dossier <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
 <li><b>Flashs :</b> 3Dster est conçu pour rester sous trois flashs par seconde sur un quart de l'image. Nous le vérifions avec notre propre outil de mesure, qui n'est pas certifié.</li>
 </ul>
@@ -345,13 +417,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>El primer minuto</h2>
 <ol>
-<li>Arrastra <b>3Dster</b> a un clip vacío. Gira por sí solo. Pon <b>Sound From</b> en <b>External</b> y se moverá con tu entrada de sonido. Si la música suena en un clip de Resolume, déjalo en <b>Composition</b>.</li>
+<li>Arrastra <b>3Dster</b> a un clip vacío. Gira por sí solo. Pon <b>Sound From</b> (en la sección <b>Sound</b>) en <b>External</b> y se moverá con tu entrada de sonido. Si la música suena en un clip de Resolume, déjalo en <b>Composition</b>.</li>
 <li>Pulsa <b>Next Scene</b>. Cada una de las 76 escenas ajusta a la vez el aspecto, la luz y el movimiento.</li>
 <li>Pulsa <b>Next Model</b> para ver uno de los 38 modelos, o arrastra tu propio archivo 3D a <b>File</b>.</li>
 <li>Pulsa <b>Next Shader</b> para poner detrás una de las 163 imágenes en movimiento. Con <b>No Model</b> en el menú Model se ve solo el shader.</li>
 <li>Elige el modelo <b>Robot</b> y la escena <b>Dance Floor</b>. Encuentra el ritmo y baila.</li>
 </ol>
 <h2>Los controles</h2>
+<p>La mayoría de los controles están en secciones plegables, como <b>Sound</b> y <b>Look</b>. Haz clic en una para abrirla.</p>
 <table>
 <tr><th>control</th><th>qué hace</th></tr>
 <tr><td><b>Drive</b></td><td>empuja el modelo: a mano, con un fader o con una banda del sonido</td></tr>
@@ -361,6 +434,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>, <b>Spin</b></td><td>el tamaño y hacia dónde gira. En el centro, Spin se detiene</td></tr>
 <tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>desarman y deforman la figura</td></tr>
 <tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>hasta 40 copias, cómo se colocan, y el ritmo que las recorre</td></tr>
+<tr><td><b>Object Turn</b>, <b>Object Spin</b>, <b>Copy Step</b></td><td>giran cada copia sobre su propio eje, la mantienen girando, y giran cada copia un poco más que la anterior</td></tr>
+<tr><td><b>Scene Turn</b>, <b>Scene Spin</b>, <b>Face Camera</b>, <b>Solo</b></td><td>giran alrededor de toda la escena, mantienen cada copia de cara a ti, y muestran una sola copia, al frente</td></tr>
+<tr><td><b>Text</b>, <b>Font</b>, <b>Depth</b></td><td>palabras como modelo sólido: qué dicen, la fuente y su grosor</td></tr>
 <tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>qué baile, a qué velocidad y con qué suavidad se mueve</td></tr>
 <tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>luz y color</td></tr>
 <tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>un escenario pulido, cuánto refleja el metal del shader, y el brillo del shader</td></tr>
@@ -373,6 +449,13 @@ b { unicode-bidi: isolate }
 <li>Un material cuyo nombre contiene <code dir="ltr">screen</code> muestra el clip o el shader.</li>
 <li>Si un archivo no se puede leer, el motivo aparece junto a <b>File</b>.</li>
 </ul>
+<h2>Palabras y formas</h2>
+<ul>
+<li>Elige <b>Your Words</b> en el menú Model y escribe en <b>Text</b>. <code dir="ltr">|</code> empieza una línea nueva. <b>Font</b> acepta el nombre de una fuente de tu ordenador.</li>
+<li><b>Shader Letters</b> son las mismas palabras, rellenas con el shader, o con el clip en <b>3Dster FX</b>.</li>
+<li>Una estrella, un corazón, un anillo, un rayo, un bloque, una flecha y un hexágono están al final del menú.</li>
+<li>Un dibujo <code dir="ltr">.svg</code> en <b>File</b> se convierte en una forma sólida. Convierte antes su texto en trazados.</li>
+</ul>
 <h2>Nochevieja</h2>
 <p>Los seis shaders del pack <b>Countdown</b> cuentan hasta la medianoche de Nochevieja y después desean un feliz año nuevo. Usan el reloj de tu ordenador: comprueba que esté en hora.</p>
 <h2>Conviene saber</h2>
@@ -381,6 +464,7 @@ b { unicode-bidi: isolate }
 <li><b>La primera vez:</b> un shader que nunca ha funcionado en este ordenador puede dar un tirón. Pasa una vez por tus escenas antes del show y después irá fluido.</li>
 <li><b>3Dster FX</b> necesita los dos archivos en la misma carpeta.</li>
 <li><b>Otro ordenador:</b> pon tus modelos en una carpeta llamada <code dir="ltr">models</code> junto a los dos archivos del plugin.</li>
+<li><b>Actualizaciones:</b> una vez al día, 3Dster pregunta a GitHub si hay una versión más nueva. Solo envía su número de versión. Como con cualquier página, GitHub también ve tu dirección de internet. Nada se descarga solo. Para desactivarlo, abre <b>Updates</b> y pulsa <b>Check: On</b>.</li>
 <li><b>Quitarlo:</b> borra los dos archivos y la carpeta <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
 <li><b>Destellos:</b> 3Dster está hecho para no llegar a tres destellos por segundo en un cuarto de la imagen. Lo comprobamos con nuestro propio medidor, que no está certificado.</li>
 </ul>
@@ -398,13 +482,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>O primeiro minuto</h2>
 <ol>
-<li>Arraste <b>3Dster</b> para um clipe vazio. Ele gira sozinho. Ponha <b>Sound From</b> em <b>External</b> e ele se move com a sua entrada de som. Para música que toca num clipe do Resolume, deixe em <b>Composition</b>.</li>
+<li>Arraste <b>3Dster</b> para um clipe vazio. Ele gira sozinho. Ponha <b>Sound From</b> (na seção <b>Sound</b>) em <b>External</b> e ele se move com a sua entrada de som. Para música que toca num clipe do Resolume, deixe em <b>Composition</b>.</li>
 <li>Aperte <b>Next Scene</b>. Cada uma das 76 cenas ajusta visual, luz e movimento de uma vez.</li>
 <li>Aperte <b>Next Model</b> para ver um dos 38 modelos, ou arraste o seu próprio arquivo 3D para <b>File</b>.</li>
 <li>Aperte <b>Next Shader</b> para pôr atrás uma das 163 imagens em movimento. Com <b>No Model</b> no menu Model, aparece só o shader.</li>
 <li>Escolha o modelo <b>Robot</b> e a cena <b>Dance Floor</b>. Ele encontra a batida e dança.</li>
 </ol>
 <h2>Os controles</h2>
+<p>A maioria dos controles fica em seções que se abrem, como <b>Sound</b> e <b>Look</b>. Clique em uma para abrir.</p>
 <table>
 <tr><th>controle</th><th>o que faz</th></tr>
 <tr><td><b>Drive</b></td><td>empurra o modelo: com a mão, com um fader ou com uma faixa do som</td></tr>
@@ -414,6 +499,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>, <b>Spin</b></td><td>o tamanho e para que lado gira. No meio, Spin fica parado</td></tr>
 <tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>desmontam e deformam o objeto</td></tr>
 <tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>até 40 cópias, como ficam dispostas, e a batida que passa por elas</td></tr>
+<tr><td><b>Object Turn</b>, <b>Object Spin</b>, <b>Copy Step</b></td><td>giram cada cópia no próprio eixo, mantêm a cópia girando, e giram cada cópia um pouco mais que a anterior</td></tr>
+<tr><td><b>Scene Turn</b>, <b>Scene Spin</b>, <b>Face Camera</b>, <b>Solo</b></td><td>dão a volta em toda a cena, mantêm cada cópia de frente para você, e mostram uma só cópia, na frente</td></tr>
+<tr><td><b>Text</b>, <b>Font</b>, <b>Depth</b></td><td>palavras como modelo sólido: o que dizem, a fonte e a espessura</td></tr>
 <tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>qual dança, com que velocidade e com que suavidade se move</td></tr>
 <tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>luz e cor</td></tr>
 <tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>um palco polido, quanto do shader o metal reflete, e o brilho do shader</td></tr>
@@ -426,6 +514,13 @@ b { unicode-bidi: isolate }
 <li>Um material cujo nome contém <code dir="ltr">screen</code> mostra o clipe ou o shader.</li>
 <li>Se um arquivo não puder ser lido, o motivo aparece ao lado de <b>File</b>.</li>
 </ul>
+<h2>Palavras e formas</h2>
+<ul>
+<li>Escolha <b>Your Words</b> no menu Model e escreva em <b>Text</b>. <code dir="ltr">|</code> começa uma nova linha. <b>Font</b> recebe o nome de uma fonte do seu computador.</li>
+<li><b>Shader Letters</b> são as mesmas palavras, preenchidas com o shader, ou com o clipe no <b>3Dster FX</b>.</li>
+<li>Uma estrela, um coração, um anel, um raio, um bloco, uma seta e um hexágono ficam no fim do menu.</li>
+<li>Um desenho <code dir="ltr">.svg</code> em <b>File</b> vira uma forma sólida. Antes, converta o texto dele em curvas.</li>
+</ul>
 <h2>Réveillon</h2>
 <p>Os seis shaders do pacote <b>Countdown</b> contam até a meia-noite do dia 31 de dezembro e depois desejam um feliz ano novo. Eles usam o relógio do seu computador: veja se está certo.</p>
 <h2>Bom saber</h2>
@@ -434,6 +529,7 @@ b { unicode-bidi: isolate }
 <li><b>Na primeira vez:</b> um shader que nunca rodou neste computador pode engasgar por um instante. Passe uma vez pelas suas cenas antes do show, e depois tudo roda liso.</li>
 <li><b>3Dster FX</b> precisa dos dois arquivos na mesma pasta.</li>
 <li><b>Outro computador:</b> ponha os seus modelos numa pasta chamada <code dir="ltr">models</code> ao lado dos dois arquivos do plugin.</li>
+<li><b>Atualizações:</b> uma vez por dia, o 3Dster pergunta ao GitHub se há uma versão mais nova. Ele envia só o número da sua versão. Como em qualquer página, o GitHub também vê o seu endereço de internet. Nada é baixado sozinho. Para desligar, abra <b>Updates</b> e aperte <b>Check: On</b>.</li>
 <li><b>Remover:</b> apague os dois arquivos e a pasta <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
 <li><b>Flashes:</b> o 3Dster é feito para ficar abaixo de três flashes por segundo em um quarto da imagem. Verificamos isso com o nosso próprio medidor, que não é certificado.</li>
 </ul>
@@ -451,13 +547,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>Il primo minuto</h2>
 <ol>
-<li>Trascina <b>3Dster</b> su una clip vuota. Gira da solo. Imposta <b>Sound From</b> su <b>External</b> e si muove con il tuo ingresso audio. Per la musica che suona in una clip di Resolume, lascialo su <b>Composition</b>.</li>
+<li>Trascina <b>3Dster</b> su una clip vuota. Gira da solo. Imposta <b>Sound From</b> (nella sezione <b>Sound</b>) su <b>External</b> e si muove con il tuo ingresso audio. Per la musica che suona in una clip di Resolume, lascialo su <b>Composition</b>.</li>
 <li>Premi <b>Next Scene</b>. Ognuna delle 76 scene regola insieme aspetto, luce e movimento.</li>
 <li>Premi <b>Next Model</b> per uno dei 38 modelli, o trascina il tuo file 3D su <b>File</b>.</li>
 <li>Premi <b>Next Shader</b> per una delle 163 immagini in movimento sullo sfondo. Con <b>No Model</b> nel menu Model vedi solo lo shader.</li>
 <li>Scegli il modello <b>Robot</b> e la scena <b>Dance Floor</b>. Trova il ritmo e balla.</li>
 </ol>
 <h2>I controlli</h2>
+<p>La maggior parte dei controlli si trova in sezioni a scomparsa, come <b>Sound</b> e <b>Look</b>. Fai clic su una sezione per aprirla.</p>
 <table>
 <tr><th>controllo</th><th>che cosa fa</th></tr>
 <tr><td><b>Drive</b></td><td>spinge il modello: a mano, con un fader o con una banda del suono</td></tr>
@@ -467,6 +564,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>, <b>Spin</b></td><td>quanto è grande e da che parte gira. Al centro Spin sta fermo</td></tr>
 <tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>smontano e deformano l'oggetto</td></tr>
 <tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>fino a 40 copie, come sono disposte, e il ritmo che le attraversa</td></tr>
+<tr><td><b>Object Turn</b>, <b>Object Spin</b>, <b>Copy Step</b></td><td>girano ogni copia sul proprio asse, la tengono in rotazione, e girano ogni copia un po' più della precedente</td></tr>
+<tr><td><b>Scene Turn</b>, <b>Scene Spin</b>, <b>Face Camera</b>, <b>Solo</b></td><td>girano intorno a tutta la scena, tengono ogni copia rivolta verso di te, e mostrano una sola copia, in primo piano</td></tr>
+<tr><td><b>Text</b>, <b>Font</b>, <b>Depth</b></td><td>parole come modello solido: che cosa dicono, il carattere, e quanto sono spesse</td></tr>
 <tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>quale ballo, a che velocità e con quanta morbidezza si muove</td></tr>
 <tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>luce e colore</td></tr>
 <tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>un palco lucido, quanto dello shader si vede nel metallo, e la luminosità dello shader</td></tr>
@@ -479,6 +579,13 @@ b { unicode-bidi: isolate }
 <li>Un materiale il cui nome contiene <code dir="ltr">screen</code> mostra la clip o lo shader.</li>
 <li>Se un file non si può leggere, il motivo compare accanto a <b>File</b>.</li>
 </ul>
+<h2>Parole e forme</h2>
+<ul>
+<li>Scegli <b>Your Words</b> nel menu Model e scrivi in <b>Text</b>. <code dir="ltr">|</code> inizia una nuova riga. <b>Font</b> prende il nome di un carattere del tuo computer.</li>
+<li><b>Shader Letters</b> sono le stesse parole, riempite con lo shader, o con la clip in <b>3Dster FX</b>.</li>
+<li>Una stella, un cuore, un anello, un fulmine, un blocco, una freccia e un esagono sono in fondo al menu.</li>
+<li>Un disegno <code dir="ltr">.svg</code> su <b>File</b> diventa una forma solida. Prima converti il suo testo in tracciati.</li>
+</ul>
 <h2>Capodanno</h2>
 <p>I sei shader del pacchetto <b>Countdown</b> contano fino alla mezzanotte di San Silvestro e poi augurano buon anno. Usano l'orologio del computer: controlla che sia giusto.</p>
 <h2>Buono a sapersi</h2>
@@ -487,6 +594,7 @@ b { unicode-bidi: isolate }
 <li><b>La prima volta:</b> uno shader che non ha mai girato su questo computer può incepparsi per un attimo. Passa una volta tutte le tue scene prima dello show, poi resta fluido.</li>
 <li><b>3Dster FX</b> ha bisogno dei due file nella stessa cartella.</li>
 <li><b>Un altro computer:</b> metti i tuoi modelli in una cartella chiamata <code dir="ltr">models</code> accanto ai due file del plugin.</li>
+<li><b>Aggiornamenti:</b> una volta al giorno 3Dster chiede a GitHub se c'è una versione più nuova. Invia solo il suo numero di versione. Come per ogni pagina, GitHub vede anche il tuo indirizzo internet. Niente viene scaricato da solo. Per disattivare il controllo, apri <b>Updates</b> e premi <b>Check: On</b>.</li>
 <li><b>Rimuoverlo:</b> elimina i due file e la cartella <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
 <li><b>Lampi:</b> 3Dster è fatto per restare sotto i tre lampi al secondo su un quarto dell'immagine. Lo controlliamo con un nostro misuratore, non con uno certificato.</li>
 </ul>
@@ -504,13 +612,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>De eerste minuut</h2>
 <ol>
-<li>Sleep <b>3Dster</b> op een lege clip. Het draait vanzelf. Zet <b>Sound From</b> op <b>External</b> en het beweegt mee met je geluidsingang. Voor muziek die in een clip van Resolume speelt, laat je het op <b>Composition</b> staan.</li>
+<li>Sleep <b>3Dster</b> op een lege clip. Het draait vanzelf. Zet <b>Sound From</b> (in de groep <b>Sound</b>) op <b>External</b> en het beweegt mee met je geluidsingang. Voor muziek die in een clip van Resolume speelt, laat je het op <b>Composition</b> staan.</li>
 <li>Druk op <b>Next Scene</b>. Elk van de 76 scènes stelt uiterlijk, licht en beweging samen in.</li>
 <li>Druk op <b>Next Model</b> voor een van de 38 modellen, of sleep je eigen 3D-bestand op <b>File</b>.</li>
 <li>Druk op <b>Next Shader</b> voor een van de 163 bewegende beelden erachter. Met <b>No Model</b> in het menu Model zie je alleen de shader.</li>
 <li>Kies het model <b>Robot</b> en de scène <b>Dance Floor</b>. Hij vindt de beat en danst.</li>
 </ol>
 <h2>De knoppen</h2>
+<p>De meeste knoppen zitten in uitklapbare groepen, zoals <b>Sound</b> en <b>Look</b>. Klik op een groep om die te openen.</p>
 <table>
 <tr><th>knop</th><th>wat hij doet</th></tr>
 <tr><td><b>Drive</b></td><td>duwt het model aan: met de hand, met een fader of met een band van het geluid</td></tr>
@@ -520,6 +629,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>, <b>Spin</b></td><td>hoe groot, en welke kant het op draait. In het midden staat Spin stil</td></tr>
 <tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>halen de vorm uit elkaar en buigen hem</td></tr>
 <tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>tot 40 kopieën, hoe ze staan, en de beat die erdoorheen loopt</td></tr>
+<tr><td><b>Object Turn</b>, <b>Object Spin</b>, <b>Copy Step</b></td><td>draaien elke kopie om haar eigen as, laten haar doordraaien, en draaien elke kopie iets verder dan de vorige</td></tr>
+<tr><td><b>Scene Turn</b>, <b>Scene Spin</b>, <b>Face Camera</b>, <b>Solo</b></td><td>gaan om de hele scène heen, houden elke kopie naar je toe gericht, en tonen één kopie alleen, vooraan</td></tr>
+<tr><td><b>Text</b>, <b>Font</b>, <b>Depth</b></td><td>woorden als massief model: wat er staat, het lettertype, en hoe dik ze zijn</td></tr>
 <tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>welke dans, hoe snel, en hoe soepel het beweegt</td></tr>
 <tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>licht en kleur</td></tr>
 <tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>een spiegelend podium, hoeveel van de shader het metaal toont, en hoe helder de shader is</td></tr>
@@ -532,6 +644,13 @@ b { unicode-bidi: isolate }
 <li>Een materiaal met <code dir="ltr">screen</code> in de naam toont de clip of de shader.</li>
 <li>Kan een bestand niet worden gelezen, dan staat de reden naast <b>File</b>.</li>
 </ul>
+<h2>Woorden en vormen</h2>
+<ul>
+<li>Kies <b>Your Words</b> in het menu Model en typ in <b>Text</b>. <code dir="ltr">|</code> begint een nieuwe regel. <b>Font</b> neemt de naam van een lettertype op je computer.</li>
+<li><b>Shader Letters</b> zijn dezelfde woorden, gevuld met de shader, of met de clip in <b>3Dster FX</b>.</li>
+<li>Een ster, een hart, een ring, een bliksemschicht, een blok, een pijl en een zeshoek staan aan het eind van het menu.</li>
+<li>Een <code dir="ltr">.svg</code>-tekening op <b>File</b> wordt een massieve vorm. Zet de tekst erin eerst om in paden.</li>
+</ul>
 <h2>Oudejaarsavond</h2>
 <p>De zes shaders van het pack <b>Countdown</b> tellen af naar middernacht op oudejaarsavond en wensen daarna een gelukkig nieuwjaar. Ze gebruiken de klok van je computer: controleer of die goed staat.</p>
 <h2>Goed om te weten</h2>
@@ -540,6 +659,7 @@ b { unicode-bidi: isolate }
 <li><b>De eerste keer:</b> een shader die nog nooit op deze computer heeft gedraaid, kan even haperen. Druk vóór de show één keer door je scènes heen, daarna loopt het soepel.</li>
 <li><b>3Dster FX</b> heeft beide bestanden in dezelfde map nodig.</li>
 <li><b>Andere computer:</b> zet je modellen in een map met de naam <code dir="ltr">models</code> naast de twee pluginbestanden.</li>
+<li><b>Updates:</b> één keer per dag vraagt 3Dster aan GitHub of er een nieuwere versie is. Het stuurt alleen zijn versienummer mee. Zoals bij elke webpagina ziet GitHub ook je internetadres. Er wordt niets vanzelf gedownload. Uitzetten: open <b>Updates</b> en druk op <b>Check: On</b>.</li>
 <li><b>Verwijderen:</b> wis beide bestanden en de map <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
 <li><b>Flitsen:</b> 3Dster is gemaakt om onder drie flitsen per seconde op een kwart van het beeld te blijven. We controleren dat met een eigen meter, niet met een gecertificeerde.</li>
 </ul>
@@ -557,13 +677,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>İlk dakika</h2>
 <ol>
-<li><b>3Dster</b>'ı boş bir klibe sürükleyin. Kendiliğinden döner. <b>Sound From</b> ayarını <b>External</b> yapın, ses girişinizle birlikte hareket eder. Müzik bir Resolume klibinde çalıyorsa <b>Composition</b> olarak bırakın.</li>
+<li><b>3Dster</b>'ı boş bir klibe sürükleyin. Kendiliğinden döner. <b>Sound From</b> (<b>Sound</b> bölümünde) ayarını <b>External</b> yapın, ses girişinizle birlikte hareket eder. Müzik bir Resolume klibinde çalıyorsa <b>Composition</b> olarak bırakın.</li>
 <li><b>Next Scene</b> düğmesine basın. 76 sahnenin her biri görünümü, ışığı ve hareketi birlikte ayarlar.</li>
 <li>38 modelden biri için <b>Next Model</b> düğmesine basın ya da kendi 3B dosyanızı <b>File</b> üzerine sürükleyin.</li>
 <li>Arkadaki 163 hareketli görüntüden biri için <b>Next Shader</b> düğmesine basın. Model menüsünde <b>No Model</b> seçilince yalnızca shader görünür.</li>
 <li><b>Robot</b> modelini ve <b>Dance Floor</b> sahnesini seçin. Ritmi bulur ve dans eder.</li>
 </ol>
 <h2>Ayarlar</h2>
+<p>Ayarların çoğu <b>Sound</b> ve <b>Look</b> gibi açılır bölümlerdedir. Açmak için bölüme tıklayın.</p>
 <table>
 <tr><th>ayar</th><th>ne yapar</th></tr>
 <tr><td><b>Drive</b></td><td>modeli iter: elle, bir fader ile ya da sesin bir bandıyla</td></tr>
@@ -573,6 +694,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>, <b>Spin</b></td><td>ne kadar büyük olduğu ve hangi yöne döndüğü. Spin ortada durur</td></tr>
 <tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>biçimi parçalar ve büker</td></tr>
 <tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>40'a kadar kopya, dizilişleri ve aralarından geçen ritim</td></tr>
+<tr><td><b>Object Turn</b>, <b>Object Spin</b>, <b>Copy Step</b></td><td>her kopyayı kendi ekseninde çevirir, sürekli döndürür ve her kopyayı bir öncekinden biraz daha fazla çevirir</td></tr>
+<tr><td><b>Scene Turn</b>, <b>Scene Spin</b>, <b>Face Camera</b>, <b>Solo</b></td><td>tüm sahnenin çevresinde döner, her kopyanın yüzünü size dönük tutar ve tek bir kopyayı önde, yalnız gösterir</td></tr>
+<tr><td><b>Text</b>, <b>Font</b>, <b>Depth</b></td><td>katı model olarak sözcükler: ne yazdığı, yazı tipi ve kalınlığı</td></tr>
 <tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>hangi dans, ne kadar hızlı ve ne kadar yumuşak</td></tr>
 <tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>ışık ve renk</td></tr>
 <tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>parlak bir sahne zemini, metalin shader'ı ne kadar yansıttığı ve shader'ın parlaklığı</td></tr>
@@ -585,6 +709,13 @@ b { unicode-bidi: isolate }
 <li>Adında <code dir="ltr">screen</code> geçen bir malzeme klibi ya da shader'ı gösterir.</li>
 <li>Bir dosya okunamazsa nedeni <b>File</b> yanında yazar.</li>
 </ul>
+<h2>Sözcükler ve şekiller</h2>
+<ul>
+<li>Model menüsünden <b>Your Words</b> seçeneğini seçin ve <b>Text</b> alanına yazın. <code dir="ltr">|</code> yeni satır başlatır. <b>Font</b> bilgisayarınızdaki bir yazı tipinin adını alır.</li>
+<li><b>Shader Letters</b> aynı sözcüklerdir; içleri shader ile, <b>3Dster FX</b> içinde ise kliple dolar.</li>
+<li>Yıldız, kalp, halka, şimşek, blok, ok ve altıgen menünün sonundadır.</li>
+<li><b>File</b> üzerine bırakılan bir <code dir="ltr">.svg</code> çizimi katı bir şekle dönüşür. Önce içindeki yazıyı yollara çevirin.</li>
+</ul>
 <h2>Yılbaşı gecesi</h2>
 <p><b>Countdown</b> paketindeki altı shader yılbaşı gecesi gece yarısına kadar geri sayar, sonra mutlu yıllar diler. Bilgisayarınızın saatini kullanırlar: doğru olduğundan emin olun.</p>
 <h2>Bilmekte yarar var</h2>
@@ -593,6 +724,7 @@ b { unicode-bidi: isolate }
 <li><b>İlk seferinde:</b> bu bilgisayarda hiç çalışmamış bir shader bir an takılabilir. Gösteriden önce sahnelerinizin hepsinden bir kez geçin, sonrasında akıcı çalışır.</li>
 <li><b>3Dster FX</b> için iki dosya da aynı klasörde olmalı.</li>
 <li><b>Başka bir bilgisayar:</b> modellerinizi iki eklenti dosyasının yanındaki <code dir="ltr">models</code> adlı klasöre koyun.</li>
+<li><b>Güncellemeler:</b> 3Dster günde bir kez GitHub'a daha yeni bir sürüm olup olmadığını sorar. Yalnızca kendi sürüm numarasını gönderir. Her web sayfasında olduğu gibi GitHub internet adresinizi de görür. Hiçbir şey kendiliğinden indirilmez. Kapatmak için <b>Updates</b> bölümünü açın ve <b>Check: On</b> düğmesine basın.</li>
 <li><b>Kaldırma:</b> iki dosyayı ve <code dir="ltr">%LOCALAPPDATA%\3Dster</code> klasörünü silin.</li>
 <li><b>Yanıp sönme:</b> 3Dster, görüntünün dörtte birinde saniyede üç parlamanın altında kalacak şekilde yapılmıştır. Bunu sertifikalı bir aletle değil, kendi ölçerimizle denetliyoruz.</li>
 </ul>
@@ -610,13 +742,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>นาทีแรก</h2>
 <ol>
-<li>ลาก <b>3Dster</b> ไปวางบนคลิปว่าง โมเดลจะหมุนเอง ตั้ง <b>Sound From</b> เป็น <b>External</b> แล้วมันจะขยับตามช่องเสียงเข้าของคุณ ถ้าเพลงเล่นอยู่ในคลิปของ Resolume ให้คงไว้ที่ <b>Composition</b></li>
+<li>ลาก <b>3Dster</b> ไปวางบนคลิปว่าง โมเดลจะหมุนเอง ตั้ง <b>Sound From</b> (ในกลุ่ม <b>Sound</b>) เป็น <b>External</b> แล้วมันจะขยับตามช่องเสียงเข้าของคุณ ถ้าเพลงเล่นอยู่ในคลิปของ Resolume ให้คงไว้ที่ <b>Composition</b></li>
 <li>กด <b>Next Scene</b> ฉากทั้ง 76 แบบจะตั้งค่ารูปลักษณ์ แสง และการเคลื่อนไหวพร้อมกัน</li>
 <li>กด <b>Next Model</b> เพื่อเลือกจาก 38 โมเดล หรือลากไฟล์ 3 มิติของคุณเองไปวางบน <b>File</b></li>
 <li>กด <b>Next Shader</b> เพื่อใส่ภาพเคลื่อนไหวหนึ่งใน 163 แบบไว้ด้านหลัง ถ้าเลือก <b>No Model</b> ในเมนู Model จะเห็นเฉพาะเชดเดอร์</li>
 <li>เลือกโมเดล <b>Robot</b> และฉาก <b>Dance Floor</b> มันจะจับจังหวะแล้วเต้น</li>
 </ol>
 <h2>ปุ่มปรับ</h2>
+<p>ปุ่มส่วนใหญ่อยู่ในกลุ่มที่พับไว้ เช่น <b>Sound</b> และ <b>Look</b> คลิกเพื่อเปิด</p>
 <table>
 <tr><th>ปุ่ม</th><th>หน้าที่</th></tr>
 <tr><td><b>Drive</b></td><td>ผลักโมเดลด้วยมือ ด้วยเฟเดอร์ หรือด้วยย่านเสียงหนึ่งย่าน</td></tr>
@@ -626,6 +759,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>, <b>Spin</b></td><td>ขนาดและทิศทางการหมุน เมื่ออยู่ตรงกลาง Spin จะหยุดนิ่ง</td></tr>
 <tr><td><b>Explode</b>, <b>Shards</b>, <b>Split</b>, <b>Twist</b>, <b>Ripple</b>, <b>Lathe</b>, <b>Hole</b></td><td>แยกชิ้นส่วนและบิดรูปทรง</td></tr>
 <tr><td><b>Copies</b>, <b>Array</b>, <b>Echo</b></td><td>สำเนาได้ถึง 40 ชิ้น วิธีจัดเรียง และจังหวะที่ไล่ผ่านทีละชิ้น</td></tr>
+<tr><td><b>Object Turn</b>, <b>Object Spin</b>, <b>Copy Step</b></td><td>หมุนสำเนาแต่ละชิ้นรอบแกนของตัวเอง ให้หมุนต่อเนื่อง และให้แต่ละชิ้นหมุนมากกว่าชิ้นก่อนเล็กน้อย</td></tr>
+<tr><td><b>Scene Turn</b>, <b>Scene Spin</b>, <b>Face Camera</b>, <b>Solo</b></td><td>หมุนรอบทั้งฉาก ให้สำเนาทุกชิ้นหันหน้าเข้าหาคุณ และแสดงเพียงชิ้นเดียวที่ด้านหน้า</td></tr>
+<tr><td><b>Text</b>, <b>Font</b>, <b>Depth</b></td><td>ตัวอักษรแบบทึบสามมิติ ข้อความ แบบอักษร และความหนา</td></tr>
 <tr><td><b>Dance</b>, <b>Play</b>, <b>Smooth</b></td><td>เต้นท่าไหน เร็วแค่ไหน และนุ่มนวลแค่ไหน</td></tr>
 <tr><td><b>Light</b>, <b>Bright</b>, <b>Gel</b>, <b>Lamps</b>, <b>Glow</b>, <b>Hue</b></td><td>แสงและสี</td></tr>
 <tr><td><b>Floor</b>, <b>Mirror</b>, <b>Level</b></td><td>พื้นเวทีเงาวับ ปริมาณเชดเดอร์ที่สะท้อนบนโลหะ และความสว่างของเชดเดอร์</td></tr>
@@ -638,6 +774,13 @@ b { unicode-bidi: isolate }
 <li>วัสดุที่มีคำว่า <code dir="ltr">screen</code> ในชื่อจะแสดงคลิปหรือเชดเดอร์</li>
 <li>ถ้าอ่านไฟล์ไม่ได้ เหตุผลจะแสดงอยู่ข้าง <b>File</b></li>
 </ul>
+<h2>ตัวอักษรและรูปทรง</h2>
+<ul>
+<li>เลือก <b>Your Words</b> ในเมนู Model แล้วพิมพ์ลงใน <b>Text</b> ใช้ <code dir="ltr">|</code> เพื่อขึ้นบรรทัดใหม่ ส่วน <b>Font</b> ให้ใส่ชื่อแบบอักษรที่มีในคอมพิวเตอร์ของคุณ</li>
+<li><b>Shader Letters</b> คือข้อความเดียวกันที่เติมด้วยเชดเดอร์ หรือเติมด้วยคลิปใน <b>3Dster FX</b></li>
+<li>ดาว หัวใจ วงแหวน สายฟ้า บล็อก ลูกศร และหกเหลี่ยม อยู่ท้ายเมนู</li>
+<li>ภาพวาด <code dir="ltr">.svg</code> ที่ใส่ใน <b>File</b> จะกลายเป็นรูปทรงทึบ ให้แปลงข้อความในภาพเป็นเส้นพาธก่อน</li>
+</ul>
 <h2>คืนส่งท้ายปีเก่า</h2>
 <p>เชดเดอร์ทั้งหกในชุด <b>Countdown</b> นับถอยหลังสู่เที่ยงคืนของวันสิ้นปี แล้วอวยพรปีใหม่ โดยใช้นาฬิกาของคอมพิวเตอร์ จึงควรตรวจว่าเวลาถูกต้อง</p>
 <h2>เรื่องน่ารู้</h2>
@@ -646,6 +789,7 @@ b { unicode-bidi: isolate }
 <li><b>ครั้งแรก:</b> เชดเดอร์ที่ยังไม่เคยทำงานบนคอมพิวเตอร์เครื่องนี้อาจสะดุดชั่วครู่ ก่อนโชว์ให้กดไล่ฉากที่จะใช้ให้ครบหนึ่งรอบ หลังจากนั้นจะลื่นไหล</li>
 <li><b>3Dster FX</b> ต้องมีไฟล์ทั้งสองอยู่ในโฟลเดอร์เดียวกัน</li>
 <li><b>ใช้กับคอมพิวเตอร์เครื่องอื่น:</b> ใส่ไฟล์โมเดลไว้ในโฟลเดอร์ชื่อ <code dir="ltr">models</code> ข้างไฟล์ปลั๊กอินทั้งสอง</li>
+<li><b>การอัปเดต:</b> 3Dster ถาม GitHub วันละครั้งว่ามีเวอร์ชันใหม่หรือไม่ โดยส่งเฉพาะหมายเลขเวอร์ชันของตัวเอง และเช่นเดียวกับเว็บเพจทั่วไป GitHub จะเห็นที่อยู่อินเทอร์เน็ตของคุณด้วย ไม่มีการดาวน์โหลดเอง หากต้องการปิด ให้เปิด <b>Updates</b> แล้วกด <b>Check: On</b></li>
 <li><b>การถอนออก:</b> ลบไฟล์ทั้งสองและโฟลเดอร์ <code dir="ltr">%LOCALAPPDATA%\3Dster</code></li>
 <li><b>แสงกะพริบ:</b> 3Dster ออกแบบให้กะพริบน้อยกว่าสามครั้งต่อวินาทีในพื้นที่หนึ่งในสี่ของภาพ เราตรวจด้วยเครื่องวัดของเราเอง ซึ่งไม่ได้ผ่านการรับรอง</li>
 </ul>
@@ -663,13 +807,14 @@ b { unicode-bidi: isolate }
 </ol>
 <h2>الدقيقة الأولى</h2>
 <ol>
-<li>اسحب <b>3Dster</b> إلى مقطع فارغ. سيدور من تلقاء نفسه. اضبط <b>Sound From</b> على <b>External</b> ليتحرك مع مدخل الصوت لديك. وإن كانت الموسيقى تُعزف في مقطع داخل Resolume فاتركه على <b>Composition</b>.</li>
+<li>اسحب <b>3Dster</b> إلى مقطع فارغ. سيدور من تلقاء نفسه. اضبط <b>Sound From</b> (في قسم <b>Sound</b>) على <b>External</b> ليتحرك مع مدخل الصوت لديك. وإن كانت الموسيقى تُعزف في مقطع داخل Resolume فاتركه على <b>Composition</b>.</li>
 <li>اضغط <b>Next Scene</b>. كل مشهد من المشاهد الـ76 يضبط المظهر والضوء والحركة معًا.</li>
 <li>اضغط <b>Next Model</b> لاختيار أحد النماذج الـ38، أو اسحب ملفك الثلاثي الأبعاد إلى <b>File</b>.</li>
 <li>اضغط <b>Next Shader</b> لوضع إحدى الصور المتحركة الـ163 في الخلفية. ومع <b>No Model</b> في قائمة Model يظهر الشيدر وحده.</li>
 <li>اختر النموذج <b>Robot</b> والمشهد <b>Dance Floor</b>. سيلتقط الإيقاع ويرقص.</li>
 </ol>
 <h2>عناصر التحكم</h2>
+<p>معظم عناصر التحكم داخل أقسام قابلة للطي، مثل <b>Sound</b> و<b>Look</b>. انقر على القسم لفتحه.</p>
 <table>
 <tr><th>العنصر</th><th>ماذا يفعل</th></tr>
 <tr><td><b>Drive</b></td><td>يدفع النموذج: باليد أو بمنزلق أو بنطاق من الصوت</td></tr>
@@ -679,6 +824,9 @@ b { unicode-bidi: isolate }
 <tr><td><b>Size</b>، <b>Spin</b></td><td>الحجم واتجاه الدوران. في الوسط يتوقف Spin</td></tr>
 <tr><td><b>Explode</b>، <b>Shards</b>، <b>Split</b>، <b>Twist</b>، <b>Ripple</b>، <b>Lathe</b>، <b>Hole</b></td><td>تفكك الشكل وتلويه</td></tr>
 <tr><td><b>Copies</b>، <b>Array</b>، <b>Echo</b></td><td>حتى 40 نسخة، وطريقة ترتيبها، والإيقاع الذي يمر عبرها</td></tr>
+<tr><td><b>Object Turn</b>، <b>Object Spin</b>، <b>Copy Step</b></td><td>تدير كل نسخة حول محورها، وتبقيها تدور، وتدير كل نسخة أكثر قليلًا من التي قبلها</td></tr>
+<tr><td><b>Scene Turn</b>، <b>Scene Spin</b>، <b>Face Camera</b>، <b>Solo</b></td><td>تدور حول المشهد كله، وتبقي كل نسخة مواجهة لك، وتعرض نسخة واحدة وحدها في الأمام</td></tr>
+<tr><td><b>Text</b>، <b>Font</b>، <b>Depth</b></td><td>كلمات على شكل نموذج مجسّم: النص المكتوب، والخط، وسماكتها</td></tr>
 <tr><td><b>Dance</b>، <b>Play</b>، <b>Smooth</b></td><td>أي رقصة، وبأي سرعة، وبأي نعومة</td></tr>
 <tr><td><b>Light</b>، <b>Bright</b>، <b>Gel</b>، <b>Lamps</b>، <b>Glow</b>، <b>Hue</b></td><td>الضوء واللون</td></tr>
 <tr><td><b>Floor</b>، <b>Mirror</b>، <b>Level</b></td><td>مسرح مصقول، ومقدار ما يعكسه المعدن من الشيدر، ومدى سطوع الشيدر</td></tr>
@@ -691,6 +839,13 @@ b { unicode-bidi: isolate }
 <li>أي خامة يحتوي اسمها على <code dir="ltr">screen</code> تعرض المقطع أو الشيدر.</li>
 <li>إذا تعذّرت قراءة ملف، يظهر السبب بجانب <b>File</b>.</li>
 </ul>
+<h2>الكلمات والأشكال</h2>
+<ul>
+<li>اختر <b>Your Words</b> من قائمة Model واكتب في <b>Text</b>. العلامة <code dir="ltr">|</code> تبدأ سطرًا جديدًا. وفي <b>Font</b> اكتب اسم خط موجود على حاسوبك.</li>
+<li><b>Shader Letters</b> هي الكلمات نفسها مملوءة بالشيدر، أو بالمقطع في <b>3Dster FX</b>.</li>
+<li>النجمة والقلب والحلقة والبرق والكتلة والسهم والشكل السداسي في آخر القائمة.</li>
+<li>رسم <code dir="ltr">.svg</code> على <b>File</b> يصبح شكلًا مجسّمًا. حوّل النص الذي فيه إلى مسارات أولًا.</li>
+</ul>
 <h2>ليلة رأس السنة</h2>
 <p>الشيدرات الستة في حزمة <b>Countdown</b> تعدّ تنازليًا حتى منتصف ليلة رأس السنة، ثم تهنئ بالعام الجديد. وهي تستخدم ساعة حاسوبك، فتأكد من أنها مضبوطة.</p>
 <h2>من المفيد أن تعرف</h2>
@@ -699,6 +854,7 @@ b { unicode-bidi: isolate }
 <li><b>في المرة الأولى:</b> قد يتعثر للحظة شيدر لم يعمل من قبل على هذا الحاسوب. مرّ على مشاهدك مرة واحدة قبل العرض، وبعدها يعمل بسلاسة.</li>
 <li><b>3Dster FX</b> يحتاج إلى الملفين في المجلد نفسه.</li>
 <li><b>حاسوب آخر:</b> ضع ملفات نماذجك في مجلد اسمه <code dir="ltr">models</code> بجانب ملفي الإضافة.</li>
+<li><b>التحديثات:</b> يسأل 3Dster موقع GitHub مرة في اليوم عن وجود إصدار أحدث. ولا يرسل إلا رقم إصداره. وكما في أي صفحة ويب، يرى GitHub أيضًا عنوانك على الإنترنت. لا يُنزَّل شيء من تلقاء نفسه. لإيقافه، افتح <b>Updates</b> واضغط <b>Check: On</b>.</li>
 <li><b>الإزالة:</b> احذف الملفين والمجلد <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
 <li><b>الوميض:</b> صُمّم 3Dster ليبقى دون ثلاث ومضات في الثانية على ربع الصورة. نتحقق من ذلك بمقياسنا الخاص، وهو غير معتمد.</li>
 </ul>

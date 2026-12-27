@@ -10,13 +10,15 @@
 
 ## The first minute
 
-1. Drag **3Dster** onto an empty clip. It turns by itself. Set **Sound From** to **External** and it moves with your sound input. For music that plays in a clip of Resolume, leave it at **Composition**.
+1. Drag **3Dster** onto an empty clip. It turns by itself. Set **Sound From** (in the fold **Sound**) to **External** and it moves with your sound input. For music that plays in a clip of Resolume, leave it at **Composition**.
 2. Press **Next Scene**. Each of the 76 scenes sets look, light and motion together.
 3. Press **Next Model** for one of 38 models, or drag your own 3D file onto **File**.
 4. Press **Next Shader** for one of 163 moving pictures behind it. With **No Model** in the Model menu you see the shader alone.
 5. Choose the model **Robot** and the scene **Dance Floor**. It finds the beat and dances.
 
 ## The knobs
+
+Most knobs are in folds, such as **Sound** and **Look**. Click a fold to open it.
 
 | knob | what it does |
 |---|---|
@@ -27,6 +29,9 @@
 | **Size**, **Spin** | how large, and which way it turns. Spin stands still in the middle |
 | **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | take the shape apart and bend it |
 | **Copies**, **Array**, **Echo** | up to 40 copies, how they stand, and the beat running through them |
+| **Object Turn**, **Object Spin**, **Copy Step** | turn every copy on its own axis, keep it turning, and turn each copy a little further than the last |
+| **Scene Turn**, **Scene Spin**, **Face Camera**, **Solo** | go round the whole scene, keep every copy facing you, and show one copy alone, up front |
+| **Text**, **Font**, **Depth** | words as a solid model: what they say, the font, and how thick they are |
 | **Dance**, **Play**, **Smooth** | which dance, how fast, and how softly it moves |
 | **Light**, **Bright**, **Gel**, **Lamps**, **Glow**, **Hue** | light and colour |
 | **Floor**, **Mirror**, **Level** | a polished stage, how much of the shader the metal shows, and how bright the shader is |
@@ -39,6 +44,13 @@
 - A material whose name contains `screen` shows the clip or the shader.
 - When a file cannot be read, the reason stands beside **File**.
 
+## Words and shapes
+
+- Choose **Your Words** in the Model menu and type into **Text**. `|` starts a new line. **Font** takes the name of a font on your computer.
+- **Shader Letters** are the same words, filled with the shader, or with the clip in **3Dster FX**.
+- A star, a heart, a ring, a bolt, a block, an arrow and a hexagon stand at the end of the menu.
+- An `.svg` drawing on **File** becomes a solid shape. Turn its text into paths first.
+
 ## New Year's Eve
 
 The six shaders of the pack **Countdown** count down to midnight on New Year's Eve and then wish a happy new year. They use the clock of your computer: check that it is right.
@@ -49,6 +61,7 @@ The six shaders of the pack **Countdown** count down to midnight on New Year's E
 - **The first time:** a shader that has never run on this computer may hitch for a moment. Press once through your scenes before the show, and it runs smoothly from then on.
 - **3Dster FX** needs both files in the same folder.
 - **Another computer:** put your model files into a folder called `models` beside the two plugin files.
+- **Updates:** once a day 3Dster asks GitHub for a newer version. It sends only its version number. As with any page, GitHub also sees your internet address. Nothing is downloaded by itself. To switch it off, open **Updates** and press **Check: On**.
 - **Removing it:** delete both files and the folder `%LOCALAPPDATA%\3Dster`.
 - **Flashes:** 3Dster is made to stay under three flashes a second over a quarter of the picture. We check this with our own meter, not with a certified one.
 

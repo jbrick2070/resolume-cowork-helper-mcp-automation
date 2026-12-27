@@ -15,7 +15,7 @@ int WINAPI wWinMain( HINSTANCE, HINSTANCE, PWSTR, int )
 {
 	int count = 0;
 	wchar_t** words = CommandLineToArgvW( GetCommandLineW(), &count );
-	std::wstring job, look, out = L"shot.png", plugins, looks, swap, press, song;
+	std::wstring job, look, out = L"shot.png", plugins, looks, swap, press, moves, song;
 	int frames = 240, width = 1920, height = 1080;
 	float drive = 0.0f, from = 0.0f;
 	for( int i = 1; i < count; ++i )
@@ -33,6 +33,8 @@ int WINAPI wWinMain( HINSTANCE, HINSTANCE, PWSTR, int )
 			song = next, ++i;
 		else if( word == L"--press" )
 			press = next, ++i;
+		else if( word == L"--move" )
+			moves = next, ++i;
 		else if( word == L"--plugins" )
 			plugins = next, ++i;
 		else if( word == L"--looks" )
@@ -91,7 +93,7 @@ int WINAPI wWinMain( HINSTANCE, HINSTANCE, PWSTR, int )
 		   : job == L"--flash"   ? Flash( library, Narrow( look ), Narrow( press ) )
 		   : job == L"--compare" ? Compare( library, looks )
 		   : job == L"--pace"    ? Pace( library, Narrow( look ), Narrow( swap ), frames, width, height, Narrow( press ) )
-		   : job == L"--film"    ? Film( library, Narrow( look ), frames, width, height, drive, from, Narrow( press ) )
+		   : job == L"--film"    ? Film( library, Narrow( look ), frames, width, height, drive, from, Narrow( press ), Narrow( moves ) )
 		   : job == L"--again"   ? Again( library, Narrow( look ), frames, width, height )
 								 : Shot( library, Narrow( look ), out, frames, width, height, drive, Narrow( press ) );
 }

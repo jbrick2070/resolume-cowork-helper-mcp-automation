@@ -1,4 +1,5 @@
 #include "Files.h"
+#include "Outline.h"
 #include <algorithm>
 #include <atomic>
 #include <filesystem>
@@ -357,6 +358,8 @@ size_t FileSize( const std::string& path )
 {
 	if( IsInside( path ) )
 		return Inside( path ).second;
+	if( IsMade( path ) )
+		return 0;
 	std::error_code failed;
 	const uintmax_t size = fs::file_size( PathOf( path ), failed );
 	return failed ? 0 : size_t( size );
@@ -442,6 +445,8 @@ std::string Stamp( const std::string& name )
 {
 	std::error_code ignored;
 	const std::string path = FileOf( name );
+	if( IsMade( path ) )
+		return {};
 	if( IsInside( path ) )//The size will do: another one comes with another plugin.
 		return "|" + std::to_string( FileSize( path ) );
 	const fs::path file = PathOf( path );

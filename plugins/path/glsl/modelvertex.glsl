@@ -20,7 +20,7 @@ flat out ivec3 edges;
 const int MOST = 40;
 layout( std140 ) uniform FrameBlock
 {
-	vec4 Tip0, Tip1, Tip2;
+	vec4 Tip0, Tip1, Tip2; // Tip0.w: how far the straight sides of words and drawings reach
 	vec4 Place[ MOST ];
 	vec4 Inst[ MOST ];
 	vec4 Late[ MOST / 4 ];
@@ -33,7 +33,8 @@ layout( std140 ) uniform FrameBlock
 	vec4 P2;   // Hole, Dot, Move.x, Move.y
 	vec4 P3;   // Dye.x, Dye.y, Swirl, Moves
 	vec4 P4;   // NeedLip, Look, Calm, the lowest height
-	vec4 P5;   // Rings of the Lathe
+	vec4 P5;   // Rings of the Lathe, how fast each object spins, how fast the scene does, Depth
+	vec4 Own[ MOST ]; // the turn of each copy about its own middle, a quaternion
 } F;
 uniform sampler2D Pose;
 uniform int Kind;           // 0 the model, 1 what casts its shadow, 2 sparks that leave it, 3 strings over it, 5 its image in the floor
@@ -66,6 +67,11 @@ mat3 about( vec3 a, float t )
 				 k * a.x * a.y - s * a.z, k * a.y * a.y + c, k * a.y * a.z + s * a.x,
 				 k * a.x * a.z + s * a.y, k * a.y * a.z - s * a.x, k * a.z * a.z + c );
 }
+
+vec3 turned( vec4 q, vec3 v ) { return v + 2.0 * cross( q.xyz, cross( q.xyz, v ) + q.w * v ); }
+
+// Words and drawings: the straight part of the sides is as long as Depth says.
+vec3 deepened( vec3 p ) { return vec3( p.xy, p.z + sign( p.z ) * min( abs( p.z ), F.Tip0.w ) * ( F.P5.w - 1.0 ) ); }
 
 vec3 chance( vec3 p )
 {
@@ -133,7 +139,7 @@ void main()
 		}
 	}
 
-	vec3 p = position, n = normal.xyz;
+	vec3 p = deepened( position ), n = normal.xyz;
 	vec3 push = vec3( 0 ), piece = vec3( 0 ), shard = vec3( 0 ), own = vec3( 0 ), seed = vec3( 0.5 );
 	bool explodes = Bend.x > 0.0, ripples = Bend.w > 0.0;
 	// What comes apart: the pieces it is made of, then plates as of a dropped vase, then dust.
@@ -142,10 +148,11 @@ void main()
 		push = smoothed.xyz;
 	if( explodes || Look == 8 )
 	{
-		piece = part.xyz * 2.0;
-		shard = plate.xyz * 2.0;
-		own = middle.xyz * 2.0;
-		seed = mix( mix( chance( piece ), chance( shard ), plates ), chance( own ), dust );
+		piece = deepened( part.xyz * 2.0 );
+		shard = deepened( plate.xyz * 2.0 );
+		own = deepened( middle.xyz * 2.0 );
+		// Not from the deepened places: Depth would throw all of it about anew with every picture.
+		seed = mix( mix( chance( part.xyz * 2.0 ), chance( plate.xyz * 2.0 ), plates ), chance( middle.xyz * 2.0 ), dust );
 		where = mix( mix( piece.y, shard.y, plates ), own.y, dust ) * 0.5 + 0.5;
 	}
 	rest = position;
@@ -267,7 +274,7 @@ void main()
 	if( Kind == 2 )
 	{
 		// Most leave from the edge of the shape: what faces us stays clear.
-		float edge = 1.0 - abs( ( Tip * mat3( inst.x, 0, -inst.y, 0, 1, 0, inst.y, 0, inst.x ) * n ).z );
+		float edge = 1.0 - abs( ( Tip * mat3( inst.x, 0, -inst.y, 0, 1, 0, inst.y, 0, inst.x ) * turned( F.Own[ gl_InstanceID ], n ) ).z );
 		if( sparkNow.x > Much * ( 0.16 + 0.9 * sparkLoud * sparkLoud ) * ( 0.35 + 0.85 * edge * edge ) )
 		{
 			gl_Position = vec4( 2, 2, 2, 1 );
@@ -294,12 +301,18 @@ void main()
 	// The copy: its own turn, its own beat. A spark keeps the turn of the moment it left.
 	vec4 stand = F.Place[ gl_InstanceID ];
 	mat3 turn = mat3( inst.x, 0, -inst.y, 0, 1, 0, inst.y, 0, inst.x );
+	vec4 self = F.Own[ gl_InstanceID ];
 	if( Kind == 2 )
+	{
 		turn = upright( -Swirl * age ) * turn;
+		p = upright( -F.P5.y * age ) * p;
+		n = upright( -F.P5.y * age ) * n;
+		Tip = Tip * upright( -F.P5.z * age );
+	}
 	float quick = inst.w;
 	vec3 stretch = vec3( 1.0 - 0.10 * quick, 1.0 + 0.22 * quick, 1.0 - 0.10 * quick );
-	p = turn * p * stretch * stand.w * ( 1.0 + 0.18 * hit );
-	vec3 tn = turn * ( n / stretch );
+	p = turn * turned( self, p ) * stretch * stand.w * ( 1.0 + 0.18 * hit );
+	vec3 tn = turn * ( turned( self, n ) / stretch );
 	n = tn * inversesqrt( max( dot( tn, tn ), 1e-12 ) );
 	p += stand.xyz * ( 1.0 + Lift.w * hit ) + Lift.xyz * hit;
 

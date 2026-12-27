@@ -213,7 +213,8 @@ static HRESULT CALLBACK Busy(HWND w, UINT what, WPARAM button, LPARAM, LONG_PTR 
 static bool Run(const vector<wstring>& homes, bool plus, bool remove)
 {
 	Job j{ &homes, plus, remove, false, nullptr };
-	TASKDIALOGCONFIG c = Dialog(remove ? L"Removing 3Dster" : L"Installing 3Dster", L"A few seconds.");
+	const wstring wait = L"A few seconds.";                                              // the dialog keeps a pointer into it
+	TASKDIALOGCONFIG c = Dialog(remove ? L"Removing 3Dster" : L"Installing 3Dster", wait);
 	c.dwFlags = TDF_SHOW_MARQUEE_PROGRESS_BAR | TDF_USE_HICON_MAIN; c.dwCommonButtons = TDCBF_OK_BUTTON; c.pfCallback = Busy; c.lpCallbackData = (LONG_PTR)&j;
 	if (FAILED(TaskDialogIndirect(&c, nullptr, nullptr, nullptr))) j.ok = remove ? Remove(homes) : Install(homes, plus);
 	return j.ok;
@@ -263,7 +264,7 @@ int WINAPI wWinMain(HINSTANCE module, HINSTANCE, PWSTR, int)
 	if (remove) Say(L"3Dster is removed", L"Your shows and the Plus Pack are still there.");
 	else
 	{
-		wstring next = L"1. Start Resolume.\n2. Look for 3Dster under Sources and drag it onto an empty clip.\n3. Does your music come from the sound input? Set Sound From to External.";
+		wstring next = L"1. Start Resolume.\n2. Look for 3Dster under Sources and drag it onto an empty clip.\n3. Does your music come from the sound input? Open the fold Sound and set Sound From to External.";
 		if (plus) next += L"\n\nPlus Pack: open the composition \"3Dster Plus Pack\". Under Shortcuts, Edit MIDI, choose \"APC 40 MK II - 3Dster Plus Pack\".";
 		Say(L"3Dster is installed", next + L"\n\n<a href=\"" + kPage + L"#how\">Watch the how-to film</a>    <a href=\"" + kPage + L"guide.html\">Read the guide</a>");
 	}

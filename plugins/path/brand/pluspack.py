@@ -2,11 +2,13 @@
 
 The two plugin files come out of the tested package, so both downloads hold the same bytes."""
 import os
+import re
 import sys
 import zipfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-PACKAGE = os.path.join(ROOT, "plugins", "path", "brand", "out", "3Dster-1.0.0-win64.zip")
+VERSION = re.search(r"set\(DSTER_VERSION ([\d.]+)\)", open(os.path.join(ROOT, "plugins", "path", "CMakeLists.txt"), encoding="utf-8").read())[1]
+PACKAGE = os.path.join(ROOT, "plugins", "path", "brand", "out", "3Dster-%s-win64.zip" % VERSION)
 PACK = os.path.join(ROOT, "packs", "3dster-plus-pack")
 if not os.path.isdir(PACK):
     PACK = os.path.join(ROOT, "beta", "3dster-plus-pack")                 # in the public repository

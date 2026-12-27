@@ -6,7 +6,7 @@ project(Path CXX)
 if(WIN32)
 	enable_language(RC)
 endif()
-set(DSTER_VERSION 1.0.0) # Of 3Dster. The zip takes it from here, too.
+set(DSTER_VERSION 1.1.0) # Of 3Dster. The zip takes it from here, too.
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -53,7 +53,10 @@ foreach(LINE ${LINES})
 	if(NOT LARGER)
 		set(LARGER 1.0)
 	endif()
-	if(EXISTS ${BUILT_IN}/${CMAKE_MATCH_1}.glb)
+	string(SUBSTRING "${LINE}" 0 1 FIRST)
+	if(FIRST STREQUAL "=") # Words and shapes: they are made, not read.
+		string(APPEND MENU "\t{ \"${CMAKE_MATCH_1}\", \"${CMAKE_MATCH_2}\", ${CMAKE_MATCH_3}f, ${CMAKE_MATCH_4}f, \"${CMAKE_MATCH_5}\", ${LARGER}f },\n")
+	elseif(EXISTS ${BUILT_IN}/${CMAKE_MATCH_1}.glb)
 		string(APPEND MENU "\t{ \"${CMAKE_MATCH_1}\", \"${CMAKE_MATCH_2}\", ${CMAKE_MATCH_3}f, ${CMAKE_MATCH_4}f, \"${CMAKE_MATCH_5}\", ${LARGER}f },\n")
 		string(APPEND RESOURCES "${CMAKE_MATCH_1} GLB \"${BUILT_IN}/${CMAKE_MATCH_1}.glb\"\n")
 		list(APPEND MODEL_FILES ${BUILT_IN}/${CMAKE_MATCH_1}.glb)
@@ -90,10 +93,10 @@ if(APPLE)
 			list(APPEND INSIDE ${MODEL_FILES})
 		endif()
 		set_source_files_properties(${INSIDE} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-		add_library(${PLUGIN} MODULE src/PathModel.cpp src/PathPlugin.cpp src/Model.cpp src/Foreign.cpp src/Files.cpp src/Blocks.cpp src/Cooked.cpp ${SDK_FILES} ${INSIDE})
+		add_library(${PLUGIN} MODULE src/PathModel.cpp src/PathPlugin.cpp src/Model.cpp src/Foreign.cpp src/Outline.cpp src/Files.cpp src/Blocks.cpp src/Cooked.cpp src/Update.cpp ${SDK_FILES} ${INSIDE})
 		target_include_directories(${PLUGIN} PRIVATE ${SDK} ${CMAKE_CURRENT_BINARY_DIR})
 		target_compile_definitions(${PLUGIN} PRIVATE GL_SILENCE_DEPRECATION PATH_VERSION="${DSTER_VERSION}")
-		target_link_libraries(${PLUGIN} PRIVATE PathFormats "-framework OpenGL" "-framework Accelerate" "-framework ImageIO" "-framework CoreGraphics" "-framework CoreFoundation"
+		target_link_libraries(${PLUGIN} PRIVATE PathFormats "-framework OpenGL" "-framework Accelerate" "-framework ImageIO" "-framework CoreGraphics" "-framework CoreText" "-framework CoreFoundation" "-framework CoreServices" curl
 			-Wl,-exported_symbol,_plugMain -Wl,-exported_symbol,_SetLogCallback -Wl,-dead_strip) # Whatever else is seen from outside, macOS would share between our two bundles.
 		set_target_properties(${PLUGIN} PROPERTIES BUNDLE TRUE BUNDLE_EXTENSION bundle LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin
 			MACOSX_BUNDLE_INFO_PLIST ${CMAKE_CURRENT_SOURCE_DIR}/src/Info.plist.in MACOSX_BUNDLE_GUI_IDENTIFIER io.github.jbrick2070.${PLUGIN}
@@ -111,9 +114,9 @@ if(APPLE)
 	target_link_libraries(PathTest PRIVATE objc "-framework OpenGL" "-framework ImageIO" "-framework CoreGraphics" "-framework CoreFoundation")
 	configure_file(looks.txt bin/looks.txt COPYONLY)
 	# Reads 3D files without drawing them: tools/formats/test.py. Not built unless asked for.
-	add_executable(PathRead EXCLUDE_FROM_ALL player/Read.cpp src/Model.cpp src/Foreign.cpp src/Files.cpp src/Blocks.cpp)
+	add_executable(PathRead EXCLUDE_FROM_ALL player/Read.cpp src/Model.cpp src/Foreign.cpp src/Outline.cpp src/Files.cpp src/Blocks.cpp)
 	target_compile_definitions(PathRead PRIVATE GL_SILENCE_DEPRECATION)
-	target_link_libraries(PathRead PRIVATE PathFormats "-framework OpenGL" "-framework Accelerate" "-framework ImageIO" "-framework CoreGraphics" "-framework CoreFoundation")
+	target_link_libraries(PathRead PRIVATE PathFormats "-framework OpenGL" "-framework Accelerate" "-framework ImageIO" "-framework CoreGraphics" "-framework CoreText" "-framework CoreFoundation")
 	set_target_properties(PathTest PathRead PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/bin)
 	return()
 endif()
@@ -145,8 +148,8 @@ endforeach()
 set_target_properties(PathModel PROPERTIES OUTPUT_NAME 3Dster) # The effect looks for the models in a file of this name.
 set_target_properties(PathModelFX PROPERTIES OUTPUT_NAME 3DsterFX)
 foreach(PLUGIN Model ModelFX)
-	target_sources(Path${PLUGIN} PRIVATE src/Model.cpp src/Foreign.cpp src/Files.cpp src/Blocks.cpp src/Cooked.cpp)
-	target_link_libraries(Path${PLUGIN} PRIVATE PathFormats)
+	target_sources(Path${PLUGIN} PRIVATE src/Model.cpp src/Foreign.cpp src/Outline.cpp src/Files.cpp src/Blocks.cpp src/Cooked.cpp src/Update.cpp)
+	target_link_libraries(Path${PLUGIN} PRIVATE PathFormats winhttp shell32 ole32)
 endforeach()
 target_sources(PathPicture PRIVATE src/Files.cpp)
 target_sources(PathModel PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/built_in.rc)
@@ -159,7 +162,7 @@ target_link_libraries(PathPlayer PRIVATE ${GLEW}/lib/Release/x64/glew32s.lib ope
 add_custom_command(TARGET PathPlayer POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_CURRENT_SOURCE_DIR}/looks.txt $<TARGET_FILE_DIR:PathPlayer>)
 
 # Reads 3D files without drawing them: tools/formats/test.py. Not built unless asked for.
-add_executable(PathRead EXCLUDE_FROM_ALL player/Read.cpp src/Model.cpp src/Foreign.cpp src/Files.cpp src/Blocks.cpp)
+add_executable(PathRead EXCLUDE_FROM_ALL player/Read.cpp src/Model.cpp src/Foreign.cpp src/Outline.cpp src/Files.cpp src/Blocks.cpp)
 target_link_libraries(PathRead PRIVATE PathFormats)
 target_compile_definitions(PathRead PRIVATE NOMINMAX UNICODE _UNICODE)
 

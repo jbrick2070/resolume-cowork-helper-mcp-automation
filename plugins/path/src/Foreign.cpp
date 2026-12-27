@@ -1,5 +1,6 @@
 #include "Foreign.h"
 #include "Files.h"
+#include "Outline.h"
 #include "../third_party/cgltf.h"
 #include "../third_party/meshoptimizer/meshoptimizer.h"
 #include "../third_party/ufbx/ufbx.h"
@@ -709,6 +710,62 @@ std::vector< char > FromStl( const std::vector< char >& bytes, std::string& erro
 	return out.Finish( ",\"scene\":0,\"scenes\":[{\"nodes\":[0]}],\"nodes\":[{\"mesh\":0}],\"meshes\":[{\"primitives\":[" + part + "]}],\"materials\":[{\"pbrMetallicRoughness\":{\"baseColorFactor\":[0.8,0.8,0.8,1],\"metallicFactor\":0,\"roughnessFactor\":0.4}}]" );
 }
 
+std::vector< char > FromDrawing( const Drawing& drawing, float* core, std::string& error )
+{
+	float straight = 0.0f;
+	std::vector< Solid > solids = error.empty() ? Thick( drawing, straight, error ) : std::vector< Solid >();
+	if( !error.empty() )
+		return {};
+	if( core )
+		*core = straight;
+	Glb out;
+	std::string nodes, meshes, materials, list;
+	std::map< std::string, int > known;
+	int count = 0;
+	for( Solid& solid : solids )
+	{
+		const Flat& f = *solid.from;
+		const auto number = [ & ]( const std::string& name, const float* colour ) {
+			const std::string material = "{\"name\":" + Quoted( name.data(), name.size() ) + ",\"pbrMetallicRoughness\":{\"baseColorFactor\":[" + Number( Light( colour[ 0 ] ) ) + "," + Number( Light( colour[ 1 ] ) ) + "," + Number( Light( colour[ 2 ] ) ) + ",1],\"metallicFactor\":0,\"roughnessFactor\":0.35}}";
+			const auto place = known.emplace( material, int( known.size() ) );
+			if( place.second )
+				materials += ( materials.empty() ? "" : "," ) + material;
+			return place.first->second;
+		};
+		std::vector< Point > corners( solid.corners.size() );
+		for( size_t i = 0; i < corners.size(); ++i )
+		{
+			std::memset( &corners[ i ], 0, sizeof( Point ) );
+			for( int c = 0; c < 3; ++c )
+				corners[ i ].at[ c ] = solid.corners[ i ].at[ c ] + 0.0f, corners[ i ].normal[ c ] = solid.corners[ i ].normal[ c ] + 0.0f;
+			corners[ i ].uv[ 0 ] = solid.corners[ i ].uv[ 0 ], corners[ i ].uv[ 1 ] = solid.corners[ i ].uv[ 1 ];
+		}
+		const std::string comma = count ? "," : "";
+		//Words have to be read in front of anything: a bright face, dark sides and a dark edge.
+		std::string pieces;
+		if( drawing.letter > 0.0 )
+		{
+			std::vector< Point > face, side;
+			for( size_t i = 0; i + 2 < corners.size(); i += 3 )
+			{
+				const auto flat = [ & ]( size_t k ) { return std::fabs( corners[ k ].normal[ 2 ] ) > 0.9999f; };
+				auto& to = flat( i ) && flat( i + 1 ) && flat( i + 2 ) ? face : side;
+				to.insert( to.end(), corners.begin() + i, corners.begin() + i + 3 );
+			}
+			static const float dark[ 3 ] = { 0.16f, 0.16f, 0.17f };
+			pieces = Primitive( out, side, true, false, false, number( "edge", dark ) );
+			if( !face.empty() )
+				pieces = Primitive( out, face, true, false, false, number( f.name, f.colour ) ) + "," + pieces;
+		}
+		else
+			pieces = Primitive( out, corners, true, false, false, number( f.name, f.colour ) );
+		meshes += comma + "{\"primitives\":[" + pieces + "]}";
+		nodes += comma + "{\"mesh\":" + std::to_string( count ) + "}";
+		list += comma + std::to_string( count++ );
+	}
+	return out.Finish( ",\"scene\":0,\"scenes\":[{\"nodes\":[" + list + "]}],\"nodes\":[" + nodes + "],\"meshes\":[" + meshes + "],\"materials\":[" + materials + "]" );
+}
+
 /// A cgltf structure that lives as long as `held` does.
 template< class T >
 T* Keep( std::deque< std::vector< char > >& held )
@@ -845,8 +902,10 @@ std::vector< fs::path > Homes( const fs::path& model )
 	return all;
 }
 
-std::vector< char > AsGlb( const std::string& path, std::vector< char > bytes, std::string& error )
+std::vector< char > AsGlb( const std::string& path, std::vector< char > bytes, std::string& error, float* core )
 {
+	if( IsMade( path ) )
+		return FromDrawing( Made( path, error ), core, error );
 	if( bytes.size() < 4 || std::memcmp( bytes.data(), "glTF", 4 ) == 0 || IsInside( path ) )
 		return bytes;
 	const std::string kind = Lower( PathOf( path ).extension().u8string() );
@@ -856,6 +915,8 @@ std::vector< char > AsGlb( const std::string& path, std::vector< char > bytes, s
 			return FromFbxOrObj( path, bytes, kind == ".obj", error );
 		if( kind == ".stl" )
 			return FromStl( bytes, error );
+		if( kind == ".svg" )
+			return FromDrawing( ReadSvg( std::string( bytes.begin(), bytes.end() ), error ), core, error );
 	}
 	catch( const std::exception& )//No room for it.
 	{

@@ -41,7 +41,7 @@ static std::wstring Wide( const std::string& text )
 
 int main( int count, char** words )
 {
-	std::string job, look, out = "shot.png", plugins, looks, swap, press, song;
+	std::string job, look, out = "shot.png", plugins, looks, swap, press, moves, song;
 	int frames = 240, width = 1920, height = 1080;
 	float drive = 0.0f, from = 0.0f;
 	for( int i = 1; i < count; ++i )
@@ -59,6 +59,8 @@ int main( int count, char** words )
 			song = next, ++i;
 		else if( word == "--press" )
 			press = next, ++i;
+		else if( word == "--move" )
+			moves = next, ++i;
 		else if( word == "--plugins" )
 			plugins = next, ++i;
 		else if( word == "--looks" )
@@ -116,7 +118,7 @@ int main( int count, char** words )
 		   : job == "--flash"   ? Flash( library, look, press )
 		   : job == "--compare" ? Compare( library, Wide( looks ) )
 		   : job == "--pace"    ? Pace( library, look, swap, frames, width, height, press )
-		   : job == "--film"    ? Film( library, look, frames, width, height, drive, from, press )
+		   : job == "--film"    ? Film( library, look, frames, width, height, drive, from, press, moves )
 		   : job == "--again"   ? Again( library, look, frames, width, height )
 								: Shot( library, look, Wide( out ), frames, width, height, drive, press );
 }

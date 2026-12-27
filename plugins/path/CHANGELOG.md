@@ -3,6 +3,23 @@
 A show made with one version opens in every later one: names of knobs stay, and new shaders, models and scenes only ever come at the
 end of their menus.
 
+## 1.1.0
+
+Asked for by a user: turn an object on its own axis, and make words and shapes solid.
+
+- **Object** (new fold): Object Turn, Object Tilt, Object Roll and Object Spin turn every copy on its own axis. Copy Step turns each copy
+  a little further than the one before. Pivot tips it from its middle or from its feet
+- **View** (new fold): Scene Turn and Scene Spin go round the whole scene. Face Camera keeps every copy looking at you. Solo shows one copy alone, in front
+- **Words** (new fold): type into Text and it becomes a solid model. `|` starts a new line, Font takes the name of an installed font, Depth makes it
+  thinner or thicker while it plays. The sides are dark, so words can be read in front of anything. Arabic, Hebrew, Thai, Hindi, Chinese, Japanese and
+  Korean words work, too
+- Nine new entries at the end of the Model menu: Your Words, Shader Letters, Star, Heart, Ring, Bolt, Block, Arrow, Hexagon
+- Your own `.svg` drawings on File, as solid shapes
+- Sound and Look are folds now, so the panel is shorter
+- **Updates** (new fold): once a day 3Dster asks GitHub whether there is a newer version. If there is, a button appears that opens the page; nothing
+  is downloaded by itself. Only the version number is sent, and GitHub sees the internet address, as with any page. "Check: On" switches it off
+  in every show
+
 ## 1.0.0
 
 The first release: the source 3Dster and the effect 3Dster FX.

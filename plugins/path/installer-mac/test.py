@@ -4,6 +4,7 @@ import concurrent.futures
 import glob
 import hashlib
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -11,7 +12,8 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "brand", "out")
-DMG = sys.argv[1] if len(sys.argv) > 1 else sorted(glob.glob(os.path.join(OUT, "3Dster-*-mac.dmg")))[-1]
+VERSION = re.search(r"set\(DSTER_VERSION ([\d.]+)\)", open(os.path.join(ROOT, "CMakeLists.txt"), encoding="utf-8").read())[1]
+DMG = sys.argv[1] if len(sys.argv) > 1 else os.path.join(OUT, "3Dster-%s-mac.dmg" % VERSION)
 TOP = tempfile.mkdtemp(prefix="3dster_setup_")
 DISK = os.path.join(TOP, "disk")
 APP = os.path.join(DISK, "Install 3Dster.app")

@@ -1,5 +1,6 @@
 #include "Model.h"
 #include "Foreign.h"
+#include "Outline.h"
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -1088,9 +1089,14 @@ void Slice( std::vector< Corner >& corners, V3 axis, float length, size_t& spare
 void Face( Model::Batch& b, const std::vector< Model::Vertex >& vertices )
 {
 	V3 n;
+	float area = 0.0f;
 	for( size_t i = b.first; i + 2 < vertices.size(); i += 3 )
-		n = n + Cross( Of( vertices[ i + 1 ].position ) - Of( vertices[ i ].position ), Of( vertices[ i + 2 ].position ) - Of( vertices[ i ].position ) );
-	n = Length( n ) > 1e-9f ? Unit( n ) : V3{ 0, 0, 1 };
+	{
+		const V3 one = Cross( Of( vertices[ i + 1 ].position ) - Of( vertices[ i ].position ), Of( vertices[ i + 2 ].position ) - Of( vertices[ i ].position ) );
+		n = n + one, area += Length( one );
+	}
+	//Letters have a front and a back that cancel out. What rounding leaves of that says nothing.
+	n = Length( n ) > std::max( 1e-9f, 1e-4f * area ) ? Unit( n ) : V3{ 0, 0, 1 };
 	const V3 across = Unit( std::fabs( n.y ) > 0.95f ? V3{ 1, 0, 0 } : Cross( V3{ 0, 1, 0 }, n ) ), up = Cross( n, across );
 	float low[ 2 ] = { 1e30f, 1e30f }, high[ 2 ] = { -1e30f, -1e30f };
 	for( size_t i = b.first; i < vertices.size(); ++i )
@@ -1257,6 +1263,7 @@ void Reading::Finish()
 	model.axis[ 3 ] = length;
 	model.fit.m[ 0 ] = model.fit.m[ 5 ] = model.fit.m[ 10 ] = s;
 	Put( model.fit.m + 12, centre * -s );
+	model.core *= s;
 
 	//What moves is stored where it stands at rest, and a mesh as one piece: placed by the joint that carries most of it, since
 	//several joints whose rest pose is not the one they were tied to the mesh in would mix it out of shape for good.
@@ -1399,12 +1406,34 @@ void Model::Stand()
 	for( int d = 0; d < many; ++d )
 	{
 		float lowest = 1e9f;
+		//The furthest place in each of 128 directions, spread evenly.
+		static const int kWays = 128;
+		static const std::vector< V3 >& ways = *new std::vector< V3 >( [] {
+			std::vector< V3 > all;
+			for( int i = 0; i < kWays; ++i )
+			{
+				const float y = 1.0f - 2.0f * ( i + 0.5f ) / kWays, q = std::sqrt( 1.0f - y * y );
+				all.push_back( { q * std::cos( 2.399963f * i ), y, q * std::sin( 2.399963f * i ) } );
+			}
+			return all;
+		}() );
+		std::vector< float > reach( kWays, -1e9f );
+		brim[ d ].assign( kWays, { 0.0f, 0.0f, 0.0f } );
 		for( int moment = 0; moment < ( dances.empty() ? 1 : 16 ); ++moment )
 		{
 			const std::vector< M4 > bones = dances.empty() ? std::vector< M4 >() : Pose( d, dances[ d ].seconds * moment / 16.0 );
 			for( size_t i = 0; i < vertices.size(); i += step )
-				if( const float high = placed( i, bones ).y; std::isfinite( high ) )
-					lowest = std::min( lowest, high );
+			{
+				const V3 p = placed( i, bones );
+				if( !std::isfinite( p.x + p.y + p.z ) )
+					continue;
+				lowest = std::min( lowest, p.y );
+				if( dances.empty() && i % std::max< size_t >( 1, vertices.size() / 60000 ) )
+					continue;
+				for( int w = 0; w < kWays; ++w )
+					if( const float out = p.x * ways[ w ].x + p.y * ways[ w ].y + p.z * ways[ w ].z; out > reach[ w ] )
+						reach[ w ] = out, brim[ d ][ w ] = { p.x, p.y, p.z };
+			}
 		}
 		foot[ d ] = lowest < 1e8f ? lowest : -1.0f;
 	}
@@ -1416,16 +1445,27 @@ void Model::Stand()
 	thread = float( all );
 }
 
+float Model::Lowest( int dance, float x, float y, float z ) const
+{
+	if( y > 0.99999f )
+		return foot[ dance ];
+	float low = 0.0f;
+	for( const auto& p : brim[ dance ] )
+		low = std::min( low, p[ 0 ] * x + p[ 1 ] * y + p[ 2 ] * z );
+	return low;
+}
+
 std::shared_ptr< Model > LoadModel( const std::string& path, bool forCrowd )
 {
 	auto model = std::make_shared< Model >();
-	std::vector< char > bytes = ReadFileBytes( path );
-	if( bytes.empty() )
+	const bool made = IsMade( path );
+	std::vector< char > bytes = made ? std::vector< char >() : ReadFileBytes( path );
+	if( bytes.empty() && !made )
 	{
 		model->error = "cannot be read";
 		return model;
 	}
-	bytes = AsGlb( path, std::move( bytes ), model->error );
+	bytes = AsGlb( path, std::move( bytes ), model->error, &model->core );
 	if( !model->error.empty() )
 		return model;
 	cgltf_options options = {};
@@ -1433,7 +1473,7 @@ std::shared_ptr< Model > LoadModel( const std::string& path, bool forCrowd )
 	cgltf_data* data = nullptr;
 	Unpacked held;
 	if( cgltf_parse( &options, bytes.data(), bytes.size(), &data ) != cgltf_result_success )
-		model->error = "is not a 3D file it can read (use .glb, .gltf, .fbx, .obj or .stl)";
+		model->error = "is not a 3D file it can read (use .glb, .gltf, .fbx, .obj, .stl or .svg)";
 	else if( cgltf_load_buffers( &options, data, path.c_str() ) != cgltf_result_success )
 		model->error = "keeps its data in another file (a .bin) that is not beside it";
 	else if( cgltf_validate( data ) != cgltf_result_success || !Unpack( data, held ) )

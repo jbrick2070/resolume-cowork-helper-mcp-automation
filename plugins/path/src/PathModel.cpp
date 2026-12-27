@@ -3,6 +3,7 @@
 #include "Cooked.h"
 #include "Ears.h"
 #include "Steps.h"
+#include "Update.h"
 #include "built_in.h"
 //The shaders that can stand behind the model. Each of these files ends by registering its class: here only the classes are wanted.
 #pragma push_macro( "PATH_PLUGIN" )
@@ -33,7 +34,7 @@ const bool kOnto = true;///< An effect: the model stands in front of the clip it
 const bool kOnto = false;
 #endif
 
-enum Knob { kDrive, kMusic, kListen, kFrom, kScene, kNextScene, kModel, kNextModel, kBehind, kNextBehind, kAuto, kLook, kSkin, kSize, kSpin, kTurn, kTilt, kRoll, kMoveX, kMoveY, kLens, kExplode, kShards, kSplit, kTwist, kRipple, kLathe, kHole, kSparks, kStrings, kCopies, kArray, kSpread, kEcho, kSmooth, kPlay, kDance, kLight, kBright, kGel, kLamps, kGlow, kHue, kTint, kLine, kScan, kFloor, kMirror, kInk, kLevel, kKnobs };
+enum Knob { kDrive, kMusic, kListen, kFrom, kScene, kNextScene, kModel, kNextModel, kBehind, kNextBehind, kAuto, kLook, kSkin, kSize, kSpin, kTurn, kTilt, kRoll, kMoveX, kMoveY, kLens, kExplode, kShards, kSplit, kTwist, kRipple, kLathe, kHole, kSparks, kStrings, kCopies, kArray, kSpread, kEcho, kSmooth, kPlay, kDance, kLight, kBright, kGel, kLamps, kGlow, kHue, kTint, kLine, kScan, kFloor, kMirror, kInk, kLevel, kFile, kOwnTurn, kOwnTilt, kOwnRoll, kOwnSpin, kStep, kPivot, kOrbit, kOrbitSpin, kFace, kSolo, kWords, kFont, kDepth, kAsk, kGet, kKnobs };
 
 /// What can stand behind the model: one of the generators of the other Path plugins, with its knobs set.
 struct Backdrop
@@ -316,6 +317,8 @@ const std::vector< Scene >& Scenes()
 	return all;
 }
 
+const char kFirstWords[] = "3Dster";
+
 std::vector< PathPlugin::Param > Knobs()
 {
 	std::vector< std::string > scenes = { "Own" }, models = { "My File", "No Model" }, behind = { kOnto ? "Clip" : "Nothing" };
@@ -331,18 +334,34 @@ std::vector< PathPlugin::Param > Knobs()
 		p.isButton = true;
 		return p;
 	};
-	PathPlugin::Param from = { "Sound From", 0.0f };
+	const auto text = []( const char* name, const char* start ) {
+		PathPlugin::Param p = { name, 0.0f, {}, false, "Words" };
+		p.isText = true;
+		p.text = start;
+		return p;
+	};
+	//Not a switch: a show or a preset would keep that, and turn it on again where somebody has turned it off.
+	PathPlugin::Param ask = button( "Update Check" );
+	ask.group = "Updates";
+	PathPlugin::Param from = { "Sound From", 0.0f }, file = { "File", 0.0f };
 	from.isSound = true;
+	from.group = "Sound";
+	file.files = { "glb", "gltf", "fbx", "obj", "stl", "svg" };
+	//Only what is reached for all the time stays in the open: the rest is in folds, and a show does not save which.
+	//A saved show finds a knob by its name and a menu entry by its number: new ones only ever go to the end.
 	return {
-		{ "Drive", 0.0f }, { "Music", 0.6f }, { "Listen To", 0.0f, { "Bass", "Mids", "Highs", "Everything" } }, from, { "Scene", 0.0f, scenes }, button( "Next Scene" ), { "Model", 0.0f, models }, button( "Next Model" ), { "Shader", 0.0f, behind }, button( "Next Shader" ), { "Auto", 0.0f, { "Off", "Shaders In Pack", "All Shaders", "Models", "Scenes" } },
-		{ "Look", 0.0f, { "Real", "Clay", "Blueprint", "Hologram", "Wire", "Gold", "Chrome", "Pearl", "Points", "Glass", "Strings" } }, { "Skin", 0.0f, { "Its Own", "Chladni", "Standing Wave", "Turing", "Wing Cells", "Oscilloscope", "Magnetic Flux", "Record Grooves", "Interference", "Spectrogram", "Circuit", "Quasicrystal", "Flow Lines" } },
-		{ "Size", 0.5f }, { "Spin", 0.55f },
+		{ "Drive", 0.0f }, { "Music", 0.6f, {}, false, "Sound" }, { "Listen To", 0.0f, { "Bass", "Mids", "Highs", "Everything" }, false, "Sound" }, from, { "Scene", 0.0f, scenes }, button( "Next Scene" ), { "Model", 0.0f, models }, button( "Next Model" ), { "Shader", 0.0f, behind }, button( "Next Shader" ), { "Auto", 0.0f, { "Off", "Shaders In Pack", "All Shaders", "Models", "Scenes" } },
+		{ "Look", 0.0f, { "Real", "Clay", "Blueprint", "Hologram", "Wire", "Gold", "Chrome", "Pearl", "Points", "Glass", "Strings" }, false, "Look" }, { "Skin", 0.0f, { "Its Own", "Chladni", "Standing Wave", "Turing", "Wing Cells", "Oscilloscope", "Magnetic Flux", "Record Grooves", "Interference", "Spectrogram", "Circuit", "Quasicrystal", "Flow Lines" }, false, "Look" },
+		{ "Size", 0.5f, {}, false, "Look" }, { "Spin", 0.55f, {}, false, "Look" },
 		{ "Turn", 0.5f, {}, false, "Place" }, { "Tilt", 0.5f, {}, false, "Place" }, { "Roll", 0.5f, {}, false, "Place" }, { "Move X", 0.5f, {}, false, "Place" }, { "Move Y", 0.5f, {}, false, "Place" }, { "Lens", 0.2f, {}, false, "Place" },
 		{ "Explode", 0.0f, {}, false, "Shape" }, { "Shards", 0.0f, {}, false, "Shape" }, { "Split", 0.0f, {}, false, "Shape" }, { "Twist", 0.5f, {}, false, "Shape" }, { "Ripple", 0.0f, {}, false, "Shape" }, { "Lathe", 0.0f, {}, false, "Shape" }, { "Hole", 0.0f, {}, false, "Shape" }, { "Sparks", 0.0f, {}, false, "Shape" }, { "Strings", 0.0f, {}, false, "Shape" },
 		{ "Copies", 0.0f, {}, false, "Copies" }, { "Array", 0.0f, { "Ring", "Row", "Grid", "Tunnel", "Swarm" }, false, "Copies" }, { "Spread", 0.5f, {}, false, "Copies" }, { "Echo", 0.35f, {}, false, "Copies" },
 		{ "Smooth", 0.3f, {}, false, "Motion" }, { "Play", 0.5f, {}, false, "Motion" }, { "Dance", 0.0f, { "1", "2", "3", "4", "5", "6", "7", "8" }, false, "Motion" },
 		{ "Light", 0.35f, {}, false, "Light" }, { "Bright", 0.5f, {}, false, "Light" }, { "Gel", 0.0f, {}, false, "Light" }, { "Lamps", 0.0f, {}, false, "Light" }, { "Glow", 0.3f, {}, false, "Light" }, { "Hue", 0.55f, {}, false, "Light" }, { "Tint", 0.0f, {}, false, "Light" }, { "Line", 0.35f, {}, false, "Light" }, { "Scan", 0.0f, {}, false, "Light" },
-		{ "Floor", 0.0f, {}, false, "Stage" }, { "Mirror", 0.6f, {}, false, "Stage" }, { "Shader Color", 0.5f, {}, false, "Stage" }, { "Level", 1.0f, {}, false, "Stage" } };
+		{ "Floor", 0.0f, {}, false, "Stage" }, { "Mirror", 0.6f, {}, false, "Stage" }, { "Shader Color", 0.5f, {}, false, "Stage" }, { "Level", 1.0f, {}, false, "Stage" }, file,
+		{ "Object Turn", 0.5f, {}, false, "Object" }, { "Object Tilt", 0.5f, {}, false, "Object" }, { "Object Roll", 0.5f, {}, false, "Object" }, { "Object Spin", 0.5f, {}, false, "Object" }, { "Copy Step", 0.5f, {}, false, "Object" }, { "Pivot", 0.0f, { "Middle", "Feet" }, false, "Object" },
+		{ "Scene Turn", 0.5f, {}, false, "View" }, { "Scene Spin", 0.5f, {}, false, "View" }, { "Face Camera", 0.0f, {}, true, "View" }, { "Solo", 0.0f, {}, true, "View" },
+		text( "Text", kFirstWords ), text( "Font", "" ), { "Depth", 0.35f, {}, false, "Words" }, ask, button( "Get Update" ) };
 }
 
 enum Arrays { kRing, kRow, kGrid, kTunnel, kSwarm };
@@ -357,6 +376,26 @@ const int kShadow = 1024;                   ///< Pixels along the side of a shad
 const float kPi = 3.14159265f;
 
 struct F3 { float x, y, z; };
+/// A turn in space, as a quaternion.
+struct Turned { float x, y, z, w; };
+inline Turned operator*( const Turned& a, const Turned& b )
+{
+	return { a.w * b.x + a.x * b.w + a.y * b.z - a.z * b.y, a.w * b.y - a.x * b.z + a.y * b.w + a.z * b.x, a.w * b.z + a.x * b.y - a.y * b.x + a.z * b.w, a.w * b.w - a.x * b.x - a.y * b.y - a.z * b.z };
+}
+inline Turned About( int axis, float angle )
+{
+	const float s = std::sin( 0.5f * angle );
+	return { axis == 0 ? s : 0.0f, axis == 1 ? s : 0.0f, axis == 2 ? s : 0.0f, std::cos( 0.5f * angle ) };
+}
+inline Turned Back( const Turned& q ) { return { -q.x, -q.y, -q.z, q.w }; }
+/// From one to the other, the short way round.
+inline Turned Between( const Turned& a, const Turned& b, float t )
+{
+	const float to = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w < 0.0f ? -t : t, from = 1.0f - t;
+	const Turned q = { from * a.x + to * b.x, from * a.y + to * b.y, from * a.z + to * b.z, from * a.w + to * b.w };
+	const float l = 1.0f / std::max( std::sqrt( q.x * q.x + q.y * q.y + q.z * q.z + q.w * q.w ), 1e-6f );
+	return { q.x * l, q.y * l, q.z * l, q.w * l };
+}
 inline F3 Linear3( F3 c )
 {
 	const auto f = []( float v ) { return v <= 0.04045f ? v / 12.92f : std::pow( ( v + 0.055f ) / 1.055f, 2.4f ); };
@@ -410,17 +449,21 @@ layout( std140 ) uniform FrameBlock
 	vec4 Inst[ MOST ];
 	vec4 Late[ MOST / 4 ];
 	vec4 Past[ 32 ];
-	vec4 Lift, Bend, Axis, P0, P1, P2, P3, P4;
+	vec4 Lift, Bend, Axis, P0, P1, P2, P3, P4, P5;
+	vec4 Own[ MOST ];
 } F;
+vec3 turned( vec4 q, vec3 v ) { return v + 2.0 * cross( q.xyz, cross( q.xyz, v ) + q.w * v ); }
 uniform mat4 Lamplight;
 void main()
 {
+	float core = min( abs( position.z ), F.Tip0.w );
+	vec3 body = vec3( position.xy, position.z + sign( position.z ) * core * ( F.P5.w - 1.0 ) );
 	vec4 inst = F.Inst[ gl_InstanceID ];
 	vec4 stand = F.Place[ gl_InstanceID ];
 	float hit = inst.z, quick = inst.w;
 	mat3 turn = mat3( inst.x, 0, -inst.y, 0, 1, 0, inst.y, 0, inst.x );
 	vec3 stretch = vec3( 1.0 - 0.10 * quick, 1.0 + 0.22 * quick, 1.0 - 0.10 * quick );
-	vec3 p = turn * position * stretch * stand.w * ( 1.0 + 0.18 * hit );
+	vec3 p = turn * turned( F.Own[ gl_InstanceID ], body ) * stretch * stand.w * ( 1.0 + 0.18 * hit );
 	p += stand.xyz * ( 1.0 + F.Lift.w * hit ) + F.Lift.xyz * hit;
 	mat3 tip = mat3( F.Tip0.xyz, F.Tip1.xyz, F.Tip2.xyz );
 	gl_Position = Lamplight * vec4( tip * p * F.P0.w, 1.0 );
@@ -441,16 +484,20 @@ layout( std140 ) uniform FrameBlock
 	vec4 Inst[ MOST ];
 	vec4 Late[ MOST / 4 ];
 	vec4 Past[ 32 ];
-	vec4 Lift, Bend, Axis, P0, P1, P2, P3, P4;
+	vec4 Lift, Bend, Axis, P0, P1, P2, P3, P4, P5;
+	vec4 Own[ MOST ];
 } F;
+vec3 turned( vec4 q, vec3 v ) { return v + 2.0 * cross( q.xyz, cross( q.xyz, v ) + q.w * v ); }
 void main()
 {
+	float core = min( abs( position.z ), F.Tip0.w );
+	vec3 body = vec3( position.xy, position.z + sign( position.z ) * core * ( F.P5.w - 1.0 ) );
 	vec4 inst = F.Inst[ gl_InstanceID ];
 	vec4 stand = F.Place[ gl_InstanceID ];
 	float hit = inst.z, quick = inst.w;
 	mat3 turn = mat3( inst.x, 0, -inst.y, 0, 1, 0, inst.y, 0, inst.x );
 	vec3 stretch = vec3( 1.0 - 0.10 * quick, 1.0 + 0.22 * quick, 1.0 - 0.10 * quick );
-	vec3 p = turn * position * stretch * stand.w * ( 1.0 + 0.18 * hit );
+	vec3 p = turn * turned( F.Own[ gl_InstanceID ], body ) * stretch * stand.w * ( 1.0 + 0.18 * hit );
 	p += stand.xyz * ( 1.0 + F.Lift.w * hit ) + F.Lift.xyz * hit;
 	mat3 tip = mat3( F.Tip0.xyz, F.Tip1.xyz, F.Tip2.xyz );
 	vec3 at = tip * p * F.P0.w;
@@ -479,7 +526,8 @@ struct FrameUBO
 	float p2[ 4 ] = {}; // Hole, Dot, Move.x, Move.y
 	float p3[ 4 ] = {}; // Dye.x, Dye.y, Swirl, Moves
 	float p4[ 4 ] = {}; // NeedLip, Look, Calm, the lowest height
-	float p5[ 4 ] = {}; // Rings of the Lathe
+	float p5[ 4 ] = {}; // Rings of the Lathe, how fast each object spins, how fast the scene does, Depth
+	Turned own[ kMostCopies ] = {}; // The turn of each copy about its own middle.
 };
 
 struct AsyncTrash
@@ -881,16 +929,14 @@ class PathModel : public PathEffect
 {
 public:
 	PathModel() :
-		PathEffect( kOnto ? 1 : 0, Knobs() ),
-		file( unsigned( Params().size() ) )
+		PathEffect( kOnto ? 1 : 0, Knobs() )
 	{
-		SetFileParamInfo( file, "File", { "glb", "gltf", "fbx", "obj", "stl" }, "" );
 		ShowKnobs( false );
 	}
 
 	FFResult SetFloatParameter( unsigned int index, float value ) override
 	{
-		if( index == kFrom )//Its values arrive one by one, by another way.
+		if( index == kFrom || index == kFile || index == kWords || index == kFont )//What they hold arrives by another way.
 			return FF_SUCCESS;
 		const float before = index < kKnobs ? P( index ) : 0.0f;
 		const FFResult result = PathEffect::SetFloatParameter( index, value );
@@ -912,13 +958,33 @@ public:
 			NextShader( false );
 		if( index == kModel || ( index == kNextModel && value > 0.5f ) )
 			Ahead();
+		if( index == kAsk && value > 0.5f && frames > 0 )
+			update::Switch( !update::On() );
+		if( index == kGet && value > 0.5f && frames > 0 && !update::Newer().empty() )
+			update::OpenPage();
 		ShowKnobs( true );
 		return result;
 	}
 
 	FFResult SetTextParameter( unsigned int index, const char* value ) override
 	{
-		if( index != file )
+		if( index == kWords || index == kFont )
+		{
+			std::string& mine = index == kWords ? said : face;
+			std::string given = value ? value : "";
+			if( index == kFont )//The name of a font is one line. The words begin after it.
+				given.erase( std::remove_if( given.begin(), given.end(), []( char c ) { return c == '\n' || c == '\r'; } ), given.end() );
+			if( mine != given )
+			{
+				mine = given;
+				if( frames > 0 )
+					typed = std::chrono::steady_clock::now();//Not after every key: Load() waits for a short pause.
+				else if( Lettered() )
+					Ahead();
+			}
+			return FF_SUCCESS;
+		}
+		if( index != kFile )
 			return FF_FAIL;
 		const std::string wanted = value ? value : "";
 		//Saving a model again and picking it again shows the new one. A host that sends the name with every picture is not
@@ -937,7 +1003,7 @@ public:
 
 	char* GetTextParameter( unsigned int index ) override
 	{
-		return index == file ? const_cast< char* >( name.c_str() ) : nullptr;
+		return index == kFile ? const_cast< char* >( name.c_str() ) : index == kWords ? const_cast< char* >( said.c_str() ) : index == kFont ? const_cast< char* >( face.c_str() ) : nullptr;
 	}
 
 	FFResult InitGL( const FFGLViewportStruct* vp ) override
@@ -1373,6 +1439,7 @@ protected:
 	void Draw() override
 	{
 		Warmup();
+		News();
 		Load();
 		Listen();
 		Auto();
@@ -1417,9 +1484,26 @@ protected:
 		const double many = std::min( ( Copies() - 1 ) / 12.0, 1.0 ), round = ear[ kSkin ] > 0.5f || look == kChrome || look == kPearl ? 100.0 / 180.0 : 0.75;
 		const auto close = [ & ]( double from ) { return std::min( std::max( ( ear[ kSize ] - from ) / 0.2, 0.0 ), 1.0 ); };
 		const double single = std::min( round, 0.75 - 0.2 * close( 0.58 ) - 0.3 * std::max( thin && look != kStringsOnly ? close( 0.58 ) : 0.0, std::max( strings, sparks ) * close( 0.36 ) ) );
-		const double fastest = array == kTunnel ? single - 0.4 * many : array == kRow || array == kGrid ? single : single - 0.15 * many;
-		const double swirl = 6.283185307 * std::min( std::max( wanted, -fastest ), fastest );
+		double fastest = array == kTunnel ? single - 0.4 * many : array == kRow || array == kGrid ? single : single - 0.15 * many;
+		//Words and shapes are flat: their whole face lights up at once, and flying lamps light it once more on each turn. Large
+		//letters that cross each other, in a swarm or in a ring that looks at us, are stripes on top of that.
+		const bool crossing = Copies() > 1 && ( array == kSwarm || ( facing > 0.0f && array == kRing ) );
+		if( model.core > 0.0f )
+			fastest *= 1.0 - ( crossing ? 0.86 : 0.08 + 0.42 * lamps ) * close( 0.45 );
+		//Object Spin and Scene Spin go the same way as Spin. All three together stay under the same limit.
+		const auto speed = [ & ]( Knob k ) { const double v = 2.0 * ear[ k ] - 1.0; return std::fabs( v ) < 0.01 ? 0.0 : v * std::fabs( v ) * ( 1.0 + 2.5 * drive ); };
+		//Copies that go round pass the same place one after another: a turn in three seconds at most, and large ones a turn in seven.
+		//The more there are of them, the more pass in a second. Fourteen is the most that stand on one floor; of a row, both halves pass.
+		const double laps = Copies() > 1 ? std::min( ( 0.35 - 0.21 * std::min( std::max( ( ear[ kSize ] - 0.5 ) / 0.3, 0.0 ), 1.0 ) ) * ( model.core > 0.0f ? 1.0 - 0.5 * close( 0.45 ) : 1.0 ), ( array == kRow ? 1.0 : 2.5 ) / std::min( Copies(), 14 ) ) : fastest;
+		const double ownWanted = speed( kOwnSpin ), orbitWanted = std::min( std::max( speed( kOrbitSpin ), -laps ), laps );
+		const double sum = std::fabs( wanted ) + std::fabs( ownWanted ) + std::fabs( orbitWanted );
+		//In a full tunnel of large thin things the limit falls below nothing. Shows made with 1.0.0 count on what Spin does then.
+		const bool more = ownWanted != 0.0 || orbitWanted != 0.0;
+		const double most = std::max( std::fabs( fastest ), 0.05 ), hold = more && sum > most ? most / sum : 1.0;
+		const double swirl = 6.283185307 * ( more ? wanted * hold : std::min( std::max( wanted, -fastest ), fastest ) ), ownSwirl = 6.283185307 * ownWanted * hold, orbitSwirl = 6.283185307 * orbitWanted * hold;
 		const float spin = float( std::fmod( Drift( 0, swirl ), 6.283185307 ) );
+		const float ownTurn = ( ear[ kOwnTurn ] - 0.5f ) * 2.0f * kPi + float( std::fmod( Drift( 4, ownSwirl ), 6.283185307 ) );
+		const float orbit = ( ear[ kOrbit ] - 0.5f ) * 2.0f * kPi + float( std::fmod( Drift( 5, orbitSwirl ), 6.283185307 ) );
 		//Time runs for hours: every wave takes it modulo a whole number of its own turns.
 		const float time = float( std::fmod( clock, 1256.6370614 ) );
 
@@ -1496,7 +1580,7 @@ protected:
 				glTexSubImage2D( GL_TEXTURE_2D, 0, 0, 0, 4, rows, GL_RGBA, GL_FLOAT, bones.data() );
 		}
 
-		const int copies = Arrange( spin, std::max( 1, int( kMostDrawn / std::max< size_t >( 1, Triangles( model ) ) ) ) );
+		int copies = Arrange( spin, std::max( 1, int( kMostDrawn / std::max< size_t >( 1, Triangles( model ) ) ) ) );
 		const float splitAmt = moves ? 0.0f : ear[ kSplit ];
 		const float scanAmt = ear[ kScan ], latheAmt = ear[ kLathe ], gelAmt = ear[ kGel ], aspect = float( width ) / float( height );
 		//While their number changes the gaps between the rings run over the model, away from its middle: so it changes slowly,
@@ -1507,14 +1591,74 @@ protected:
 			rings += ringsSeen ? std::min( std::max( ringsWanted - rings, float( -4.4 * dt ) ), float( 4.4 * dt ) ) : ringsWanted - rings;
 		ringsSeen = ringless < 1.0f;
 		const int needLip = ( splitAmt > 0.0f || scanAmt > 0.0f ) ? 1 : 0;
-		const float tilt = ( ear[ kTilt ] - 0.5f + pose[ 0 ] ) * kPi, roll = ( ear[ kRoll ] - 0.5f ) * -2.0f * kPi;
+		//Solo: the scene stands straight while one copy is in front, and moves on underneath.
+		const float alone1 = solo * solo * ( 3.0f - 2.0f * solo ), others = 1.0f - alone1, faces = facing * facing * ( 3.0f - 2.0f * facing );
+		const float tilt = ( ( ear[ kTilt ] - 0.5f ) * others + pose[ 0 ] ) * kPi, roll = ( ear[ kRoll ] - 0.5f ) * others * -2.0f * kPi;
 		const float tc = std::cos( tilt ), ts = std::sin( tilt ), rc = std::cos( roll ), rs = std::sin( roll );
 		// Column-major mat3(rc, rs, 0, -rs, rc, 0, 0, 0, 1) * mat3(1, 0, 0, 0, tc, ts, 0, -ts, tc)
+		//The scene turns about the upright axis before it is tipped, so the floor stays under its feet.
+		const float oc = std::cos( orbit ), os = std::sin( orbit ), tipX[ 3 ] = { rc, rs, 0.0f }, tipZ[ 3 ] = { rs * ts, -rc * ts, tc };
 		const GLfloat tipMat[ 9 ] = {
-			rc, rs, 0.0f,
+			oc * tipX[ 0 ] - os * tipZ[ 0 ], oc * tipX[ 1 ] - os * tipZ[ 1 ], oc * tipX[ 2 ] - os * tipZ[ 2 ],
 			-rs * tc, rc * tc, ts,
-			rs * ts, -rc * ts, tc,
+			os * tipX[ 0 ] + oc * tipZ[ 0 ], os * tipX[ 1 ] + oc * tipZ[ 1 ], os * tipX[ 2 ] + oc * tipZ[ 2 ],
 		};
+		//Each copy about its own middle: first round its own axis, every copy a step further than the last, then that axis is tipped.
+		Turned own[ kMostCopies ];
+		{
+			const Turned lean = About( 2, ( ear[ kOwnRoll ] - 0.5f ) * -2.0f * kPi ) * About( 0, ( ear[ kOwnTilt ] - 0.5f ) * 2.0f * kPi );
+			const Turned view = About( 2, roll ) * About( 0, tilt ) * About( 1, orbit );
+			//A few files look away from us and are turned round at the start: they show their face, too.
+			const Turned front = About( 1, std::fabs( pose[ 1 ] ) > 0.25f ? pose[ 1 ] * 2.0f * kPi : 0.0f );
+			if( solo <= 0.0f )
+				star = -1;
+			else if( star < 0 || star >= copies )//The one that is nearest to the middle and to us comes forward, and stays the one.
+			{
+				float best = -1e9f;
+				for( int i = 0; i < copies; ++i )
+				{
+					const GLfloat* const p = place[ i ];
+					const float x = tipMat[ 0 ] * p[ 0 ] + tipMat[ 3 ] * p[ 1 ] + tipMat[ 6 ] * p[ 2 ], y = tipMat[ 1 ] * p[ 0 ] + tipMat[ 4 ] * p[ 1 ] + tipMat[ 7 ] * p[ 2 ], z = tipMat[ 2 ] * p[ 0 ] + tipMat[ 5 ] * p[ 1 ] + tipMat[ 8 ] * p[ 2 ];
+					if( const float good = std::min( z, 1.5f ) - std::sqrt( x * x + y * y ); good > best )
+						best = good, star = i;
+				}
+			}
+			for( int i = 0; i < copies; ++i )
+			{
+				const Turned self = lean * About( 1, ownTurn + float( i ) * ( ear[ kStep ] - 0.5f ) * kPi );
+				own[ i ] = self;
+				const float yaw = std::atan2( inst[ i ][ 1 ], inst[ i ][ 0 ] );
+				if( faces > 0.0f )//Whatever carries it round is taken back, its own turn stays.
+					own[ i ] = Between( own[ i ], Back( view * About( 1, yaw ) ) * front * self, faces );
+				if( solo > 0.0f && i == star )
+				{
+					own[ i ] = Between( own[ i ], About( 1, -orbit - yaw ) * front, alone1 );
+					for( int k = 0; k < 3; ++k )
+						place[ i ][ k ] *= others;
+					place[ i ][ 3 ] += ( 1.0f - place[ i ][ 3 ] ) * alone1;
+				}
+				else if( solo > 0.0f )
+					place[ i ][ 3 ] *= others;
+			}
+			//Tipped from the feet and not from the middle: it falls over where it stands, as on a hinge.
+			if( const float down = feetDown * feetDown * ( 3.0f - 2.0f * feetDown ) * model.foot[ dance ]; down != 0.0f )
+				for( int i = 0; i < copies; ++i )
+				{
+					const Turned& q = own[ i ];
+					const float x = -2.0f * ( q.x * q.y - q.w * q.z ) * down, y = 2.0f * ( q.x * q.x + q.z * q.z ) * down, z = -2.0f * ( q.y * q.z + q.w * q.x ) * down, c = inst[ i ][ 0 ], s = inst[ i ][ 1 ], w = place[ i ][ 3 ];
+					place[ i ][ 0 ] += w * ( c * x + s * z ), place[ i ][ 1 ] += w * y, place[ i ][ 2 ] += w * ( c * z - s * x );
+				}
+			for( float& l : lift )
+				l *= others;
+			if( solo >= 1.0f )//The others are gone: nothing is drawn for them.
+			{
+				std::copy( place[ star ], place[ star ] + 4, place[ 0 ] );
+				std::copy( inst[ star ], inst[ star ] + 4, inst[ 0 ] );
+				late[ 0 ] = late[ star ];
+				own[ 0 ] = own[ star ];
+				copies = 1;
+			}
+		}
 		//What comes apart takes more room: step back a little, by the knob and not by the beat, which must still be seen to push.
 		const float bits = std::min( ear[ kShards ] * 4.0f, 1.0f ), plates = bits * bits * ( 3.0f - 2.0f * bits );
 		const float onFloor = look != kBlueprint && look != kStringsOnly ? ear[ kFloor ] : 0.0f;//It makes room for its image: up a little, and back.
@@ -1535,9 +1679,13 @@ protected:
 		ubo.p0[ 0 ] = aspect; ubo.p0[ 1 ] = time; ubo.p0[ 2 ] = ear[ kEcho ]; ubo.p0[ 3 ] = whole;
 		ubo.p1[ 0 ] = distance; ubo.p1[ 1 ] = memory[ 20 ]; ubo.p1[ 2 ] = latheAmt; ubo.p1[ 3 ] = splitAmt;
 		ubo.p2[ 0 ] = ear[ kHole ]; ubo.p2[ 1 ] = dot; ubo.p2[ 2 ] = 2.0f * ear[ kMoveX ] - 1.0f; ubo.p2[ 3 ] = 2.0f * ear[ kMoveY ] - 1.0f + 0.11f * onFloor;
-		ubo.p3[ 0 ] = ear[ kHue ]; ubo.p3[ 1 ] = ear[ kTint ]; ubo.p3[ 2 ] = float( swirl ); ubo.p3[ 3 ] = moves ? 1.0f : 0.0f;
+		ubo.p3[ 0 ] = ear[ kHue ]; ubo.p3[ 1 ] = ear[ kTint ]; ubo.p3[ 2 ] = faces + solo > 0.0f ? 0.0f : float( swirl ); ubo.p3[ 3 ] = moves ? 1.0f : 0.0f;
 		ubo.p4[ 0 ] = float( needLip ); ubo.p4[ 1 ] = float( look ); ubo.p4[ 2 ] = calm; ubo.p4[ 3 ] = 0.5f + 0.5f * model.foot[ dance ];
-		ubo.p5[ 0 ] = rings;
+		//Depth stretches the straight part of the sides only: the round edge keeps its form.
+		const float deep = model.core > 0.0f ? std::max( 0.01f, ear[ kDepth ] * ear[ kDepth ] / 0.1225f ) : 1.0f;
+		ubo.p5[ 3 ] = deep; ubo.tip[ 0 ][ 3 ] = model.core;
+		ubo.p5[ 0 ] = rings; ubo.p5[ 1 ] = solo > 0.0f ? 0.0f : float( ownSwirl ); ubo.p5[ 2 ] = faces + solo > 0.0f ? 0.0f : float( orbitSwirl );
+		std::copy( own, own + copies, ubo.own );
 		GLint hostBlock = 0;
 		glGetIntegerv( GL_UNIFORM_BUFFER_BINDING, &hostBlock );
 		glBindBufferBase( GL_UNIFORM_BUFFER, kFrameSlot, scratch->ubo );
@@ -1591,6 +1739,8 @@ protected:
 			sKey = HashBytes( sKey, &copies, sizeof( copies ) );
 			sKey = HashBytes( sKey, lamplight[ 0 ], sizeof( lamplight[ 0 ] ) );
 			sKey = HashBytes( sKey, ubo.tip, sizeof( ubo.tip ) );
+			sKey = HashBytes( sKey, &ubo.p5[ 3 ], sizeof( float ) );
+			sKey = HashBytes( sKey, ubo.own, size_t( copies ) * sizeof( Turned ) );
 			sKey = HashBytes( sKey, ubo.place, size_t( copies ) * 4 * sizeof( float ) );
 			sKey = HashBytes( sKey, ubo.inst, size_t( copies ) * 4 * sizeof( float ) );
 			sKey = HashBytes( sKey, ubo.lift, sizeof( ubo.lift ) );
@@ -1868,7 +2018,13 @@ protected:
 		{
 			float to = 1e9f;
 			for( int i = 0; i < copies; ++i )
-				to = std::min( to, place[ i ][ 1 ] + place[ i ][ 3 ] * model.foot[ dance ] );
+			{
+				//Which way is up for this copy, seen from itself.
+				const Turned& q = own[ i ];
+				const float x = 2.0f * ( q.x * q.y + q.w * q.z ), y = 1.0f - 2.0f * ( q.x * q.x + q.z * q.z ), z = 2.0f * ( q.y * q.z - q.w * q.x );
+				const float low = model.Lowest( dance, x, y, z ) - model.core * ( deep - 1.0f ) * std::fabs( z );
+				to = std::min( to, place[ i ][ 1 ] + place[ i ][ 3 ] * low );
+			}
 			ground = !floored || to < ground ? to : ground + ( to - ground ) * 0.06f;
 			floored = true;
 			const float upX = tipMat[ 3 ], upY = tipMat[ 4 ], upZ = tipMat[ 5 ], high = ground * whole - 0.004f, over = distance * upZ - high;
@@ -2010,10 +2166,18 @@ private:
 	{
 		if( Bare() )
 			return {};
-		if( Shelf() >= 0 )
-			return std::string( "inside:" ) + kBuiltIn[ Shelf() ].file;
-		return name.empty() && kBuiltIn[ 0 ].file ? std::string( "inside:" ) + kBuiltIn[ 0 ].file : FindFile( name, L"models", L".glb" );
+		if( Shelf() < 0 && ( !name.empty() || !Bundled() ) )
+			return FindFile( name, L"models", L".glb" );
+		const std::string what = kBuiltIn[ std::max( 0, Shelf() ) ].file;
+		if( what[ 0 ] != '=' )
+			return "inside:" + what;
+		return "made:" + what.substr( 1 ) + ( IsWords( what ) ? "\n" + face + "\n" + said : "" );
 	}
+	/// Built without the .glb files there are only words and shapes, and those never stand in for a file.
+	static bool Bundled() { return kBuiltIn[ 0 ].file && kBuiltIn[ 0 ].file[ 0 ] != '='; }
+	static bool IsWords( const std::string& what ) { return what == "=text" || what == "=screen"; }
+	/// The model is made of typed words.
+	bool Lettered() const { return Shelf() >= 0 && IsWords( kBuiltIn[ Shelf() ].file ); }
 
 	/// The file of this name is another one than the one that was asked for last.
 	bool Saved() const
@@ -2044,7 +2208,8 @@ private:
 		const Scene& scene = Scenes()[ number - 1 ];
 		for( int k = 0; k < kKnobs; ++k )
 		{
-			if( k == kDrive || k == kMusic || k == kListen || k == kFrom || k == kScene || k == kNextScene || k == kModel || k == kNextModel || k == kNextBehind || k == kAuto || k == kMoveX || k == kMoveY || k == kDance || k == kPlay )
+			if( k == kDrive || k == kMusic || k == kListen || k == kFrom || k == kScene || k == kNextScene || k == kModel || k == kNextModel || k == kNextBehind || k == kAuto || k == kMoveX || k == kMoveY || k == kDance || k == kPlay
+				|| k == kFile || k == kPivot || k == kFace || k == kSolo || k == kWords || k == kFont || k == kDepth || k == kAsk || k == kGet )
 				continue;
 			float to = k == kBehind ? float( BackdropNamed( scene.behind ) ) : start[ k ].value;
 			for( const auto& knob : scene.knobs )
@@ -2061,8 +2226,13 @@ private:
 	}
 	void NextModel()
 	{
-		const int models = int( Params()[ kModel ].choices.size() ) - kShelf;
-		if( models > 0 )//Without a file of the user's own the first one is on screen already.
+		//Things from the shelf follow each other as they always did; words and shapes have a round of their own.
+		int models = 0, made = 0;
+		for( const BuiltIn* b = kBuiltIn; b->file; ++b )
+			++( b->file[ 0 ] == '=' ? made : models );
+		if( Shelf() >= models && made > 0 )
+			Turn( kModel, float( kShelf + models + ( Shelf() - models + 1 ) % made ) );
+		else if( models > 0 )//Without a file of the user's own the first one is on screen already.
 			Turn( kModel, float( kShelf + ( Bare() ? 0 : Shelf() >= 0 ? Shelf() + 1 : name.empty() ? 1 : 0 ) % models ) );
 	}
 	void NextShader( bool inPack )
@@ -2111,10 +2281,16 @@ private:
 		const bool many = P( kCopies ) > 0.0f, behind = P( kBehind ) > 0.5f, moves = card && !card->model->dances.empty(), bare = Bare();
 		for( int k = kLook; k <= kMirror; ++k )
 			SetParamVisibility( k, !bare, tellHost );
+		SetParamVisibility( kDepth, !bare && card && card->model->core > 0.0f, tellHost );
+		for( const Knob k : { kWords, kFont } )
+			SetParamVisibility( k, Lettered(), tellHost );
+		for( int k = kOwnTurn; k <= kSolo; ++k )
+			SetParamVisibility( k, !bare && ( k != kStep || many ), tellHost );
 		for( const Knob k : { kArray, kSpread, kEcho } )
 			SetParamVisibility( k, many && !bare, tellHost );
 		for( const Knob k : { kPlay, kDance } )
 			SetParamVisibility( k, moves && !bare, tellHost );
+		SetParamVisibility( kGet, newer, tellHost );
 		SetParamVisibility( kInk, behind, tellHost );
 		for( const Knob k : { kMirror, kLevel } )
 			SetParamVisibility( k, ( behind || kOnto ) && !bare, tellHost );
@@ -2189,11 +2365,32 @@ private:
 	/// What is wrong with a file stands beside its name, not only in Resolume's log.
 	void Say( const std::string& problem )
 	{
-		SetParamDisplayName( file, problem.empty() ? "File" : "File: " + problem, true );
+		SetParamDisplayName( kFile, problem.empty() || Lettered() ? "File" : "File: " + problem, true );
+		SetParamDisplayName( kWords, problem.empty() || !Lettered() ? "Text" : "Text: " + problem, true );
+	}
+
+	/// The panel says when there is a newer version. The picture never does. Resolume has room for about fourteen letters.
+	void News()
+	{
+		update::Moment();
+		if( heardOf == update::Changes() + 1 )
+			return;
+		heardOf = update::Changes() + 1;
+		const std::string version = update::Newer();
+		newer = !version.empty();
+		SetParamDisplayName( kAsk, update::On() ? "Check: On" : "Check: Off", true );
+		SetParamDisplayName( kGet, newer ? version + " is out" : "Get Update", true );
+		SetParamVisibility( kGet, newer, true );
 	}
 
 	void Load()
 	{
+		if( typed != std::chrono::steady_clock::time_point() && std::chrono::steady_clock::now() - typed > std::chrono::milliseconds( 200 ) )
+		{
+			typed = {};
+			if( Lettered() )
+				Ahead();
+		}
 		if( lookAgain > 0.0 && clock > lookAgain )//The drive may be there by now.
 		{
 			lookAgain = clock + 3.0;
@@ -2208,7 +2405,7 @@ private:
 			const std::string path = aheadReady ? aheadPath : Wanted();
 			const std::string stamp = aheadReady ? aheadStamp : ( path.empty() ? std::string() : Stamp( path ) );
 			aheadReady = false;
-			const bool ours = kBuiltIn[ 0 ].file && !Bare() && ( Shelf() >= 0 || name.empty() );
+			const bool ours = !Bare() && ( Shelf() >= 0 || ( name.empty() && Bundled() ) );
 			const BuiltIn& shelf = kBuiltIn[ ours ? std::max( 0, Shelf() ) : 0 ];
 			//A file from a folder of one's own is seen a little from above: most things look best that way.
 			coming[ 0 ] = ours ? shelf.tilt : name.find_first_of( "/\\" ) != std::string::npos ? 0.05f : 0.0f;
@@ -2234,9 +2431,12 @@ private:
 			//The same name can be a new file: saving a model again and picking it again shows the new one.
 			key = { wglGetCurrentContext(), path + stamp };
 			comingPath = path;
-			std::lock_guard< std::mutex > hold( cardLock );
-			next = cards[ key ].lock();
-			if( !next )
+			{
+				std::lock_guard< std::mutex > hold( cardLock );
+				const auto there = cards.find( key );
+				next = there == cards.end() ? nullptr : there->second.lock();
+			}
+			if( !next )//It looks at the file, which may take a while: the other clips do not wait for it.
 				job = Reader< Model >::Read( path, &LoadCooked );
 			early = {};
 			wish.reset();
@@ -2246,11 +2446,13 @@ private:
 			const std::shared_ptr< Model > model = job.get();
 			job = {};
 			if( !model->error.empty() || !model->warning.empty() )
-				FFGLLog::LogToHost( ( "3Dster: " + name + ( model->error.empty() ? ": " + model->warning : " " + model->error ) ).c_str() );
+				FFGLLog::LogToHost( ( "3Dster: " + ( Lettered() ? "the text" : name ) + ( model->error.empty() ? ": " + model->warning : " " + model->error ) ).c_str() );
 			Say( model->error );
 			if( !model->error.empty() )
 				return;//The last model stays.
 			std::lock_guard< std::mutex > hold( cardLock );
+			for( auto old = cards.begin(); old != cards.end(); )//Every word that was typed had a name of its own.
+				old = old->second.expired() ? cards.erase( old ) : std::next( old );
 			next = cards[ key ].lock();
 			if( !next )
 				cards[ key ] = next = std::make_shared< OnCard >( model );
@@ -2302,8 +2504,11 @@ private:
 			const std::pair< HGLRC, std::string > its = { wglGetCurrentContext(), crowdKey };
 			if( !crowdJob.valid() )
 			{
-				std::lock_guard< std::mutex > hold( cardLock );
-				crowdNext = cards[ its ].lock();
+				{
+					std::lock_guard< std::mutex > hold( cardLock );
+					const auto there = cards.find( its );
+					crowdNext = there == cards.end() ? nullptr : there->second.lock();
+				}
 				if( !crowdNext )
 					crowdJob = Reader< Model >::Read( crowdName, &LoadCooked );
 			}
@@ -2366,7 +2571,7 @@ private:
 				hit = { false, to, hit.began };
 			else if( !hit.on && to > hit.turn + 0.08f )
 			{
-				const bool thrown = k == kDrive || k == kSize || k == kExplode || k == kSplit || k == kTwist || k == kRipple || k == kHole || ( k >= kTurn && k <= kLens );
+				const bool thrown = k == kDrive || k == kSize || k == kExplode || k == kSplit || k == kTwist || k == kRipple || k == kHole || ( k >= kTurn && k <= kLens ) || ( k >= kOwnTurn && k <= kOwnRoll ) || k == kStep || k == kOrbit || k == kDepth;
 				const bool joins = !thrown || clock - beats[ 0 ] < 0.05;
 				if( clock - hit.began < 0.36 || ( !joins && clock - beats[ 2 ] < 1.02 ) )
 					to = std::min( to, raw[ k ] );
@@ -2386,9 +2591,15 @@ private:
 			case kDrive: case kSize: case kExplode: case kSplit: case kTwist: case kRipple: case kHole://What the music throws falls back softly.
 				raw[ k ] += ( to - raw[ k ] ) * float( 1.0 - std::exp( -dt / ( to > raw[ k ] ? 0.012 : release ) ) );
 				break;
-			case kBright: case kGlow: case kLamps: case kLevel: case kStrings:
+			case kBright: case kGlow: case kLamps: case kLevel: case kStrings: case kDepth:
 				raw[ k ] = slowly( raw[ k ], to );
 				break;
+			case kStep://The last copy turns as many times further as there are copies: once a second is its limit.
+			{
+				const float most = heard ? float( dt ) * 2.0f / float( std::max( 1, CopiesAt( raw[ kCopies ] ) - 1 ) ) : 1.0f;
+				raw[ k ] += std::min( std::max( to - raw[ k ], -most ), most );
+				break;
+			}
 			default:
 				raw[ k ] = to;
 			}
@@ -2425,6 +2636,10 @@ private:
 			std::fill( shine, shine + kShine, calm );
 		}
 		awake = std::max( calm, awake - float( 0.25 * dt ) );
+		const auto glide = [ & ]( float now, Knob k ) { const float to = ear[ k ] > 0.5f ? 1.0f : 0.0f, by = float( dt / 0.3 ); return heard ? now + std::min( std::max( to - now, -by ), by ) : to; };
+		facing = glide( facing, kFace );
+		solo = glide( solo, kSolo );
+		feetDown = glide( feetDown, kPivot );
 		heard = true;
 		for( int i = steps; i > 0; --i )
 		{
@@ -2438,8 +2653,9 @@ private:
 	/// How many the knob asks for.
 	int Copies() const
 	{
-		return std::min( 1 + int( std::lround( ( kMostCopies - 1 ) * std::pow( ear[ kCopies ], 1.6f ) ) ), kMostCopies );
+		return CopiesAt( ear[ kCopies ] );
 	}
+	static int CopiesAt( float knob ) { return std::min( 1 + int( std::lround( ( kMostCopies - 1 ) * std::pow( knob, 1.6f ) ) ), kMostCopies ); }
 
 	/// Puts the copies in their places. Each fits the picture at Spread 0.5; above it they leave its edges.
 	int Arrange( float spin, int most )
@@ -2614,7 +2830,6 @@ private:
 		}
 	}
 
-	const unsigned int file;///< The number of the last parameter.
 	Ears sound;
 	Steps feet;
 	double danced = 0.0;                ///< Where the dance stands, in seconds.
@@ -2623,6 +2838,11 @@ private:
 	std::shared_ptr< const Model > dancer;
 	std::vector< M4 > shown, posed;     ///< The joints of the last frame, and those the last dance left behind.
 	std::vector< float > notes;///< The spectrum of this frame.
+	std::string said = kFirstWords, face;///< The words, and the name of a font on this computer.
+	std::chrono::steady_clock::time_point typed{};///< When the words were changed last. 0 = they are on their way already.
+	float facing = 0.0f, solo = 0.0f;   ///< How far Face Camera and Solo have come: they glide.
+	float feetDown = 0.0f;              ///< 1 = every copy turns about its feet.
+	int star = -1;                      ///< The copy that comes forward.
 	std::string name, aheadPath, aheadStamp;
 	bool asked = false, heard = false, shaped = false, aheadReady = false, warm = false;
 	bool painted = false;               ///< back holds a picture.
@@ -2645,6 +2865,8 @@ private:
 	std::string comingPath, crowdName, crowdKey;
 	double lookAgain = 0.0;              ///< When to look for a missing file once more. 0 = nothing is missing.
 	float pose[ 3 ] = { 0, 0, 1 }, coming[ 3 ] = { 0, 0, 1 };///< Tilt, turn and size that suit them, for the built-in ones.
+	unsigned int heardOf = 0;         ///< The news the panel shows, and one more.
+	bool newer = false;
 	float raw[ kKnobs ] = {};         ///< Every knob, following the hand and the music.
 	float ear[ kKnobs ] = {}, memory[ kMemory ] = {}, arrival = 0.0f;
 	struct Hit

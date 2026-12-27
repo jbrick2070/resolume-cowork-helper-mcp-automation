@@ -129,6 +129,67 @@ void Press( Look& look, const std::string& press )
 			slot.values[ k ].base = float( std::atof( press.c_str() + is + 1 ) );
 }
 
+/// Hands on the knobs of a film: "Object Turn=0:0.5,90:0.7;Text=0:HELLO|WORLD,60:BYE". The number before the colon is the picture it
+/// arrives at; between two of them the knob glides, and words and buttons change at once. "Scene=30:23" presses, as --press does.
+struct Hand
+{
+	size_t slot, knob;
+	bool words;
+	std::vector< std::pair< int, std::string > > keys;
+};
+std::vector< Hand > Hands( const Look& look, const std::string& moves )
+{
+	std::vector< Hand > hands;
+	std::istringstream list( moves );
+	for( std::string one; std::getline( list, one, ';' ); )
+	{
+		const size_t is = one.find( '=' );
+		for( size_t s = 0; s < look.slots.size() && is != std::string::npos; ++s )
+			for( size_t k = 0; k < look.slots[ s ]->plugin.params.size(); ++k )
+				if( look.slots[ s ]->plugin.params[ k ].name == one.substr( 0, is ) )
+				{
+					Hand hand{ s, k, look.slots[ s ]->plugin.params[ k ].isFile, {} };
+					std::istringstream keys( one.substr( is + 1 ) );
+					for( std::string key; std::getline( keys, key, ',' ); )
+						if( const size_t at = key.find( ':' ); at != std::string::npos )
+							hand.keys.emplace_back( std::atoi( key.c_str() ), key.substr( at + 1 ) );
+					if( !hand.keys.empty() )
+						hands.push_back( hand );
+				}
+	}
+	return hands;
+}
+void Move( Look& look, const std::vector< Hand >& hands, int picture )
+{
+	for( const Hand& hand : hands )
+	{
+		Slot& slot = *look.slots[ hand.slot ];
+		size_t next = 0;
+		while( next < hand.keys.size() && hand.keys[ next ].first <= picture )
+			++next;
+		const auto& before = hand.keys[ next > 0 ? next - 1 : 0 ];
+		if( hand.words )
+		{
+			if( slot.files[ hand.knob ] != before.second )
+			{
+				slot.files[ hand.knob ] = before.second;
+				SetParameterStruct set{};
+				set.ParameterNumber = FFUInt32( hand.knob );
+				set.NewParameterValue.PointerValue = const_cast< char* >( slot.files[ hand.knob ].c_str() );
+				FFMixed all{};
+				all.PointerValue = &set;
+				slot.plugin.Call( FF_SET_PARAMETER, all, slot.Instance() );
+			}
+			continue;
+		}
+		const bool glides = slot.plugin.params[ hand.knob ].menu.empty() && next > 0 && next < hand.keys.size();
+		const float a = float( std::atof( before.second.c_str() ) );
+		float t = glides ? float( picture - before.first ) / ( hand.keys[ next ].first - before.first ) : 0.0f;
+		t = t * t * ( 3.0f - 2.0f * t );
+		slot.values[ hand.knob ].base = glides ? a + ( float( std::atof( hand.keys[ next ].second.c_str() ) ) - a ) * t : a;
+	}
+}
+
 /// False, and a line that says so, when one of the plugins refused to render.
 bool Drew( const Look& look )
 {
@@ -354,7 +415,7 @@ int Shot( const Library& library, const std::string& text, const std::wstring& f
 	return SavePng( file, width, height, pixels ) && drew ? 0 : 1;
 }
 
-int Film( const Library& library, const std::string& text, int frames, int width, int height, float drive, float from, const std::string& press )
+int Film( const Library& library, const std::string& text, int frames, int width, int height, float drive, float from, const std::string& press, const std::string& moves )
 {
 	std::string error;
 	const auto look = library.Parse( text, width, height, error );
@@ -363,12 +424,15 @@ int Film( const Library& library, const std::string& text, int frames, int width
 		std::fprintf( stderr, "%s\n", error.c_str() );
 		return 1;
 	}
+	const std::vector< Hand > hands = Hands( *look, moves );
 	_setmode( _fileno( stdout ), _O_BINARY );
 	const int warm = 300;//The model loads, and what remembers its own picture fills up. It ends where the film begins.
 	for( int i = 0; i < warm + frames; ++i )
 	{
 		if( i == 3 )
 			Press( *look, press );
+		if( i > 3 )
+			Move( *look, hands, i - warm );
 		const GLuint picture = look->Render( 100.0 + i / 60.0, Pulse( from + ( i - warm ) / 60.0, drive ) );
 		if( i < 60 )
 			std::this_thread::sleep_for( std::chrono::milliseconds( 50 ) );
@@ -738,6 +802,8 @@ int Test( const Library& library )
 				continue;
 			if( reads && ( name == "File" || name == "Play" || name == "Dance" ) )//They need a file of their own.
 				continue;
+			if( name == "Update Check" || name == "Get Update" )//They belong to the panel, not to the picture.
+				continue;
 			if( name == "Auto" )//It turns other knobs, and only when the music gives it a reason.
 			{
 				CheckAuto( library, source + plugin->name, *plugin, i, check );
@@ -749,7 +815,14 @@ int Test( const Library& library )
 				std::vector< unsigned char > frame[ 2 ];
 				for( int side = 0; side < 2 && difference <= 0.4; ++side )
 				{
-					auto one = library.Parse( source + plugin->name + ( plugin->name.rfind( "3Dster", 0 ) == 0 ? " Shader=3 Copies=0.3 Echo=0.6 Lens=0.6 Drive=0.3~bass:0.6" : name == "Wear" ? " Picture=4" : "" ), 320, 180, error );
+					std::string with = plugin->name.rfind( "3Dster", 0 ) == 0 ? " Shader=3 Copies=0.3 Echo=0.6 Lens=0.6 Drive=0.3~bass:0.6" : name == "Wear" ? " Picture=4" : "";
+					if( name == "Text" || name == "Font" || name == "Depth" )//They belong to words.
+						for( const Plugin::Param& p : plugin->params )
+							if( p.name == "Model" )
+								with += " Shader=0 Copies=0 Model=" + std::to_string( std::find( p.menu.begin(), p.menu.end(), "Text: Your Words" ) - p.menu.begin() ) + ( name == "Depth" ? "" : " " + name + ( side ? "=Georgia" : "=Impact" ) );
+					if( name == "Pivot" )//It shows once something is tipped.
+						with += " ObjectTilt=0.7";
+					auto one = library.Parse( source + plugin->name + with, 320, 180, error );
 					std::vector< Value >& values = one->slots.back()->values;
 					for( size_t k = 0; k < values.size() && ( full || !reads ); ++k )
 						if( plugin->params[ k ].max <= 1.0f && !plugin->params[ k ].isButton )

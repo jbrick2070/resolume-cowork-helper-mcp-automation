@@ -10,13 +10,15 @@
 
 ## Die erste Minute
 
-1. Zieh **3Dster** auf einen leeren Clip. Es dreht sich von selbst. Stell **Sound From** auf **External**, dann bewegt es sich zu deinem Toneingang. Für Musik, die in einem Clip von Resolume läuft, lass es auf **Composition**.
+1. Zieh **3Dster** auf einen leeren Clip. Es dreht sich von selbst. Stell **Sound From** (in der Gruppe **Sound**) auf **External**, dann bewegt es sich zu deinem Toneingang. Für Musik, die in einem Clip von Resolume läuft, lass es auf **Composition**.
 2. Drück **Next Scene**. Jede der 76 Szenen stellt Aussehen, Licht und Bewegung zusammen ein.
 3. Drück **Next Model** für eines von 38 Modellen, oder zieh deine eigene 3D-Datei auf **File**.
 4. Drück **Next Shader** für eines von 163 bewegten Bildern dahinter. Mit **No Model** im Menü Model siehst du den Shader allein.
 5. Wähle das Modell **Robot** und die Szene **Dance Floor**. Er findet den Beat und tanzt.
 
 ## Die Regler
+
+Die meisten Regler liegen in aufklappbaren Gruppen, zum Beispiel **Sound** und **Look**. Ein Klick öffnet sie.
 
 | Regler | was er tut |
 |---|---|
@@ -27,6 +29,9 @@
 | **Size**, **Spin** | wie groß, und wohin es sich dreht. In der Mitte steht Spin still |
 | **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | zerlegen und verbiegen die Form |
 | **Copies**, **Array**, **Echo** | bis zu 40 Kopien, ihre Anordnung, und der Beat, der durch sie läuft |
+| **Object Turn**, **Object Spin**, **Copy Step** | drehen jede Kopie um ihre eigene Achse, lassen sie weiterdrehen, und drehen jede Kopie etwas weiter als die vorige |
+| **Scene Turn**, **Scene Spin**, **Face Camera**, **Solo** | führen um die ganze Szene herum, halten jede Kopie zu dir gewandt, und zeigen eine Kopie allein, ganz vorn |
+| **Text**, **Font**, **Depth** | Wörter als festes Modell: was dasteht, die Schrift, und wie dick sie sind |
 | **Dance**, **Play**, **Smooth** | welcher Tanz, wie schnell, und wie weich es sich bewegt |
 | **Light**, **Bright**, **Gel**, **Lamps**, **Glow**, **Hue** | Licht und Farbe |
 | **Floor**, **Mirror**, **Level** | eine spiegelnde Bühne, wie viel vom Shader das Metall zeigt, und wie hell der Shader ist |
@@ -39,6 +44,13 @@
 - Ein Material, dessen Name `screen` enthält, zeigt den Clip oder den Shader.
 - Lässt sich eine Datei nicht lesen, steht der Grund neben **File**.
 
+## Wörter und Formen
+
+- Wähle **Your Words** im Menü Model und tippe in **Text**. `|` beginnt eine neue Zeile. **Font** nimmt den Namen einer Schrift auf deinem Computer.
+- **Shader Letters** sind dieselben Wörter, gefüllt mit dem Shader, oder in **3Dster FX** mit dem Clip.
+- Stern, Herz, Ring, Blitz, Block, Pfeil und Sechseck stehen am Ende des Menüs.
+- Eine `.svg`-Zeichnung auf **File** wird zu einer festen Form. Wandle ihren Text vorher in Pfade um.
+
 ## Silvester
 
 Die sechs Shader des Packs **Countdown** zählen bis Mitternacht an Silvester herunter und wünschen dann ein frohes neues Jahr. Sie nehmen die Uhr deines Computers: Prüfe, ob sie richtig geht.
@@ -49,6 +61,7 @@ Die sechs Shader des Packs **Countdown** zählen bis Mitternacht an Silvester he
 - **Beim ersten Mal:** Ein Shader, der auf diesem Computer noch nie lief, kann einen Moment haken. Drück vor dem Auftritt einmal durch deine Szenen, danach läuft es flüssig.
 - **3Dster FX** braucht beide Dateien im selben Ordner.
 - **Anderer Computer:** Leg deine Modelle in einen Ordner namens `models` neben die beiden Plugin-Dateien.
+- **Updates:** Einmal am Tag fragt 3Dster bei GitHub nach einer neueren Version. Es sendet nur seine Versionsnummer. Wie bei jeder Webseite sieht GitHub auch deine Internetadresse. Nichts wird von selbst heruntergeladen. Zum Abschalten öffne **Updates** und drück auf **Check: On**.
 - **Entfernen:** Lösche beide Dateien und den Ordner `%LOCALAPPDATA%\3Dster`.
 - **Blitze:** 3Dster ist so gebaut, dass es unter drei Blitzen pro Sekunde auf einem Viertel des Bildes bleibt. Wir prüfen das mit einem eigenen Messgerät, nicht mit einem zertifizierten.
 

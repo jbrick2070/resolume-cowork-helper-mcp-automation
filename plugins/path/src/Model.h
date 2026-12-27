@@ -1,6 +1,7 @@
 #pragma once
 #include "Blocks.h"
 #include "Files.h"
+#include <array>
 #include <cstdint>
 
 /// Column by column, as in glTF and OpenGL.
@@ -84,6 +85,10 @@ struct Model
 	int dots = 0, dotCount = 0;///< Points spread evenly over the surface, in its colours: they follow the triangles in `vertices`.
 	static const int kDances = 8;///< So many of its dances can be chosen.
 	float foot[ kDances ] = { -1, -1, -1, -1, -1, -1, -1, -1 };///< How low it reaches in each of them. Not kept in a file: Stand() finds it.
+	std::vector< std::array< float, 3 > > brim[ kDances ];///< Its outermost places in each of them, for a floor under a model that is tipped over.
+	/// How low it reaches when it is turned: x, y and z are the second row of the turn.
+	float Lowest( int dance, float x, float y, float z ) const;
+	float core = 0.0f;///< Of words and drawings: how far the straight part of the sides reaches from the middle. Depth stretches it.
 	float thread = 0.0f;                                       ///< How long all its strings are together. Stand() measures it.
 	void Stand();
 	bool closed = false;///< True when the mesh is a closed, outward-oriented manifold (safe for backface culling).

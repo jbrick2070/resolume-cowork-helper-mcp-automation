@@ -47,6 +47,12 @@ bool SameName( std::string a, std::string b )
 std::unique_ptr< Plugin > Plugin::Load( const std::wstring& file, std::string& error )
 {
 	auto plugin = std::make_unique< Plugin >();
+	//A test has no business on the internet, and no news in its panel.
+#ifdef _WIN32
+	SetEnvironmentVariableW( L"DSTER_OFFLINE", L"1" );
+#else
+	setenv( "DSTER_OFFLINE", "1", 1 );
+#endif
 	HMODULE module = LoadLibraryW( file.c_str() );
 	if( module )
 		plugin->entry = reinterpret_cast< decltype( plugin->entry ) >( GetProcAddress( module, "plugMain" ) );
@@ -81,7 +87,7 @@ std::unique_ptr< Plugin > Plugin::Load( const std::wstring& file, std::string& e
 			plugin->params.push_back( { Fixed( static_cast< const char* >( plugin->Call( FF_GET_PARAMETER_NAME, Number( i ) ).PointerValue ), 16 ), 0.0f, 1.0f, false, false, {}, true } );
 			continue;
 		}
-		const bool menu = type == FF_TYPE_OPTION, isFile = type == FF_TYPE_FILE;
+		const bool menu = type == FF_TYPE_OPTION, isFile = type == FF_TYPE_FILE || type == FF_TYPE_TEXT;
 		const float max = menu ? float( plugin->Call( FF_GET_NUM_PARAMETER_ELEMENTS, Number( i ) ).UIntValue - 1 ) : 1.0f;
 		plugin->params.push_back( { Fixed( static_cast< const char* >( plugin->Call( FF_GET_PARAMETER_NAME, Number( i ) ).PointerValue ), 16 ),
 									isFile ? 0.0f : AsFloat( plugin->Call( FF_GET_PARAMETER_DEFAULT, Number( i ) ) ), max, isFile, type == FF_TYPE_EVENT } );

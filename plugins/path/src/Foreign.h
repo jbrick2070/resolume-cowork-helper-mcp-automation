@@ -13,7 +13,7 @@ struct cgltf_options;
 std::vector< std::filesystem::path > Homes( const std::filesystem::path& model );
 
 /// Hands a .glb or .gltf back as it is. When it cannot be read, `error` says why.
-std::vector< char > AsGlb( const std::string& path, std::vector< char > bytes, std::string& error );
+std::vector< char > AsGlb( const std::string& path, std::vector< char > bytes, std::string& error, float* core = nullptr );
 
 /// Holds what was unpacked for as long as the file is being read.
 struct Unpacked

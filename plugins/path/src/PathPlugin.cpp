@@ -414,6 +414,10 @@ PathPlugin::PathPlugin( unsigned int inputs, std::vector< Param > list ) :
 		const Param& p = params[ i ];
 		if( p.isSound )
 			SetBufferParamInfo( i, p.name.c_str(), Ears::kBins, FF_USAGE_FFT );
+		else if( !p.files.empty() )
+			SetFileParamInfo( i, p.name.c_str(), p.files, p.text.c_str() );
+		else if( p.isText )
+			SetParamInfo( i, p.name.c_str(), FF_TYPE_TEXT, p.text.c_str() );
 		else if( p.choices.empty() )
 			SetParamInfo( i, p.name.c_str(), p.isButton ? FF_TYPE_EVENT : p.isSwitch ? FF_TYPE_BOOLEAN : FF_TYPE_STANDARD, p.value );
 		else

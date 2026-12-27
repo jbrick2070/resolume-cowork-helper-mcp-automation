@@ -232,7 +232,7 @@ func windows(_ documents: String, plus wanted: Bool) -> Int32 {
 		_ = ask("3Dster is removed", "Your shows and the Plus Pack are still there.", ["Close"])
 		return 0
 	}
-	var next = "1. Start Resolume.\n2. Look for 3Dster under Sources and drag it onto an empty clip.\n3. Does your music come from the sound input? Set Sound From to External."
+	var next = "1. Start Resolume.\n2. Look for 3Dster under Sources and drag it onto an empty clip.\n3. Does your music come from the sound input? Open the fold Sound and set Sound From to External."
 	if plus { next += "\n\nPlus Pack: open the composition \"3Dster Plus Pack\". Under Shortcuts, Edit MIDI, choose \"\((preset as NSString).deletingPathExtension)\"." }
 	switch ask("3Dster is installed", next, ["Done", "Watch the How-to Film", "Read the Guide"]) {
 		case 1: open(page + "#how")

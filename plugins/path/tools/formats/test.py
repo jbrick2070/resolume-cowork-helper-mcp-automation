@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = pathlib.Path(__file__).parent
 READ = HERE.parents[1] / ("build-mac/bin/PathRead" if sys.platform == "darwin" else "build/bin/Release/PathRead.exe")
-KINDS = {".glb", ".gltf", ".fbx", ".obj", ".stl"}
+KINDS = {".glb", ".gltf", ".fbx", ".obj", ".stl", ".svg"}
 SAMPLES = sorted(p for p in (HERE / "files").rglob("*") if p.suffix in KINDS and not ("--no-webp" in sys.argv and "webp" in p.name))
 
 
@@ -43,7 +43,7 @@ code, lines = read(SAMPLES)
 now = "\n".join(map(said, lines)) + "\n"
 expected = HERE / "expected.txt"
 if "--keep" in sys.argv:
-    expected.write_text(now, encoding="utf-8", newline="\n")
+    expected.write_bytes(now.encode("utf-8"))
 old = "".join(line for line in expected.read_text(encoding="utf-8").splitlines(True) if not ("--no-webp" in sys.argv and "webp" in line.split(" | ")[0]))
 bad = code != 0 or now != old
 for a, b in zip(old.splitlines(), now.splitlines()):

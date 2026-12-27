@@ -10,13 +10,15 @@
 
 ## O primeiro minuto
 
-1. Arraste **3Dster** para um clipe vazio. Ele gira sozinho. Ponha **Sound From** em **External** e ele se move com a sua entrada de som. Para música que toca num clipe do Resolume, deixe em **Composition**.
+1. Arraste **3Dster** para um clipe vazio. Ele gira sozinho. Ponha **Sound From** (na seção **Sound**) em **External** e ele se move com a sua entrada de som. Para música que toca num clipe do Resolume, deixe em **Composition**.
 2. Aperte **Next Scene**. Cada uma das 76 cenas ajusta visual, luz e movimento de uma vez.
 3. Aperte **Next Model** para ver um dos 38 modelos, ou arraste o seu próprio arquivo 3D para **File**.
 4. Aperte **Next Shader** para pôr atrás uma das 163 imagens em movimento. Com **No Model** no menu Model, aparece só o shader.
 5. Escolha o modelo **Robot** e a cena **Dance Floor**. Ele encontra a batida e dança.
 
 ## Os controles
+
+A maioria dos controles fica em seções que se abrem, como **Sound** e **Look**. Clique em uma para abrir.
 
 | controle | o que faz |
 |---|---|
@@ -27,6 +29,9 @@
 | **Size**, **Spin** | o tamanho e para que lado gira. No meio, Spin fica parado |
 | **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | desmontam e deformam o objeto |
 | **Copies**, **Array**, **Echo** | até 40 cópias, como ficam dispostas, e a batida que passa por elas |
+| **Object Turn**, **Object Spin**, **Copy Step** | giram cada cópia no próprio eixo, mantêm a cópia girando, e giram cada cópia um pouco mais que a anterior |
+| **Scene Turn**, **Scene Spin**, **Face Camera**, **Solo** | dão a volta em toda a cena, mantêm cada cópia de frente para você, e mostram uma só cópia, na frente |
+| **Text**, **Font**, **Depth** | palavras como modelo sólido: o que dizem, a fonte e a espessura |
 | **Dance**, **Play**, **Smooth** | qual dança, com que velocidade e com que suavidade se move |
 | **Light**, **Bright**, **Gel**, **Lamps**, **Glow**, **Hue** | luz e cor |
 | **Floor**, **Mirror**, **Level** | um palco polido, quanto do shader o metal reflete, e o brilho do shader |
@@ -39,6 +44,13 @@
 - Um material cujo nome contém `screen` mostra o clipe ou o shader.
 - Se um arquivo não puder ser lido, o motivo aparece ao lado de **File**.
 
+## Palavras e formas
+
+- Escolha **Your Words** no menu Model e escreva em **Text**. `|` começa uma nova linha. **Font** recebe o nome de uma fonte do seu computador.
+- **Shader Letters** são as mesmas palavras, preenchidas com o shader, ou com o clipe no **3Dster FX**.
+- Uma estrela, um coração, um anel, um raio, um bloco, uma seta e um hexágono ficam no fim do menu.
+- Um desenho `.svg` em **File** vira uma forma sólida. Antes, converta o texto dele em curvas.
+
 ## Réveillon
 
 Os seis shaders do pacote **Countdown** contam até a meia-noite do dia 31 de dezembro e depois desejam um feliz ano novo. Eles usam o relógio do seu computador: veja se está certo.
@@ -49,6 +61,7 @@ Os seis shaders do pacote **Countdown** contam até a meia-noite do dia 31 de de
 - **Na primeira vez:** um shader que nunca rodou neste computador pode engasgar por um instante. Passe uma vez pelas suas cenas antes do show, e depois tudo roda liso.
 - **3Dster FX** precisa dos dois arquivos na mesma pasta.
 - **Outro computador:** ponha os seus modelos numa pasta chamada `models` ao lado dos dois arquivos do plugin.
+- **Atualizações:** uma vez por dia, o 3Dster pergunta ao GitHub se há uma versão mais nova. Ele envia só o número da sua versão. Como em qualquer página, o GitHub também vê o seu endereço de internet. Nada é baixado sozinho. Para desligar, abra **Updates** e aperte **Check: On**.
 - **Remover:** apague os dois arquivos e a pasta `%LOCALAPPDATA%\3Dster`.
 - **Flashes:** o 3Dster é feito para ficar abaixo de três flashes por segundo em um quarto da imagem. Verificamos isso com o nosso próprio medidor, que não é certificado.
 

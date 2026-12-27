@@ -34,6 +34,9 @@ public:
 		std::string group = {}, label = {};     ///< The fold it is shown in, and its name there.
 		bool isButton = false;
 		bool isSound = false;                   ///< Takes the spectrum of the music. Resolume shows a menu there: where it comes from.
+		std::vector< std::string > files = {};  ///< Takes a file with one of these endings.
+		bool isText = false;                    ///< Takes typed words.
+		std::string text = {};                  ///< The words at the start.
 	};
 	const std::vector< Param >& Params() const { return params; }
 
@@ -137,7 +140,7 @@ private:
 	void* home = nullptr;                       ///< The GL context this instance was made in.
 	int palette = -1;
 	bool settled = false, broken = false;       ///< broken: a shader did not compile.
-	double drift[ 4 ] = {};
+	double drift[ 6 ] = {};
 	double lastHost = -1.0, owed = 0.0;
 	ffglex::FFGLScreenQuad quad;
 	std::mt19937 rng{ 1967 };
