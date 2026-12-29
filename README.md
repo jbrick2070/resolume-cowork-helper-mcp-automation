@@ -1,15 +1,19 @@
 # apc40mkii-kit
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.0/3Dster-1.2.0-setup.exe"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster: free, for Resolume on Windows" width="560"></a>
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.0/3Dster-1.2.0-setup.exe"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster 1.2.0: free, for Resolume on Windows" width="560"></a>
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.1.0/3Dster-1.1.0-mac.dmg"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-mac.png" alt="Install 3Dster: free, for Resolume on the Mac" width="560"></a>
+**Windows: version 1.2.0**, 46 MB
+
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.1.0/3Dster-1.1.0-mac.dmg"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-mac.png" alt="Install 3Dster 1.1.0: free, for Resolume on the Mac" width="560"></a>
+
+**Mac: version 1.1.0**, 59 MB
 
 **3Dster: drop in any 3D model and it plays along with your music.** For Resolume
 Avenue and Arena 7.4 or newer, on Windows and on the Mac.
 
 ### [See the film and the pictures on the 3Dster page](https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/)
 
-1. Press the button for your computer (Windows 46 MB, Mac 59 MB) and close Resolume.
+1. Press the button for your computer (Windows 1.2.0, 46 MB; Mac 1.1.0, 59 MB) and close Resolume.
 2. Open the file and press **Install**. It finds your Resolume folder by itself.
    - **Windows:** the file is not signed yet, so you may see a blue warning: press **More info**, then **Run anyway**.
    - **Mac:** double-click **Install 3Dster** in the window that opens. If macOS asks, let it use your Documents folder:
