@@ -1,15 +1,19 @@
 # apc40mkii-kit
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.0/3Dster-1.2.0-setup.exe"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster: free, for Resolume on Windows" width="560"></a>
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-setup.exe"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster 1.2.1: free, for Resolume on Windows" width="560"></a>
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.1.0/3Dster-1.1.0-mac.dmg"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-mac.png" alt="Install 3Dster: free, for Resolume on the Mac" width="560"></a>
+**Windows: version 1.2.1**, 46 MB
+
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.1.0/3Dster-1.1.0-mac.dmg"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-mac.png" alt="Install 3Dster 1.1.0: free, for Resolume on the Mac" width="560"></a>
+
+**Mac: version 1.1.0**, 59 MB
 
 **3Dster: drop in any 3D model and it plays along with your music.** For Resolume
 Avenue and Arena 7.4 or newer, on Windows and on the Mac.
 
 ### [See the film and the pictures on the 3Dster page](https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/)
 
-1. Press the button for your computer (Windows 46 MB, Mac 59 MB) and close Resolume.
+1. Press the button for your computer (Windows 1.2.1, 46 MB; Mac 1.1.0, 59 MB) and close Resolume.
 2. Open the file and press **Install**. It finds your Resolume folder by itself.
    - **Windows:** the file is not signed yet, so you may see a blue warning: press **More info**, then **Run anyway**.
    - **Mac:** double-click **Install 3Dster** in the window that opens. If macOS asks, let it use your Documents folder:
@@ -22,7 +26,7 @@ The pack needs Avenue 7.29.
 
 <details><summary>Copy the files yourself instead</summary>
 
-**Windows:** download [3Dster-1.2.0-win64.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.0/3Dster-1.2.0-win64.zip) and unpack it. Close Resolume. Press
+**Windows:** download [3Dster-1.2.1-win64.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-win64.zip) and unpack it. Close Resolume. Press
 **Windows + R**, paste this line and press Enter. Your plugin folder opens:
 
 ```
@@ -42,7 +46,7 @@ found? Open `shell:Personal\Resolume Avenue` and make a folder called `Extra Eff
 Copy `3Dster.bundle` and `3DsterFX.bundle` into it. With Arena, write `Resolume Arena` in that line. Folder not found? Open
 `~/Documents/Resolume Avenue` and make a folder called `Extra Effects`.
 
-For Windows the Plus Pack has [its own download](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.0/3Dster-Plus-Pack-1.2.0-win64.zip); `START HERE.txt` in it says where the
+For Windows the Plus Pack has [its own download](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-Plus-Pack-1.2.1-win64.zip); `START HERE.txt` in it says where the
 three folders go. On the Mac, tick the box in the installer.
 
 </details>
@@ -53,8 +57,8 @@ If your AI assistant can work with the files on your computer, paste this. On Wi
 
 ```
 Install the free Resolume plugin 3Dster on this Windows PC.
-1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.0/3Dster-1.2.0-win64.zip
-   Its SHA-256 must be 47f98a4d0e3a85d4494ff546b67a5e1b6fb2b4b15b2d0781e507188b9ef1eb15. If it is not, stop.
+1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-win64.zip
+   Its SHA-256 must be 3b2482987707db17ef04f93320b3cbe9fd25a261fcabad69cd0fef3bbdfd242e. If it is not, stop.
 2. If Resolume is running, ask me to close it.
 3. Copy 3Dster.dll and 3DsterFX.dll from the zip into the folder "Extra Effects" in my Resolume Avenue
    folder in Documents (Resolume Arena if I use that). Documents may be inside OneDrive.
@@ -104,7 +108,7 @@ Recorded in Resolume. Drop your logo, a scan or a download onto **File**: `.glb`
 - **Who is responsible:** [jbrick2070](https://github.com/jbrick2070) writes and reviews the code and approves every release by hand.
 - **Privacy:** once a day 3Dster asks GitHub whether there is a newer version, and after an hour again if nobody answers. It sends its version number and nothing else;
   as with any web page, GitHub sees your internet address ([GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)). Nothing is downloaded by itself. **Check: On** in the fold
-  **Updates** switches it off for all your shows. Apart from this, 3Dster transfers no information to other networked systems.
+  with the version number (on the Mac: **Updates**) switches it off for all your shows. Apart from this, 3Dster transfers no information to other networked systems.
 - **Remove it:** open the installer again and press **Remove**. Copies it prepared of your own models and the note about updates stay in
   `%LOCALAPPDATA%\3Dster`, on the Mac in `~/Library/Caches/3Dster` and `~/Library/Application Support/3Dster`; you can delete those folders.
 

@@ -3,6 +3,10 @@
 A show made with one version opens in every later one: names of knobs stay, and new shaders, models and scenes only ever come at the
 end of their menus.
 
+## 1.2.1
+
+- The panel shows which version you have, without opening anything: the fold Updates is called after it now, such as "3Dster 1.2.1", and stands right under Drive
+
 ## 1.2.0
 
 - **Random**: another model, shader, look, colour and shape with one press, out of what goes well together. **Random Back** brings back what was

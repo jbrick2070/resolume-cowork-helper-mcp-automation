@@ -62,7 +62,7 @@ De zes shaders van het pack **Countdown** tellen af naar middernacht op oudejaar
 - **De eerste keer:** een shader die nog nooit op deze computer heeft gedraaid, kan even haperen. Druk vóór de show één keer door je scènes heen, daarna loopt het soepel.
 - **3Dster FX** heeft beide bestanden in dezelfde map nodig.
 - **Andere computer:** zet je modellen in een map met de naam `models` naast de twee pluginbestanden.
-- **Updates:** één keer per dag vraagt 3Dster aan GitHub of er een nieuwere versie is. Het stuurt alleen zijn versienummer mee. Zoals bij elke webpagina ziet GitHub ook je internetadres. Er wordt niets vanzelf gedownload. Uitzetten: open **Updates** en druk op **Check: On**.
+- **Updates:** één keer per dag vraagt 3Dster aan GitHub of er een nieuwere versie is. Het stuurt alleen zijn versienummer mee. Zoals bij elke webpagina ziet GitHub ook je internetadres. Er wordt niets vanzelf gedownload. Uitzetten: open **3Dster 1.2.1** en druk op **Check: On**.
 - **Verwijderen:** wis beide bestanden en de map `%LOCALAPPDATA%\3Dster`.
 - **Flitsen:** 3Dster is gemaakt om onder drie flitsen per seconde op een kwart van het beeld te blijven. We controleren dat met een eigen meter, niet met een gecertificeerde.
 

@@ -13,9 +13,9 @@ Quick guide: [English](guide/en.md), [日本語](guide/ja.md), [中文](guide/zh
 
 ## Install
 
-Download the installer [**for Windows**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.0/3Dster-1.2.0-setup.exe) (46 MB) or [**for the Mac**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.1.0/3Dster-1.1.0-mac.dmg) (59 MB, macOS 11 or newer), close Resolume and open it. It finds your Resolume folder by itself.
+Download the installer [**for Windows**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-setup.exe) (version 1.2.1, 46 MB) or [**for the Mac**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.1.0/3Dster-1.1.0-mac.dmg) (version 1.1.0, 59 MB, macOS 11 or newer), close Resolume and open it. It finds your Resolume folder by itself.
 
-By hand: download the zip [for Windows](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.0/3Dster-1.2.0-win64.zip) (48 MB) or [for the Mac](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.1.0/3Dster-1.1.0-mac.zip) (49 MB) and unpack it.
+By hand: download the zip [for Windows](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-win64.zip) (version 1.2.1, 48 MB) or [for the Mac](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.1.0/3Dster-1.1.0-mac.zip) (version 1.1.0, 49 MB) and unpack it.
 The two files are called `3Dster.dll` and `3DsterFX.dll` on Windows, `3Dster.bundle` and `3DsterFX.bundle` on the Mac.
 
 Close Resolume. Copy both files into `Documents/Resolume Avenue/Extra Effects` (or `Resolume Arena`). Start Resolume.
@@ -64,7 +64,7 @@ nothing just now is hidden: Array, for example, appears once Copies is up.
 | Motion | Smooth, and **Dance** and **Play** for a model that can dance: which dance, and how fast (the middle is normal) |
 | Light | Light, Bright, Gel, Lamps (three lights that fly round it with the music), Glow, Hue, Tint, Line, Scan |
 | Stage | **Floor** (a polished stage that mirrors the model), Mirror (how much of the shader the metal shows), Shader Color, Level (how bright the shader is) |
-| Updates | Whether 3Dster looks for a newer version, see [Updates](#updates) |
+| 3Dster 1.2.1 | The fold under Drive. Its name is the version you have; inside is whether 3Dster looks for a newer one, see [Updates](#updates) |
 
 ## Random
 
@@ -179,7 +179,7 @@ downloaded or installed by itself, and the picture never changes.
 
 **What is sent:** the version number of your 3Dster, and nothing else. As with any web page, GitHub sees your internet address.
 If GitHub does not answer, 3Dster asks again after an hour.
-**To switch it off:** press **Check: On** in the fold Updates. It then says "Check: Off", for every show, as long as you use the same account on this computer.
+**To switch it off:** press **Check: On** in the fold with the version number, under Drive. It then says "Check: Off", for every show, as long as you use the same account on this computer.
 
 ## Good to know
 
