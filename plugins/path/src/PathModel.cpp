@@ -35,7 +35,7 @@ const bool kOnto = true;///< An effect: the model stands in front of the clip it
 const bool kOnto = false;
 #endif
 
-enum Knob { kDrive, kMusic, kListen, kFrom, kDesktop, kScene, kNextScene, kModel, kNextModel, kBehind, kNextBehind, kAuto, kRandom, kBack, kKeepModel, kKeepShader, kKeepLook, kKeepColors, kKeepShape, kLook, kSkin, kSize, kSpin, kTurn, kTilt, kRoll, kMoveX, kMoveY, kLens, kExplode, kShards, kSplit, kTwist, kRipple, kLathe, kHole, kSparks, kStrings, kCopies, kArray, kSpread, kEcho, kSmooth, kPlay, kDance, kLight, kBright, kGel, kLamps, kGlow, kHue, kTint, kLine, kScan, kFloor, kMirror, kInk, kLevel, kFile, kOwnTurn, kOwnTilt, kOwnRoll, kOwnSpin, kStep, kPivot, kOrbit, kOrbitSpin, kFace, kSolo, kWords, kFont, kDepth, kAsk, kGet, kKnobs };
+enum Knob { kDrive, kAsk, kMusic, kListen, kFrom, kDesktop, kScene, kNextScene, kModel, kNextModel, kBehind, kNextBehind, kAuto, kRandom, kBack, kKeepModel, kKeepShader, kKeepLook, kKeepColors, kKeepShape, kLook, kSkin, kSize, kSpin, kTurn, kTilt, kRoll, kMoveX, kMoveY, kLens, kExplode, kShards, kSplit, kTwist, kRipple, kLathe, kHole, kSparks, kStrings, kCopies, kArray, kSpread, kEcho, kSmooth, kPlay, kDance, kLight, kBright, kGel, kLamps, kGlow, kHue, kTint, kLine, kScan, kFloor, kMirror, kInk, kLevel, kFile, kOwnTurn, kOwnTilt, kOwnRoll, kOwnSpin, kStep, kPivot, kOrbit, kOrbitSpin, kFace, kSolo, kWords, kFont, kDepth, kGet, kKnobs };
 
 /// What can stand behind the model: one of the generators of the other Path plugins, with its knobs set.
 struct Backdrop
@@ -343,7 +343,9 @@ std::vector< PathPlugin::Param > Knobs()
 	};
 	//Not a switch: a show or a preset would keep that, and turn it on again where somebody has turned it off.
 	PathPlugin::Param ask = button( "Update Check" );
-	ask.group = "Updates";
+	//Its fold says which version this is, and stands near the top, so that nobody has to open anything to see it. The name of the plugin
+	//cannot say it: a shortcut on a controller has that name in its address, and would be lost with the next version.
+	ask.group = "3Dster " PATH_VERSION;
 	PathPlugin::Param from = { "Sound From", 0.0f }, file = { "File", 0.0f };
 	from.isSound = true;
 	from.group = "Sound";
@@ -351,7 +353,7 @@ std::vector< PathPlugin::Param > Knobs()
 	//Only what is reached for all the time stays in the open: the rest is in folds, and a show does not save which.
 	//A saved show finds a knob by its name and a menu entry by its number: new ones only ever go to the end.
 	return {
-		{ "Drive", 0.0f }, { "Music", 0.6f, {}, false, "Sound" }, { "Listen To", 0.0f, { "Bass", "Mids", "Highs", "Everything" }, false, "Sound" }, from, { "Desktop Audio", 0.0f, {}, true, "Sound" }, { "Scene", 0.0f, scenes }, button( "Next Scene" ), { "Model", 0.0f, models }, button( "Next Model" ), { "Shader", 0.0f, behind }, button( "Next Shader" ), { "Auto", 0.0f, { "Off", "Shaders In Pack", "All Shaders", "Models", "Scenes" } },
+		{ "Drive", 0.0f }, ask, { "Music", 0.6f, {}, false, "Sound" }, { "Listen To", 0.0f, { "Bass", "Mids", "Highs", "Everything" }, false, "Sound" }, from, { "Desktop Audio", 0.0f, {}, true, "Sound" }, { "Scene", 0.0f, scenes }, button( "Next Scene" ), { "Model", 0.0f, models }, button( "Next Model" ), { "Shader", 0.0f, behind }, button( "Next Shader" ), { "Auto", 0.0f, { "Off", "Shaders In Pack", "All Shaders", "Models", "Scenes" } },
 		button( "Random" ), button( "Random Back" ), { "Keep Model", 0.0f, {}, true, "Keep" }, { "Keep Shader", 0.0f, {}, true, "Keep" }, { "Keep Look", 0.0f, {}, true, "Keep" }, { "Keep Colors", 0.0f, {}, true, "Keep" }, { "Keep Shape", 0.0f, {}, true, "Keep" },
 		{ "Look", 0.0f, { "Real", "Clay", "Blueprint", "Hologram", "Wire", "Gold", "Chrome", "Pearl", "Points", "Glass", "Strings" }, false, "Look" }, { "Skin", 0.0f, { "Its Own", "Chladni", "Standing Wave", "Turing", "Wing Cells", "Oscilloscope", "Magnetic Flux", "Record Grooves", "Interference", "Spectrogram", "Circuit", "Quasicrystal", "Flow Lines" }, false, "Look" },
 		{ "Size", 0.5f, {}, false, "Look" }, { "Spin", 0.55f, {}, false, "Look" },
@@ -363,7 +365,7 @@ std::vector< PathPlugin::Param > Knobs()
 		{ "Floor", 0.0f, {}, false, "Stage" }, { "Mirror", 0.6f, {}, false, "Stage" }, { "Shader Color", 0.5f, {}, false, "Stage" }, { "Level", 1.0f, {}, false, "Stage" }, file,
 		{ "Object Turn", 0.5f, {}, false, "Object" }, { "Object Tilt", 0.5f, {}, false, "Object" }, { "Object Roll", 0.5f, {}, false, "Object" }, { "Object Spin", 0.5f, {}, false, "Object" }, { "Copy Step", 0.5f, {}, false, "Object" }, { "Pivot", 0.0f, { "Middle", "Feet" }, false, "Object" },
 		{ "Scene Turn", 0.5f, {}, false, "View" }, { "Scene Spin", 0.5f, {}, false, "View" }, { "Face Camera", 0.0f, {}, true, "View" }, { "Solo", 0.0f, {}, true, "View" },
-		text( "Text", kFirstWords ), text( "Font", "" ), { "Depth", 0.35f, {}, false, "Words" }, ask, button( "Get Update" ) };
+		text( "Text", kFirstWords ), text( "Font", "" ), { "Depth", 0.35f, {}, false, "Words" }, button( "Get Update" ) };
 }
 
 enum Arrays { kRing, kRow, kGrid, kTunnel, kSwarm };

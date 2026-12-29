@@ -64,7 +64,7 @@ nothing just now is hidden: Array, for example, appears once Copies is up.
 | Motion | Smooth, and **Dance** and **Play** for a model that can dance: which dance, and how fast (the middle is normal) |
 | Light | Light, Bright, Gel, Lamps (three lights that fly round it with the music), Glow, Hue, Tint, Line, Scan |
 | Stage | **Floor** (a polished stage that mirrors the model), Mirror (how much of the shader the metal shows), Shader Color, Level (how bright the shader is) |
-| Updates | Whether 3Dster looks for a newer version, see [Updates](#updates) |
+| 3Dster 1.2.1 | The fold under Drive. Its name is the version you have; inside is whether 3Dster looks for a newer one, see [Updates](#updates) |
 
 ## Random
 
@@ -179,7 +179,7 @@ downloaded or installed by itself, and the picture never changes.
 
 **What is sent:** the version number of your 3Dster, and nothing else. As with any web page, GitHub sees your internet address.
 If GitHub does not answer, 3Dster asks again after an hour.
-**To switch it off:** press **Check: On** in the fold Updates. It then says "Check: Off", for every show, as long as you use the same account on this computer.
+**To switch it off:** press **Check: On** in the fold with the version number, under Drive. It then says "Check: Off", for every show, as long as you use the same account on this computer.
 
 ## Good to know
 
