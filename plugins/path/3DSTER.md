@@ -13,9 +13,9 @@ Quick guide: [English](guide/en.md), [日本語](guide/ja.md), [中文](guide/zh
 
 ## Install
 
-Download the installer [**for Windows**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-setup.exe) (version 1.2.1, 46 MB) or [**for the Mac**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.1.0/3Dster-1.1.0-mac.dmg) (version 1.1.0, 59 MB, macOS 11 or newer), close Resolume and open it. It finds your Resolume folder by itself.
+Download the installer [**for Windows**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-setup.exe) (version 1.2.1, 46 MB) or [**for the Mac**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-mac.dmg) (version 1.2.1, 59 MB, macOS 11 or newer), close Resolume and open it. It finds your Resolume folder by itself.
 
-By hand: download the zip [for Windows](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-win64.zip) (version 1.2.1, 48 MB) or [for the Mac](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.1.0/3Dster-1.1.0-mac.zip) (version 1.1.0, 49 MB) and unpack it.
+By hand: download the zip [for Windows](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-win64.zip) (version 1.2.1, 48 MB) or [for the Mac](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-mac.zip) (version 1.2.1, 49 MB) and unpack it.
 The two files are called `3Dster.dll` and `3DsterFX.dll` on Windows, `3Dster.bundle` and `3DsterFX.bundle` on the Mac.
 
 Close Resolume. Copy both files into `Documents/Resolume Avenue/Extra Effects` (or `Resolume Arena`). Start Resolume.
