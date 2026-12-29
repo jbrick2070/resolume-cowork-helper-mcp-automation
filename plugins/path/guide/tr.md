@@ -25,6 +25,7 @@ Ayarların çoğu **Sound** ve **Look** gibi açılır bölümlerdedir. Açmak i
 | **Drive** | modeli iter: elle, bir fader ile ya da sesin bir bandıyla |
 | **Music**, **Listen To**, **Sound From** | sesi kendiliğinden ne kadar izlediği, neyi dinlediği (bas, orta, tiz ya da hepsi) ve sesin nereden geldiği |
 | **Auto** | müzik yeniden girince kendiliğinden sonraki shader, model ya da sahneye geçer |
+| **Random**, **Random Back** | tek basışta başka bir model, shader, görünüm, renk ve biçim, sonra yine geri. **Keep** bölümündeki anahtarlar bir kısmı olduğu gibi tutar |
 | **Look**, **Skin** | krom ve camdan teknik çizime kadar malzeme ve üzerinde bilimden bir desen |
 | **Size**, **Spin** | ne kadar büyük olduğu ve hangi yöne döndüğü. Spin ortada durur |
 | **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | biçimi parçalar ve büker |

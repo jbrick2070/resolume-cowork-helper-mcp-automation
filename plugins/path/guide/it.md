@@ -25,6 +25,7 @@ La maggior parte dei controlli si trova in sezioni a scomparsa, come **Sound** e
 | **Drive** | spinge il modello: a mano, con un fader o con una banda del suono |
 | **Music**, **Listen To**, **Sound From** | quanto segue il suono da solo, che cosa ascolta (bassi, medi, alti o tutto) e da dove viene il suono |
 | **Auto** | passa da solo ai prossimi shader, modelli o scene quando la musica riparte |
+| **Random**, **Random Back** | un altro modello, shader, look, colore e forma con un solo tocco, e ritorno. Gli interruttori della sezione **Keep** lasciano una parte com'è |
 | **Look**, **Skin** | il materiale, da cromo e vetro al disegno tecnico, e sopra un motivo preso dalla scienza |
 | **Size**, **Spin** | quanto è grande e da che parte gira. Al centro Spin sta fermo |
 | **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | smontano e deformano l'oggetto |

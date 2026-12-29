@@ -6,7 +6,7 @@ project(Path CXX)
 if(WIN32)
 	enable_language(RC)
 endif()
-set(DSTER_VERSION 1.1.0) # Of 3Dster. The zip takes it from here, too.
+set(DSTER_VERSION 1.2.0) # Of 3Dster. The zip takes it from here, too.
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -93,7 +93,7 @@ if(APPLE)
 			list(APPEND INSIDE ${MODEL_FILES})
 		endif()
 		set_source_files_properties(${INSIDE} PROPERTIES MACOSX_PACKAGE_LOCATION Resources)
-		add_library(${PLUGIN} MODULE src/PathModel.cpp src/PathPlugin.cpp src/Model.cpp src/Foreign.cpp src/Outline.cpp src/Files.cpp src/Blocks.cpp src/Cooked.cpp src/Update.cpp ${SDK_FILES} ${INSIDE})
+		add_library(${PLUGIN} MODULE src/PathModel.cpp src/PathPlugin.cpp src/Model.cpp src/Foreign.cpp src/Outline.cpp src/Files.cpp src/Blocks.cpp src/Cooked.cpp src/Update.cpp src/Desktop.cpp ${SDK_FILES} ${INSIDE})
 		target_include_directories(${PLUGIN} PRIVATE ${SDK} ${CMAKE_CURRENT_BINARY_DIR})
 		target_compile_definitions(${PLUGIN} PRIVATE GL_SILENCE_DEPRECATION PATH_VERSION="${DSTER_VERSION}")
 		target_link_libraries(${PLUGIN} PRIVATE PathFormats "-framework OpenGL" "-framework Accelerate" "-framework ImageIO" "-framework CoreGraphics" "-framework CoreText" "-framework CoreFoundation" "-framework CoreServices" curl
@@ -148,7 +148,7 @@ endforeach()
 set_target_properties(PathModel PROPERTIES OUTPUT_NAME 3Dster) # The effect looks for the models in a file of this name.
 set_target_properties(PathModelFX PROPERTIES OUTPUT_NAME 3DsterFX)
 foreach(PLUGIN Model ModelFX)
-	target_sources(Path${PLUGIN} PRIVATE src/Model.cpp src/Foreign.cpp src/Outline.cpp src/Files.cpp src/Blocks.cpp src/Cooked.cpp src/Update.cpp)
+	target_sources(Path${PLUGIN} PRIVATE src/Model.cpp src/Foreign.cpp src/Outline.cpp src/Files.cpp src/Blocks.cpp src/Cooked.cpp src/Update.cpp src/Desktop.cpp)
 	target_link_libraries(Path${PLUGIN} PRIVATE PathFormats winhttp shell32 ole32)
 endforeach()
 target_sources(PathPicture PRIVATE src/Files.cpp)

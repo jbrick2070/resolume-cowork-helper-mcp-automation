@@ -1,6 +1,7 @@
 #include "PathPlugin.h"
 #include "NewYear.h"
 #include "Cooked.h"
+#include "Desktop.h"
 #include "Ears.h"
 #include "Steps.h"
 #include "Update.h"
@@ -34,7 +35,7 @@ const bool kOnto = true;///< An effect: the model stands in front of the clip it
 const bool kOnto = false;
 #endif
 
-enum Knob { kDrive, kMusic, kListen, kFrom, kScene, kNextScene, kModel, kNextModel, kBehind, kNextBehind, kAuto, kLook, kSkin, kSize, kSpin, kTurn, kTilt, kRoll, kMoveX, kMoveY, kLens, kExplode, kShards, kSplit, kTwist, kRipple, kLathe, kHole, kSparks, kStrings, kCopies, kArray, kSpread, kEcho, kSmooth, kPlay, kDance, kLight, kBright, kGel, kLamps, kGlow, kHue, kTint, kLine, kScan, kFloor, kMirror, kInk, kLevel, kFile, kOwnTurn, kOwnTilt, kOwnRoll, kOwnSpin, kStep, kPivot, kOrbit, kOrbitSpin, kFace, kSolo, kWords, kFont, kDepth, kAsk, kGet, kKnobs };
+enum Knob { kDrive, kMusic, kListen, kFrom, kDesktop, kScene, kNextScene, kModel, kNextModel, kBehind, kNextBehind, kAuto, kRandom, kBack, kKeepModel, kKeepShader, kKeepLook, kKeepColors, kKeepShape, kLook, kSkin, kSize, kSpin, kTurn, kTilt, kRoll, kMoveX, kMoveY, kLens, kExplode, kShards, kSplit, kTwist, kRipple, kLathe, kHole, kSparks, kStrings, kCopies, kArray, kSpread, kEcho, kSmooth, kPlay, kDance, kLight, kBright, kGel, kLamps, kGlow, kHue, kTint, kLine, kScan, kFloor, kMirror, kInk, kLevel, kFile, kOwnTurn, kOwnTilt, kOwnRoll, kOwnSpin, kStep, kPivot, kOrbit, kOrbitSpin, kFace, kSolo, kWords, kFont, kDepth, kAsk, kGet, kKnobs };
 
 /// What can stand behind the model: one of the generators of the other Path plugins, with its knobs set.
 struct Backdrop
@@ -350,7 +351,8 @@ std::vector< PathPlugin::Param > Knobs()
 	//Only what is reached for all the time stays in the open: the rest is in folds, and a show does not save which.
 	//A saved show finds a knob by its name and a menu entry by its number: new ones only ever go to the end.
 	return {
-		{ "Drive", 0.0f }, { "Music", 0.6f, {}, false, "Sound" }, { "Listen To", 0.0f, { "Bass", "Mids", "Highs", "Everything" }, false, "Sound" }, from, { "Scene", 0.0f, scenes }, button( "Next Scene" ), { "Model", 0.0f, models }, button( "Next Model" ), { "Shader", 0.0f, behind }, button( "Next Shader" ), { "Auto", 0.0f, { "Off", "Shaders In Pack", "All Shaders", "Models", "Scenes" } },
+		{ "Drive", 0.0f }, { "Music", 0.6f, {}, false, "Sound" }, { "Listen To", 0.0f, { "Bass", "Mids", "Highs", "Everything" }, false, "Sound" }, from, { "Desktop Audio", 0.0f, {}, true, "Sound" }, { "Scene", 0.0f, scenes }, button( "Next Scene" ), { "Model", 0.0f, models }, button( "Next Model" ), { "Shader", 0.0f, behind }, button( "Next Shader" ), { "Auto", 0.0f, { "Off", "Shaders In Pack", "All Shaders", "Models", "Scenes" } },
+		button( "Random" ), button( "Random Back" ), { "Keep Model", 0.0f, {}, true, "Keep" }, { "Keep Shader", 0.0f, {}, true, "Keep" }, { "Keep Look", 0.0f, {}, true, "Keep" }, { "Keep Colors", 0.0f, {}, true, "Keep" }, { "Keep Shape", 0.0f, {}, true, "Keep" },
 		{ "Look", 0.0f, { "Real", "Clay", "Blueprint", "Hologram", "Wire", "Gold", "Chrome", "Pearl", "Points", "Glass", "Strings" }, false, "Look" }, { "Skin", 0.0f, { "Its Own", "Chladni", "Standing Wave", "Turing", "Wing Cells", "Oscilloscope", "Magnetic Flux", "Record Grooves", "Interference", "Spectrogram", "Circuit", "Quasicrystal", "Flow Lines" }, false, "Look" },
 		{ "Size", 0.5f, {}, false, "Look" }, { "Spin", 0.55f, {}, false, "Look" },
 		{ "Turn", 0.5f, {}, false, "Place" }, { "Tilt", 0.5f, {}, false, "Place" }, { "Roll", 0.5f, {}, false, "Place" }, { "Move X", 0.5f, {}, false, "Place" }, { "Move Y", 0.5f, {}, false, "Place" }, { "Lens", 0.2f, {}, false, "Place" },
@@ -942,8 +944,10 @@ public:
 		const FFResult result = PathEffect::SetFloatParameter( index, value );
 		if( result != FF_SUCCESS || P( index ) == before )
 			return result;
-		if( index >= kScene && index <= kAuto )
+		if( index >= kScene && index <= kBack )
 			stayed = 0.0;
+		if( index == kScene )
+			sceneWas = 0;
 		//Opening a composition sets every knob, the menu of scenes among them: only a hand on a running clip changes the scene.
 		if( index == kScene && frames > 0 )
 			Play( int( P( kScene ) + 0.5f ) );
@@ -958,6 +962,10 @@ public:
 			NextShader( false );
 		if( index == kModel || ( index == kNextModel && value > 0.5f ) )
 			Ahead();
+		if( index == kRandom && value > 0.5f && Ready() )
+			Surprise();
+		if( index == kBack && value > 0.5f && Ready() )
+			TakeBack();
 		if( index == kAsk && value > 0.5f && frames > 0 )
 			update::Switch( !update::On() );
 		if( index == kGet && value > 0.5f && frames > 0 && !update::Newer().empty() )
@@ -2199,7 +2207,14 @@ private:
 			early = Reader< Model >::Ahead( aheadPath, &LoadCooked, wish );
 	}
 
-	/// Turns every knob to where the scene wants it, except those that belong to the hand: how loud, which model, where.
+	/// These belong to the hand, and no scene turns them: how loud, which model, where.
+	static bool ByHand( int k )
+	{
+		return k == kDrive || k == kMusic || k == kListen || k == kFrom || k == kDesktop || k == kScene || k == kNextScene || k == kModel || k == kNextModel || k == kNextBehind || k == kAuto || ( k >= kRandom && k <= kKeepShape )
+			   || k == kMoveX || k == kMoveY || k == kDance || k == kPlay || k == kFile || k == kPivot || k == kFace || k == kSolo || k == kWords || k == kFont || k == kDepth || k == kAsk || k == kGet;
+	}
+
+	/// Turns every other knob to where the scene wants it.
 	void Play( int number )
 	{
 		if( number < 1 || number > int( Scenes().size() ) )
@@ -2208,8 +2223,7 @@ private:
 		const Scene& scene = Scenes()[ number - 1 ];
 		for( int k = 0; k < kKnobs; ++k )
 		{
-			if( k == kDrive || k == kMusic || k == kListen || k == kFrom || k == kScene || k == kNextScene || k == kModel || k == kNextModel || k == kNextBehind || k == kAuto || k == kMoveX || k == kMoveY || k == kDance || k == kPlay
-				|| k == kFile || k == kPivot || k == kFace || k == kSolo || k == kWords || k == kFont || k == kDepth || k == kAsk || k == kGet )
+			if( ByHand( k ) )
 				continue;
 			float to = k == kBehind ? float( BackdropNamed( scene.behind ) ) : start[ k ].value;
 			for( const auto& knob : scene.knobs )
@@ -2221,7 +2235,8 @@ private:
 
 	void NextScene()
 	{
-		Turn( kScene, float( 1 + int( P( kScene ) + 0.5f ) % int( Scenes().size() ) ) );
+		const int now = int( P( kScene ) + 0.5f );
+		Turn( kScene, float( 1 + ( now > 0 ? now : sceneWas ) % int( Scenes().size() ) ) );
 		Play( int( P( kScene ) + 0.5f ) );
 	}
 	void NextModel()
@@ -2244,6 +2259,179 @@ private:
 			for( next = now; next > 1 && std::strcmp( all[ next - 2 ].pack, all[ now - 1 ].pack ) == 0; )
 				--next;
 		Turn( kBehind, float( next ) );
+	}
+
+	/// The switch that keeps Random away from this knob, or 0 if Random never turns it.
+	static int Keeper( int k )
+	{
+		switch( k )
+		{
+		case kModel:
+			return kKeepModel;
+		case kBehind: case kMirror: case kLevel:
+			return kKeepShader;
+		case kLook: case kSkin: case kLine: case kScan:
+			return kKeepLook;
+		case kLight: case kBright: case kGel: case kLamps: case kGlow: case kHue: case kTint: case kInk:
+			return kKeepColors;
+		default:
+			return ByHand( k ) ? 0 : kKeepShape;
+		}
+	}
+	/// Whether Random may turn this knob. A file of the user's own, typed words and an empty stage are there on purpose.
+	bool Free( int k ) const
+	{
+		if( k == kModel && ( Bare() || Lettered() || ( Shelf() < 0 && !name.empty() ) ) )
+			return false;
+		return Keeper( k ) && P( Keeper( k ) ) < 0.5f;
+	}
+
+	/// Random hangs on a beat as easily as any knob: it, too, changes the picture less than three times a second.
+	bool Ready()
+	{
+		if( frames != rolledAt && clock - rolled < 0.36 )
+			return false;
+		rolled = clock;
+		rolledAt = frames;
+		return true;
+	}
+
+	/// Another model, shader, look, colour and shape, all at once. Not just any number for any knob: most of those would be
+	/// a mess, or black. Every knob starts where it starts and is turned within what the scenes have shown to look good.
+	void Surprise()
+	{
+		static const std::vector< Param > start = Knobs();
+		const auto between = [ this ]( float from, float to ) { return std::uniform_real_distribution< float >( from, to )( dice ); };
+		const auto chance = [ & ]( float of ) { return between( 0.0f, 1.0f ) < of; };
+		const auto one = [ this ]( const std::vector< int >& from ) { return from[ std::uniform_int_distribution< size_t >( 0, from.size() - 1 )( dice ) ]; };
+		float to[ kKnobs ];
+		for( int k = 0; k < kKnobs; ++k )
+			to[ k ] = Free( k ) ? start[ k ].value : P( k );
+
+		if( Free( kModel ) )
+		{
+			//With nothing chosen the first one is on screen.
+			const int now = std::max( 0, Shelf() );
+			std::vector< int > models;
+			for( int i = 0; kBuiltIn[ i ].file; ++i )
+				if( kBuiltIn[ i ].file[ 0 ] != '=' && i != now )
+					models.push_back( kShelf + i );
+			to[ kModel ] = models.empty() ? P( kModel ) : float( one( models ) );
+		}
+
+		//The effect was put on a clip to show that clip: it stays, unless one of the shaders has taken its place already.
+		const int behindNow = int( P( kBehind ) + 0.5f );
+		if( Free( kBehind ) )
+		{
+			std::vector< int > shaders;
+			for( size_t i = 0; i < Backdrops().size(); ++i )
+				if( int( i ) + 1 != behindNow && ( std::strcmp( Backdrops()[ i ].pack, "Countdown" ) != 0 || NewYear().left <= 86400.0 ) )
+					shaders.push_back( int( i ) + 1 );
+			const bool none = kOnto ? behindNow == 0 : !Bare() && chance( 0.2f );
+			to[ kBehind ] = none ? 0.0f : float( one( shaders ) );
+		}
+		const bool shader = to[ kBehind ] > 0.5f, behind = shader || kOnto;
+		if( shader )
+		{
+			to[ kLevel ] = Free( kLevel ) ? between( 0.6f, 0.9f ) : to[ kLevel ];
+			to[ kMirror ] = Free( kMirror ) ? between( 0.6f, 1.0f ) : to[ kMirror ];
+		}
+
+		if( Free( kLook ) )
+		{
+			//In front of a picture only what has a surface can be read. Lines and points want the dark.
+			std::vector< int > looks = { kReal, kReal, kChrome, kChrome, kGold, kPearl, kGlass, kGlass, kClay };
+			if( !behind )
+				looks = { kReal, kReal, kClay, kBlueprint, kHologram, kWire, kGold, kChrome, kPearl, kPoints, kStringsOnly };
+			looks.erase( std::remove( looks.begin(), looks.end(), int( P( kLook ) + 0.5f ) ), looks.end() );
+			to[ kLook ] = float( one( looks ) );
+			const int look = int( to[ kLook ] );
+			if( ( look == kReal || look == kClay || look == kChrome || look == kPearl || look == kGlass ) && chance( 0.35f ) )
+				to[ kSkin ] = float( std::uniform_int_distribution< int >( 1, int( start[ kSkin ].choices.size() ) - 1 )( dice ) );
+			to[ kLine ] = look == kPoints ? between( 0.12f, 0.25f ) : between( 0.2f, 0.5f );
+			to[ kScan ] = !behind && chance( 0.15f ) ? between( 0.35f, 0.5f ) : 0.0f;
+		}
+		const int look = int( to[ kLook ] + 0.5f );
+
+		if( Free( kHue ) )
+		{
+			to[ kHue ] = between( 0.0f, 1.0f );
+			to[ kLight ] = between( 0.25f, 0.45f );
+			to[ kGlow ] = between( 0.13f, 0.3f );
+			to[ kGel ] = chance( 0.5f ) ? between( 0.3f, 0.9f ) : 0.0f;
+			to[ kLamps ] = chance( 0.25f ) ? between( 0.4f, 0.9f ) : 0.0f;
+			to[ kTint ] = chance( 0.15f ) ? between( 0.3f, 0.8f ) : 0.0f;
+			if( !behind )//Lines and points alone in the dark need more light than a surface.
+				to[ kBright ] = look == kReal || look == kClay || look == kGold || look == kChrome || look == kPearl || look == kGlass ? between( 0.36f, 0.48f ) : between( 0.48f, 0.6f );
+			if( shader && chance( 0.5f ) )
+				to[ kInk ] = between( 0.0f, 1.0f );
+		}
+
+		if( Free( kSize ) )
+		{
+			const auto either = [ & ]( float from, float to ) { const float by = between( from, to ); return chance( 0.5f ) ? 0.5f + by : 0.5f - by; };
+			to[ kSize ] = look == kGlass ? between( 0.48f, 0.6f ) : behind ? between( 0.38f, 0.48f ) : between( 0.5f, 0.58f );
+			to[ kSpin ] = either( 0.03f, 0.075f );
+			for( const Knob k : { kTurn, kTilt, kRoll } )
+				if( chance( 0.4f ) )
+					to[ k ] = either( 0.015f, 0.045f );
+			if( !behind && chance( 0.4f ) )
+				to[ kFloor ] = between( 0.5f, 0.8f );
+			if( chance( 0.25f ) )
+				to[ kSparks ] = between( 0.15f, 0.6f );
+			//One thing at a time: a crowd that is also torn and twisted is only noise.
+			switch( std::uniform_int_distribution< int >( 0, 9 )( dice ) )
+			{
+			case 0: case 1: case 2:
+				to[ kCopies ] = between( 0.13f, 0.4f );
+				to[ kArray ] = float( std::uniform_int_distribution< int >( 0, int( start[ kArray ].choices.size() ) - 1 )( dice ) );
+				to[ kSpread ] = between( 0.4f, 0.55f );
+				to[ kEcho ] = between( 0.4f, 0.8f );
+				to[ kSize ] = std::min( to[ kSize ], 0.46f );
+				break;
+			case 3: to[ kTwist ] = either( 0.03f, 0.08f ); break;
+			case 4: to[ kSplit ] = between( 0.15f, 0.4f ); break;
+			case 5: to[ kExplode ] = between( 0.06f, 0.15f ), to[ kShards ] = between( 0.25f, 0.4f ); break;
+			case 6: to[ kRipple ] = between( 0.1f, 0.3f ); break;
+			default: break;
+			}
+		}
+
+		std::vector< float > was( kKnobs );
+		bool other = false;
+		for( int k = 0; k < kKnobs; ++k )
+			was[ k ] = P( k ), other = other || ( Free( k ) && to[ k ] != P( k ) );
+		if( !other )//Everything is kept.
+			return;
+		if( trail.size() >= 50 )
+			trail.erase( trail.begin() );
+		trail.push_back( was );
+		PutUp( to );
+		//It is no scene any more. Next Scene still goes on from the one that was there.
+		const int scene = int( P( kScene ) + 0.5f );
+		sceneWas = scene > 0 ? scene : sceneWas;
+		Turn( kScene, 0.0f );
+	}
+
+	/// What was there before the last Random, with everything a hand had changed in it. What is kept stays.
+	void TakeBack()
+	{
+		if( trail.empty() )
+			return;
+		const std::vector< float > was = std::move( trail.back() );
+		trail.pop_back();
+		PutUp( was.data() );
+		Turn( kScene, was[ kScene ] );
+	}
+
+	void PutUp( const float* to )
+	{
+		const float model = P( kModel );
+		for( int k = 0; k < kKnobs; ++k )
+			if( Free( k ) && !( k == kBehind && to[ k ] < 0.5f && !kOnto && Bare() ) )//Without a model there has to be something to see.
+				Turn( k, to[ k ] );
+		if( P( kModel ) != model )
+			Ahead();
 	}
 
 	/// The plugin's own hand. It goes on when the music comes back in after a calm, sixteen seconds after the last change at
@@ -2280,6 +2468,11 @@ private:
 		const int look = int( P( kLook ) + 0.5f );
 		const bool many = P( kCopies ) > 0.0f, behind = P( kBehind ) > 0.5f, moves = card && !card->model->dances.empty(), bare = Bare();
 		for( int k = kLook; k <= kMirror; ++k )
+			SetParamVisibility( k, !bare, tellHost );
+		SetParamVisibility( kDesktop, desktop::kThere, tellHost );
+		SetParamVisibility( kFrom, !desktop::kThere || P( kDesktop ) < 0.5f, tellHost );
+		SetParamVisibility( kBack, !trail.empty(), tellHost );
+		for( const Knob k : { kKeepModel, kKeepLook, kKeepShape } )
 			SetParamVisibility( k, !bare, tellHost );
 		SetParamVisibility( kDepth, !bare && card && card->model->core > 0.0f, tellHost );
 		for( const Knob k : { kWords, kFont } )
@@ -2546,9 +2739,12 @@ private:
 		const double release = 0.02 + 0.9 * P( kSmooth ) * P( kSmooth );
 		//The music pushes Drive by itself, from wherever the hand or a link has put it.
 		const int steps = StepsAt60();
-		const auto& bins = FindParamInfo( kFrom )->elements;
-		notes.resize( bins.size() );
-		std::transform( bins.begin(), bins.end(), notes.begin(), []( const auto& bin ) { return bin.value; } );
+		if( P( kDesktop ) < 0.5f || !desktop::Hear( notes ) )
+		{
+			const auto& bins = FindParamInfo( kFrom )->elements;
+			notes.resize( bins.size() );
+			std::transform( bins.begin(), bins.end(), notes.begin(), []( const auto& bin ) { return bin.value; } );
+		}
 		sound.Hear( notes, dt, steps );
 		const float push = P( kMusic ) * sound.level[ int( P( kListen ) + 0.5f ) ];
 		//Light glides: it may cross its whole range twice a second and no faster.
@@ -2875,6 +3071,11 @@ private:
 		float turn = 0.0f;///< The highest since it went up, or the lowest since it came down.
 		double began = -1.0;
 	} hits[ kKnobs ];
+	std::mt19937 dice{ std::random_device{}() };///< Of Random alone: every clip and every evening is another one.
+	std::vector< std::vector< float > > trail; ///< All knobs as they were before each Random, the newest last.
+	double rolled = -9.0;      ///< When Random last changed something, and in which frame.
+	unsigned int rolledAt = 0;
+	int sceneWas = 0;          ///< The scene that Random took down: Next Scene goes on from there.
 	double stayed = 0.0;       ///< Seconds since Auto, or a hand, last went on.
 	float lately = 1.0f;       ///< How loud the last two seconds were, 0 to 1.
 	double beats[ 3 ] = { -9, -9, -9 };///< When the last three hits began, the newest first.

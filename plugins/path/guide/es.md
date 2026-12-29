@@ -25,6 +25,7 @@ La mayoría de los controles están en secciones plegables, como **Sound** y **L
 | **Drive** | empuja el modelo: a mano, con un fader o con una banda del sonido |
 | **Music**, **Listen To**, **Sound From** | cuánto sigue el sonido por sí solo, qué escucha (graves, medios, agudos o todo) y de dónde viene el sonido |
 | **Auto** | pasa solo a los siguientes shaders, modelos o escenas cuando vuelve a entrar la música |
+| **Random**, **Random Back** | otro modelo, shader, look, color y forma con una sola pulsación, y vuelta atrás. Los interruptores de la sección **Keep** dejan una parte como está |
 | **Look**, **Skin** | el material, del cromo y el vidrio al plano técnico, y encima un patrón de la ciencia |
 | **Size**, **Spin** | el tamaño y hacia dónde gira. En el centro, Spin se detiene |
 | **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | desarman y deforman la figura |
