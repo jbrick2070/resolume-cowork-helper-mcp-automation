@@ -3,7 +3,7 @@
 A show made with one version opens in every later one: names of knobs stay, and new shaders, models and scenes only ever come at the
 end of their menus.
 
-## Next
+## 1.2.0
 
 - **Random**: another model, shader, look, colour and shape with one press, out of what goes well together. **Random Back** brings back what was
   there before, up to fifty times

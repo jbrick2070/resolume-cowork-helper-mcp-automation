@@ -45,12 +45,12 @@ nothing just now is hidden: Array, for example, appears once Copies is up.
 | **Drive** | how hard the model is hit. Leave it alone, or link it to a fader or a band of the sound: between Drive and Music the stronger one counts |
 | **Music**, **Listen To** | how much it follows the sound by itself, and to what: bass, mids, highs or everything. Music at 0 turns this off |
 | **Sound From** | where that sound comes from. **External** is your sound input, **Composition** the music that plays in clips of Resolume, **Local** only the clip or layer it sits in. A new clip starts with Composition |
-| **Desktop Audio** | Windows only, new after 1.1.0: hears whatever this computer is playing, in any program, see [Desktop audio](#desktop-audio) |
+| **Desktop Audio** | Windows only, new in 1.2.0: hears whatever this computer is playing, in any program, see [Desktop audio](#desktop-audio) |
 | **Scene**, **Next Scene** | 76 finished settings. A scene leaves the model, Move X, Move Y, Drive, Music, Listen To, Sound From, Play and Dance alone |
 | **Model**, **Next Model** | 38 built-in models, My File, No Model, and at the end two kinds of words and seven shapes |
 | **Shader**, **Next Shader** | 163 moving pictures behind the model, or on their own |
 | **Auto** | goes on by itself: through the shaders of the pack, through all shaders, the models or the scenes. It waits for a moment when the music comes back in, never changes twice within 16 seconds, and stays put in silence. Off at the start |
-| **Random**, **Random Back** | see [Random](#random). New after 1.1.0 |
+| **Random**, **Random Back** | see [Random](#random). New in 1.2.0 |
 | Keep | five switches that hold something still while Random changes the rest |
 | **Look** | Real, Clay, Blueprint, Hologram, Wire, Gold, Chrome, Pearl, Points, Glass, Strings |
 | **Skin** | twelve patterns from science on the surface. Oscilloscope and Spectrogram draw the music that is playing |
