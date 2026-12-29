@@ -37,7 +37,7 @@ Close Resolume. Copy both files into `Documents/Resolume Avenue/Extra Effects` (
 
 ## The knobs
 
-Drive, Scene, Model, Shader, Auto and File are always open. The rest is in folds: click the name of a fold to open it. A knob that would do
+Drive, Scene, Model, Shader, Auto, Random and File are always open. The rest is in folds: click the name of a fold to open it. A knob that would do
 nothing just now is hidden: Array, for example, appears once Copies is up.
 
 | knob | what it does |
@@ -45,10 +45,13 @@ nothing just now is hidden: Array, for example, appears once Copies is up.
 | **Drive** | how hard the model is hit. Leave it alone, or link it to a fader or a band of the sound: between Drive and Music the stronger one counts |
 | **Music**, **Listen To** | how much it follows the sound by itself, and to what: bass, mids, highs or everything. Music at 0 turns this off |
 | **Sound From** | where that sound comes from. **External** is your sound input, **Composition** the music that plays in clips of Resolume, **Local** only the clip or layer it sits in. A new clip starts with Composition |
+| **Desktop Audio** | Windows only, new after 1.1.0: hears whatever this computer is playing, in any program, see [Desktop audio](#desktop-audio) |
 | **Scene**, **Next Scene** | 76 finished settings. A scene leaves the model, Move X, Move Y, Drive, Music, Listen To, Sound From, Play and Dance alone |
 | **Model**, **Next Model** | 38 built-in models, My File, No Model, and at the end two kinds of words and seven shapes |
 | **Shader**, **Next Shader** | 163 moving pictures behind the model, or on their own |
 | **Auto** | goes on by itself: through the shaders of the pack, through all shaders, the models or the scenes. It waits for a moment when the music comes back in, never changes twice within 16 seconds, and stays put in silence. Off at the start |
+| **Random**, **Random Back** | see [Random](#random). New after 1.1.0 |
+| Keep | five switches that hold something still while Random changes the rest |
 | **Look** | Real, Clay, Blueprint, Hologram, Wire, Gold, Chrome, Pearl, Points, Glass, Strings |
 | **Skin** | twelve patterns from science on the surface. Oscilloscope and Spectrogram draw the music that is playing |
 | **Size**, **Spin** | Spin stands still in the middle and turns either way. Even at full it never turns faster than a 45 single, and Chrome, Pearl or a skin no faster than an LP. Very large models turn more slowly still |
@@ -62,6 +65,29 @@ nothing just now is hidden: Array, for example, appears once Copies is up.
 | Light | Light, Bright, Gel, Lamps (three lights that fly round it with the music), Glow, Hue, Tint, Line, Scan |
 | Stage | **Floor** (a polished stage that mirrors the model), Mirror (how much of the shader the metal shows), Shader Color, Level (how bright the shader is) |
 | Updates | Whether 3Dster looks for a newer version, see [Updates](#updates) |
+
+## Random
+
+Press **Random** and you get another model, shader, look, colour and shape, all at once. It only picks from what goes well together, so
+you can press it in front of an audience. Whatever comes up can be saved like anything else.
+
+- **Random Back** brings back what was there before, up to fifty presses. It appears after the first Random.
+- **Keep Model, Keep Shader, Keep Look, Keep Colors** and **Keep Shape**, in the fold Keep, hold that part still. Random and Random Back both leave it alone.
+- Your own file on **File**, Your Words, Shader Letters and No Model always stay. So do Music, Listen To, Sound From, Move X, Move Y and the dance.
+- In **3Dster FX** the clip stays behind the model, unless you have chosen a shader there.
+- The Countdown pack is left out until the last day of the year.
+- **Next Scene** goes on from the scene you were at.
+- It changes the picture less than three times a second, however fast you press or whatever it is linked to.
+
+## Desktop audio
+
+Windows only. Switch on **Desktop Audio** in the fold Sound, and 3Dster follows whatever this computer is playing: a browser, a
+music program, a DJ program. No cable program is needed. **Sound From** is hidden then.
+
+- It hears the device that Windows plays to, also after you plug in headphones.
+- It cannot hear a program that plays through ASIO or has the sound card to itself: use Sound From, External there.
+- The sound is only measured, on this computer. Nothing is recorded, kept or sent.
+- All clips share one listener, and it stops a few seconds after the last one that uses it.
 
 ## The packs
 

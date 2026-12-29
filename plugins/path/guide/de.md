@@ -25,6 +25,7 @@ Die meisten Regler liegen in aufklappbaren Gruppen, zum Beispiel **Sound** und *
 | **Drive** | treibt das Modell an: von Hand, mit einem Fader oder mit einem Band des Tons |
 | **Music**, **Listen To**, **Sound From** | wie stark es dem Ton von selbst folgt, worauf es hört (Bässe, Mitten, Höhen oder alles) und woher der Ton kommt |
 | **Auto** | geht von selbst durch Shader, Modelle oder Szenen weiter, wenn die Musik wieder einsetzt |
+| **Random**, **Random Back** | mit einem Druck anderes Modell, anderer Shader, anderer Look, andere Farbe und Form, und wieder zurück. Die Schalter in der Gruppe **Keep** halten einen Teil fest |
 | **Look**, **Skin** | das Material, von Chrom und Glas bis Blaupause, und darauf ein Muster aus der Wissenschaft |
 | **Size**, **Spin** | wie groß, und wohin es sich dreht. In der Mitte steht Spin still |
 | **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | zerlegen und verbiegen die Form |

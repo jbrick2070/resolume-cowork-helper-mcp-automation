@@ -25,6 +25,7 @@ Most knobs are in folds, such as **Sound** and **Look**. Click a fold to open it
 | **Drive** | pushes the model by hand, by fader or by a band of the sound |
 | **Music**, **Listen To**, **Sound From** | how much it follows the sound by itself, what it listens to (bass, mids, highs or everything), and where the sound comes from |
 | **Auto** | goes on by itself through shaders, models or scenes when the music comes back in |
+| **Random**, **Random Back** | another model, shader, look, colour and shape with one press, and back again. The switches in the fold **Keep** hold a part still |
 | **Look**, **Skin** | the material, from chrome and glass to blueprint, and a pattern from science on top |
 | **Size**, **Spin** | how large, and which way it turns. Spin stands still in the middle |
 | **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | take the shape apart and bend it |

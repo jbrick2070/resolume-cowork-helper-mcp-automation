@@ -90,6 +90,103 @@ void CheckAuto( Library& library, const std::string& name, const Plugin& plugin,
 	check( one( play( 1, float( final ), shader, 20, 24, 30, &now ), 23.9, 24.6 ) && now == 1, "\"Auto\" leaves the pack" );
 }
 
+/// Random of 3Dster turns a lot at once, but never what is kept, and Random Back puts everything back.
+template< class Library, class Check >
+void CheckRandom( Library& library, const std::string& name, const Plugin& plugin, Check& check )
+{
+	const auto index = [ & ]( const char* title ) {
+		for( size_t i = 0; i < plugin.params.size(); ++i )
+			if( plugin.params[ i ].name == title )
+				return i;
+		return size_t( 0 );
+	};
+	const size_t random = index( "Random" ), back = index( "Random Back" ), model = index( "Model" ), shader = index( "Shader" ), look = index( "Look" ), scene = index( "Scene" ), nextScene = index( "Next Scene" );
+	std::string error;
+	double now = 5.0;
+	const auto open = [ & ]( const std::string& with ) {
+		auto one = library.Parse( name + with, 64, 36, error );
+		one->Render( now, Bands() );
+		return one;
+	};
+	//A press as a hand does it, so many seconds after the last. Gives back every knob as it is then.
+	const auto press = [ & ]( auto& one, size_t knob, double after = 0.5 ) {
+		std::vector< Value >& values = one->slots.back()->values;
+		for( ; after > 0.06; after -= 0.05 )//A step of more than a quarter of a second would count as thousandths.
+			one->Render( now += 0.05, Bands() );
+		values[ knob ].base = 1.0f;
+		one->Render( now += after, Bands() );
+		values[ knob ].base = 0.0f;
+		one->Render( now += 0.01, Bands() );
+		std::vector< float > all;
+		for( const Value& v : values )
+			all.push_back( v.base );
+		return all;
+	};
+	const auto knobs = [ & ]( auto& one ) {
+		std::vector< float > all;
+		for( const Value& v : one->slots.back()->values )
+			all.push_back( v.base );
+		return all;
+	};
+	{
+		auto one = open( " Scene=5 Music=0.4 MoveX=0.3" );
+		std::vector< std::vector< float > > seen = { knobs( one ) };
+		bool others = true, hands = true, waits = true;
+		for( int i = 0; i < 4; ++i )
+		{
+			seen.push_back( press( one, random ) );
+			const std::vector< float >&a = seen[ seen.size() - 2 ], &b = seen.back();
+			others = others && a[ model ] != b[ model ] && a[ look ] != b[ look ] && ( !plugin.isSource || a[ shader ] != b[ shader ] || b[ shader ] == 0 ) && b[ scene ] == 0;
+			hands = hands && b[ index( "Music" ) ] == 0.4f && b[ index( "Move X" ) ] == 0.3f && b[ index( "Drive" ) ] == a[ index( "Drive" ) ];
+			waits = waits && plugin.params[ shader ].menu[ size_t( b[ shader ] + 0.5f ) ].rfind( "Countdown", 0 ) != 0;
+			check( plugin.isSource || b[ shader ] == 0, "\"Random\" hides the clip" );
+		}
+		check( others, "\"Random\" shows the same again" );
+		check( hands, "\"Random\" turns what belongs to the hand" );
+		check( waits || std::getenv( "PATH_LEFT" ), "\"Random\" counts down to midnight" );
+		check( press( one, random, 0.1 ) == seen.back(), "\"Random\" flashes when it is pressed too fast" );
+		bool same = true;
+		for( size_t i = seen.size() - 1; i-- > 0; )
+			same = same && press( one, back ) == seen[ i ];
+		check( same, "\"Random Back\" does not bring back what was there" );
+		check( press( one, back ) == seen[ 0 ], "\"Random Back\" goes back further than it can" );
+		press( one, random );
+		check( press( one, nextScene )[ scene ] == 6, "\"Next Scene\" loses its place after \"Random\"" );
+	}
+	//Each switch by itself, with two of the knobs it keeps and one that it does not.
+	const struct { const char *keep, *a, *b, *other; } keeps[] = { { "Keep Model", "Model", "Model", "Look" }, { "Keep Shader", "Shader", "Level", "Look" }, { "Keep Look", "Look", "Skin", "Hue" }, { "Keep Colors", "Hue", "Glow", "Spin" }, { "Keep Shape", "Size", "Spin", "Hue" } };
+	for( const auto& k : keeps )
+	{
+		auto one = open( " Model=6 Shader=9 Level=0.71 Look=5 Skin=3 Hue=0.21 Glow=0.22 Size=0.43 Spin=0.61" );
+		one->slots.back()->values[ index( k.keep ) ].base = 1.0f;
+		one->Render( now += 0.01, Bands() );//First the switch, then the button.
+		const std::vector< float > before = knobs( one ), after = press( one, random ), again = press( one, back );
+		check( before[ index( k.a ) ] == after[ index( k.a ) ] && before[ index( k.b ) ] == after[ index( k.b ) ], ( std::string( "\"" ) + k.keep + "\" does not keep it" ).c_str() );
+		check( before[ index( k.other ) ] != after[ index( k.other ) ] && again == before, ( std::string( "\"" ) + k.keep + "\" keeps too much" ).c_str() );
+	}
+	{
+		auto one = open( " KeepModel=1 KeepShader=1 KeepLook=1 KeepColors=1 KeepShape=1 Scene=5" );
+		check( press( one, random ) == knobs( one ) && knobs( one )[ scene ] == 5, "\"Random\" does something with everything kept" );
+	}
+	//What the user has brought or typed stays, and without a model there is always a shader.
+	const std::vector< std::string >& models = plugin.params[ model ].menu;
+	const auto line = [ & ]( const char* title ) { return size_t( std::find( models.begin(), models.end(), title ) - models.begin() ); };
+	for( const std::string& with : { std::string( " File=mine.glb" ), " Model=" + std::to_string( line( "Text: Your Words" ) ), " Model=" + std::to_string( line( "No Model" ) ) } )
+	{
+		auto one = open( with + ( plugin.isSource ? " Shader=4" : "" ) );
+		const float before = knobs( one )[ model ];
+		bool stays = true, dark = false;
+		for( int i = 0; i < 4; ++i )
+		{
+			const std::vector< float > after = press( one, random );
+			stays = stays && after[ model ] == before;
+			dark = dark || ( plugin.isSource && before == float( line( "No Model" ) ) && after[ shader ] == 0 );
+		}
+		check( stays, ( "\"Random\" takes away" + with ).c_str() );
+		check( !dark, "\"Random\" leaves an empty stage" );
+	}
+}
+
 int Describe( const Library& library )
 {
 	std::printf( "[" );
@@ -804,6 +901,13 @@ int Test( const Library& library )
 				continue;
 			if( name == "Update Check" || name == "Get Update" )//They belong to the panel, not to the picture.
 				continue;
+			if( name == "Desktop Audio" || name == "Random Back" || name.rfind( "Keep ", 0 ) == 0 )//What the computer plays is not known here. The others need Random.
+				continue;
+			if( name == "Random" )
+			{
+				CheckRandom( library, source + plugin->name, *plugin, check );
+				continue;
+			}
 			if( name == "Auto" )//It turns other knobs, and only when the music gives it a reason.
 			{
 				CheckAuto( library, source + plugin->name, *plugin, i, check );

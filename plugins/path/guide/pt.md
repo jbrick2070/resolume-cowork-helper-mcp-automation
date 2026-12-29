@@ -25,6 +25,7 @@ A maioria dos controles fica em seções que se abrem, como **Sound** e **Look**
 | **Drive** | empurra o modelo: com a mão, com um fader ou com uma faixa do som |
 | **Music**, **Listen To**, **Sound From** | quanto ele segue o som sozinho, o que ele ouve (graves, médios, agudos ou tudo) e de onde vem o som |
 | **Auto** | passa sozinho para os próximos shaders, modelos ou cenas quando a música volta |
+| **Random**, **Random Back** | outro modelo, shader, look, cor e forma com um só toque, e de volta. As chaves da seção **Keep** mantêm uma parte como está |
 | **Look**, **Skin** | o material, de cromo e vidro a desenho técnico, e por cima um padrão da ciência |
 | **Size**, **Spin** | o tamanho e para que lado gira. No meio, Spin fica parado |
 | **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | desmontam e deformam o objeto |

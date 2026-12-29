@@ -25,6 +25,7 @@ De meeste knoppen zitten in uitklapbare groepen, zoals **Sound** en **Look**. Kl
 | **Drive** | duwt het model aan: met de hand, met een fader of met een band van het geluid |
 | **Music**, **Listen To**, **Sound From** | hoe sterk het vanzelf het geluid volgt, waarnaar het luistert (lage, midden- of hoge tonen, of alles) en waar het geluid vandaan komt |
 | **Auto** | gaat vanzelf verder door shaders, modellen of scènes als de muziek weer inzet |
+| **Random**, **Random Back** | met één druk een ander model, een andere shader, look, kleur en vorm, en weer terug. De schakelaars in de groep **Keep** houden een deel vast |
 | **Look**, **Skin** | het materiaal, van chroom en glas tot blauwdruk, met daarop een patroon uit de wetenschap |
 | **Size**, **Spin** | hoe groot, en welke kant het op draait. In het midden staat Spin stil |
 | **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | halen de vorm uit elkaar en buigen hem |

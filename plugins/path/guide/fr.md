@@ -25,6 +25,7 @@ La plupart des réglages se trouvent dans des volets, comme **Sound** et **Look*
 | **Drive** | pousse le modèle : à la main, avec un fader ou avec une bande du son |
 | **Music**, **Listen To**, **Sound From** | à quel point il suit le son tout seul, ce qu'il écoute (basses, médiums, aigus ou tout) et d'où vient le son |
 | **Auto** | passe tout seul aux shaders, modèles ou scènes suivants quand la musique reprend |
+| **Random**, **Random Back** | un autre modèle, shader, look, une autre couleur et une autre forme d'une seule pression, et retour. Les interrupteurs du volet **Keep** gardent une partie telle quelle |
 | **Look**, **Skin** | la matière, du chrome et du verre au plan technique, et par-dessus un motif venu des sciences |
 | **Size**, **Spin** | la taille et le sens de rotation. Au milieu, Spin s'arrête |
 | **Explode**, **Shards**, **Split**, **Twist**, **Ripple**, **Lathe**, **Hole** | démontent et déforment l'objet |

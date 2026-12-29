@@ -3,6 +3,13 @@
 A show made with one version opens in every later one: names of knobs stay, and new shaders, models and scenes only ever come at the
 end of their menus.
 
+## Next
+
+- **Random**: another model, shader, look, colour and shape with one press, out of what goes well together. **Random Back** brings back what was
+  there before, up to fifty times
+- **Keep** (new fold): five switches that hold the model, shader, look, colors or shape still while Random changes the rest
+- **Desktop Audio** (in the fold Sound, Windows only): follows whatever the computer is playing, in any program. Off at the start
+
 ## 1.1.0
 
 Asked for by a user: turn an object on its own axis, and make words and shapes solid.
