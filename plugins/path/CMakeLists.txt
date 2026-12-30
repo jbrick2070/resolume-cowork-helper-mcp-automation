@@ -6,7 +6,7 @@ project(Path CXX)
 if(WIN32)
 	enable_language(RC)
 endif()
-set(DSTER_VERSION 1.2.1) # Of 3Dster. The zip takes it from here, too.
+set(DSTER_VERSION 1.3.0) # Of 3Dster. The zip takes it from here, too.
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -81,6 +81,8 @@ if(MSVC)
 else()
 	target_compile_options(PathFormats PRIVATE -w)
 endif()
+
+add_executable(CameraTest EXCLUDE_FROM_ALL player/CameraTest.cpp)
 
 # On the Mac: 3Dster and its effect as bundles, and the tests. The other plugins and the player are for Windows.
 #   cmake -S . -B build-mac -DCMAKE_BUILD_TYPE=Release && cmake --build build-mac -j

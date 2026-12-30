@@ -90,6 +90,32 @@ void CheckAuto( Library& library, const std::string& name, const Plugin& plugin,
 	check( one( play( 1, float( final ), shader, 20, 24, 30, &now ), 23.9, 24.6 ) && now == 1, "\"Auto\" leaves the pack" );
 }
 
+/// The Director of 3Dster's Camera goes close in the moment the music comes back in.
+template< class Library, class Check >
+void CheckCamera( Library& library, const std::string& name, Check& check )
+{
+	//How much of the picture the model fills, a tenth of a second after a break of four seconds. The effect gets no clip here.
+	const auto filled = [ & ]( const char* camera ) {
+		std::string error;
+		auto look = library.Parse( name + " Model=2 Size=0.35 Spin=0.5 Camera=" + camera, 160, 90, error );
+		GLuint picture = 0;
+		for( int i = 0; i <= 18 * 60 + 6; ++i )
+		{
+			//The first sixtieth of a second is not loud yet, as in real music. An ordinary cut must not take that moment.
+			picture = look->Render( 5.0 + i / 60.0, Pulse( i / 60.0, i >= 14 * 60 && i < 18 * 60 ? 0.0f : i == 18 * 60 ? 0.3f : 1.0f ) );
+			if( i < 40 )
+				std::this_thread::sleep_for( std::chrono::milliseconds( 50 ) );//The model is read on a thread of its own.
+		}
+		const std::vector< unsigned char > pixels = ReadBack( picture, 160, 90 );
+		int lit = 0;
+		for( size_t p = 0; p < pixels.size(); p += 4 )
+			lit += pixels[ p ] + pixels[ p + 1 ] + pixels[ p + 2 ] > 30;
+		return lit;
+	};
+	const int off = filled( "0" ), director = filled( "5" );
+	check( off > 100 && director > 2 * off, "\"Camera\", Director, misses the moment the music comes back" );
+}
+
 /// Random of 3Dster turns a lot at once, but never what is kept, and Random Back puts everything back.
 template< class Library, class Check >
 void CheckRandom( Library& library, const std::string& name, const Plugin& plugin, Check& check )
@@ -301,13 +327,24 @@ bool Drew( const Look& look )
 int Flash( const Library& library, const std::string& text, const std::string& press )
 {
 	std::string error;
-	const int w = 1280, h = 720, columns = 80, rows = 45, seconds = 6;//Mip level 4 has one dot for sixteen by sixteen. In a smaller picture lines would be too thick.
+	const int w = 1280, h = 720, columns = 80, rows = 45;//Mip level 4 has one dot for sixteen by sixteen. In a smaller picture lines would be too thick.
 	const auto look = library.Parse( text, w, h, error );
 	if( !look )
 	{
 		std::fprintf( stderr, "%s\n", error.c_str() );
 		return 1;
 	}
+	//Give the camera time to finish a move. At 60 frames a second the film still fits in 2048 layers.
+	int seconds = 6;
+	for( const auto& slot : look->slots )
+		for( size_t i = 0; i < slot->values.size(); ++i )
+			if( slot->plugin.params[ i ].name == "Camera" && !slot->plugin.params[ i ].menu.empty() )
+			{
+				const Value& v = slot->values[ i ];
+				const bool pressed = slot == look->slots.front() && press.rfind( "Camera=", 0 ) == 0 && std::atof( press.c_str() + 7 ) != 0.0;
+				if( v.base != 0.0f || v.amount != 0.0f || pressed )
+					seconds = 32;
+			}
 	float linear[ 256 ];
 	for( int i = 0; i < 256; ++i )
 		linear[ i ] = i <= 10 ? i / 255.0f / 12.92f : std::pow( ( i / 255.0f + 0.055f ) / 1.055f, 2.4f );
@@ -913,6 +950,8 @@ int Test( const Library& library )
 				CheckAuto( library, source + plugin->name, *plugin, i, check );
 				continue;
 			}
+			if( name == "Camera" )//And the menu itself has to show something, like every other.
+				CheckCamera( library, plugin->name, check );
 			double difference = 0;
 			for( const bool full : { false, true } )//As it comes, and if that shows nothing with everything switched on.
 			{

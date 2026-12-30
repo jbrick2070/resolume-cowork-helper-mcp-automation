@@ -32,6 +32,7 @@ Ayarların çoğu **Sound** ve **Look** gibi açılır bölümlerdedir. Açmak i
 | **Copies**, **Array**, **Echo** | 40'a kadar kopya, dizilişleri ve aralarından geçen ritim |
 | **Object Turn**, **Object Spin**, **Copy Step** | her kopyayı kendi ekseninde çevirir, sürekli döndürür ve her kopyayı bir öncekinden biraz daha fazla çevirir |
 | **Scene Turn**, **Scene Spin**, **Face Camera**, **Solo** | tüm sahnenin çevresinde döner, her kopyanın yüzünü size dönük tutar ve tek bir kopyayı önde, yalnız gösterir |
+| **Camera** | müzikle birlikte kendiliğinden hareket eder. **Orbit** ön tarafın çevresinde salınır, **Push In** yaklaşır ve bir vuruşta varır, **Fly Past** çok yakından geçer, **Cuts** bir vuruşta yeni bir açıya atlar, **Director** ise hepsini karıştırır |
 | **Text**, **Font**, **Depth** | katı model olarak sözcükler: ne yazdığı, yazı tipi ve kalınlığı |
 | **Dance**, **Play**, **Smooth** | hangi dans, ne kadar hızlı ve ne kadar yumuşak |
 | **Light**, **Bright**, **Gel**, **Lamps**, **Glow**, **Hue** | ışık ve renk |
@@ -62,7 +63,7 @@ Ayarların çoğu **Sound** ve **Look** gibi açılır bölümlerdedir. Açmak i
 - **İlk seferinde:** bu bilgisayarda hiç çalışmamış bir shader bir an takılabilir. Gösteriden önce sahnelerinizin hepsinden bir kez geçin, sonrasında akıcı çalışır.
 - **3Dster FX** için iki dosya da aynı klasörde olmalı.
 - **Başka bir bilgisayar:** modellerinizi iki eklenti dosyasının yanındaki `models` adlı klasöre koyun.
-- **Güncellemeler:** 3Dster günde bir kez GitHub'a daha yeni bir sürüm olup olmadığını sorar. Yalnızca kendi sürüm numarasını gönderir. Her web sayfasında olduğu gibi GitHub internet adresinizi de görür. Hiçbir şey kendiliğinden indirilmez. Kapatmak için **3Dster 1.2.1** bölümünü açın ve **Check: On** düğmesine basın.
+- **Güncellemeler:** 3Dster günde bir kez GitHub'a daha yeni bir sürüm olup olmadığını sorar. Yalnızca kendi sürüm numarasını gönderir. Her web sayfasında olduğu gibi GitHub internet adresinizi de görür. Hiçbir şey kendiliğinden indirilmez. Kapatmak için **3Dster 1.3.0** bölümünü açın ve **Check: On** düğmesine basın.
 - **Kaldırma:** iki dosyayı ve `%LOCALAPPDATA%\3Dster` klasörünü silin.
 - **Yanıp sönme:** 3Dster, görüntünün dörtte birinde saniyede üç parlamanın altında kalacak şekilde yapılmıştır. Bunu sertifikalı bir aletle değil, kendi ölçerimizle denetliyoruz.
 

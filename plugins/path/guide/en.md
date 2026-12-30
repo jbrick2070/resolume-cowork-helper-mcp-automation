@@ -32,6 +32,7 @@ Most knobs are in folds, such as **Sound** and **Look**. Click a fold to open it
 | **Copies**, **Array**, **Echo** | up to 40 copies, how they stand, and the beat running through them |
 | **Object Turn**, **Object Spin**, **Copy Step** | turn every copy on its own axis, keep it turning, and turn each copy a little further than the last |
 | **Scene Turn**, **Scene Spin**, **Face Camera**, **Solo** | go round the whole scene, keep every copy facing you, and show one copy alone, up front |
+| **Camera** | moves by itself with the music. **Orbit** swings round the front, **Push In** comes closer and arrives on a beat, **Fly Past** passes close by, **Cuts** jumps to a new angle on a beat, and **Director** mixes them all |
 | **Text**, **Font**, **Depth** | words as a solid model: what they say, the font, and how thick they are |
 | **Dance**, **Play**, **Smooth** | which dance, how fast, and how softly it moves |
 | **Light**, **Bright**, **Gel**, **Lamps**, **Glow**, **Hue** | light and colour |
@@ -62,7 +63,7 @@ The six shaders of the pack **Countdown** count down to midnight on New Year's E
 - **The first time:** a shader that has never run on this computer may hitch for a moment. Press once through your scenes before the show, and it runs smoothly from then on.
 - **3Dster FX** needs both files in the same folder.
 - **Another computer:** put your model files into a folder called `models` beside the two plugin files.
-- **Updates:** once a day 3Dster asks GitHub for a newer version. It sends only its version number. As with any page, GitHub also sees your internet address. Nothing is downloaded by itself. To switch it off, open **3Dster 1.2.1** and press **Check: On**.
+- **Updates:** once a day 3Dster asks GitHub for a newer version. It sends only its version number. As with any page, GitHub also sees your internet address. Nothing is downloaded by itself. To switch it off, open **3Dster 1.3.0** and press **Check: On**.
 - **Removing it:** delete both files and the folder `%LOCALAPPDATA%\3Dster`.
 - **Flashes:** 3Dster is made to stay under three flashes a second over a quarter of the picture. We check this with our own meter, not with a certified one.
 

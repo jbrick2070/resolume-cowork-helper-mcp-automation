@@ -1,4 +1,5 @@
 #include "PathPlugin.h"
+#include "Camera.h"
 #include "NewYear.h"
 #include "Cooked.h"
 #include "Desktop.h"
@@ -35,7 +36,7 @@ const bool kOnto = true;///< An effect: the model stands in front of the clip it
 const bool kOnto = false;
 #endif
 
-enum Knob { kDrive, kAsk, kMusic, kListen, kFrom, kDesktop, kScene, kNextScene, kModel, kNextModel, kBehind, kNextBehind, kAuto, kRandom, kBack, kKeepModel, kKeepShader, kKeepLook, kKeepColors, kKeepShape, kLook, kSkin, kSize, kSpin, kTurn, kTilt, kRoll, kMoveX, kMoveY, kLens, kExplode, kShards, kSplit, kTwist, kRipple, kLathe, kHole, kSparks, kStrings, kCopies, kArray, kSpread, kEcho, kSmooth, kPlay, kDance, kLight, kBright, kGel, kLamps, kGlow, kHue, kTint, kLine, kScan, kFloor, kMirror, kInk, kLevel, kFile, kOwnTurn, kOwnTilt, kOwnRoll, kOwnSpin, kStep, kPivot, kOrbit, kOrbitSpin, kFace, kSolo, kWords, kFont, kDepth, kGet, kKnobs };
+enum Knob { kDrive, kAsk, kMusic, kListen, kFrom, kDesktop, kScene, kNextScene, kModel, kNextModel, kBehind, kNextBehind, kAuto, kRandom, kBack, kKeepModel, kKeepShader, kKeepLook, kKeepColors, kKeepShape, kLook, kSkin, kSize, kSpin, kTurn, kTilt, kRoll, kMoveX, kMoveY, kLens, kExplode, kShards, kSplit, kTwist, kRipple, kLathe, kHole, kSparks, kStrings, kCopies, kArray, kSpread, kEcho, kSmooth, kPlay, kDance, kLight, kBright, kGel, kLamps, kGlow, kHue, kTint, kLine, kScan, kFloor, kMirror, kInk, kLevel, kFile, kOwnTurn, kOwnTilt, kOwnRoll, kOwnSpin, kStep, kPivot, kOrbit, kOrbitSpin, kCamera, kFace, kSolo, kWords, kFont, kDepth, kGet, kKnobs };
 
 /// What can stand behind the model: one of the generators of the other Path plugins, with its knobs set.
 struct Backdrop
@@ -364,7 +365,7 @@ std::vector< PathPlugin::Param > Knobs()
 		{ "Light", 0.35f, {}, false, "Light" }, { "Bright", 0.5f, {}, false, "Light" }, { "Gel", 0.0f, {}, false, "Light" }, { "Lamps", 0.0f, {}, false, "Light" }, { "Glow", 0.3f, {}, false, "Light" }, { "Hue", 0.55f, {}, false, "Light" }, { "Tint", 0.0f, {}, false, "Light" }, { "Line", 0.35f, {}, false, "Light" }, { "Scan", 0.0f, {}, false, "Light" },
 		{ "Floor", 0.0f, {}, false, "Stage" }, { "Mirror", 0.6f, {}, false, "Stage" }, { "Shader Color", 0.5f, {}, false, "Stage" }, { "Level", 1.0f, {}, false, "Stage" }, file,
 		{ "Object Turn", 0.5f, {}, false, "Object" }, { "Object Tilt", 0.5f, {}, false, "Object" }, { "Object Roll", 0.5f, {}, false, "Object" }, { "Object Spin", 0.5f, {}, false, "Object" }, { "Copy Step", 0.5f, {}, false, "Object" }, { "Pivot", 0.0f, { "Middle", "Feet" }, false, "Object" },
-		{ "Scene Turn", 0.5f, {}, false, "View" }, { "Scene Spin", 0.5f, {}, false, "View" }, { "Face Camera", 0.0f, {}, true, "View" }, { "Solo", 0.0f, {}, true, "View" },
+		{ "Scene Turn", 0.5f, {}, false, "View" }, { "Scene Spin", 0.5f, {}, false, "View" }, { "Camera", 0.0f, { "Off", "Orbit", "Push In", "Fly Past", "Cuts", "Director" }, false, "View" }, { "Face Camera", 0.0f, {}, true, "View" }, { "Solo", 0.0f, {}, true, "View" },
 		text( "Text", kFirstWords ), text( "Font", "" ), { "Depth", 0.35f, {}, false, "Words" }, button( "Get Update" ) };
 }
 
@@ -378,6 +379,7 @@ const size_t kMostShaded = 500000;          ///< With more than these there are 
 const int kTail = 28, kFine = 9, kOrbs = 3;            ///< As in modelorb.glsl.
 const int kShadow = 1024;                   ///< Pixels along the side of a shadow. Two lie side by side.
 const float kPi = 3.14159265f;
+const double kClosest = 0.5008;             ///< The logarithm of 1.65, the closest shot of the camera.
 
 struct F3 { float x, y, z; };
 /// A turn in space, as a quaternion.
@@ -392,6 +394,11 @@ inline Turned About( int axis, float angle )
 	return { axis == 0 ? s : 0.0f, axis == 1 ? s : 0.0f, axis == 2 ? s : 0.0f, std::cos( 0.5f * angle ) };
 }
 inline Turned Back( const Turned& q ) { return { -q.x, -q.y, -q.z, q.w }; }
+inline F3 Turn3( const Turned& q, F3 v )
+{
+	const Turned r = q * Turned{ v.x, v.y, v.z, 0.0f } * Back( q );
+	return { r.x, r.y, r.z };
+}
 /// From one to the other, the short way round.
 inline Turned Between( const Turned& a, const Turned& b, float t )
 {
@@ -1489,10 +1496,14 @@ protected:
 		//the bright pictures of a skin, and what chrome and pearl reflect: those keep to a long-playing record. So does every
 		//model that fills the picture, and thin bright lines and dots, which are all edge, then turn 15 times a minute.
 		const bool thin = look == kWire || look == kPoints || look == kGlass || look == kStringsOnly;
+		//The camera stands still, and the scene is turned and brought closer in front of it. While it is Off all of this is nothing.
+		Shoot( model );
+		const Camera::View shot = camera.Now();
+		const double nearer = std::exp( shot.closer ), size = ear[ kSize ] * nearer, turning = camera.Turning();
 		const double s = 2.0 * ear[ kSpin ] - 1.0, wanted = std::fabs( s ) < 0.01 ? 0.0 : s * std::fabs( s ) * ( 1.0 + 2.5 * drive );
 		const int array = int( ear[ kArray ] + 0.5f );
 		const double many = std::min( ( Copies() - 1 ) / 12.0, 1.0 ), round = ear[ kSkin ] > 0.5f || look == kChrome || look == kPearl ? 100.0 / 180.0 : 0.75;
-		const auto close = [ & ]( double from ) { return std::min( std::max( ( ear[ kSize ] - from ) / 0.2, 0.0 ), 1.0 ); };
+		const auto close = [ & ]( double from ) { return std::min( std::max( ( size - from ) / 0.2, 0.0 ), 1.0 ); };
 		const double single = std::min( round, 0.75 - 0.2 * close( 0.58 ) - 0.3 * std::max( thin && look != kStringsOnly ? close( 0.58 ) : 0.0, std::max( strings, sparks ) * close( 0.36 ) ) );
 		double fastest = array == kTunnel ? single - 0.4 * many : array == kRow || array == kGrid ? single : single - 0.15 * many;
 		//Words and shapes are flat: their whole face lights up at once, and flying lamps light it once more on each turn. Large
@@ -1504,16 +1515,24 @@ protected:
 		const auto speed = [ & ]( Knob k ) { const double v = 2.0 * ear[ k ] - 1.0; return std::fabs( v ) < 0.01 ? 0.0 : v * std::fabs( v ) * ( 1.0 + 2.5 * drive ); };
 		//Copies that go round pass the same place one after another: a turn in three seconds at most, and large ones a turn in seven.
 		//The more there are of them, the more pass in a second. Fourteen is the most that stand on one floor; of a row, both halves pass.
-		const double laps = Copies() > 1 ? std::min( ( 0.35 - 0.21 * std::min( std::max( ( ear[ kSize ] - 0.5 ) / 0.3, 0.0 ), 1.0 ) ) * ( model.core > 0.0f ? 1.0 - 0.5 * close( 0.45 ) : 1.0 ), ( array == kRow ? 1.0 : 2.5 ) / std::min( Copies(), 14 ) ) : fastest;
-		const double ownWanted = speed( kOwnSpin ), orbitWanted = std::min( std::max( speed( kOrbitSpin ), -laps ), laps );
+		const double laps = Copies() > 1 ? std::min( ( 0.35 - 0.21 * std::min( std::max( ( size - 0.5 ) / 0.3, 0.0 ), 1.0 ) ) * ( model.core > 0.0f ? 1.0 - 0.5 * close( 0.45 ) : 1.0 ), ( array == kRow ? 1.0 : 2.5 ) / std::min( Copies(), 14 ) ) : fastest;
+		const double lapsLeft = std::max( laps - turning, 0.0 );//The camera goes round them as well.
+		const double ownWanted = speed( kOwnSpin ), orbitWanted = std::min( std::max( speed( kOrbitSpin ), -lapsLeft ), lapsLeft );
 		const double sum = std::fabs( wanted ) + std::fabs( ownWanted ) + std::fabs( orbitWanted );
 		//In a full tunnel of large thin things the limit falls below nothing. Shows made with 1.0.0 count on what Spin does then.
 		const bool more = ownWanted != 0.0 || orbitWanted != 0.0;
 		const double most = std::max( std::fabs( fastest ), 0.05 ), hold = more && sum > most ? most / sum : 1.0;
-		const double swirl = 6.283185307 * ( more ? wanted * hold : std::min( std::max( wanted, -fastest ), fastest ) ), ownSwirl = 6.283185307 * ownWanted * hold, orbitSwirl = 6.283185307 * orbitWanted * hold;
+		double swirl = 6.283185307 * ( more ? wanted * hold : std::min( std::max( wanted, -fastest ), fastest ) ), ownSwirl = 6.283185307 * ownWanted * hold, orbitSwirl = 6.283185307 * orbitWanted * hold;
+		//The camera's turning counts, too: at the limit the three spins make room for it. It never takes more than half of what there is.
+		if( const double all = ( std::fabs( swirl ) + std::fabs( ownSwirl ) + std::fabs( orbitSwirl ) ) / 6.283185307; turning > 0.0 && all + turning > most )
+		{
+			const double left = std::max( most - turning, 0.0 ) / all;
+			swirl *= left, ownSwirl *= left, orbitSwirl *= left;
+		}
+		pace = 0.5 * ( Copies() > 1 ? std::min( most, laps ) : most );
 		const float spin = float( std::fmod( Drift( 0, swirl ), 6.283185307 ) );
 		const float ownTurn = ( ear[ kOwnTurn ] - 0.5f ) * 2.0f * kPi + float( std::fmod( Drift( 4, ownSwirl ), 6.283185307 ) );
-		const float orbit = ( ear[ kOrbit ] - 0.5f ) * 2.0f * kPi + float( std::fmod( Drift( 5, orbitSwirl ), 6.283185307 ) );
+		const float orbit = ( ear[ kOrbit ] - 0.5f ) * 2.0f * kPi + float( std::fmod( Drift( 5, orbitSwirl ), 6.283185307 ) ) + float( shot.turn );
 		//Time runs for hours: every wave takes it modulo a whole number of its own turns.
 		const float time = float( std::fmod( clock, 1256.6370614 ) );
 
@@ -1590,7 +1609,7 @@ protected:
 				glTexSubImage2D( GL_TEXTURE_2D, 0, 0, 0, 4, rows, GL_RGBA, GL_FLOAT, bones.data() );
 		}
 
-		int copies = Arrange( spin, std::max( 1, int( kMostDrawn / std::max< size_t >( 1, Triangles( model ) ) ) ) );
+		int copies = Arrange( spin, std::max( 1, int( kMostDrawn / std::max< size_t >( 1, Triangles( model ) ) ) ), float( size ) );
 		const float splitAmt = moves ? 0.0f : ear[ kSplit ];
 		const float scanAmt = ear[ kScan ], latheAmt = ear[ kLathe ], gelAmt = ear[ kGel ], aspect = float( width ) / float( height );
 		//While their number changes the gaps between the rings run over the model, away from its middle: so it changes slowly,
@@ -1603,7 +1622,9 @@ protected:
 		const int needLip = ( splitAmt > 0.0f || scanAmt > 0.0f ) ? 1 : 0;
 		//Solo: the scene stands straight while one copy is in front, and moves on underneath.
 		const float alone1 = solo * solo * ( 3.0f - 2.0f * solo ), others = 1.0f - alone1, faces = facing * facing * ( 3.0f - 2.0f * facing );
-		const float tilt = ( ( ear[ kTilt ] - 0.5f ) * others + pose[ 0 ] ) * kPi, roll = ( ear[ kRoll ] - 0.5f ) * others * -2.0f * kPi;
+		//Seen from below the floor mirrors nothing: with one the camera stays above it.
+		const float dip = float( shot.tilt < 0.0 ? shot.tilt * ( 1.0 - stands ) : shot.tilt );
+		const float tilt = ( ( ear[ kTilt ] - 0.5f ) * others + pose[ 0 ] ) * kPi + dip * others, roll = ( ear[ kRoll ] - 0.5f ) * others * -2.0f * kPi + float( shot.roll ) * others;
 		const float tc = std::cos( tilt ), ts = std::sin( tilt ), rc = std::cos( roll ), rs = std::sin( roll );
 		// Column-major mat3(rc, rs, 0, -rs, rc, 0, 0, 0, 1) * mat3(1, 0, 0, 0, tc, ts, 0, -ts, tc)
 		//The scene turns about the upright axis before it is tipped, so the floor stays under its feet.
@@ -1672,7 +1693,12 @@ protected:
 		//What comes apart takes more room: step back a little, by the knob and not by the beat, which must still be seen to push.
 		const float bits = std::min( ear[ kShards ] * 4.0f, 1.0f ), plates = bits * bits * ( 3.0f - 2.0f * bits );
 		const float onFloor = look != kBlueprint && look != kStringsOnly ? ear[ kFloor ] : 0.0f;//It makes room for its image: up a little, and back.
-		const float whole = ( 1.0f - 0.16f * onFloor ) * 2.0f * pose[ 2 ] * ear[ kSize ] / ( 1.0f + 0.35f * splitAmt + ( 0.75f + 0.55f * plates ) * room + 0.6f * 0.55f * arrival * arrival ), distance = 1.5f + 6.0f * ( 1.0f - lens ) * ( 1.0f - lens );
+		const float still = ( 1.0f - 0.16f * onFloor ) * 2.0f * pose[ 2 ] * ear[ kSize ] / ( 1.0f + 0.35f * splitAmt + ( 0.75f + 0.55f * plates ) * room + 0.6f * 0.55f * arrival * arrival ), distance = Far( lens );
+		//The scene that much larger is the same picture as the eye that much closer.
+		const float whole = still * float( nearer );
+		//Close to a figure it looks at the head and not at the belly. Words stay in the middle, and so does a crowd.
+		const float aim = ( model.core > 0.0f ? 0.0f : moves ? 0.7f : 0.12f ) * ( 1.0f - std::min( ( copies - 1 ) / 6.0f, 1.0f ) ) * 0.8f * still * std::max( float( nearer ) - 1.0f, 0.0f );
+		const float moveX = 2.0f * ear[ kMoveX ] - 1.0f + float( shot.x ) - aim * tipMat[ 3 ] / aspect, moveY = 2.0f * ear[ kMoveY ] - 1.0f + 0.11f * onFloor + float( shot.y ) - aim * tipMat[ 4 ];
 		const float dot = 0.0045f * float( height ) * ( 0.5f + 1.5f * ear[ kLine ] );
 		//Upload all shared vertex/frame parameters once via UBO.
 		FrameUBO ubo;
@@ -1688,7 +1714,7 @@ protected:
 		std::memcpy( ubo.axis, model.axis, 4 * sizeof( float ) );
 		ubo.p0[ 0 ] = aspect; ubo.p0[ 1 ] = time; ubo.p0[ 2 ] = ear[ kEcho ]; ubo.p0[ 3 ] = whole;
 		ubo.p1[ 0 ] = distance; ubo.p1[ 1 ] = memory[ 20 ]; ubo.p1[ 2 ] = latheAmt; ubo.p1[ 3 ] = splitAmt;
-		ubo.p2[ 0 ] = ear[ kHole ]; ubo.p2[ 1 ] = dot; ubo.p2[ 2 ] = 2.0f * ear[ kMoveX ] - 1.0f; ubo.p2[ 3 ] = 2.0f * ear[ kMoveY ] - 1.0f + 0.11f * onFloor;
+		ubo.p2[ 0 ] = ear[ kHole ]; ubo.p2[ 1 ] = dot; ubo.p2[ 2 ] = moveX; ubo.p2[ 3 ] = moveY;
 		ubo.p3[ 0 ] = ear[ kHue ]; ubo.p3[ 1 ] = ear[ kTint ]; ubo.p3[ 2 ] = faces + solo > 0.0f ? 0.0f : float( swirl ); ubo.p3[ 3 ] = moves ? 1.0f : 0.0f;
 		ubo.p4[ 0 ] = float( needLip ); ubo.p4[ 1 ] = float( look ); ubo.p4[ 2 ] = calm; ubo.p4[ 3 ] = 0.5f + 0.5f * model.foot[ dance ];
 		//Depth stretches the straight part of the sides only: the round edge keeps its form.
@@ -1718,9 +1744,29 @@ protected:
 		glDepthFunc( GL_LEQUAL );
 		glDepthMask( GL_TRUE );
 
-		Dance( lamps, whole, drive );
+		Dance( lamps, still, drive );
 		const float lampAngle = ear[ kLight ] * 2.0f * kPi;
-		const F3 keyDir = Norm3( { std::cos( lampAngle ), 0.75f, 0.9f * std::fabs( std::sin( lampAngle ) ) + 0.55f } );
+		const F3 lamp = Norm3( { std::cos( lampAngle ), 0.75f, 0.9f * std::fabs( std::sin( lampAngle ) ) + 0.55f } );
+		F3 keyDir = lamp, sideDir = Norm3( { -lamp.x, 0.15f, 0.25f * lamp.z - 0.35f } );
+		if( !camera.Off() )
+		{
+			//The lamps stand on the stage: where the camera goes they stay, or a new angle would look like a model that was turned.
+			//Back to the stage as it stands without the camera, and from there to where the camera sees it.
+			const Turned now = About( 2, roll ) * About( 0, tilt ) * About( 1, orbit );
+			const Turned goes = now * Back( About( 2, roll - float( shot.roll ) * others ) * About( 0, tilt - dip * others ) * About( 1, orbit - float( shot.turn ) ) );
+			keyDir = Turn3( goes, keyDir );
+			sideDir = Turn3( goes, sideDir );
+			const float by = float( nearer );
+			const auto carry = [ & ]( GLfloat* p ) { const F3 at = Turn3( goes, { p[ 0 ], p[ 1 ], p[ 2 ] } ); Put3( p, at.x * by, at.y * by, at.z * by ); };
+			for( auto& orb : orbs )
+				carry( orb );
+			for( int i = 0; i < kOrbs; ++i )
+			{
+				carry( orbPlace[ i ] );
+				for( float& c : orbColour[ i ] )//Farther from what they light, by as much as that has grown.
+					c *= by * by;
+			}
+		}
 		const bool body = look != kPoints && look != kStringsOnly, plain = look == kHologram || look == kWire || look == kGlass;
 		const bool shades = body && !plain && size_t( copies ) * Triangles( model ) <= kMostShaded;
 		const bool rigidGeom = !moves && explode == 0.0f && ear[ kRipple ] == 0.0f && ear[ kTwist ] == 0.5f && latheAmt == 0.0f && splitAmt == 0.0f && ear[ kHole ] == 0.0f;
@@ -1924,7 +1970,6 @@ protected:
 		//The brighter the dancing lamps, the darker the studio: at the end only they are left.
 		const float studioLight = 1.0f - 0.7f * lamps;
 		mainProg.Set( "Lamp", lampAngle, 2.0f * ear[ kBright ] * ( 1.0f + 0.35f * swell ), ear[ kLine ], swell );
-		const F3 sideDir = Norm3( { -keyDir.x, 0.15f, 0.25f * keyDir.z - 0.35f } );
 		const F3 rawHue = Hue3( hueVal );
 		const F3 coolCol = Linear3( rawHue );
 		const F3 warmCol = Linear3( Hue3( hueVal + 0.545f ) );
@@ -2098,7 +2143,7 @@ protected:
 				orb.Set( "Distance", distance );
 				orb.Set( "Whole", whole );
 				orb.Set( "Dot", 0.0068f * float( height ) );
-				orb.Set( "Move", 2.0f * ear[ kMoveX ] - 1.0f, 2.0f * ear[ kMoveY ] - 1.0f + 0.11f * onFloor );
+				orb.Set( "Move", moveX, moveY );
 				glUniform4fv( orb.FindUniform( "Orb" ), kOrbs * kTail, orbs[ 0 ] );
 				glUniform3fv( orb.FindUniform( "OrbCol" ), kOrbs, orbColour[ 0 ] );
 				glBindVertexArray( scratch->bare );
@@ -2213,7 +2258,7 @@ private:
 	static bool ByHand( int k )
 	{
 		return k == kDrive || k == kMusic || k == kListen || k == kFrom || k == kDesktop || k == kScene || k == kNextScene || k == kModel || k == kNextModel || k == kNextBehind || k == kAuto || ( k >= kRandom && k <= kKeepShape )
-			   || k == kMoveX || k == kMoveY || k == kDance || k == kPlay || k == kFile || k == kPivot || k == kFace || k == kSolo || k == kWords || k == kFont || k == kDepth || k == kAsk || k == kGet;
+			   || k == kMoveX || k == kMoveY || k == kDance || k == kPlay || k == kFile || k == kPivot || k == kCamera || k == kFace || k == kSolo || k == kWords || k == kFont || k == kDepth || k == kAsk || k == kGet;
 	}
 
 	/// Turns every other knob to where the scene wants it.
@@ -2445,6 +2490,11 @@ private:
 		stayed = what == 0 ? 0.0 : stayed + dt;
 		const bool hit = loud > 0.75f && lately < loud - 0.3f;
 		const bool go = hit && stayed > ( lately < 0.22f ? 16.0 : 30.0 );
+		//The camera's Director waits for the same moment, but for the first such hit in two seconds only.
+		if( hit && lately < 0.22f && clock - struck > 2.0 )
+			dropped = clock;
+		if( hit )
+			struck = clock;
 		lately += ( loud - lately ) * float( 1.0 - std::exp( -dt / 2.0 ) );
 		if( !go )
 			return;
@@ -2462,6 +2512,45 @@ private:
 				Turn( kBehind, 1.0f );
 		}
 		ShowKnobs( true );
+	}
+
+	/// How far away the eye stands.
+	static float Far( float lens ) { return 1.5f + 6.0f * ( 1.0f - lens ) * ( 1.0f - lens ); }
+
+	/// The camera takes its next step. It hears what the model hears, and moves as far as there is room for.
+	void Shoot( const Model& model )
+	{
+		//Without a beat it goes on at its own speed, and in silence it only drifts. Drive can be linked to something else than the sound.
+		const Hit& beat = hits[ kDrive ];
+		const double alive = beat.began >= 0.0 && clock - beat.began < 4.0 ? 1.0 : P( kMusic ) > 0.0f ? sound.playing : 0.0;
+		Camera::Music music;
+		music.clock = clock;
+		music.rate = feet.Rate( clock, camera.At(), 1.0, 0.2 + 0.8 * alive );
+		//The sound is often at its loudest a picture or two after Drive has begun to rise. What lies that close together counts as one hit, in Listen(), too.
+		//So after a calm the Director waits that long before an ordinary cut, or it would have cut already when the strong hit shows itself.
+		const int wanted = int( P( kCamera ) + 0.5f );
+		const double since = clock - beat.began;
+		if( since == 0.0 )
+			waits = true;
+		music.drop = since < 0.05 && clock - dropped < 0.05;
+		music.hit = waits && ( since >= 0.035 || wanted != Camera::kDirector || lately >= 0.22f );
+		if( music.hit )
+			waits = false;
+
+		Camera::Reach reach;
+		const double many = std::min( ( Copies() - 1 ) / 12.0, 1.0 );
+		reach.turn = 1.0 - 0.25 * many;
+		reach.closer = 1.0 - 0.4 * many;
+		if( Copies() > 1 && int( ear[ kArray ] + 0.5f ) == kTunnel )//It is long: turned far, its other end would leave the picture.
+			reach.turn = reach.tilt = 0.16, reach.closer = 0.5, reach.shift = 0.5;
+		else if( model.core > 0.0f )//Words have to be read, and are as wide as the picture already.
+			reach.turn = 0.65 * reach.turn, reach.tilt = 0.65, reach.closer = 0.5 * reach.closer, reach.roll = 0.5;
+		//Never through the model, and no closer than a Size of .85, unless the owner's own is above that.
+		const float large = std::max( rest[ 1 ], 0.02f ), most = std::min( 0.85f / large, 0.62f * Far( ear[ kLens ] ) / ( 2.0f * pose[ 2 ] * large ) );
+		reach.closer = std::min( reach.closer, std::max( std::log( double( most ) ) / kClosest, 0.0 ) );
+		reach.fastest = std::min( 0.12, pace );
+		camera.Step( wanted, dt, music, reach );
+		stands += std::min( std::max( ( ear[ kFloor ] > 0.0f ? 1.0 : 0.0 ) - stands, -dt ), dt );
 	}
 
 	/// Knobs that would do nothing just now stay out of sight.
@@ -2856,7 +2945,7 @@ private:
 	static int CopiesAt( float knob ) { return std::min( 1 + int( std::lround( ( kMostCopies - 1 ) * std::pow( knob, 1.6f ) ) ), kMostCopies ); }
 
 	/// Puts the copies in their places. Each fits the picture at Spread 0.5; above it they leave its edges.
-	int Arrange( float spin, int most )
+	int Arrange( float spin, int most, float size )
 	{
 		const float spread = ear[ kSpread ], aspect = float( width ) / float( height ), turn = spin + ( ear[ kTurn ] - 0.5f + pose[ 1 ] ) * 2.0f * kPi;
 		const int n = std::min( Copies(), most );
@@ -2943,7 +3032,7 @@ private:
 			return memory[ idx ] + ( memory[ std::min( idx + 1, 127 ) ] - memory[ idx ] ) * frac;
 		};
 		//The bright cells of the Spectrogram cross many places when a model that fills the picture grows: there it grows less.
-		const float poise = int( ear[ kSkin ] + 0.5f ) == 9 ? 1.0f - 0.7f * std::min( std::max( ( ear[ kSize ] - 0.6f ) / 0.3f, 0.0f ), 1.0f ) : 1.0f;
+		const float poise = int( ear[ kSkin ] + 0.5f ) == 9 ? 1.0f - 0.7f * std::min( std::max( ( size - 0.6f ) / 0.3f, 0.0f ), 1.0f ) : 1.0f;
 		for( int i = 0; i < n; ++i )
 		{
 			const float hit = pastAt( own[ i ][ 1 ] );
@@ -3030,6 +3119,11 @@ private:
 
 	Ears sound;
 	Steps feet;
+	Camera camera;
+	double pace = 0.12;                 ///< The fastest the camera may turn, in turns a second: half of what everything together may.
+	double stands = 0.0;                ///< 1 = there is a floor under the scene, and the camera stays above it.
+	double struck = -9.0, dropped = -9.0;///< The last strong hit, and the last one after a calm.
+	bool waits = false;                 ///< A hit the camera has not been told of yet.
 	double danced = 0.0;                ///< Where the dance stands, in seconds.
 	int danceNow = 0;
 	float moved = 1.0f;                 ///< From the last dance to this one, 0 to 1.

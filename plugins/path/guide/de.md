@@ -32,6 +32,7 @@ Die meisten Regler liegen in aufklappbaren Gruppen, zum Beispiel **Sound** und *
 | **Copies**, **Array**, **Echo** | bis zu 40 Kopien, ihre Anordnung, und der Beat, der durch sie läuft |
 | **Object Turn**, **Object Spin**, **Copy Step** | drehen jede Kopie um ihre eigene Achse, lassen sie weiterdrehen, und drehen jede Kopie etwas weiter als die vorige |
 | **Scene Turn**, **Scene Spin**, **Face Camera**, **Solo** | führen um die ganze Szene herum, halten jede Kopie zu dir gewandt, und zeigen eine Kopie allein, ganz vorn |
+| **Camera** | bewegt sich von selbst mit der Musik. **Orbit** schwingt um die Vorderseite, **Push In** kommt näher und ist genau auf dem Beat da, **Fly Past** zieht dicht vorbei, **Cuts** springt auf dem Beat zu einem neuen Blickwinkel, und **Director** mischt alles |
 | **Text**, **Font**, **Depth** | Wörter als festes Modell: was dasteht, die Schrift, und wie dick sie sind |
 | **Dance**, **Play**, **Smooth** | welcher Tanz, wie schnell, und wie weich es sich bewegt |
 | **Light**, **Bright**, **Gel**, **Lamps**, **Glow**, **Hue** | Licht und Farbe |
@@ -62,7 +63,7 @@ Die sechs Shader des Packs **Countdown** zählen bis Mitternacht an Silvester he
 - **Beim ersten Mal:** Ein Shader, der auf diesem Computer noch nie lief, kann einen Moment haken. Drück vor dem Auftritt einmal durch deine Szenen, danach läuft es flüssig.
 - **3Dster FX** braucht beide Dateien im selben Ordner.
 - **Anderer Computer:** Leg deine Modelle in einen Ordner namens `models` neben die beiden Plugin-Dateien.
-- **Updates:** Einmal am Tag fragt 3Dster bei GitHub nach einer neueren Version. Es sendet nur seine Versionsnummer. Wie bei jeder Webseite sieht GitHub auch deine Internetadresse. Nichts wird von selbst heruntergeladen. Zum Abschalten öffne **3Dster 1.2.1** und drück auf **Check: On**.
+- **Updates:** Einmal am Tag fragt 3Dster bei GitHub nach einer neueren Version. Es sendet nur seine Versionsnummer. Wie bei jeder Webseite sieht GitHub auch deine Internetadresse. Nichts wird von selbst heruntergeladen. Zum Abschalten öffne **3Dster 1.3.0** und drück auf **Check: On**.
 - **Entfernen:** Lösche beide Dateien und den Ordner `%LOCALAPPDATA%\3Dster`.
 - **Blitze:** 3Dster ist so gebaut, dass es unter drei Blitzen pro Sekunde auf einem Viertel des Bildes bleibt. Wir prüfen das mit einem eigenen Messgerät, nicht mit einem zertifizierten.
 
