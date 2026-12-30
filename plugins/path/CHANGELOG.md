@@ -3,6 +3,12 @@
 A show made with one version opens in every later one: names of knobs stay, and new shaders, models and scenes only ever come at the
 end of their menus.
 
+## 1.3.0
+
+- **Camera** (in the fold View): a camera that moves with the music. Orbit swings around the front, Push In comes closer and arrives on a beat,
+  Fly Past passes close by, Cuts jumps to a new angle on a beat, and Director mixes them all and goes straight to a close shot when the music comes
+  back in. It adds to your knobs, and it is Off at the start: every saved show looks as it did
+
 ## 1.2.1
 
 - The panel shows which version you have, without opening anything: the fold Updates is called after it now, such as "3Dster 1.2.1", and stands right under Drive

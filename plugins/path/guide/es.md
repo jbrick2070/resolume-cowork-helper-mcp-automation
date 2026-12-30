@@ -32,6 +32,7 @@ La mayoría de los controles están en secciones plegables, como **Sound** y **L
 | **Copies**, **Array**, **Echo** | hasta 40 copias, cómo se colocan, y el ritmo que las recorre |
 | **Object Turn**, **Object Spin**, **Copy Step** | giran cada copia sobre su propio eje, la mantienen girando, y giran cada copia un poco más que la anterior |
 | **Scene Turn**, **Scene Spin**, **Face Camera**, **Solo** | giran alrededor de toda la escena, mantienen cada copia de cara a ti, y muestran una sola copia, al frente |
+| **Camera** | se mueve sola con la música. **Orbit** oscila alrededor del frente, **Push In** se acerca y llega justo al ritmo, **Fly Past** pasa muy cerca, **Cuts** salta a otro ángulo al ritmo, y **Director** lo mezcla todo |
 | **Text**, **Font**, **Depth** | palabras como modelo sólido: qué dicen, la fuente y su grosor |
 | **Dance**, **Play**, **Smooth** | qué baile, a qué velocidad y con qué suavidad se mueve |
 | **Light**, **Bright**, **Gel**, **Lamps**, **Glow**, **Hue** | luz y color |
@@ -62,7 +63,7 @@ Los seis shaders del pack **Countdown** cuentan hasta la medianoche de Nocheviej
 - **La primera vez:** un shader que nunca ha funcionado en este ordenador puede dar un tirón. Pasa una vez por tus escenas antes del show y después irá fluido.
 - **3Dster FX** necesita los dos archivos en la misma carpeta.
 - **Otro ordenador:** pon tus modelos en una carpeta llamada `models` junto a los dos archivos del plugin.
-- **Actualizaciones:** una vez al día, 3Dster pregunta a GitHub si hay una versión más nueva. Solo envía su número de versión. Como con cualquier página, GitHub también ve tu dirección de internet. Nada se descarga solo. Para desactivarlo, abre **3Dster 1.2.1** y pulsa **Check: On**.
+- **Actualizaciones:** una vez al día, 3Dster pregunta a GitHub si hay una versión más nueva. Solo envía su número de versión. Como con cualquier página, GitHub también ve tu dirección de internet. Nada se descarga solo. Para desactivarlo, abre **3Dster 1.3.0** y pulsa **Check: On**.
 - **Quitarlo:** borra los dos archivos y la carpeta `%LOCALAPPDATA%\3Dster`.
 - **Destellos:** 3Dster está hecho para no llegar a tres destellos por segundo en un cuarto de la imagen. Lo comprobamos con nuestro propio medidor, que no está certificado.
 

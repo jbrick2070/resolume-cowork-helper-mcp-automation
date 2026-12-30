@@ -48,10 +48,11 @@ Drag a slider to set it. Click the number beside it to hang it on a band of the 
 
 ```
 PathPlayer --shot "Path Escape Palette=0.6 | Path Relief" --out shot.png
-PathPlayer --flash "3Dster Model=2 Drive=0~bass:1"      does it flash more than three times a second over a quarter of the picture?
+PathPlayer --flash "3Dster Model=2 Drive=0~bass:1"      does it flash more than three times a second over a quarter of the picture? With a Camera it watches longer
 PathPlayer --again "3Dster Model=2"      start and close a clip 240 times: does memory stay behind?
 PathPlayer --test       every plugin: extremes, resizing, GL state, leaks, every knob does something
 PathPlayer --compare    Path One draws what the separate plugins draw, pixel for pixel
+CameraTest             the camera of 3Dster by itself: when it cuts, how fast it turns, whether it arrives on the beat. Built with --target CameraTest
 python tools/strict.py    every shader through the reference compiler: other makers' cards refuse what Nvidia's lets pass
 PathPlayer --describe > plugins.json      the list of plugins and knobs for the builder, beta/tools/resolume_build
 ```

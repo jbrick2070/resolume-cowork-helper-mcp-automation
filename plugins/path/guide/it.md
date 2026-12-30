@@ -32,6 +32,7 @@ La maggior parte dei controlli si trova in sezioni a scomparsa, come **Sound** e
 | **Copies**, **Array**, **Echo** | fino a 40 copie, come sono disposte, e il ritmo che le attraversa |
 | **Object Turn**, **Object Spin**, **Copy Step** | girano ogni copia sul proprio asse, la tengono in rotazione, e girano ogni copia un po' più della precedente |
 | **Scene Turn**, **Scene Spin**, **Face Camera**, **Solo** | girano intorno a tutta la scena, tengono ogni copia rivolta verso di te, e mostrano una sola copia, in primo piano |
+| **Camera** | si muove da sola con la musica. **Orbit** oscilla intorno al lato frontale, **Push In** si avvicina e arriva a ritmo, **Fly Past** passa vicinissima, **Cuts** salta a una nuova angolazione a ritmo, e **Director** mescola tutto |
 | **Text**, **Font**, **Depth** | parole come modello solido: che cosa dicono, il carattere, e quanto sono spesse |
 | **Dance**, **Play**, **Smooth** | quale ballo, a che velocità e con quanta morbidezza si muove |
 | **Light**, **Bright**, **Gel**, **Lamps**, **Glow**, **Hue** | luce e colore |
@@ -62,7 +63,7 @@ I sei shader del pacchetto **Countdown** contano fino alla mezzanotte di San Sil
 - **La prima volta:** uno shader che non ha mai girato su questo computer può incepparsi per un attimo. Passa una volta tutte le tue scene prima dello show, poi resta fluido.
 - **3Dster FX** ha bisogno dei due file nella stessa cartella.
 - **Un altro computer:** metti i tuoi modelli in una cartella chiamata `models` accanto ai due file del plugin.
-- **Aggiornamenti:** una volta al giorno 3Dster chiede a GitHub se c'è una versione più nuova. Invia solo il suo numero di versione. Come per ogni pagina, GitHub vede anche il tuo indirizzo internet. Niente viene scaricato da solo. Per disattivare il controllo, apri **3Dster 1.2.1** e premi **Check: On**.
+- **Aggiornamenti:** una volta al giorno 3Dster chiede a GitHub se c'è una versione più nuova. Invia solo il suo numero di versione. Come per ogni pagina, GitHub vede anche il tuo indirizzo internet. Niente viene scaricato da solo. Per disattivare il controllo, apri **3Dster 1.3.0** e premi **Check: On**.
 - **Rimuoverlo:** elimina i due file e la cartella `%LOCALAPPDATA%\3Dster`.
 - **Lampi:** 3Dster è fatto per restare sotto i tre lampi al secondo su un quarto dell'immagine. Lo controlliamo con un nostro misuratore, non con uno certificato.
 

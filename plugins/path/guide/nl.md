@@ -32,6 +32,7 @@ De meeste knoppen zitten in uitklapbare groepen, zoals **Sound** en **Look**. Kl
 | **Copies**, **Array**, **Echo** | tot 40 kopieën, hoe ze staan, en de beat die erdoorheen loopt |
 | **Object Turn**, **Object Spin**, **Copy Step** | draaien elke kopie om haar eigen as, laten haar doordraaien, en draaien elke kopie iets verder dan de vorige |
 | **Scene Turn**, **Scene Spin**, **Face Camera**, **Solo** | gaan om de hele scène heen, houden elke kopie naar je toe gericht, en tonen één kopie alleen, vooraan |
+| **Camera** | beweegt vanzelf mee met de muziek. **Orbit** zwaait om de voorkant heen, **Push In** komt dichterbij en is er precies op de beat, **Fly Past** gaat er vlak langs, **Cuts** springt op de beat naar een nieuwe hoek, en **Director** mengt alles |
 | **Text**, **Font**, **Depth** | woorden als massief model: wat er staat, het lettertype, en hoe dik ze zijn |
 | **Dance**, **Play**, **Smooth** | welke dans, hoe snel, en hoe soepel het beweegt |
 | **Light**, **Bright**, **Gel**, **Lamps**, **Glow**, **Hue** | licht en kleur |
@@ -62,7 +63,7 @@ De zes shaders van het pack **Countdown** tellen af naar middernacht op oudejaar
 - **De eerste keer:** een shader die nog nooit op deze computer heeft gedraaid, kan even haperen. Druk vóór de show één keer door je scènes heen, daarna loopt het soepel.
 - **3Dster FX** heeft beide bestanden in dezelfde map nodig.
 - **Andere computer:** zet je modellen in een map met de naam `models` naast de twee pluginbestanden.
-- **Updates:** één keer per dag vraagt 3Dster aan GitHub of er een nieuwere versie is. Het stuurt alleen zijn versienummer mee. Zoals bij elke webpagina ziet GitHub ook je internetadres. Er wordt niets vanzelf gedownload. Uitzetten: open **3Dster 1.2.1** en druk op **Check: On**.
+- **Updates:** één keer per dag vraagt 3Dster aan GitHub of er een nieuwere versie is. Het stuurt alleen zijn versienummer mee. Zoals bij elke webpagina ziet GitHub ook je internetadres. Er wordt niets vanzelf gedownload. Uitzetten: open **3Dster 1.3.0** en druk op **Check: On**.
 - **Verwijderen:** wis beide bestanden en de map `%LOCALAPPDATA%\3Dster`.
 - **Flitsen:** 3Dster is gemaakt om onder drie flitsen per seconde op een kwart van het beeld te blijven. We controleren dat met een eigen meter, niet met een gecertificeerde.
 

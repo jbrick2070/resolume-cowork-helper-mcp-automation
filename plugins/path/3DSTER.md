@@ -59,12 +59,32 @@ nothing just now is hidden: Array, for example, appears once Copies is up.
 | Shape | Explode, Shards, Split, Twist, Ripple, Lathe, Hole, Sparks, Strings |
 | Copies | up to 40, as a Ring, Row, Grid, Tunnel or Swarm. Echo sends the beat through them one after another |
 | **Object** | **Object Turn, Object Tilt, Object Roll** and **Object Spin** turn every copy on its own axis. **Copy Step** turns each copy a little further than the one before. **Pivot** tips it from its middle or from its feet |
-| **View** | **Scene Turn** and **Scene Spin** go round the whole scene. **Face Camera** keeps every copy looking at you. **Solo** shows one copy alone, in front |
+| **View** | **Scene Turn** and **Scene Spin** go round the whole scene. **Camera** moves by itself with the music, see [Camera](#camera). **Face Camera** keeps every copy looking at you. **Solo** shows one copy alone, in front |
 | **Words** | **Text**, **Font** and **Depth**, see [Words and shapes](#words-and-shapes) |
 | Motion | Smooth, and **Dance** and **Play** for a model that can dance: which dance, and how fast (the middle is normal) |
 | Light | Light, Bright, Gel, Lamps (three lights that fly round it with the music), Glow, Hue, Tint, Line, Scan |
 | Stage | **Floor** (a polished stage that mirrors the model), Mirror (how much of the shader the metal shows), Shader Color, Level (how bright the shader is) |
-| 3Dster 1.2.1 | The fold under Drive. Its name is the version you have; inside is whether 3Dster looks for a newer one, see [Updates](#updates) |
+| 3Dster 1.3.0 | The fold under Drive. Its name is the version you have; inside is whether 3Dster looks for a newer one, see [Updates](#updates) |
+
+## Camera
+
+A camera that moves with the music. It is in the fold **View** and starts at Off, so every show you have saved looks as it did.
+
+| entry | what it does |
+|---|---|
+| **Orbit** | swings around the front in a wide arc and back. For full laps there is Scene Spin |
+| **Push In** | comes closer over eight beats, arrives on a beat, stays there and draws back slowly |
+| **Fly Past** | passes close by from one side to the other and tips a little to the side |
+| **Cuts** | holds an angle with a slow drift, then jumps to a new one on a beat |
+| **Director** | mixes all of these and rests in between. When the music comes back in after a calm, it goes straight to a close shot |
+
+- It adds to your knobs. Turn, Tilt, Size, Move X, Lens and all the others go on working.
+- It finds the beat the way the dancers do. Without a clear beat it goes on at its own speed, and in silence it only drifts.
+- It cuts only together with a hit of the music, at least two seconds after the last cut.
+- The more room the scene takes, the less it moves: a large model, words, many copies or a Tunnel.
+- The lights stay with the stage while the camera goes round it. With **Floor** on, it stays above the floor.
+- What stands behind the model does not move with it: neither a shader nor, in **3Dster FX**, the clip.
+- Scenes, Random and Auto leave it alone.
 
 ## Random
 
