@@ -63,7 +63,7 @@ Os seis shaders do pacote **Countdown** contam até a meia-noite do dia 31 de de
 - **Na primeira vez:** um shader que nunca rodou neste computador pode engasgar por um instante. Passe uma vez pelas suas cenas antes do show, e depois tudo roda liso.
 - **3Dster FX** precisa dos dois arquivos na mesma pasta.
 - **Outro computador:** ponha os seus modelos numa pasta chamada `models` ao lado dos dois arquivos do plugin.
-- **Atualizações:** uma vez por dia, o 3Dster pergunta ao GitHub se há uma versão mais nova. Ele envia só o número da sua versão. Como em qualquer página, o GitHub também vê o seu endereço de internet. Nada é baixado sozinho. Para desligar, abra **3Dster 1.3.0** e aperte **Check: On**.
+- **Atualizações:** uma vez por dia, o 3Dster pergunta ao GitHub se há uma versão mais nova. Ele envia só o número da sua versão. Como em qualquer página, o GitHub também vê o seu endereço de internet. Nada é baixado sozinho. Para desligar, abra **3Dster 1.3.1** e aperte **Check: On**.
 - **Remover:** apague os dois arquivos e a pasta `%LOCALAPPDATA%\3Dster`.
 - **Flashes:** o 3Dster é feito para ficar abaixo de três flashes por segundo em um quarto da imagem. Verificamos isso com o nosso próprio medidor, que não é certificado.
 

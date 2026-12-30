@@ -63,7 +63,7 @@ Die sechs Shader des Packs **Countdown** zählen bis Mitternacht an Silvester he
 - **Beim ersten Mal:** Ein Shader, der auf diesem Computer noch nie lief, kann einen Moment haken. Drück vor dem Auftritt einmal durch deine Szenen, danach läuft es flüssig.
 - **3Dster FX** braucht beide Dateien im selben Ordner.
 - **Anderer Computer:** Leg deine Modelle in einen Ordner namens `models` neben die beiden Plugin-Dateien.
-- **Updates:** Einmal am Tag fragt 3Dster bei GitHub nach einer neueren Version. Es sendet nur seine Versionsnummer. Wie bei jeder Webseite sieht GitHub auch deine Internetadresse. Nichts wird von selbst heruntergeladen. Zum Abschalten öffne **3Dster 1.3.0** und drück auf **Check: On**.
+- **Updates:** Einmal am Tag fragt 3Dster bei GitHub nach einer neueren Version. Es sendet nur seine Versionsnummer. Wie bei jeder Webseite sieht GitHub auch deine Internetadresse. Nichts wird von selbst heruntergeladen. Zum Abschalten öffne **3Dster 1.3.1** und drück auf **Check: On**.
 - **Entfernen:** Lösche beide Dateien und den Ordner `%LOCALAPPDATA%\3Dster`.
 - **Blitze:** 3Dster ist so gebaut, dass es unter drei Blitzen pro Sekunde auf einem Viertel des Bildes bleibt. Wir prüfen das mit einem eigenen Messgerät, nicht mit einem zertifizierten.
 

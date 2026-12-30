@@ -6,7 +6,7 @@ project(Path CXX)
 if(WIN32)
 	enable_language(RC)
 endif()
-set(DSTER_VERSION 1.3.0) # Of 3Dster. The zip takes it from here, too.
+set(DSTER_VERSION 1.3.1) # Of 3Dster. The zip takes it from here, too.
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -68,6 +68,8 @@ set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/built_in.rc PROPERTIES O
 
 set(SDK ${FFGL}/source/lib)
 file(GLOB SDK_FILES ${SDK}/ffgl/*.cpp ${SDK}/ffglex/FFGLShader.cpp ${SDK}/ffglex/FFGLScreenQuad.cpp ${SDK}/ffglex/FFGLScoped*.cpp ${SDK}/ffglex/FFGLUtilities.cpp)
+list(FILTER SDK_FILES EXCLUDE REGEX "/FFGL\\.cpp$") # src/Main.cpp takes it in and says why.
+list(APPEND SDK_FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/Main.cpp)
 
 # What other people wrote: readers for .fbx and .obj, and for packed .glb files.
 file(GLOB_RECURSE DRACO third_party/draco/*.cc)
@@ -83,6 +85,15 @@ else()
 endif()
 
 add_executable(CameraTest EXCLUDE_FROM_ALL player/CameraTest.cpp)
+# Changes tabs faster than a hand can: TabTest FILE. Not built unless asked for.
+add_executable(TabTest EXCLUDE_FROM_ALL player/TabTest.cpp)
+target_include_directories(TabTest PRIVATE ${SDK})
+if(WIN32)
+	target_include_directories(TabTest PRIVATE ${GLEW}/include)
+	target_compile_definitions(TabTest PRIVATE GLEW_STATIC NOMINMAX _CRT_SECURE_NO_WARNINGS)
+else()
+	target_compile_definitions(TabTest PRIVATE GL_SILENCE_DEPRECATION)
+endif()
 
 # On the Mac: 3Dster and its effect as bundles, and the tests. The other plugins and the player are for Windows.
 #   cmake -S . -B build-mac -DCMAKE_BUILD_TYPE=Release && cmake --build build-mac -j

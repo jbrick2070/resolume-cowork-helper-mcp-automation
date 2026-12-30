@@ -63,7 +63,7 @@ The six shaders of the pack **Countdown** count down to midnight on New Year's E
 - **The first time:** a shader that has never run on this computer may hitch for a moment. Press once through your scenes before the show, and it runs smoothly from then on.
 - **3Dster FX** needs both files in the same folder.
 - **Another computer:** put your model files into a folder called `models` beside the two plugin files.
-- **Updates:** once a day 3Dster asks GitHub for a newer version. It sends only its version number. As with any page, GitHub also sees your internet address. Nothing is downloaded by itself. To switch it off, open **3Dster 1.3.0** and press **Check: On**.
+- **Updates:** once a day 3Dster asks GitHub for a newer version. It sends only its version number. As with any page, GitHub also sees your internet address. Nothing is downloaded by itself. To switch it off, open **3Dster 1.3.1** and press **Check: On**.
 - **Removing it:** delete both files and the folder `%LOCALAPPDATA%\3Dster`.
 - **Flashes:** 3Dster is made to stay under three flashes a second over a quarter of the picture. We check this with our own meter, not with a certified one.
 

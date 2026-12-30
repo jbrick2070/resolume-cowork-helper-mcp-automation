@@ -63,7 +63,7 @@ Ayarların çoğu **Sound** ve **Look** gibi açılır bölümlerdedir. Açmak i
 - **İlk seferinde:** bu bilgisayarda hiç çalışmamış bir shader bir an takılabilir. Gösteriden önce sahnelerinizin hepsinden bir kez geçin, sonrasında akıcı çalışır.
 - **3Dster FX** için iki dosya da aynı klasörde olmalı.
 - **Başka bir bilgisayar:** modellerinizi iki eklenti dosyasının yanındaki `models` adlı klasöre koyun.
-- **Güncellemeler:** 3Dster günde bir kez GitHub'a daha yeni bir sürüm olup olmadığını sorar. Yalnızca kendi sürüm numarasını gönderir. Her web sayfasında olduğu gibi GitHub internet adresinizi de görür. Hiçbir şey kendiliğinden indirilmez. Kapatmak için **3Dster 1.3.0** bölümünü açın ve **Check: On** düğmesine basın.
+- **Güncellemeler:** 3Dster günde bir kez GitHub'a daha yeni bir sürüm olup olmadığını sorar. Yalnızca kendi sürüm numarasını gönderir. Her web sayfasında olduğu gibi GitHub internet adresinizi de görür. Hiçbir şey kendiliğinden indirilmez. Kapatmak için **3Dster 1.3.1** bölümünü açın ve **Check: On** düğmesine basın.
 - **Kaldırma:** iki dosyayı ve `%LOCALAPPDATA%\3Dster` klasörünü silin.
 - **Yanıp sönme:** 3Dster, görüntünün dörtte birinde saniyede üç parlamanın altında kalacak şekilde yapılmıştır. Bunu sertifikalı bir aletle değil, kendi ölçerimizle denetliyoruz.
 

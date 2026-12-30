@@ -3,6 +3,11 @@
 A show made with one version opens in every later one: names of knobs stay, and new shaders, models and scenes only ever come at the
 end of their menus.
 
+## 1.3.1
+
+- Fixed: Resolume could crash when you changed tabs quickly in a show with many 3Dster clips.
+- Nothing else changed. Shows and knobs stay as they are.
+
 ## 1.3.0
 
 - **Camera** (in the fold View): a camera that moves with the music. Orbit swings around the front, Push In comes closer and arrives on a beat,

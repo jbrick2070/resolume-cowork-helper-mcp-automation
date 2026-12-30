@@ -63,7 +63,7 @@ Les six shaders du pack **Countdown** comptent jusqu'à minuit le 31 décembre, 
 - **La première fois :** un shader qui n'a jamais tourné sur cet ordinateur peut accrocher un instant. Passez une fois vos scènes en revue avant le spectacle, et tout reste fluide ensuite.
 - **3Dster FX** a besoin des deux fichiers dans le même dossier.
 - **Autre ordinateur :** mettez vos modèles dans un dossier nommé `models` à côté des deux fichiers du plugin.
-- **Mises à jour :** une fois par jour, 3Dster demande à GitHub s'il existe une version plus récente. Il n'envoie que son numéro de version. Comme pour toute page web, GitHub voit aussi votre adresse internet. Rien n'est téléchargé tout seul. Pour l'arrêter, ouvrez **3Dster 1.3.0** et appuyez sur **Check: On**.
+- **Mises à jour :** une fois par jour, 3Dster demande à GitHub s'il existe une version plus récente. Il n'envoie que son numéro de version. Comme pour toute page web, GitHub voit aussi votre adresse internet. Rien n'est téléchargé tout seul. Pour l'arrêter, ouvrez **3Dster 1.3.1** et appuyez sur **Check: On**.
 - **Désinstaller :** supprimez les deux fichiers et le dossier `%LOCALAPPDATA%\3Dster`.
 - **Flashs :** 3Dster est conçu pour rester sous trois flashs par seconde sur un quart de l'image. Nous le vérifions avec notre propre outil de mesure, qui n'est pas certifié.
 
