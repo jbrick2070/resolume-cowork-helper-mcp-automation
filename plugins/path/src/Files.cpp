@@ -309,7 +309,9 @@ bool IsThere( const fs::path& file )
 
 namespace
 {
-const char kInside[] = "inside:";
+constexpr char kWords[] = "\t\t\t\t\t\t\t\tinside:"; ///< Not "inside:" alone: it once lay behind two small numbers, and Juicebar took that for the plugin's id card.
+constexpr const char* kInside = kWords + 8;
+constexpr size_t kInsideLong = sizeof( kWords ) - 1 - 8;
 
 #ifdef _WIN32
 HMODULE Self()
@@ -328,7 +330,7 @@ fs::path SelfPath()
 /// The bytes of a file inside, where the system has mapped them. Nothing is read before somebody looks at them.
 std::pair< const char*, size_t > Inside( const std::string& path )
 {
-	const std::wstring name = PathOf( path.substr( sizeof( kInside ) - 1 ) ).wstring();
+	const std::wstring name = PathOf( path.substr( kInsideLong ) ).wstring();
 	static const HMODULE homes[] = { Self(), LoadLibraryExW( ( SelfPath().parent_path() / L"3Dster.dll" ).c_str(), nullptr, LOAD_LIBRARY_AS_DATAFILE | LOAD_LIBRARY_AS_IMAGE_RESOURCE ) };
 	for( const HMODULE home : homes )
 		if( home )
@@ -352,7 +354,7 @@ std::pair< const char*, size_t > Inside( const std::string& path )
 {
 	static std::mutex& lock = *new std::mutex;
 	static auto& mapped = *new std::map< std::string, std::pair< const char*, size_t > >;
-	const std::string name = path.substr( sizeof( kInside ) - 1 );
+	const std::string name = path.substr( kInsideLong );
 	std::lock_guard< std::mutex > hold( lock );
 	if( const auto known = mapped.find( name ); known != mapped.end() )
 		return known->second;
@@ -381,7 +383,7 @@ std::string InBundle( const std::string& name )
 
 bool IsInside( const std::string& path )
 {
-	return path.compare( 0, sizeof( kInside ) - 1, kInside ) == 0;
+	return path.compare( 0, kInsideLong, kInside ) == 0;
 }
 
 size_t FileSize( const std::string& path )

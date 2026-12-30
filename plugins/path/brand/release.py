@@ -6,6 +6,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import zipfile
 
@@ -75,8 +76,14 @@ def same_menus():
         json.dump(now, f, indent=1)
 
 
+def id_cards():
+    """Whoever only reads a file, like Juicebar's upload page, has to find the plugin's own name and id in it, and no others."""
+    subprocess.run([sys.executable, os.path.join(PLUGIN, "tools", "card.py")] + [os.path.join(BUILT, f) for f in ("3Dster.dll", "3DsterFX.dll")], check=True)
+
+
 def main():
     same_menus()
+    id_cards()
     page = quick_guide()
     out = os.path.join(HERE, "out")
     os.makedirs(out, exist_ok=True)

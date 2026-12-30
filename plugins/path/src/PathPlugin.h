@@ -195,5 +195,28 @@ private:
 };
 
 #define PATH_ABOUT "Path. Free, MIT licence" ///< What Resolume shows as the plugin's own text. 3Dster has its own.
+
+/// The plugin's id card as it lies in the file: FFGL's own struct. The SDK fills its copy in when the plugin starts, so whoever only reads
+/// the file, like the upload page of Juicebar, would find no name and no id. tools/card.py looks whether it is there.
+constexpr PluginInfoStruct IdCard( const char* id, const char* name, FFUInt32 type )
+{
+	PluginInfoStruct card{};
+	card.APIMajorVersion = 2;
+	card.APIMinorVersion = 1;
+	for( int i = 0; i < 4; ++i )
+		card.PluginUniqueID[ i ] = id[ i ];
+	for( int i = 0; i < 16 && name[ i ]; ++i )
+		card.PluginName[ i ] = name[ i ];
+	card.PluginType = type;
+	return card;
+}
+#ifdef _MSC_VER // Nothing in the plugin uses the card. The linker has to keep it all the same.
+#define PATH_KEEP __pragma( comment( linker, "/include:PathIdCard" ) )
+#define PATH_USED
+#else
+#define PATH_KEEP
+#define PATH_USED __attribute__( ( used ) )
+#endif
 #define PATH_PLUGIN( Class, id, name, type, about )                                                        \
+	PATH_KEEP extern "C" PATH_USED const PluginInfoStruct PathIdCard = IdCard( id, name, type );           \
 	static CFFGLPluginInfo PluginInfo( PluginFactory< Class >, id, name, 2, 1, 1, 0, type, about, PATH_ABOUT );
