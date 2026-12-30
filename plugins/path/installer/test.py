@@ -53,12 +53,17 @@ def at(home, files):
 
 def new():
     d = place("new", "Resolume Avenue")
-    return run(d) == 0 and tree(d) == at("Resolume Avenue", DLLS)
+    return run(d) == 0 and tree(d) == at("Resolume Avenue", WANT)
+
+
+def plugin():
+    d = place("plugin", "Resolume Avenue")
+    return run(d, "/plugin") == 0 and tree(d) == at("Resolume Avenue", DLLS)
 
 
 def both():
     d = place("both, with a space and ünïcödé 音", "Resolume Avenue", "Resolume Arena")
-    return run(d, "/plus") == 0 and tree(d) == {**at("Resolume Avenue", WANT), **at("Resolume Arena", DLLS)}
+    return run(d) == 0 and tree(d) == {**at("Resolume Avenue", WANT), **at("Resolume Arena", DLLS)}
 
 
 def update():
@@ -66,8 +71,8 @@ def update():
     for rel in WANT:
         put(d, os.path.join(h, rel), b"mine " + rel.encode())
     put(d, h + "/Extra Effects/Other.dll", b"other"); put(d, h + "/Compositions/My show.avc", b"show")
-    first = run(d, "/plus"), tree(d)
-    second = run(d, "/plus"), tree(d)
+    first = run(d), tree(d)
+    second = run(d), tree(d)
     want = {**at(h, WANT), os.path.join(h, "Extra Effects", "Other.dll"): sha(b"other"), os.path.join(h, "Compositions", "My show.avc"): sha(b"show"),
             os.path.join(h, AVC[:-4] + " (your copy).avc"): sha(b"mine " + AVC.encode()), os.path.join(h, XML[:-4] + " (your copy).xml.old"): sha(b"mine " + XML.encode())}
     gone = run(d, "/remove"), tree(d)
@@ -111,7 +116,7 @@ def running():
 
 try:
     with concurrent.futures.ThreadPoolExecutor(3) as ex:
-        jobs = [(t.__name__, ex.submit(t)) for t in (new, both, update, none, locked, readonly, damaged)]
+        jobs = [(t.__name__, ex.submit(t)) for t in (new, plugin, both, update, none, locked, readonly, damaged)]
         results = [(n, j.result()) for n, j in jobs]
     results.append(("running", running()))                 # last and alone: the others would see it too
 finally:

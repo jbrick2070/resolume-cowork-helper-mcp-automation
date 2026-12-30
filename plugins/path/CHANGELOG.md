@@ -8,6 +8,7 @@ end of their menus.
 - **Camera** (in the fold View): a camera that moves with the music. Orbit swings around the front, Push In comes closer and arrives on a beat,
   Fly Past passes close by, Cuts jumps to a new angle on a beat, and Director mixes them all and goes straight to a close shot when the music comes
   back in. It adds to your knobs, and it is Off at the start: every saved show looks as it did
+- The installers put in everything with one press: the plugin, the Plus Pack and the profile for the APC40 mkII. "Only the plugin" leaves the rest out
 
 ## 1.2.1
 

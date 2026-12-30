@@ -1,7 +1,7 @@
-// 3Dster setup: puts the two plugin files, and the Plus Pack if wanted, into the Resolume folders of this user. It needs no administrator,
+// 3Dster setup: puts the two plugin files and the Plus Pack into the Resolume folders of this user. It needs no administrator,
 // changes nothing else, writes no registry keys and sends nothing.
 //
-// Without a window: /quiet installs. /plus adds the Plus Pack, /remove takes the plugin out, "/documents:PATH" works in another Documents folder.
+// Without a window: /quiet installs everything. /plugin leaves the Plus Pack out, /remove takes the plugin out, "/documents:PATH" works in another Documents folder.
 // It ends with 0 done, 1 cancelled, 2 no Resolume folder, 3 Resolume is running, 4 a file could not be written or removed.
 #define UNICODE
 #define NOMINMAX
@@ -224,12 +224,12 @@ int WINAPI wWinMain(HINSTANCE module, HINSTANCE, PWSTR, int)
 {
 	SetDefaultDllDirectories(LOAD_LIBRARY_SEARCH_SYSTEM32);                            // nothing beside the download is ever loaded
 	gModule = module;
-	bool quiet = false, plus = false, remove = false; wstring given;
+	bool quiet = false, plus = true, remove = false; wstring given;
 	int n = 0; wchar_t** arg = CommandLineToArgvW(GetCommandLineW(), &n);
 	for (int i = 1; i < n; i++)
 	{
 		wstring a = arg[i];
-		if (a == L"/quiet") quiet = true; else if (a == L"/plus") plus = true; else if (a == L"/remove") remove = true;
+		if (a == L"/quiet") quiet = true; else if (a == L"/plugin") plus = false; else if (a == L"/remove") remove = true;
 		else if (!a.compare(0, 11, L"/documents:")) given = a.substr(11);
 	}
 	wstring documents = Documents(given); vector<wstring> homes = Homes(documents);
@@ -245,15 +245,19 @@ int WINAPI wWinMain(HINSTANCE module, HINSTANCE, PWSTR, int)
 		homes = Homes(documents);
 	}
 	bool have = Installed(homes), avenue = IsFolder(documents + L"\\Resolume Avenue");
-	wstring text = L"3D models that play your music. It goes into:" + Join(homes) + L"\n\nNothing else on your computer is changed.";
+	wstring text = avenue ? L"The plugin, and a whole show ready to play: 28 tabs, 224 scenes, all moving to your music. Open it and click. A mouse is enough.\n\n"
+		L"Hey, got an Akai APC40 mkII? Its profile comes along too (optional)." : L"3D models that play your music. Free and open source.";
+	wstring where = L"It goes into:" + Join(homes) + L"\nNothing else on your computer is changed. Your own shows stay as they are.";
 	TASKDIALOGCONFIG c = Dialog(have ? L"3Dster is already here" : L"Install 3Dster", text);
-	TASKDIALOG_BUTTON b[] = { { 101, have ? L"Install this version\nOver the one you have. Your shows stay as they are." : L"Install\nFree and open source" }, { 102, L"Remove 3Dster\nTakes the two plugin files out again" } };
-	c.pButtons = b; c.cButtons = have ? 2 : 1; c.nDefaultButton = 101; c.dwCommonButtons = TDCBF_CANCEL_BUTTON; c.dwFlags |= TDF_USE_COMMAND_LINKS;
-	if (avenue) c.pszVerificationText = L"I have an Akai APC40 mkII: add the Plus Pack\n(a show and its MIDI preset, for Avenue 7.29)";
-	int pressed = 0; BOOL ticked = plus;
-	if (plus) c.dwFlags |= TDF_VERIFICATION_FLAG_CHECKED;
-	if (FAILED(TaskDialogIndirect(&c, &pressed, nullptr, &ticked)) || (pressed != 101 && pressed != 102)) return kCancelled;
-	remove = pressed == 102; plus = ticked && avenue && !remove;
+	vector<TASKDIALOG_BUTTON> b;
+	if (avenue) b.push_back({ 101, L"Install everything\nThe plugin, the show and the APC40 profile. Free." });
+	b.push_back({ 103, avenue ? L"Only the plugin\nWithout the show" : L"Install\nThe show is left out: it needs Resolume Avenue" });
+	if (have) b.push_back({ 102, L"Remove 3Dster\nTakes the two plugin files out again" });
+	c.pButtons = b.data(); c.cButtons = (UINT)b.size(); c.nDefaultButton = b[0].nButtonID; c.dwCommonButtons = TDCBF_CANCEL_BUTTON; c.dwFlags |= TDF_USE_COMMAND_LINKS;
+	c.pszFooter = where.c_str();
+	int pressed = 0;
+	if (FAILED(TaskDialogIndirect(&c, &pressed, nullptr, nullptr)) || pressed < 101 || pressed > 103) return kCancelled;
+	remove = pressed == 102; plus = pressed == 101;
 	while (ResolumeRuns())
 		if (Say(L"Please close Resolume", L"Save your show and close Resolume. Then press Retry.", TDCBF_RETRY_BUTTON | TDCBF_CANCEL_BUTTON) != IDRETRY) return kCancelled;
 	if (!Run(homes, plus, remove))
@@ -264,8 +268,10 @@ int WINAPI wWinMain(HINSTANCE module, HINSTANCE, PWSTR, int)
 	if (remove) Say(L"3Dster is removed", L"Your shows and the Plus Pack are still there.");
 	else
 	{
-		wstring next = L"1. Start Resolume.\n2. Look for 3Dster under Sources and drag it onto an empty clip.\n3. Does your music come from the sound input? Open the fold Sound and set Sound From to External.";
-		if (plus) next += L"\n\nPlus Pack: open the composition \"3Dster Plus Pack\". Under Shortcuts, Edit MIDI, choose \"APC 40 MK II - 3Dster Plus Pack\".";
+		wstring next = plus ? L"1. Start Resolume.\n2. Choose Composition, Open, and pick \"3Dster Plus Pack\".\n3. Under Preferences, Audio, choose the input your music comes in on.\n4. Click any clip. Each of the 28 tabs is another world."
+			L"\n\nHey, got an APC40 mkII? The show brings its profile along: \"APC 40 MK II - 3Dster Plus Pack\"."
+			L"\n\nFor your own shows: 3Dster is under Sources, 3Dster FX under Effects."
+			: L"1. Start Resolume.\n2. Look for 3Dster under Sources and drag it onto an empty clip.\n3. Does your music come from the sound input? Open the fold Sound and set Sound From to External.";
 		Say(L"3Dster is installed", next + L"\n\n<a href=\"" + kPage + L"#how\">Watch the how-to film</a>    <a href=\"" + kPage + L"guide.html\">Read the guide</a>");
 	}
 	return kDone;

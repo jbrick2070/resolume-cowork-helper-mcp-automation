@@ -1,7 +1,7 @@
-// Install 3Dster: puts the two plugin files, and the Plus Pack if wanted, into the Resolume folders of this user, as the Windows setup does.
+// Install 3Dster: puts the two plugin files and the Plus Pack into the Resolume folders of this user, as the Windows setup does.
 // It needs no administrator, changes nothing else and sends nothing.
 //
-// Without a window: --quiet installs. --plus adds the Plus Pack, --remove takes the plugin out, "--documents=PATH" works in another Documents folder.
+// Without a window: --quiet installs everything. --plugin leaves the Plus Pack out, --remove takes the plugin out, "--documents=PATH" works in another Documents folder.
 // It ends with 0 done, 1 cancelled, 2 no Resolume folder, 3 Resolume is running, 4 a file could not be written or removed.
 import AppKit
 import Security
@@ -159,11 +159,10 @@ func installed(_ homes: [String]) -> Bool { homes.contains { home in items.conta
 
 //---- The windows.
 
-func ask(_ head: String, _ text: String, _ buttons: [String], tick: NSButton? = nil) -> Int {
+func ask(_ head: String, _ text: String, _ buttons: [String]) -> Int {
 	let alert = NSAlert()
 	alert.messageText = head
 	alert.informativeText = text
-	alert.accessoryView = tick
 	for title in buttons {
 		let button = alert.addButton(withTitle: title)
 		if title == "Cancel" || title == "Close" && buttons.count > 1 { button.keyEquivalent = "\u{1b}" }
@@ -198,7 +197,7 @@ func busy(_ text: String, _ work: @escaping () throws -> Void) -> Trouble? {
 
 func open(_ address: String) { NSWorkspace.shared.open(URL(string: address)!) }
 
-func windows(_ documents: String, plus wanted: Bool) -> Int32 {
+func windows(_ documents: String) -> Int32 {
 	while true {
 		if !homes(documents).isEmpty { break }
 		if !mayLook(documents) {
@@ -210,17 +209,13 @@ func windows(_ documents: String, plus wanted: Bool) -> Int32 {
 		else if ask("Resolume was not found", "There is no Resolume folder in your Documents:\n\(documents)\n\nInstall Resolume and start it once. Then press Retry.", ["Retry", "Cancel"]) != 0 { return 1 }
 	}
 	let places = homes(documents), have = installed(places), avenue = places.contains { $0.hasSuffix("Resolume Avenue") }
-	var tick: NSButton?
-	if avenue {
-		tick = NSButton(checkboxWithTitle: "I have an Akai APC40 mkII: add the Plus Pack\n(a show and its MIDI preset, for Avenue 7.29)", target: nil, action: nil)
-		tick!.state = wanted ? .on : .off
-		tick!.sizeToFit()
-	}
-	let text = "3D models that play your music. Free and open source.\n\nIt goes into:\n" + places.map { ($0 as NSString).abbreviatingWithTildeInPath }.joined(separator: "\n")
-		+ "\n\nNothing else on your Mac is changed." + (have ? " Your shows stay as they are." : "")
-	let pressed = ask(have ? "3Dster is already here" : "Install 3Dster \(version)", text, have ? ["Install This Version", "Remove 3Dster", "Cancel"] : ["Install", "Cancel"], tick: tick)
-	if pressed == (have ? 2 : 1) { return 1 }
-	let away = have && pressed == 1, plus = !away && tick?.state == .on
+	let text = (avenue ? "The plugin, and a whole show ready to play: 28 tabs, 224 scenes, all moving to your music. Open it and click. A mouse is enough.\n\nHey, got an Akai APC40 mkII? Its profile comes along too (optional)."
+		: "3D models that play your music. Free and open source. The show is left out: it needs Resolume Avenue.") + "\n\nIt goes into:\n" + places.map { ($0 as NSString).abbreviatingWithTildeInPath }.joined(separator: "\n")
+		+ "\n\nNothing else on your Mac is changed. Your own shows stay as they are."
+	let choices = (avenue ? ["Install Everything", "Only the Plugin"] : ["Install"]) + (have ? ["Remove 3Dster"] : []) + ["Cancel"]
+	let pressed = choices[ask(have ? "3Dster is already here" : "Install 3Dster \(version)", text, choices)]
+	if pressed == "Cancel" { return 1 }
+	let away = pressed == "Remove 3Dster", plus = pressed == "Install Everything"
 	while resolumeRuns() {
 		if ask("Please close Resolume", "Save your show and close Resolume. Then press Retry.", ["Retry", "Cancel"]) != 0 { return 1 }
 	}
@@ -232,8 +227,10 @@ func windows(_ documents: String, plus wanted: Bool) -> Int32 {
 		_ = ask("3Dster is removed", "Your shows and the Plus Pack are still there.", ["Close"])
 		return 0
 	}
-	var next = "1. Start Resolume.\n2. Look for 3Dster under Sources and drag it onto an empty clip.\n3. Does your music come from the sound input? Open the fold Sound and set Sound From to External."
-	if plus { next += "\n\nPlus Pack: open the composition \"3Dster Plus Pack\". Under Shortcuts, Edit MIDI, choose \"\((preset as NSString).deletingPathExtension)\"." }
+	let next = plus ? "1. Start Resolume.\n2. Choose Composition, Open, and pick \"3Dster Plus Pack\".\n3. Under Preferences, Audio, choose the input your music comes in on.\n4. Click any clip. Each of the 28 tabs is another world."
+		+ "\n\nHey, got an APC40 mkII? The show brings its profile along: \"\((preset as NSString).deletingPathExtension)\"."
+		+ "\n\nFor your own shows: 3Dster is under Sources, 3Dster FX under Effects."
+		: "1. Start Resolume.\n2. Look for 3Dster under Sources and drag it onto an empty clip.\n3. Does your music come from the sound input? Open the fold Sound and set Sound From to External."
 	switch ask("3Dster is installed", next, ["Done", "Watch the How-to Film", "Read the Guide"]) {
 		case 1: open(page + "#how")
 		case 2: open(page + "guide.html")
@@ -250,7 +247,7 @@ if words.contains("--quiet") {
 	if places.isEmpty { exit(2) }
 	if resolumeRuns() { exit(3) }
 	do {
-		if words.contains("--remove") { try remove(places) } else { try install(places, plus: words.contains("--plus")) }
+		if words.contains("--remove") { try remove(places) } else { try install(places, plus: !words.contains("--plugin")) }
 	}
 	catch {
 		FileHandle.standardError.write(((error as? Trouble)?.text ?? "\(error)").appending("\n").data(using: .utf8)!)
@@ -261,4 +258,4 @@ if words.contains("--quiet") {
 let app = NSApplication.shared
 app.setActivationPolicy(.regular)
 app.finishLaunching()
-exit(windows(documents, plus: words.contains("--plus")))
+exit(windows(documents))

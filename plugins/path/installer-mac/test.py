@@ -54,19 +54,24 @@ def at(home, files):
 
 def new():
     d = place("new", A)
-    ok = run(d) == 0 and tree(d) == at(A, PLUGIN)
+    ok = run(d) == 0 and tree(d) == at(A, WANT)
     main = os.path.join(d, A, "Extra Effects", "3Dster.bundle")
     return ok and os.access(os.path.join(main, "Contents", "MacOS", "3Dster"), os.X_OK) and not subprocess.run(["codesign", "--verify", "--strict", main]).returncode
 
 
+def plugin():
+    d = place("plugin", A)
+    return run(d, "--plugin") == 0 and tree(d) == at(A, PLUGIN)
+
+
 def intel():
     d = place("intel", A)
-    return run(d, arch="x86_64") == 0 and tree(d) == at(A, PLUGIN)
+    return run(d, arch="x86_64") == 0 and tree(d) == at(A, WANT)
 
 
 def both():
     d = place("both, with a space and ünïcödé 音", A, R)
-    return run(d, "--plus") == 0 and tree(d) == {**at(A, WANT), **at(R, PLUGIN)}
+    return run(d) == 0 and tree(d) == {**at(A, WANT), **at(R, PLUGIN)}
 
 
 def update():
@@ -75,8 +80,8 @@ def update():
     put(d, A + "/Extra Effects/3DsterFX.bundle", b"a file with the name of the bundle")
     put(d, A + "/" + AVC, b"mine a"); put(d, A + "/" + XML, b"mine x")
     put(d, A + "/Extra Effects/Other.bundle/x", b"other"); put(d, A + "/Compositions/My show.avc", b"show")
-    first = run(d, "--plus"), tree(d)
-    second = run(d, "--plus"), tree(d)
+    first = run(d), tree(d)
+    second = run(d), tree(d)
     sha = lambda b: hashlib.sha256(b).hexdigest()
     theirs = at(A, {"Extra Effects/Other.bundle/x": sha(b"other"), "Compositions/My show.avc": sha(b"show"), AVC[:-4] + " (your copy).avc": sha(b"mine a"), XML[:-4] + " (your copy).xml.old": sha(b"mine x")})
     want = {**at(A, WANT), **theirs}
@@ -107,7 +112,7 @@ def half():
             put(d, h + "/Extra Effects/%s.bundle/x" % n, b"old")
     before = tree(d); folder = os.path.join(d, R, "Extra Effects"); os.chmod(folder, 0o500)
     try:
-        return run(d, "--plus") == 4 and tree(d) == before
+        return run(d) == 4 and tree(d) == before
     finally:
         os.chmod(folder, 0o700)
 
@@ -177,7 +182,7 @@ try:
     PLUGIN = {k: v for k, v in WANT.items() if k.startswith("Extra")}
     AVC, XML = (next(k for k in WANT if k.endswith(e)) for e in (".avc", ".xml"))
     with concurrent.futures.ThreadPoolExecutor(4) as ex:
-        jobs = [(t.__name__, ex.submit(t)) for t in (new, intel, both, update, none, forbidden, half, in_the_way, full, damaged, signatures, apple)]
+        jobs = [(t.__name__, ex.submit(t)) for t in (new, plugin, intel, both, update, none, forbidden, half, in_the_way, full, damaged, signatures, apple)]
         results = [(n, j.result()) for n, j in jobs]
     results.append(("running", running()))                 # last and alone: the others would see it too
 finally:

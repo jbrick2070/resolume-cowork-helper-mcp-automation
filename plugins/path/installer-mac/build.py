@@ -1,10 +1,11 @@
-"""python3 plugins/path/installer-mac/build.py [--notarize PROFILE]: makes the two Mac downloads in brand/out.
+"""python3 plugins/path/installer-mac/build.py [--notarize PROFILE] [--same-plugin]: makes the two Mac downloads in brand/out.
 
     3Dster-<version>-mac.dmg   "Install 3Dster", which puts the plugin (and the Plus Pack, if wanted) into the Resolume folder
     3Dster-<version>-mac.zip   the two bundles, to copy by hand
 
 It builds for Apple silicon and Intel, signs with the Developer ID of this Mac and, with the name of a saved notarytool login, has Apple
-check everything. Without --notarize the result is for tests only. Test it with installer-mac/test.py."""
+check everything. Without --notarize the result is for tests only. With --same-plugin it takes the two bundles out of the finished zip in
+brand/out and makes only the installer anew. Test it with installer-mac/test.py."""
 import hashlib
 import json
 import os
@@ -27,6 +28,7 @@ PRESET = "APC 40 MK II - 3Dster Plus Pack.xml"
 SIGN = "Developer ID Application"
 VERSION = re.search(r"set\(DSTER_VERSION ([\d.]+)\)", open(os.path.join(PLUGIN, "CMakeLists.txt"), encoding="utf-8").read())[1]
 PROFILE = sys.argv[sys.argv.index("--notarize") + 1] if "--notarize" in sys.argv else None
+SAME = "--same-plugin" in sys.argv
 os.environ.setdefault("DEVELOPER_DIR", "/Applications/Xcode.app/Contents/Developer")
 sys.path.insert(0, BRAND)
 import guide  # noqa: E402
@@ -113,22 +115,29 @@ def papers(folder):
 
 
 def main():
-    run("cmake", "-S", PLUGIN, "-B", BUILD, "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64")
-    run("cmake", "--build", BUILD, "-j", "6")
-    same_menus()
+    if not SAME:
+        run("cmake", "-S", PLUGIN, "-B", BUILD, "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64")
+        run("cmake", "--build", BUILD, "-j", "6")
+        same_menus()
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(OUT, exist_ok=True)
 
     # The bundles, signed and checked.
     hand = os.path.join(WORK, "3Dster-%s-mac" % VERSION)
-    os.makedirs(hand)
     bundles = [os.path.join(hand, n + ".bundle") for n in ("3Dster", "3DsterFX")]
-    for b in bundles:
-        run("ditto", os.path.join(BUILD, "bin", os.path.basename(b)), b)
-        sign(b)
-    notarize(hand, *bundles)
-    if os.path.exists(hand + ".zip"):
-        os.remove(hand + ".zip")
+    by_hand = os.path.join(OUT, "3Dster-%s-mac.zip" % VERSION)
+    if SAME:
+        run("ditto", "-x", "-k", by_hand, WORK)
+        for b in bundles:
+            run("codesign", "--verify", "--strict", b)
+    else:
+        os.makedirs(hand)
+        for b in bundles:
+            run("ditto", os.path.join(BUILD, "bin", os.path.basename(b)), b)
+            sign(b)
+        notarize(hand, *bundles)
+        if os.path.exists(hand + ".zip"):
+            os.remove(hand + ".zip")
 
     # The installer around them.
     app = os.path.join(WORK, "dmg", "Install 3Dster.app")
@@ -161,11 +170,12 @@ def main():
     notarize(dmg, dmg)
 
     # The same bundles to copy by hand.
+    if SAME:
+        return print(os.path.basename(dmg), hashlib.sha256(open(dmg, "rb").read()).hexdigest())
     for name in os.listdir(os.path.join(WORK, "dmg", "Guide and licences")):
         shutil.copyfile(os.path.join(WORK, "dmg", "Guide and licences", name), os.path.join(hand, name))
     with open(os.path.join(hand, "INSTALL.txt"), "w", encoding="utf-8") as f:
         f.write(INSTALL)
-    by_hand = os.path.join(OUT, "3Dster-%s-mac.zip" % VERSION)
     if os.path.exists(by_hand):
         os.remove(by_hand)
     run("ditto", "-c", "-k", "--keepParent", "--norsrc", hand, by_hand)

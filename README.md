@@ -14,14 +14,14 @@ Avenue and Arena 7.4 or newer, on Windows and on the Mac.
 ### [See the film and the pictures on the 3Dster page](https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/)
 
 1. Press the button for your computer (Windows 1.3.0, 46 MB; Mac 1.3.0, 59 MB) and close Resolume.
-2. Open the file, tick **Plus Pack** and press **Install**. It finds your Resolume folder by itself.
+2. Open the file and press **Install everything**. It finds your Resolume folder by itself.
    - **Windows:** the file is not signed yet, so you may see a blue warning: press **More info**, then **Run anyway**.
    - **Mac:** double-click **Install 3Dster** in the window that opens. If macOS asks, let it use your Documents folder:
      Resolume keeps its plugins there. For macOS 11 or newer, Apple silicon and Intel.
 3. Start Resolume and drag **3Dster** from Sources onto an empty clip.
 
 **The whole pack is in that one download.** The [3Dster Plus Pack](beta/3dster-plus-pack) is a ready-made show with every shader and every
-model, 224 scenes. Tick its box in the installer, also without an APC40: you can play it with the mouse. With an Akai APC40 mkII
+model, 224 scenes. You can play it with the mouse, no controller needed. With an Akai APC40 mkII
 you also get the profile, with a job for every button. The show needs Avenue 7.29.
 
 <details><summary>Copy the files yourself instead</summary>
@@ -47,7 +47,7 @@ Copy `3Dster.bundle` and `3DsterFX.bundle` into it. With Arena, write `Resolume 
 `~/Documents/Resolume Avenue` and make a folder called `Extra Effects`.
 
 For Windows the Plus Pack has [its own download](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-Plus-Pack-1.3.0-win64.zip); `START HERE.txt` in it says where the
-three folders go. On the Mac, tick the box in the installer.
+three folders go. On the Mac, use the installer.
 
 </details>
 
