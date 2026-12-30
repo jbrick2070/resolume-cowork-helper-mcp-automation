@@ -2,7 +2,7 @@
 
 *Every shader and every 3D object of 3Dster, one scene each: 163 shaders, 38 objects, 224 scenes.*
 
-A live instrument for **Resolume Avenue 7.29** and an **Akai APC40 mkII**: 1792 clips, drawn by one plugin of this repository, 3Dster, with a few stock Resolume generators around it and no media files. 1959 parameters follow the music through Resolume's external FFT.
+A ready-made show for **Resolume Avenue 7.29**. You can play it with the mouse; with an **Akai APC40 mkII** every control has a job: 1792 clips, drawn by one plugin of this repository, 3Dster, with a few stock Resolume generators around it and no media files. 1959 parameters follow the music through Resolume's external FFT.
 
 | | |
 |---|---|
@@ -13,7 +13,7 @@ A live instrument for **Resolume Avenue 7.29** and an **Akai APC40 mkII**: 1792 
 | `docs/DECKS.md` | the 28 worlds, scene by scene |
 | `BUILD_REPORT.txt` | what the builder repaired, if anything |
 
-**Install first:** copy `3Dster.dll` and `3DsterFX.dll` from `plugins/path/bin` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them the picture is missing. They are for 64-bit Windows. On a Mac take [the 3Dster installer](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.1.0/3Dster-1.1.0-mac.dmg) and tick the box for the Plus Pack: it puts everything in its place. If the `Extra Effects` folder is missing, create it.
+**Install first:** copy `3Dster.dll` and `3DsterFX.dll` from `plugins/path/bin` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them the picture is missing. They are for 64-bit Windows. On a Mac take [the 3Dster installer](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-mac.dmg) and tick the box for the Plus Pack: it puts everything in its place. If the `Extra Effects` folder is missing, create it.
 
 ## The 28 worlds
 

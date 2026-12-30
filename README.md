@@ -2,11 +2,11 @@
 
 <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-setup.exe"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster 1.3.0: free, for Resolume on Windows" width="560"></a>
 
-**Windows: version 1.3.0**, 46 MB
+**Windows: version 1.3.0**, plugin + Plus Pack, 46 MB
 
 <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-mac.dmg"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-mac.png" alt="Install 3Dster 1.3.0: free, for Resolume on the Mac" width="560"></a>
 
-**Mac: version 1.3.0**, 59 MB
+**Mac: version 1.3.0**, plugin + Plus Pack, 59 MB
 
 **3Dster: drop in any 3D model and it plays along with your music.** For Resolume
 Avenue and Arena 7.4 or newer, on Windows and on the Mac.
@@ -14,15 +14,15 @@ Avenue and Arena 7.4 or newer, on Windows and on the Mac.
 ### [See the film and the pictures on the 3Dster page](https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/)
 
 1. Press the button for your computer (Windows 1.3.0, 46 MB; Mac 1.3.0, 59 MB) and close Resolume.
-2. Open the file and press **Install**. It finds your Resolume folder by itself.
+2. Open the file, tick **Plus Pack** and press **Install**. It finds your Resolume folder by itself.
    - **Windows:** the file is not signed yet, so you may see a blue warning: press **More info**, then **Run anyway**.
    - **Mac:** double-click **Install 3Dster** in the window that opens. If macOS asks, let it use your Documents folder:
      Resolume keeps its plugins there. For macOS 11 or newer, Apple silicon and Intel.
 3. Start Resolume and drag **3Dster** from Sources onto an empty clip.
 
-**Do you have an Akai APC40 mkII?** Tick the box in the installer. It adds the
-[3Dster Plus Pack](beta/3dster-plus-pack), a show with every shader and every model, and the preset for the controller.
-The pack needs Avenue 7.29.
+**The whole pack is in that one download.** The [3Dster Plus Pack](beta/3dster-plus-pack) is a ready-made show with every shader and every
+model, 224 scenes. Tick its box in the installer, also without an APC40: you can play it with the mouse. With an Akai APC40 mkII
+you also get the profile, with a job for every button. The show needs Avenue 7.29.
 
 <details><summary>Copy the files yourself instead</summary>
 
