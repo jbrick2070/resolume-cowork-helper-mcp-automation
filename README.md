@@ -4,16 +4,16 @@
 
 **Windows: version 1.3.0**, 46 MB
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-mac.dmg"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-mac.png" alt="Install 3Dster 1.2.1: free, for Resolume on the Mac" width="560"></a>
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-mac.dmg"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-mac.png" alt="Install 3Dster 1.3.0: free, for Resolume on the Mac" width="560"></a>
 
-**Mac: version 1.2.1**, 59 MB
+**Mac: version 1.3.0**, 59 MB
 
 **3Dster: drop in any 3D model and it plays along with your music.** For Resolume
 Avenue and Arena 7.4 or newer, on Windows and on the Mac.
 
 ### [See the film and the pictures on the 3Dster page](https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/)
 
-1. Press the button for your computer (Windows 1.3.0, 46 MB; Mac 1.2.1, 59 MB) and close Resolume.
+1. Press the button for your computer (Windows 1.3.0, 46 MB; Mac 1.3.0, 59 MB) and close Resolume.
 2. Open the file and press **Install**. It finds your Resolume folder by itself.
    - **Windows:** the file is not signed yet, so you may see a blue warning: press **More info**, then **Run anyway**.
    - **Mac:** double-click **Install 3Dster** in the window that opens. If macOS asks, let it use your Documents folder:
@@ -36,7 +36,7 @@ shell:Personal\Resolume Avenue\Extra Effects
 Copy `3Dster.dll` and `3DsterFX.dll` into it. With Arena, write `Resolume Arena` in that line. Folder not
 found? Open `shell:Personal\Resolume Avenue` and make a folder called `Extra Effects`.
 
-**Mac:** download [3Dster-1.2.1-mac.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-mac.zip) and unpack it. Close Resolume. In the Finder press
+**Mac:** download [3Dster-1.3.0-mac.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-mac.zip) and unpack it. Close Resolume. In the Finder press
 **Shift + Command + G**, paste this line and press Return:
 
 ```
@@ -70,8 +70,8 @@ On a Mac:
 
 ```
 Install the free Resolume plugin 3Dster on this Mac.
-1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-mac.zip
-   Its SHA-256 must be d610870907d50512fd08190c109109d51c6176e6c9dca86c0e38918c1101766c. If it is not, stop.
+1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-mac.zip
+   Its SHA-256 must be ef01b5cc523bad967b957a3d41620640afcc5eb03c1d8fea43d3931d2a71bca9. If it is not, stop.
 2. If Resolume is running, ask me to close it.
 3. Unpack it with ditto and copy 3Dster.bundle and 3DsterFX.bundle into the folder "Extra Effects" in my
    Resolume Avenue folder in Documents (Resolume Arena if I use that). Make "Extra Effects" if it is missing.
@@ -88,7 +88,7 @@ Recorded in Resolume. Drop your logo, a scan or a download onto **File**: `.glb`
 ### What it does
 
 - **Follows the music by itself**: bass, mids, highs or everything.
-- **Camera** (new in 1.3.0, on the Mac soon): moves around your model with the music, comes close, flies past or cuts on the beat.
+- **Camera** (new in 1.3.0): moves around your model with the music, comes close, flies past or cuts on the beat.
 - **Desktop Audio** (Windows): moves to whatever your computer is playing, in any program.
 - **Random**: another model, shader, look, color and shape with one press, and back again.
 - **Inside:** [38 models](gallery/3dster/models.jpg), [163 shaders](gallery/3dster/shaders.jpg) and 76 scenes that set
