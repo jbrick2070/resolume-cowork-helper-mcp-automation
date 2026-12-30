@@ -11,6 +11,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import zipfile
 from ctypes import wintypes
@@ -42,8 +43,12 @@ def start(d, *args, exe=EXE):
     return subprocess.Popen([exe, "/quiet", "/documents:" + d] + list(args))
 
 
+ONE = threading.Lock()    # a setup waits ten seconds for another one and then gives up: on a slow computer the tests must not queue up inside it
+
+
 def run(d, *args, exe=EXE):
-    return start(d, *args, exe=exe).wait(timeout=60)
+    with ONE:
+        return start(d, *args, exe=exe).wait(timeout=60)
 
 
 def tree(d):
@@ -211,8 +216,10 @@ def foreign():
 
 def twice():
     d = old("twice", "Resolume Avenue", files=DLLS)
-    a, b = start(d), start(d)
-    return (a.wait(60), b.wait(60)) == (0, 0) and tree(d) == at("Resolume Avenue", WANT)
+    with ONE:
+        a, b = start(d), start(d)
+        codes = a.wait(60), b.wait(60)
+    return codes == (0, 0) and tree(d) == at("Resolume Avenue", WANT)
 
 
 def name_in_path():
