@@ -12,7 +12,7 @@
 
 1. **3Dster**'ı boş bir klibe sürükleyin. Kendiliğinden döner. **Sound From** (**Sound** bölümünde) ayarını **External** yapın, ses girişinizle birlikte hareket eder. Müzik bir Resolume klibinde çalıyorsa **Composition** olarak bırakın.
 2. **Next Scene** düğmesine basın. 76 sahnenin her biri görünümü, ışığı ve hareketi birlikte ayarlar.
-3. 38 modelden biri için **Next Model** düğmesine basın ya da kendi 3B dosyanızı **File** üzerine sürükleyin.
+3. 38 modelden biri için **Next Model** düğmesine basın ya da Model ayarını **My File** yapıp kendi 3B dosyanızı **File** üzerine sürükleyin.
 4. Arkadaki 163 hareketli görüntüden biri için **Next Shader** düğmesine basın. Model menüsünde **No Model** seçilince yalnızca shader görünür.
 5. **Robot** modelini ve **Dance Floor** sahnesini seçin. Ritmi bulur ve dans eder.
 
@@ -40,7 +40,7 @@ Ayarların çoğu **Sound** ve **Look** gibi açılır bölümlerdedir. Açmak i
 
 ## Kendi modelleriniz
 
-- En güvenli seçim `.glb`: renkler, resimler, kemikler ve danslar birlikte gelir.
+- En güvenli seçim `.glb`: renkler, resimler, kemikler ve en çok sekiz dans birlikte gelir; şekil anahtarları (morph targets) gelmez.
 - `.gltf`, `.fbx` ve `.obj` da, resimleri yanlarında duruyorsa renkleriyle gelir. `.stl` yalnızca biçimdir.
 - Dışa aktarmadan önce yazıları ve eğrileri mesh'e çevirin ve stüdyo zeminini gizleyin.
 - Adında `screen` geçen bir malzeme klibi ya da shader'ı gösterir.
@@ -51,7 +51,7 @@ Ayarların çoğu **Sound** ve **Look** gibi açılır bölümlerdedir. Açmak i
 - Model menüsünden **Your Words** seçeneğini seçin ve **Text** alanına yazın. `|` yeni satır başlatır. **Font** bilgisayarınızdaki bir yazı tipinin adını alır.
 - **Shader Letters** aynı sözcüklerdir; içleri shader ile, **3Dster FX** içinde ise kliple dolar.
 - Yıldız, kalp, halka, şimşek, blok, ok ve altıgen menünün sonundadır.
-- **File** üzerine bırakılan bir `.svg` çizimi katı bir şekle dönüşür. Önce içindeki yazıyı yollara çevirin.
+- Model **My File** iken **File** üzerine bırakılan bir `.svg` çizimi katı bir şekle dönüşür. Önce içindeki yazıyı yollara çevirin ve klonlarını (`<use>`) çözün.
 
 ## Yılbaşı gecesi
 
@@ -63,9 +63,9 @@ Ayarların çoğu **Sound** ve **Look** gibi açılır bölümlerdedir. Açmak i
 - **İlk seferinde:** bu bilgisayarda hiç çalışmamış bir shader bir an takılabilir. Gösteriden önce sahnelerinizin hepsinden bir kez geçin, sonrasında akıcı çalışır.
 - **3Dster FX** için iki dosya da aynı klasörde olmalı.
 - **Başka bir bilgisayar:** modellerinizi iki eklenti dosyasının yanındaki `models` adlı klasöre koyun.
-- **Güncellemeler:** 3Dster günde bir kez GitHub'a daha yeni bir sürüm olup olmadığını sorar. Yalnızca kendi sürüm numarasını gönderir. Her web sayfasında olduğu gibi GitHub internet adresinizi de görür. Hiçbir şey kendiliğinden indirilmez. Kapatmak için **3Dster 1.3.1** bölümünü açın ve **Check: On** düğmesine basın.
+- **Güncellemeler:** 3Dster günde bir kez GitHub'a daha yeni bir sürüm olup olmadığını sorar. Yalnızca kendi sürüm numarasını gönderir. Her web sayfasında olduğu gibi GitHub internet adresinizi de görür. Hiçbir şey kendiliğinden indirilmez. Kapatmak için **Drive** altında sürüm numarasını taşıyan bölümü açın ve **Check: On** düğmesine basın.
 - **Kaldırma:** iki dosyayı ve `%LOCALAPPDATA%\3Dster` klasörünü silin.
-- **Yanıp sönme:** 3Dster, görüntünün dörtte birinde saniyede üç parlamanın altında kalacak şekilde yapılmıştır. Bunu sertifikalı bir aletle değil, kendi ölçerimizle denetliyoruz.
+- **Yanıp sönme:** 3Dster, saniyede en çok üç büyük parlama (görüntünün dörtte birinden geniş) olacak şekilde yapılmıştır. Bunu sertifikalı bir aletle değil, kendi ölçerimizle denetliyoruz. Seyirci önüne çıkmadan önce kendi gösterinizi izleyin.
 
 ## Kısaca
 

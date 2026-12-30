@@ -10,6 +10,8 @@ set(FFGL ${CMAKE_CURRENT_SOURCE_DIR}/../../ffgl)
 set(GLEW ${FFGL}/deps/glew-2.1.0)
 set(SDK ${FFGL}/source/lib)
 file(GLOB SDK_FILES ${SDK}/ffgl/*.cpp ${SDK}/ffglex/FFGLShader.cpp ${SDK}/ffglex/FFGLScreenQuad.cpp ${SDK}/ffglex/FFGLScoped*.cpp ${SDK}/ffglex/FFGLUtilities.cpp)
+list(FILTER SDK_FILES EXCLUDE REGEX "/FFGL(Log|Shader)?\\.cpp$") # ../path/src/Main.cpp takes them in and says why.
+list(APPEND SDK_FILES ${CMAKE_CURRENT_SOURCE_DIR}/../path/src/Main.cpp)
 file(GLOB PLUGINS LIST_DIRECTORIES true ${GENERATED}/*)
 foreach(FOLDER ${PLUGINS})
 	get_filename_component(NAME ${FOLDER} NAME)

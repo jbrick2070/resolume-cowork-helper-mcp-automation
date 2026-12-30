@@ -6,7 +6,7 @@ void main()
 	float wide = 0.5 * Size.x / Size.y, px = 1.0 / Size.y;
 	vec2 p = ( uv - 0.5 ) * vec2( Size.x / Size.y, 1.0 );
 	bool broad = wide > 0.62;//On a tall picture the ball hangs above the figures.
-	float fall = party ? 1.0 : 1.0 - mod( Left, 60.0 ) / 60.0, R = broad ? 0.165 : 0.120;
+	float fall = party ? 1.0 : 1.0 - Minute / 60.0, R = broad ? 0.165 : 0.120;
 	fall = party ? 1.0 : fall;
 	vec2 ball = broad ? vec2( wide - 0.255, mix( 0.40, -0.27, fall ) ) : vec2( 0.0, mix( 0.44, 0.20, fall ) );
 	vec2 mid = broad ? vec2( -0.235, 0.015 ) : vec2( 0.0, -0.17 ), box = broad ? vec2( max( wide - 0.285, 0.15 ), 0.36 ) : vec2( wide * 0.94, 0.26 );

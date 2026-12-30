@@ -1,7 +1,9 @@
 # gen_padmap2.py - render lexicon2_pad_map.html from _grid_manifest.tsv.
 # The manifest is the single source of truth (written by build_lexicon2.py);
 # this script never hand-holds a word list of its own.
-import io, html
+import io, html, os
+
+DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
 
 ROWCOL = {'Subject': '#FFF4E0', 'Verb': '#FFB020', 'Object': '#46E0FF',
           'Mark': '#FF3CC8', 'Field': '#7C8A9C'}
@@ -10,7 +12,7 @@ ROWNOTE = {'Subject': 'notes 32-39', 'Verb': 'notes 24-31', 'Object': 'notes 16-
 ORDER = ['Subject', 'Verb', 'Object', 'Mark', 'Field']   # top pad row to bottom
 
 decks, cols, grid, added = [], {}, {}, set()
-for i, ln in enumerate(io.open('_grid_manifest.tsv', encoding='utf-8')):
+for i, ln in enumerate(io.open(os.path.join(DOCS, '_grid_manifest.tsv'), encoding='utf-8')):
     if i == 0 or not ln.strip():
         continue
     di, deck, li, row, ci, col, size, posy, nl, src, text = ln.rstrip('\n').split('\t')
@@ -97,5 +99,5 @@ P.append(
 'verbatim cut — 188 of the 200 pads are cuts from the corpus, 12 are added broadcast-age words (dashed). '
 'Preset <b>APC 40 MK II - Lexicon v2</b> — select it for input <i>and</i> output so the pads light.</div>\n')
 
-io.open('lexicon2_pad_map.html', 'w', encoding='utf-8', newline='\n').write(''.join(P))
+io.open(os.path.join(DOCS, 'lexicon2_pad_map.html'), 'w', encoding='utf-8', newline='\n').write(''.join(P))
 print('WROTE lexicon2_pad_map.html')

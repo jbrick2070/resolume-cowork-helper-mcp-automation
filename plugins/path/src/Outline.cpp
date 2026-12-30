@@ -16,7 +16,7 @@
 
 namespace
 {
-const size_t kMostPoints = 60000, kMostInOne = 6000, kMostCompared = 20000000, kMostStyles = size_t( 4 ) << 20;
+const size_t kMostPoints = 60000, kMostInOne = 6000, kMostMade = 4000000, kMostCompared = 20000000, kMostStyles = size_t( 4 ) << 20;
 const double kTau = 6.283185307179586;
 using Loop2 = std::vector< Flat2 >;
 
@@ -58,18 +58,27 @@ struct Pen
 	Flat2 now{}, begin{};
 	std::vector< Loop2 > open;///< With whether they were closed, for lines that are drawn and not filled.
 	std::vector< bool > closed;
+	size_t* made = nullptr;///< When given: the points drawn so far, over the whole file.
 
+	/// A traced photo is stopped here, long before the points that are kept are counted: it would fill the memory first.
+	bool Over() const { return made && *made > kMostMade; }
 	Flat2 Place( Flat2 p ) const { return { m[ 0 ] * p[ 0 ] + m[ 2 ] * p[ 1 ] + m[ 4 ], m[ 1 ] * p[ 0 ] + m[ 3 ] * p[ 1 ] + m[ 5 ] }; }
 	void Move( Flat2 p )
 	{
+		if( made )
+			++*made;
 		open.push_back( { p } );
 		closed.push_back( false );
 		now = begin = p;
 	}
 	void Line( Flat2 p )
 	{
+		if( Over() )
+			return;
 		if( open.empty() || closed.back() )
 			Move( now );
+		if( made )
+			++*made;
 		open.back().push_back( p );
 		now = p;
 	}
@@ -208,7 +217,7 @@ void PathIn( const std::string& d, Pen& pen )
 	const char *p = d.data(), *end = p + d.size();
 	char what = 0, before = 0;
 	Flat2 pull{};
-	while( p < end )
+	while( p < end && !pen.Over() )
 	{
 		while( p < end && ( std::isspace( (unsigned char)*p ) || *p == ',' ) )
 			++p;
@@ -281,10 +290,22 @@ void Declare( const std::string& text, Styles& to )
 		const size_t end = std::min( text.find( ';', at ), text.size() ), colon = text.find( ':', at );
 		//Only what is used, and nothing long: each group hands its styles on to all that is in it.
 		if( colon < end && colon - at < 64 && end - colon < 256 )
-			if( const std::string what = Trim( text.substr( at, colon - at ) ); what == "fill" || what == "stroke" || what == "stroke-width" || what == "fill-rule" || what == "color" || what == "display" )
+			if( const std::string what = Trim( text.substr( at, colon - at ) ); what == "fill" || what == "stroke" || what == "stroke-width" || what == "fill-rule" || what == "color" || what == "display" || what == "opacity" || what == "fill-opacity" || what == "stroke-opacity" )
 				to[ what ] = Trim( text.substr( colon + 1, end - colon - 1 ) );
 		at = end + 1;
 	}
+}
+
+/// An opacity of nothing: 0, 0.0 or 0%. What is partly seen through is painted solid.
+bool Unseen( const std::string& t )
+{
+	const char *p = t.data(), *end = p + t.size();
+	double v = 1.0;
+	if( !NumberIn( p, end, v ) || v != 0.0 )
+		return false;
+	if( p < end && *p == '%' )
+		++p;
+	return p == end;
 }
 
 bool ColourIn( std::string t, float* to )
@@ -620,7 +641,7 @@ Drawing ReadSvg( const std::string& text, std::string& error )
 	Drawing all;
 	std::vector< Level > stack = { { "", {}, { 1, 0, 0, -1, 0, 0 }, false } };//Its y goes down, ours up.
 	std::map< std::string, Styles > classes;
-	size_t styled = 0;
+	size_t styled = 0, made = 0;
 	bool coloured = false;
 	for( size_t at = 0; ( at = text.find( '<', at ) ) != std::string::npos; )
 	{
@@ -675,7 +696,8 @@ Drawing ReadSvg( const std::string& text, std::string& error )
 			break;
 		Level level = stack.back();
 		level.tag = kind;
-		for( const char* name : { "fill", "stroke", "stroke-width", "fill-rule", "color" } )
+		level.style.erase( "opacity" );//Not handed on like the others: a group without it hides all that is in it.
+		for( const char* name : { "fill", "stroke", "stroke-width", "fill-rule", "color", "opacity", "fill-opacity", "stroke-opacity" } )
 			if( given.count( name ) && given[ name ].size() < 256 )
 				level.style[ name ] = Trim( given[ name ] );
 		level.style.erase( "display" );
@@ -688,11 +710,12 @@ Drawing ReadSvg( const std::string& text, std::string& error )
 		}
 		Declare( given[ "style" ], level.style );
 		level.m = Turned( given[ "transform" ], level.m );
-		level.hidden = level.hidden || kind == "defs" || kind == "clipPath" || kind == "mask" || kind == "symbol" || kind == "pattern" || kind == "marker" || given[ "display" ] == "none" || level.style[ "display" ] == "none";
+		level.hidden = level.hidden || kind == "defs" || kind == "clipPath" || kind == "mask" || kind == "symbol" || kind == "pattern" || kind == "marker" || given[ "display" ] == "none" || level.style[ "display" ] == "none" || Unseen( level.style[ "opacity" ] );
 		const auto number = [ & ]( const char* name ) { const auto v = NumbersIn( given[ name ] ); return v.empty() ? 0.0 : v[ 0 ]; };
 		const std::string fill = level.style[ "fill" ], line = level.style[ "stroke" ];
 		Flat flat;
 		Pen pen{ flat, level.m };
+		pen.made = &made;
 		if( !level.hidden )
 		{
 			if( kind == "path" )
@@ -700,7 +723,7 @@ Drawing ReadSvg( const std::string& text, std::string& error )
 			else if( kind == "polygon" || kind == "polyline" )
 			{
 				const std::vector< double > v = NumbersIn( given[ "points" ] );
-				for( size_t i = 0; i + 1 < v.size(); i += 2 )
+				for( size_t i = 0; i + 1 < v.size() && !pen.Over(); i += 2 )
 					i ? pen.Line( { v[ i ], v[ i + 1 ] } ) : pen.Move( { v[ i ], v[ i + 1 ] } );
 				if( kind == "polygon" )
 					pen.Close();
@@ -727,6 +750,11 @@ Drawing ReadSvg( const std::string& text, std::string& error )
 				}
 			}
 		}
+		if( pen.Over() )
+		{
+			error = "is drawn with too many points";
+			return {};
+		}
 		if( !pen.open.empty() )
 		{
 			flat.name = given[ "id" ];
@@ -737,13 +765,13 @@ Drawing ReadSvg( const std::string& text, std::string& error )
 				if( !one.loops.empty() )
 					all.flats.push_back( std::move( one ) );
 			};
-			if( fill != "none" && fill != "transparent" && kind != "line" )
+			if( fill != "none" && fill != "transparent" && kind != "line" && !Unseen( level.style[ "fill-opacity" ] ) )
 			{
 				pen.Fill();
 				paint( flat, fill );
 				flat.loops.clear();
 			}
-			if( !line.empty() && line != "none" && line != "transparent" )
+			if( !line.empty() && line != "none" && line != "transparent" && !Unseen( level.style[ "stroke-opacity" ] ) )
 			{
 				const std::vector< double > wide = NumbersIn( level.style[ "stroke-width" ] );
 				flat.evenOdd = false;

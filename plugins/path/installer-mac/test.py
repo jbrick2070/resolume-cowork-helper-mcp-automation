@@ -1,14 +1,18 @@
 """python3 plugins/path/installer-mac/test.py [FILE.dmg]: runs "Install 3Dster" without a window in throwaway Documents folders and looks at what
 it left there. Then it looks at the signatures and, after a build with --notarize, at what macOS says about a download."""
 import concurrent.futures
+import contextlib
+import fcntl
 import glob
 import hashlib
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "brand", "out")
@@ -30,9 +34,13 @@ def tree(d):
     return out
 
 
-def run(d, *args, app=APP, arch="arm64"):
-    return subprocess.run(["arch", "-" + arch, os.path.join(app, "Contents", "MacOS", "Install 3Dster"), "--quiet", "--documents=" + d] + list(args),
-                          timeout=120, stderr=subprocess.DEVNULL).returncode
+def start(d, *args, app=APP, arch="arm64"):
+    return subprocess.Popen(["arch", "-" + arch, os.path.join(app, "Contents", "MacOS", "Install 3Dster"), "--quiet", "--documents=" + d] + list(args),
+                            stderr=subprocess.DEVNULL)
+
+
+def run(d, *args, **more):
+    return start(d, *args, **more).wait(timeout=120)
 
 
 def put(d, rel, data):
@@ -50,6 +58,110 @@ def place(name, *homes):
 
 def at(home, files):
     return {os.path.join(home, k): v for k, v in files.items()}
+
+
+def old(name, *homes):
+    """An older installation, and what the user has made of the show and the preset."""
+    d = place(name, *homes)
+    for h in homes:
+        for n in ("3Dster", "3DsterFX"):
+            put(d, h + "/Extra Effects/%s.bundle/x" % n, b"old " + n.encode())
+    put(d, A + "/" + AVC, b"mine a"); put(d, A + "/" + XML, b"mine x")
+    return d
+
+
+def held(d, rel, *args):
+    """The user's lock on one thing: it cannot be renamed. True when the installer ends with 4 and all is as before."""
+    before = tree(d); path = os.path.join(d, rel); os.chflags(path, stat.UF_IMMUTABLE)
+    try:
+        return run(d, *args) == 4 and tree(d) == before and not [x for _, ds, _ in os.walk(d) for x in ds if x.startswith(".")]
+    finally:
+        os.chflags(path, 0)
+
+
+def second_arena():
+    """The last plugin cannot be replaced: Avenue, its show and its preset come back too."""
+    return held(old("second in arena", A, R), R + "/Extra Effects/3DsterFX.bundle")
+
+
+def second_preset():
+    return held(old("second preset", A), A + "/" + XML)
+
+
+def remove_second():
+    return held(old("remove second", A, R), R + "/Extra Effects/3DsterFX.bundle", "--remove")
+
+
+def remove_stuck():
+    """One file of a plugin cannot be deleted: that is not a success."""
+    d = old("remove stuck", A); os.chflags(os.path.join(d, A, "Extra Effects/3Dster.bundle/x"), stat.UF_IMMUTABLE)
+    try:
+        code = run(d, "--remove"); names = os.listdir(os.path.join(d, A, "Extra Effects"))
+        return code == 4 and len(names) == 1 and names[0].startswith(".3Dster.bundle.")
+    finally:
+        for r, _, fs in os.walk(d):
+            for f in fs:
+                os.chflags(os.path.join(r, f), 0)
+
+
+def other_disk():
+    """A disk that cannot swap two names: the same promises, and it installs."""
+    image, disk = os.path.join(TOP, "other.dmg"), os.path.join(TOP, "other")
+    subprocess.run(["hdiutil", "create", "-size", "300m", "-fs", "HFS+", "-volname", "3Dster other", image], check=True, capture_output=True)
+    subprocess.run(["hdiutil", "attach", image, "-nobrowse", "-mountpoint", disk], check=True, capture_output=True)
+    try:
+        for h in (A, R):
+            put(disk, "d/" + h + "/Extra Effects/3Dster.bundle/x", b"old"); put(disk, "d/" + h + "/Extra Effects/3DsterFX.bundle/x", b"old")
+        d = os.path.join(disk, "d")
+        ok = held(d, R + "/Extra Effects/3DsterFX.bundle")
+        return ok and run(d) == 0 and tree(d) == {**at(A, WANT), **at(R, PLUGIN)}
+    finally:
+        subprocess.run(["hdiutil", "detach", disk, "-force"], capture_output=True)
+
+
+def unseen():
+    """A folder that may not be looked into is not an empty one."""
+    d = old("unseen", A); before = tree(d); folder = os.path.join(d, A, "Extra Effects"); os.chmod(folder, 0)
+    try:
+        codes = run(d, "--remove"), run(d)
+    finally:
+        os.chmod(folder, 0o700)
+    return codes == (4, 4) and tree(d) == before
+
+
+def foreign():
+    """What lies under a temporary name of an older installer is not ours."""
+    d = old("foreign", A)
+    for e in (".new", ".old"):
+        put(d, A + "/Extra Effects/.3Dster.bundle%s/theirs" % e, e.encode())
+    theirs = {k: v for k, v in tree(d).items() if "theirs" in k}
+    kept = lambda: len(theirs) == 2 and all(tree(d).get(k) == v for k, v in theirs.items())
+    return run(d) == 0 and kept() and run(d, "--remove") == 0 and kept()
+
+
+def twice():
+    d = old("twice", A)
+    a, b = start(d), start(d)
+    codes = a.wait(120), b.wait(120)
+    got = tree(d)
+    return codes == (0, 0) and {k: v for k, v in got.items() if "your copy" not in k} == at(A, WANT) and len(got) == len(WANT) + 2
+
+
+def name_in_path():
+    d = place(os.path.join(A, "Documents"), R)
+    return run(d) == 0 and tree(d) == at(R, PLUGIN)
+
+
+def damaged_one():
+    """Each file of the payload damaged alone, over an older installation: nothing changes at all."""
+    d = old("damaged one", A); before = tree(d); ok = True
+    for n, rel in enumerate(("Extra Effects/3Dster.bundle/Contents/MacOS/3Dster", "Extra Effects/3DsterFX.bundle/Contents/MacOS/3DsterFX", AVC, XML)):
+        app = os.path.join(TOP, "Damaged %d.app" % n)
+        subprocess.run(["ditto", APP, app], check=True)
+        with open(os.path.join(app, "Contents/Resources/payload", rel), "r+b") as f:
+            f.seek(50000); b = f.read(1); f.seek(50000); f.write(bytes([b[0] ^ 255]))
+        ok &= run(d, app=app) in (4, -9) and tree(d) == before
+    return ok
 
 
 def new():
@@ -143,16 +255,50 @@ def damaged():
     return run(d, app=app) in (4, -9) and not tree(d)  # Once Apple knows the installer, macOS kills a changed one before it can say so.
 
 
-def running():
-    d = place("running", A); fake = os.path.join(TOP, "Avenue")
-    with open(fake + ".c", "w") as f:
-        f.write("#include <unistd.h>\nint main() { sleep( 60 ); }\n")
-    subprocess.run(["clang", fake + ".c", "-o", fake], check=True)
+@contextlib.contextmanager
+def avenue():
+    """A program with Resolume's name."""
+    fake = os.path.join(TOP, "Avenue")
+    if not os.path.exists(fake):
+        with open(fake + ".c", "w") as f:
+            f.write("#include <unistd.h>\nint main() { sleep( 60 ); }\n")
+        subprocess.run(["clang", fake + ".c", "-o", fake], check=True)
     p = subprocess.Popen([fake])
     try:
-        return run(d) == 3 and not tree(d)
+        yield
     finally:
         p.kill(); p.wait()
+
+
+def running():
+    d = place("running", A)
+    with avenue():
+        return run(d) == 3 and not tree(d)
+
+
+def waiting(name, meanwhile, *args):
+    """Holds the installers' lock as another one would, and does something while this one waits for it."""
+    d = old(name, A); before = tree(d)
+    with open(os.path.join(subprocess.check_output(["getconf", "DARWIN_USER_TEMP_DIR"], text=True).strip(), "3dster-setup.lock"), "a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        p = start(d, *args)
+        time.sleep(3)
+        code = meanwhile(p, lock)
+    return code, tree(d) == before
+
+
+def busy():
+    return waiting("busy", lambda p, lock: p.wait(120)) == (4, True)
+
+
+def started_late():
+    """Resolume is started while the installer is at work: it looks again before it changes anything."""
+    def late(p, lock):
+        with avenue():
+            time.sleep(1)
+            fcntl.flock(lock, fcntl.LOCK_UN)
+            return p.wait(120)
+    return waiting("late", late) == (3, True) and waiting("late remove", late, "--remove") == (3, True)
 
 
 def signatures():
@@ -182,9 +328,11 @@ try:
     PLUGIN = {k: v for k, v in WANT.items() if k.startswith("Extra")}
     AVC, XML = (next(k for k in WANT if k.endswith(e)) for e in (".avc", ".xml"))
     with concurrent.futures.ThreadPoolExecutor(4) as ex:
-        jobs = [(t.__name__, ex.submit(t)) for t in (new, plugin, intel, both, update, none, forbidden, half, in_the_way, full, damaged, signatures, apple)]
+        jobs = [(t.__name__, ex.submit(t)) for t in (new, plugin, intel, both, update, none, forbidden, half, in_the_way, full, damaged, damaged_one,
+                                                     second_arena, second_preset, remove_second, remove_stuck, other_disk, unseen, foreign, twice, name_in_path, signatures, apple)]
         results = [(n, j.result()) for n, j in jobs]
-    results.append(("running", running()))                 # last and alone: the others would see it too
+    for t in (running, busy, started_late):                # last and alone: the others would see it too
+        results.append((t.__name__, t()))
 finally:
     subprocess.run(["hdiutil", "detach", DISK, "-force"], capture_output=True)
     shutil.rmtree(TOP, ignore_errors=True)

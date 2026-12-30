@@ -16,6 +16,7 @@ comp that no builder rebuilds, or one you saved in Avenue. Safe to repeat. Measu
 """
 import argparse
 import re
+import xml.etree.ElementTree as ET
 
 from .kinetic import MAX_STROBE_OPACITY, PARAM_CAPS, SLOW_LAMP_FREQUENCY, is_saturated_red, soften_red
 
@@ -80,13 +81,25 @@ def _cap(text, start, most, always=False, least=0.0):
     return text[:start] + head + ">" + body + "</ParamRange>" + text[_end(text, start):]
 
 
+def reach(el, top=1.0):
+    """The value furthest from zero that a <ParamRange> element reaches: as set, or where the music or a knob takes it.
+    `top` is how far it sweeps without a ValueRange. audit.py judges with this too."""
+    def num(v):
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            return 0.0
+    values = [num(el.get("value"))]
+    if any(k.tag.startswith("PhaseSource") and k.tag != "PhaseSourceStatic" for k in el):
+        sweep = el.find("ValueRange")
+        values += [num(sweep.get(end)) for end in ("min", "max")] if sweep is not None else [top]
+    return max(map(abs, values))
+
+
 def _peak(fx, name, default):
     """The highest value a parameter reaches, by itself or with the music."""
     i = fx.find('<ParamRange name="%s"' % name)
-    if i < 0:
-        return default
-    _, _, value, sweep = _parts(fx, i)
-    return max([value] + ([float(sweep.group(2))] if sweep else []))
+    return default if i < 0 else reach(ET.fromstring(fx[i:_end(fx, i)]))
 
 
 def _written(fx, name, default, value, least=0.0):
@@ -144,7 +157,7 @@ def _clip(m):
     if fader and "TextGenerator" not in clip and not (size and float(size.group(1)) < 50.0):
         i, j = fader.end(), _end(clip, fader.end())
         sweep = _parts(clip, i)[3]
-        if "<PhaseSourceFFT" in clip[i:j] and (not sweep or float(sweep.group(2)) - float(sweep.group(1)) > 0.1):
+        if "<PhaseSourceFFT" in clip[i:j] and (not sweep or abs(float(sweep.group(2)) - float(sweep.group(1))) > 0.1):
             clip = clip[:i] + _slow(clip[i:j], FADE) + clip[j:]
     bed = re.match(r'<Clip [^>]*?layerIndex="0"', clip)
     return _slow(clip, RELEASE) if bed else clip

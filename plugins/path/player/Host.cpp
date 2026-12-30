@@ -1,5 +1,6 @@
 #include "Host.h"
 #include <algorithm>
+#include <cctype>
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -41,6 +42,51 @@ bool SameName( std::string a, std::string b )
 	tidy( a );
 	tidy( b );
 	return a == b;
+}
+/// The plugins of a look, split at '|', each as its words. File="C:/a b.png" is one word, and the quotes are not part of it.
+std::vector< std::vector< std::string > > Words( const std::string& text )
+{
+	std::vector< std::vector< std::string > > parts;
+	std::vector< std::string > words;
+	std::string word;
+	bool quoted = false, any = false;//any: something stands after the last '|'.
+	const auto space = []( char c ) { return std::isspace( static_cast< unsigned char >( c ) ) != 0; };
+	const auto end = [ & ] {
+		if( !word.empty() )
+			words.push_back( word );
+		word.clear();
+	};
+	for( size_t i = 0; i < text.size(); ++i )
+	{
+		const char c = text[ i ];
+		if( quoted )
+		{
+			//Only a quote at the end of a word closes it: one inside a text stays.
+			if( c == '"' && ( i + 1 == text.size() || space( text[ i + 1 ] ) || text[ i + 1 ] == '|' ) )
+				quoted = false;
+			else
+				word += c;
+		}
+		else if( c == '|' )
+		{
+			end();
+			parts.push_back( std::move( words ) );
+			words.clear();
+			any = false;
+			continue;
+		}
+		else if( c == '"' && !word.empty() && word.find( '=' ) == word.size() - 1 )
+			quoted = true;
+		else if( space( c ) )
+			end();
+		else
+			word += c;
+		any = true;
+	}
+	end();
+	if( any )
+		parts.push_back( std::move( words ) );
+	return parts;
 }
 }// namespace
 
@@ -90,7 +136,7 @@ std::unique_ptr< Plugin > Plugin::Load( const std::wstring& file, std::string& e
 		const bool menu = type == FF_TYPE_OPTION, isFile = type == FF_TYPE_FILE || type == FF_TYPE_TEXT;
 		const float max = menu ? float( plugin->Call( FF_GET_NUM_PARAMETER_ELEMENTS, Number( i ) ).UIntValue - 1 ) : 1.0f;
 		plugin->params.push_back( { Fixed( static_cast< const char* >( plugin->Call( FF_GET_PARAMETER_NAME, Number( i ) ).PointerValue ), 16 ),
-									isFile ? 0.0f : AsFloat( plugin->Call( FF_GET_PARAMETER_DEFAULT, Number( i ) ) ), max, isFile, type == FF_TYPE_EVENT } );
+									isFile || type == FF_TYPE_EVENT ? 0.0f : AsFloat( plugin->Call( FF_GET_PARAMETER_DEFAULT, Number( i ) ) ), max, isFile, type == FF_TYPE_EVENT } );
 		for( FFUInt32 e = 0; menu && e <= FFUInt32( max ); ++e )
 		{
 			GetParameterElementNameStruct ask = { i, e };
@@ -162,6 +208,8 @@ bool Slot::Render( GLuint input, GLuint fbo, int w, int h, double time, const Ba
 		if( plugin.params[ i ].isFile || plugin.params[ i ].isSound )
 			continue;
 		const float value = values[ i ].At( bands, plugin.params[ i ].max );
+		if( plugin.params[ i ].isButton )
+			values[ i ].base = 0.0f;//A press acts once: the next picture lets the button go.
 		if( i < sent.size() && sent[ i ] == value )//As Resolume does: only what changes.
 			continue;
 		sent.resize( values.size(), std::nanf( "" ) );
@@ -243,9 +291,17 @@ std::string Look::Text() const
 			const Value& v = slot.values[ i ];
 			const auto file = slot.files.find( i );
 			if( file != slot.files.end() )
-				out << " " << slot.plugin.params[ i ].name << "=" << file->second;
-			if( v.amount == 0.0f && std::fabs( v.base - slot.plugin.params[ i ].initial ) < 0.0005f )
-				continue;
+			{
+				//In quotes when it would not read back as one word.
+				const bool quoted = file->second.find_first_of( " \t|" ) != std::string::npos || file->second.rfind( '"', 0 ) == 0;
+				std::string key = slot.plugin.params[ i ].name;
+				std::replace( key.begin(), key.end(), ' ', '_' );
+				out << " " << key << "=" << ( quoted ? "\"" : "" ) << file->second << ( quoted ? "\"" : "" );
+			}
+			if( slot.plugin.params[ i ].isButton || slot.plugin.params[ i ].isSound )
+				continue;//Nothing to keep: a saved press would press at every opening.
+			if( slot.plugin.params[ i ].isFile || ( v.amount == 0.0f && std::fabs( v.base - slot.plugin.params[ i ].initial ) < 0.0005f ) )
+				continue;//A file or a text is not a number: written once, above.
 			std::string param = slot.plugin.params[ i ].name;
 			std::replace( param.begin(), param.end(), ' ', '_' );
 			out << " " << param << "=" << std::round( v.base * 1000.0f ) / 1000.0f;
@@ -261,17 +317,19 @@ void Library::LoadFolder( const std::wstring& folder )
 	std::error_code ignored;
 	for( const auto& entry : std::filesystem::directory_iterator( folder, ignored ) )
 	{
+		std::string end = entry.path().extension().u8string();//.DLL is a .dll too.
+		std::transform( end.begin(), end.end(), end.begin(), []( unsigned char c ) { return char( std::tolower( c ) ); } );
 #ifdef _WIN32
-		if( entry.path().extension() != L".dll" )
+		if( end != ".dll" )
 #else
-		if( entry.path().extension() != L".bundle" )
+		if( end != ".bundle" )
 #endif
 			continue;
 		std::string error;
 		if( auto plugin = Plugin::Load( entry.path().wstring(), error ) )
 			( plugin->combined ? combined : plugins ).push_back( std::move( plugin ) );
 		else
-			errors.push_back( entry.path().filename().string() + " " + error );
+			errors.push_back( entry.path().filename().u8string() + " " + error );//UTF-8: any name has one.
 	}
 	std::sort( plugins.begin(), plugins.end(), []( const auto& a, const auto& b ) {
 		return a->isSource != b->isSource ? a->isSource : a->name < b->name;
@@ -298,6 +356,8 @@ const Plugin* Library::Next( const Plugin& from, int step ) const
 				at = int( kind.size() );
 			kind.push_back( plugin.get() );
 		}
+	if( kind.empty() )
+		return &from;
 	return kind[ ( at + step + kind.size() ) % kind.size() ];
 }
 
@@ -308,13 +368,11 @@ std::unique_ptr< Look > Library::Parse( const std::string& line, int width, int 
 	const bool named = colon != std::string::npos && ( equals == std::string::npos || colon < equals );
 	look->name = named ? line.substr( 0, colon ) : "Untitled";
 
-	std::stringstream parts( named ? line.substr( colon + 1 ) : line );
-	for( std::string part; std::getline( parts, part, '|' ); )
+	for( const std::vector< std::string >& part : Words( named ? line.substr( colon + 1 ) : line ) )
 	{
 		std::string name;
 		std::vector< std::string > settings;
-		std::stringstream words( part );
-		for( std::string word; words >> word; )
+		for( const std::string& word : part )
 			if( word.find( '=' ) == std::string::npos )
 				name += word;
 			else
@@ -350,7 +408,8 @@ std::unique_ptr< Look > Library::Parse( const std::string& line, int width, int 
 				error = "\"" + word + "\" does not fit " + plugin->name;
 				return nullptr;
 			}
-			slot->values[ i ] = value;
+			if( !plugin->params[ i ].isButton && !plugin->params[ i ].isSound )//Looks saved before may still hold one.
+				slot->values[ i ] = value;
 		}
 		look->slots.push_back( std::move( slot ) );
 	}

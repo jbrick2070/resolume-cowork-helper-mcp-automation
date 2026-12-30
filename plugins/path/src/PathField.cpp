@@ -25,8 +25,11 @@ protected:
 	{
 		const double speed = 1.6 * P( SPEED ) * P( SPEED );
 		const float t = float( Drift( 0, speed ) );
+		//Drive warps and brightens the whole picture: it is followed so that it cannot flash.
+		lit.To( P( DRIVE ), dt, 0.32f, true );
 		Into( field );
 		Use( surface, field.width, field.height, t );
+		surface.Set( "Drive", lit.now );
 		surface.Set( "Scale", 0.8f * std::pow( 14.0f, P( SCALE ) ) );
 		surface.Set( "Warp", 2.4f * P( WARP ) );
 		surface.Set( "Form", P( FORM ) );
@@ -37,6 +40,7 @@ protected:
 
 		ToHost();
 		Use( ink, width, height, t );
+		ink.Set( "Drive", lit.now );
 		Texture( ink, "Height", 0, field.Read() );
 		ink.Set( "Contrast", 0.3f + 1.5f * P( CONTRAST ) );
 		ink.Set( "Light", P( LIGHT ) );
@@ -46,6 +50,7 @@ protected:
 private:
 	Shader surface, ink;
 	Loop field;
+	Slow lit;
 };
 
 PATH_PLUGIN( PathField, "PFLD", "Path Field", FF_SOURCE, "Domain-warped noise, lit as a surface" )

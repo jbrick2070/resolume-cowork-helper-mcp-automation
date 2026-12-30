@@ -33,6 +33,7 @@ import math
 import os
 import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -438,15 +439,13 @@ def encode_one_clip(row, surface_dir):
         x2 -= 1
     if (y2 - y1) % 2:
         y2 -= 1
-    cdir = Path("/tmp/v3_clip")
-    if cdir.exists():
-        shutil.rmtree(cdir)
-    cdir.mkdir(parents=True, exist_ok=True)
+    cdir = Path(tempfile.mkdtemp(prefix="v3_clip_"))     # a new folder of its own, the only one deleted
     for f in range(FRAMES):
         Image.open(surface_dir / f"frame-{f:04d}.png").crop(
             (x1, y1, x2, y2)).save(cdir / f"frame-{f:04d}.png")
     CLIPS.mkdir(parents=True, exist_ok=True)
     encode_prores(cdir, "frame-%04d.png", CLIPS / f"{safe_name(row)}.mov")
+    shutil.rmtree(cdir)
 
 
 def main():
@@ -524,9 +523,8 @@ def main():
             return
 
     # ----- full render
-    fdir = SCRATCH
-    if fdir.exists():
-        shutil.rmtree(fdir)
+    SCRATCH.mkdir(parents=True, exist_ok=True)
+    fdir = Path(tempfile.mkdtemp(prefix="v3_full_", dir=SCRATCH))     # V3_SCRATCH may hold other work: only this is deleted
     (fdir / "surface").mkdir(parents=True, exist_ok=True)
     (fdir / "chassis").mkdir(parents=True, exist_ok=True)
     for f in range(FRAMES):
@@ -552,7 +550,7 @@ def main():
             x1 = max(0, x1); y1 = max(0, y1); x2 = min(W, x2); y2 = min(H, y2)
             if (x2 - x1) % 2: x2 -= 1
             if (y2 - y1) % 2: y2 -= 1
-            cdir = SCRATCH / "clip"
+            cdir = fdir / "clip"
             if cdir.exists():
                 shutil.rmtree(cdir)
             cdir.mkdir(parents=True, exist_ok=True)
@@ -561,6 +559,7 @@ def main():
                     (x1, y1, x2, y2)).save(cdir / f"frame-{f:04d}.png")
             encode_prores(cdir, "frame-%04d.png", CLIPS / f"{safe_name(r)}.mov")
         print(f"{len(rows)} per-control clips ->", CLIPS)
+    shutil.rmtree(fdir)
 
 
 if __name__ == "__main__":

@@ -94,6 +94,24 @@ double Now()
 	QueryPerformanceFrequency( &f );
 	return double( t.QuadPart ) / double( f.QuadPart );
 }
+
+/// The mixer's sound as it is read here: 32-bit float, at 8 kHz or more.
+bool FloatFormat( const WAVEFORMATEX& f )
+{
+	const bool real = f.wFormatTag == WAVE_FORMAT_IEEE_FLOAT ||
+					  ( f.wFormatTag == WAVE_FORMAT_EXTENSIBLE && f.cbSize >= 22 && reinterpret_cast< const WAVEFORMATEXTENSIBLE& >( f ).SubFormat.Data1 == WAVE_FORMAT_IEEE_FLOAT );
+	return real && f.wBitsPerSample == 32 && f.nChannels > 0 && f.nSamplesPerSec >= 8000;
+}
+
+std::wstring NameOf( IMMDevice* device )
+{
+	LPWSTR id = nullptr;
+	std::wstring name;
+	if( device && SUCCEEDED( device->GetId( &id ) ) && id )
+		name = id;
+	CoTaskMemFree( id );
+	return name;
+}
 #endif
 }// namespace
 
@@ -127,6 +145,8 @@ void Audio::Listen()
 			ok = device->Activate( __uuidof( IAudioClient ), CLSCTX_ALL, nullptr, &client );
 		if( SUCCEEDED( ok ) )
 			ok = client->GetMixFormat( &format );
+		if( SUCCEEDED( ok ) && !FloatFormat( *format ) )
+			ok = AUDCLNT_E_UNSUPPORTED_FORMAT;
 		if( SUCCEEDED( ok ) )
 			ok = client->Initialize( AUDCLNT_SHAREMODE_SHARED, AUDCLNT_STREAMFLAGS_LOOPBACK, 1000000, 0, format, nullptr );
 		if( SUCCEEDED( ok ) )
@@ -134,10 +154,15 @@ void Audio::Listen()
 		if( SUCCEEDED( ok ) )
 			ok = client->Start();
 
-		//The Windows mixer always runs in 32-bit float. The loop ends when the device goes away, and we start over.
+		//The loop ends when the device goes away or another one is chosen, and we start over.
 		const int channels = format ? format->nChannels : 0;
-		if( format )
+		if( SUCCEEDED( ok ) )
+		{
+			std::lock_guard< std::mutex > hold( lock );
 			sampleRate = format->nSamplesPerSec;
+		}
+		const std::wstring here = NameOf( device.Get() );
+		double looked = Now();
 		while( running && SUCCEEDED( ok ) )
 		{
 			Sleep( 5 );
@@ -155,11 +180,18 @@ void Audio::Listen()
 						float sum = 0.0f;
 						for( int c = 0; c < channels && !( flags & AUDCLNT_BUFFERFLAGS_SILENT ); ++c )
 							sum += reinterpret_cast< const float* >( data )[ i * channels + c ];
-						ring[ head ] = sum / float( std::max( channels, 1 ) );
+						ring[ head ] = std::isfinite( sum ) ? sum / float( channels ) : 0.0f;
 					}
 					heard = Now();
 				}
 				capture->ReleaseBuffer( frames );
+			}
+			if( Now() - looked > 1.0 )//Headphones plugged in: the old loudspeakers stay there and are silent for ever.
+			{
+				looked = Now();
+				ComPtr< IMMDevice > chosen;
+				if( FAILED( devices->GetDefaultAudioEndpoint( eRender, eConsole, &chosen ) ) || NameOf( chosen.Get() ) != here )
+					break;
 			}
 		}
 		CoTaskMemFree( format );
@@ -172,14 +204,16 @@ void Audio::Listen()
 Bands Audio::Analyse()
 {
 	std::vector< float > window( WINDOW );
+	double rate;
 	{
 		std::lock_guard< std::mutex > hold( lock );
+		rate = sampleRate;
 		if( Now() - heard > 0.1 )//Loopback sends nothing at all while nothing plays.
 			window.clear();
 		for( size_t i = 0; i < window.size(); ++i )
 			window[ i ] = ring[ ( head + i ) % WINDOW ];
 	}
-	return Split( window, sampleRate, notes );
+	return Split( window, rate, notes );
 }
 
 Bands Audio::Read( double dt, float gain )

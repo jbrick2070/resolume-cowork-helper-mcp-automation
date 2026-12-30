@@ -10,6 +10,7 @@ layout( location = 1 ) out vec4 shape;
 uniform sampler2D ColourMap;
 uniform int Kind;       // 1 a shadow, 2 sparks, 3 strings, 4 lamps
 uniform float Lathe, Rings, Much, Cutoff, Distance;
+uniform vec2 Cover;     // for a shadow: the material's own alpha, and whether it has a picture
 uniform vec2 Dye;
 uniform vec3 CoolCol, WarmCol, DyeTint;
 
@@ -22,7 +23,7 @@ void main()
 	{
 		if( Lathe > 0.0 && fract( ( height - 0.5 ) * Rings ) > 1.0 - 0.36 * Lathe )
 			discard;
-		if( Cutoff > 0.0 && texture( ColourMap, st ).a * tint.a < Cutoff )
+		if( Cutoff > 0.0 && Cover.x * tint.a * ( Cover.y > 0.5 ? texture( ColourMap, st ).a : 1.0 ) < Cutoff )// as model.glsl cuts it
 			discard;
 		picture = vec4( 0 );
 		return;

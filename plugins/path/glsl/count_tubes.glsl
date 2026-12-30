@@ -7,7 +7,7 @@ void main()
 	float wide = 0.5 * Size.x / Size.y, px = 1.0 / Size.y;
 	vec2 p = ( uv - 0.5 ) * vec2( Size.x / Size.y, 1.0 );
 	int code[ 11 ], many = 0;
-	int s = int( ceil( max( Left, 0.0 ) ) ), days = s / 86400, h = s / 3600 % 24;
+	int s = max( Seconds, 0 ), days = s / 86400, h = s / 3600 % 24;
 	if( party )
 	{
 		const int words[ 15 ] = int[ 15 ]( 17, 10, 25, 25, 34, 23, 14, 32, -1, -1, 34, 14, 10, 27, -1 );

@@ -55,6 +55,10 @@ def main():
       "every overlay layer, the scope and the captions to zero in one press. "
       "Playback is not touched. |")
     A("")
+    A("An APC40 mkII has no STOP button: click eject all (the composition's "
+      "**X**) in Resolume instead. PLAY then starts both")
+    A("masters from 00:00.")
+    A("")
     A("The **Cue Level** knob sweeps the same eight links continuously, so "
       "after a CLEAN it is also how you bring the look back — the physical "
       "knobs do not move themselves, and Avenue has no soft-takeover.")

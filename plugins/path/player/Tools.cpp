@@ -2,6 +2,7 @@
 #include "Audio.h"
 #include "Ui.h"
 #include <algorithm>
+#include <array>
 #include <chrono>
 #include <cmath>
 #include <cstdio>
@@ -90,6 +91,19 @@ void CheckAuto( Library& library, const std::string& name, const Plugin& plugin,
 	check( one( play( 1, float( final ), shader, 20, 24, 30, &now ), 23.9, 24.6 ) && now == 1, "\"Auto\" leaves the pack" );
 }
 
+namespace
+{
+/// "Scene=3": a hand on the first plugin while it runs.
+void Press( Look& look, const std::string& press )
+{
+	const size_t is = press.find( '=' );
+	Slot& slot = *look.slots[ 0 ];
+	for( size_t k = 0; k < slot.values.size() && is != std::string::npos; ++k )
+		if( slot.plugin.params[ k ].name == press.substr( 0, is ) )
+			slot.values[ k ].base = float( std::atof( press.c_str() + is + 1 ) );
+}
+}// namespace
+
 /// The Director of 3Dster's Camera goes close in the moment the music comes back in.
 template< class Library, class Check >
 void CheckCamera( Library& library, const std::string& name, Check& check )
@@ -114,6 +128,25 @@ void CheckCamera( Library& library, const std::string& name, Check& check )
 	};
 	const int off = filled( "0" ), director = filled( "5" );
 	check( off > 100 && director > 2 * off, "\"Camera\", Director, misses the moment the music comes back" );
+
+	//Copies that come and go while the camera turns, and no spin at all: for large thin things nothing is left to share out then.
+	std::string error;
+	auto look = library.Parse( name + " Model=2 Look=4 Size=1 Spin=0.5 Array=3 Camera=0", 160, 90, error );
+	int seen = 0;
+	for( int i = 0; i < 40 * 60; ++i )
+	{
+		if( i % 24 == 0 )
+			Press( *look, i / 24 % 2 && i < 39 * 60 ? "Copies=0.34" : "Copies=0" );
+		if( i % 120 == 0 )
+			Press( *look, "Camera=" + std::to_string( i / 120 % 6 ) );
+		const GLuint picture = look->Render( 5.0 + i / 60.0, Pulse( i / 60.0, 1.0f ) );
+		if( i < 40 )
+			std::this_thread::sleep_for( std::chrono::milliseconds( 50 ) );
+		if( i >= 40 * 60 - 20 )
+			for( const unsigned char c : ReadBack( picture, 160, 90 ) )
+				seen += c > 30 && c < 255;
+	}
+	check( seen > 100, "\"Copies\" while \"Camera\" turns: the model is gone" );
 }
 
 /// Random of 3Dster turns a lot at once, but never what is kept, and Random Back puts everything back.
@@ -242,16 +275,6 @@ int Describe( const Library& library )
 
 namespace
 {
-/// "Scene=3": a hand on the first plugin while it runs.
-void Press( Look& look, const std::string& press )
-{
-	const size_t is = press.find( '=' );
-	Slot& slot = *look.slots[ 0 ];
-	for( size_t k = 0; k < slot.values.size() && is != std::string::npos; ++k )
-		if( slot.plugin.params[ k ].name == press.substr( 0, is ) )
-			slot.values[ k ].base = float( std::atof( press.c_str() + is + 1 ) );
-}
-
 /// Hands on the knobs of a film: "Object Turn=0:0.5,90:0.7;Text=0:HELLO|WORLD,60:BYE". The number before the colon is the picture it
 /// arrives at; between two of them the knob glides, and words and buttons change at once. "Scene=30:23" presses, as --press does.
 struct Hand
@@ -800,11 +823,13 @@ int Compare( const Library& library, const std::wstring& looksFile )
 			compare( "random " + std::to_string( round ) + " on input", whole, whole.substr( 0, whole.find( " | " ) ) + ForPathOne( *look, " | ", false ) + " Picture=0" );
 		}
 	}
-	if( failures )
+	if( !compared )
+		std::printf( "FAIL: nothing was compared: --compare needs Path One and the separate Path plugins\n" );
+	else if( failures )
 		std::printf( "%d of %d differ\n", failures, compared );
 	else
 		std::printf( "Path One draws what the separate plugins draw, pixel for pixel, in all %d comparisons\n", compared );
-	return failures ? 1 : 0;
+	return failures || !compared ? 1 : 0;
 }
 
 namespace
@@ -824,6 +849,145 @@ void SaveTriangle( const std::filesystem::path& place, bool red )
 	out << text;
 	out.write( reinterpret_cast< const char* >( more ), sizeof( more ) );
 	out.write( reinterpret_cast< const char* >( corners ), sizeof( corners ) );
+}
+
+/// Two triangles of one size, side by side: the red one first in the file, the blue one second.
+void SaveTwoParts( const std::filesystem::path& place )
+{
+	const float corners[ 18 ] = { -2, -1, 0, -0.2f, -1, 0, -1.1f, 1, 0, 0.2f, -1, 0, 2, -1, 0, 1.1f, 1, 0 };
+	std::string text = R"({"asset":{"version":"2.0"},"scene":0,"scenes":[{"nodes":[0]}],"nodes":[{"mesh":0}],"meshes":[{"primitives":[{"attributes":{"POSITION":0},"material":0},{"attributes":{"POSITION":1},"material":1}]}],)"
+					   R"("materials":[{"pbrMetallicRoughness":{"metallicFactor":0,"baseColorFactor":[1,0,0,1]}},{"pbrMetallicRoughness":{"metallicFactor":0,"baseColorFactor":[0,0,1,1]}}],)"
+					   R"("accessors":[{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3","min":[-2,-1,0],"max":[-0.2,1,0]},{"bufferView":1,"componentType":5126,"count":3,"type":"VEC3","min":[0.2,-1,0],"max":[2,1,0]}],)"
+					   R"("bufferViews":[{"buffer":0,"byteLength":36},{"buffer":0,"byteOffset":36,"byteLength":36}],"buffers":[{"byteLength":72}]})";
+	text.resize( ( text.size() + 3 ) / 4 * 4, ' ' );
+	const uint32_t words[] = { 0x46546C67, 2, uint32_t( 28 + text.size() + sizeof( corners ) ), uint32_t( text.size() ), 0x4E4F534A }, more[] = { sizeof( corners ), 0x004E4942 };
+	std::ofstream out( place, std::ios::binary );
+	out.write( reinterpret_cast< const char* >( words ), sizeof( words ) );
+	out << text;
+	out.write( reinterpret_cast< const char* >( more ), sizeof( more ) );
+	out.write( reinterpret_cast< const char* >( corners ), sizeof( corners ) );
+}
+
+/// Things of 3Dster that went wrong once.
+template< class Check >
+void CheckMended( const Library& library, const Plugin& plugin, Check& check )
+{
+	std::string error;
+	const auto line = [ & ]( const char* title, const char* word ) {
+		for( const Plugin::Param& p : plugin.params )
+			if( p.name == title )
+				for( size_t i = 0; i < p.menu.size(); ++i )
+					if( p.menu[ i ].find( word ) != std::string::npos )
+						return std::to_string( i );
+		return std::string( "0" );
+	};
+	double now = 5.0;
+	//So many frames of silence, slowly at first: a model is read on a thread of its own.
+	const auto show = [ & ]( Look& look, int frames ) {
+		GLuint out = 0;
+		for( int i = 0; i < frames; ++i )
+		{
+			out = look.Render( now += 1.0 / 60.0, Bands() );
+			if( i < 40 )
+				std::this_thread::sleep_for( std::chrono::milliseconds( 30 ) );
+		}
+		return ReadBack( out, look.width, look.height );
+	};
+	//How many points of the picture are lit, mostly red and mostly blue.
+	const auto count = []( const std::vector< unsigned char >& pixels ) {
+		std::array< int, 3 > all = {};
+		for( size_t p = 0; p < pixels.size(); p += 4 )
+		{
+			const int r = pixels[ p ], g = pixels[ p + 1 ], b = pixels[ p + 2 ];
+			all[ 0 ] += r + g + b > 30;
+			all[ 1 ] += r > 40 && r > 2 * b;
+			all[ 2 ] += b > 40 && b > 2 * r;
+		}
+		return all;
+	};
+	const std::string front = plugin.name, model = " Model=" + line( "Model", "No Model" );
+
+	//Without a model a scene that has no shader of its own keeps the one that is there.
+	if( plugin.isSource )
+	{
+		auto look = library.Parse( front + model + " Shader=5", 160, 90, error );
+		show( *look, 60 );
+		Press( *look, "Scene=" + line( "Scene", "Airwaves" ) );
+		check( count( show( *look, 60 ) )[ 0 ] > 500, "a scene leaves nothing to see without a model" );
+	}
+
+	//Twenty turns are whole turns for every copy. One turn is not: the ring and the swarm must not jump then.
+	for( const char* array : { "Ring", "Swarm" } )
+	{
+		auto look = library.Parse( front + " Model=2 Shader=0 Copies=0.25 Spin=1 Array=" + line( "Array", array ), 160, 90, error );
+		std::vector< unsigned char > last = show( *look, 200 );
+		std::vector< double > steps;
+		for( int i = 0; i < 600; ++i )//Ten seconds: a turn takes three or four.
+		{
+			const std::vector< unsigned char > next = show( *look, 1 );
+			double step = 0;
+			for( size_t k = 0; k < next.size(); ++k )
+				step += std::abs( int( next[ k ] ) - int( last[ k ] ) );
+			steps.push_back( step );
+			last = next;
+			std::this_thread::sleep_for( std::chrono::milliseconds( 0 ) );
+		}
+		std::sort( steps.begin(), steps.end() );
+		check( steps.back() < 1.6 * steps[ steps.size() * 95 / 100 ], ( std::string( array ) + " jumps after a turn" ).c_str() );
+	}
+
+	const std::filesystem::path home = std::filesystem::temp_directory_path();
+	const std::string mark = "path_mend_" + std::to_string( GetCurrentProcessId() ) + "_" + plugin.id;
+	const auto write = [ & ]( const char* end, const std::string& text ) {
+		std::ofstream( home / ( mark + end ), std::ios::binary ) << text;
+		return ( home / ( mark + end ) ).generic_u8string();
+	};
+	//With more than twelve copies a quarter of the points is drawn: it has to be a quarter of every part.
+	{
+		SaveTwoParts( home / ( mark + ".glb" ) );
+		auto look = library.Parse( front + " Model=0 Shader=0 Spin=0.5 Look=" + line( "Look", "Points" ) + " Copies=0.5 Array=2 File=\"" + ( home / ( mark + ".glb" ) ).generic_u8string() + "\"", 640, 360, error );
+		if( !look )
+			return check( false, error.c_str() );
+		const std::array< int, 3 > seen = count( show( *look, 200 ) );
+		check( seen[ 1 ] > 100 && seen[ 2 ] > 100, "with many copies a part of the model has no points" );
+	}
+	//What is not to be seen in a drawing is not made into anything.
+	{
+		const std::string svg = write( ".svg", "<svg><rect width='30' height='30' fill='#f00' opacity='0'/>"
+											   "<g style='opacity:0.0'><rect x='70' width='30' height='30' fill='#f00' opacity='1'/></g>"
+											   "<rect y='70' width='30' height='30' fill='#f00' style='fill-opacity:0%'/>"
+											   "<rect x='75' y='75' width='20' height='20' fill='none' stroke='#f00' stroke-width='8' stroke-opacity='0'/>"
+											   "<g fill-opacity='0'><circle cx='50' cy='50' r='20' fill='#00f' fill-opacity='1'/></g></svg>" );
+		auto look = library.Parse( front + " Model=0 Shader=0 Spin=0.5 File=\"" + svg + "\"", 320, 180, error );
+		if( !look )
+			return check( false, error.c_str() );
+		const std::array< int, 3 > seen = count( show( *look, 200 ) );
+		check( seen[ 1 ] < 20 && seen[ 2 ] > 200, "an invisible shape of a drawing is shown" );
+	}
+	//A model whose .bin is not there, and then it is: picking the same file again reads it again.
+	{
+		const std::string gltf = write( ".gltf", R"({"asset":{"version":"2.0"},"scene":0,"scenes":[{"nodes":[0]}],"nodes":[{"mesh":0}],"meshes":[{"primitives":[{"attributes":{"POSITION":0}}]}],)"
+												 R"("accessors":[{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3","min":[-1,-1,0],"max":[1,1,0]}],"bufferViews":[{"buffer":0,"byteLength":36}],"buffers":[{"byteLength":36,"uri":")" + mark + R"(.bin"}]})" );
+		auto look = library.Parse( front + " Model=0 Shader=0 Spin=0.5 File=\"" + gltf + "\"", 160, 90, error );
+		if( !look )
+			return check( false, error.c_str() );
+		const int before = count( show( *look, 100 ) )[ 0 ];
+		const float corners[ 9 ] = { -1, -1, 0, 1, -1, 0, 0, 1, 0 };
+		write( ".bin", std::string( reinterpret_cast< const char* >( corners ), sizeof( corners ) ) );
+		const auto again = [ & ]( int pause ) {
+			std::this_thread::sleep_for( std::chrono::milliseconds( pause ) );
+			for( auto& file : look->slots.back()->files )
+				file.second = "";
+			look->slots.back()->SetFile( gltf );
+			return count( show( *look, 200 ) )[ 0 ];
+		};
+		const int repeated = again( 700 );//show() takes more than a second: the name comes every two or so.
+		check( before < 100 && repeated < 100, "a host that repeats the name has a broken model read every time" );
+		check( again( 3100 ) > 500, "a model that could not be loaded is not read when it is picked again" );
+	}
+	std::error_code ignored;
+	for( const char* end : { ".glb", ".svg", ".gltf", ".bin" } )
+		std::filesystem::remove( home / ( mark + end ), ignored );
 }
 }// namespace
 
@@ -912,7 +1076,7 @@ int Test( const Library& library )
 		for( float value : { 0.0f, 1.0f } )
 			run( *look, 20, [ & ]( int ) { for( size_t i = 0; i < slot.values.size(); ++i ) slot.values[ i ].base = value * plugin->params[ i ].max; } );
 		run( *look, 240, [ & ]( int i ) { 
-			if( i % 4 == 0 )
+			if( i % 4 == 0 && !slot.values.empty() )
 			{
 				const size_t k = rng() % slot.values.size();
 				slot.values[ k ].base = any( rng ) * plugin->params[ k ].max;
@@ -940,32 +1104,40 @@ int Test( const Library& library )
 				continue;
 			if( name == "Desktop Audio" || name == "Random Back" || name.rfind( "Keep ", 0 ) == 0 )//What the computer plays is not known here. The others need Random.
 				continue;
-			if( name == "Random" )
+			const bool dster = plugin->id == "3DST" || plugin->id == "3DSF";//Somebody else's knob of one of these names is just a knob.
+			if( name == "Random" && dster )
 			{
 				CheckRandom( library, source + plugin->name, *plugin, check );
 				continue;
 			}
-			if( name == "Auto" )//It turns other knobs, and only when the music gives it a reason.
+			if( name == "Auto" && dster )//3Dster's turns other knobs, and only when the music gives it a reason.
 			{
 				CheckAuto( library, source + plugin->name, *plugin, i, check );
 				continue;
 			}
-			if( name == "Camera" )//And the menu itself has to show something, like every other.
+			if( name == "Camera" && dster )//And the menu itself has to show something, like every other.
 				CheckCamera( library, plugin->name, check );
 			double difference = 0;
+			bool opened = true;
 			for( const bool full : { false, true } )//As it comes, and if that shows nothing with everything switched on.
 			{
 				std::vector< unsigned char > frame[ 2 ];
 				for( int side = 0; side < 2 && difference <= 0.4; ++side )
 				{
-					std::string with = plugin->name.rfind( "3Dster", 0 ) == 0 ? " Shader=3 Copies=0.3 Echo=0.6 Lens=0.6 Drive=0.3~bass:0.6" : name == "Wear" ? " Picture=4" : "";
+					std::string with = plugin->name.rfind( "3Dster", 0 ) == 0 ? " Shader=3 Copies=0.3 Echo=0.6 Lens=0.6 Drive=0.3~bass:0.6" : name == "Wear" && std::any_of( plugin->params.begin(), plugin->params.end(), []( const Plugin::Param& p ) { return p.name == "Picture"; } ) ? " Picture=4" : "";
 					if( name == "Text" || name == "Font" || name == "Depth" )//They belong to words.
 						for( const Plugin::Param& p : plugin->params )
 							if( p.name == "Model" )
 								with += " Shader=0 Copies=0 Model=" + std::to_string( std::find( p.menu.begin(), p.menu.end(), "Text: Your Words" ) - p.menu.begin() ) + ( name == "Depth" ? "" : " " + name + ( side ? "=Georgia" : "=Impact" ) );
-					if( name == "Pivot" )//It shows once something is tipped.
+					if( name == "Pivot" && dster )//It shows once something is tipped.
 						with += " ObjectTilt=0.7";
 					auto one = library.Parse( source + plugin->name + with, 320, 180, error );
+					if( !one )
+					{
+						check( false, ( "\"" + name + "\": " + error ).c_str() );
+						opened = false;
+						break;
+					}
 					std::vector< Value >& values = one->slots.back()->values;
 					for( size_t k = 0; k < values.size() && ( full || !reads ); ++k )
 						if( plugin->params[ k ].max <= 1.0f && !plugin->params[ k ].isButton )
@@ -988,17 +1160,27 @@ int Test( const Library& library )
 				if( !reads )
 					break;
 			}
-			check( difference > ( name == "Speed" ? 0.1 : 0.4 ), ( "\"" + name + "\" does nothing" ).c_str() );
+			check( !opened || difference > ( name == "Speed" ? 0.1 : 0.4 ), ( "\"" + name + "\" does nothing" ).c_str() );
 		}
 
+		if( plugin->name.rfind( "3Dster", 0 ) == 0 && part == 0 )//Once, not in every run side by side.
+			CheckMended( library, *plugin, check );
+
 		//Resizing, odd sizes, two at once, and giving everything back.
+		auto clip = library.Parse( source + plugin->name, 640, 360, error );//One clip that stays while its size changes.
+		run( *clip, 3, nullptr );
 		for( auto [ w, h ] : { std::pair< int, int >{ 1, 1 }, { 97, 333 }, { 1920, 1080 } } )
 		{
+			auto resized = library.Parse( source + plugin->name, w, h, error );
+			resized->slots.swap( clip->slots );//The same instances in pictures of another size: each is told FF_RESIZE.
+			clip = std::move( resized );
+			run( *clip, 3, nullptr );
 			auto a = library.Parse( source + plugin->name, w, h, error ), b = library.Parse( source + plugin->name, w, h, error );
 			run( *a, 3, nullptr );
 			run( *b, 3, nullptr );
 			run( *a, 3, nullptr );
 		}
+		clip.reset();
 		look.reset();
 		GLint alive = 0;
 		const auto programs = [] {
@@ -1137,7 +1319,14 @@ int Test( const Library& library )
 			{
 				const bool model = plugin->name.rfind( "3Dster", 0 ) == 0;
 				const std::filesystem::path place = std::filesystem::temp_directory_path() / ( "path_test_" + std::to_string( GetCurrentProcessId() ) + "_" + plugin->id + ( model ? ".glb" : ".png" ) );
-				auto look = library.Parse( std::string( plugin->isSource ? "" : "Path Cells | " ) + plugin->name + " File=" + place.generic_u8string(), 320, 180, error );
+				//In quotes: the temp folder of a user with a space in the name has one too.
+				auto look = library.Parse( std::string( plugin->isSource ? "" : "Path Cells | " ) + plugin->name + " File=\"" + place.generic_u8string() + "\"", 320, 180, error );
+				if( !look )
+				{
+					std::printf( "FAIL %s: %s\n", plugin->name.c_str(), error.c_str() );
+					++failures;
+					continue;
+				}
 				const auto redness = [ & ]( bool red ) {
 					if( model )
 						SaveTriangle( place, red );

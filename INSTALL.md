@@ -90,7 +90,9 @@ more about them.
 4. Connect the APC40 mkII and start Resolume. If it was already running,
    restart it: it looks for plugins and presets when it starts.
 5. Open the pack's `.avc` file from the Composition menu. It is in the pack's
-   folder or in its `compositions` folder, and it can stay there.
+   folder or in its `compositions` folder, and it can stay there. A pack's builder
+   scripts write over its show and preset, so save your own changes under
+   another name.
 6. Enable the APC40 mkII and check the preset as in
    [section 3](#3-install-the-midi-preset). The preset list should show the
    name of the file you copied.

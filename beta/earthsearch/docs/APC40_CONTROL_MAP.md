@@ -17,6 +17,9 @@ Preset: **APC 40 MK II - EarthSearch EP01**  ·  composition: **EarthSearch_EP01
 | **STOP / RESET BOTH** | `STOP` | Ejects every layer. Both masters return to 00:00. |
 | **CLEAN / ALL FX OFF** | `BANK LOCK` | Takes all five effect banks, every overlay layer, the scope and the captions to zero in one press. Playback is not touched. |
 
+An APC40 mkII has no STOP button: click eject all (the composition's **X**) in Resolume instead. PLAY then starts both
+masters from 00:00.
+
 The **Cue Level** knob is a relative encoder: each click nudges all eight links together from wherever they are, so after a CLEAN it is how you bring the look back, with no jump.
 
 `STOP ALL CLIPS` does what it says: it clears the five overlay layers and cannot reach a master.

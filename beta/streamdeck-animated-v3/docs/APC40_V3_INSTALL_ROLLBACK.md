@@ -1,5 +1,8 @@
 # APC40 Animated Twin V3 — install, verify, roll back
 
+**The MOV clips are not in the repository**, so the steps that play them cannot be followed from a copy of it.
+`compositions/APC40_Visual_Twin_V3_Base.avc` opens without them.
+
 Everything here is new and append-only. R1 (`APC40_Visual_QA_148.avc` +
 `APC 40 MK II - Visual QA.xml`) and all prior V2/StreamDeck candidates are
 byte-untouched.

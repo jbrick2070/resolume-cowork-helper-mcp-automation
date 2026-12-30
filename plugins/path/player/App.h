@@ -25,6 +25,7 @@ private:
 	void Replace( size_t at, int step );//Trades a slot's plugin for the next one of its kind.
 	void AddEffect();
 	void Remove( size_t at );
+	void Let();//Ends a drag and forgets the zones: a slot is going.
 	Slot* SlotAt( size_t i ) { return look && i < look->slots.size() ? look->slots[ i ].get() : nullptr; }
 
 	//Input
@@ -68,7 +69,7 @@ private:
 	Midi midi;
 	std::mt19937 rng{ std::random_device{}() };
 	Bands bands;
-	GLuint picture = 0;
+	GLuint picture = 0, older = 0;//The last pictures of the look and of the one it fades from.
 	double time = 0.0, fade = 1.0, fadeSeconds = 2.0, sayUntil = 0.0, clock = 0.0;
 	float gain = 1.0f, master = 1.0f, scale = 1.0f, frameMs = 0.0f;
 	bool blackout = false, footswitch = false, paused = false, panel = true, shift = false, quit = false;

@@ -13,6 +13,7 @@
 #include <shlobj.h>
 #include <tlhelp32.h>
 
+#include <iterator>
 #include <string>
 #include <vector>
 
@@ -29,7 +30,6 @@ static HINSTANCE gModule;
 static wstring gError;
 
 static bool IsFolder(const wstring& p) { DWORD a = GetFileAttributesW(p.c_str()); return a != INVALID_FILE_ATTRIBUTES && (a & FILE_ATTRIBUTE_DIRECTORY); }
-static bool IsFile(const wstring& p) { DWORD a = GetFileAttributesW(p.c_str()); return a != INVALID_FILE_ATTRIBUTES && !(a & FILE_ATTRIBUTE_DIRECTORY); }
 
 static bool Fail(const wstring& what, const wstring& path, DWORD code)
 {
@@ -38,6 +38,17 @@ static bool Fail(const wstring& what, const wstring& path, DWORD code)
 	gError = what + L"\n" + path + L"\n\n" + (text ? text : L"");
 	if (text) LocalFree(text);
 	return false;
+}
+
+// 1 a file, 0 nothing there, -1 Windows will not say (access denied, say): that is not the same as nothing there.
+static int Look(const wstring& path)
+{
+	DWORD a = GetFileAttributesW(path.c_str());
+	if (a != INVALID_FILE_ATTRIBUTES) return !(a & FILE_ATTRIBUTE_DIRECTORY);
+	DWORD code = GetLastError();
+	if (code == ERROR_FILE_NOT_FOUND || code == ERROR_PATH_NOT_FOUND) return 0;
+	Fail(L"Windows does not allow a look at this file:", path, code);
+	return -1;
 }
 
 static bool Sha256(const void* data, size_t size, unsigned char out[32])
@@ -95,6 +106,7 @@ static vector<wstring> Homes(const wstring& documents)
 static bool ResolumeRuns()
 {
 	HANDLE s = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+	if (s == INVALID_HANDLE_VALUE) return false;           // cannot tell: go on, a file in use does not move and all is put back
 	PROCESSENTRY32W e{ sizeof e }; bool found = false;
 	for (BOOL more = Process32FirstW(s, &e); more && !found; more = Process32NextW(s, &e))
 		found = !_wcsicmp(e.szExeFile, L"Avenue.exe") || !_wcsicmp(e.szExeFile, L"Arena.exe");
@@ -104,64 +116,189 @@ static bool ResolumeRuns()
 
 static wstring Join(const vector<wstring>& v) { wstring out; for (auto& s : v) out += L"\n" + s; return out; }
 
-// Written beside its place first and checked, then moved over the old file in one go: a full disk or a pulled plug leaves the old one whole.
-static bool Put(const File& file, const vector<unsigned char>& bytes, const wstring& home)
+static bool Ends(const wstring& s, const wstring& end) { return s.size() >= end.size() && !s.compare(s.size() - end.size(), end.size(), end); }
+
+// Names for this run only: whatever else lies there is never written over or deleted.
+static wstring Tail()
 {
-	wstring folder = home + L"\\" + file.folder, path = folder + L"\\" + file.name, fresh = path + L".new";
-	int e = SHCreateDirectoryExW(nullptr, folder.c_str(), nullptr);
-	if (e != ERROR_SUCCESS && !IsFolder(folder)) return Fail(L"This folder could not be made:", folder, e);
-	if (Same(path, file)) return true;
-	HANDLE f = CreateFileW(fresh.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-	if (f == INVALID_HANDLE_VALUE) return Fail(L"This file could not be written:", path, GetLastError());
+	static const wstring tail = L"." + std::to_wstring(GetCurrentProcessId()) + L"-" + std::to_wstring(GetTickCount64());
+	return tail;
+}
+
+static void Discard(const wstring& path) { SetFileAttributesW(path.c_str(), FILE_ATTRIBUTE_NORMAL); DeleteFileW(path.c_str()); }
+
+// One file on its way. The new one waits beside its place; of a plugin file that is there, the old one is kept under a second name until all is done.
+struct Change
+{
+	const File* file; wstring folder, path, fresh, old, kept;                    // kept: what the user's show or preset is called now
+	bool placed;
+};
+
+static bool Prepare(Change& c, const vector<unsigned char>& bytes)
+{
+	int e = SHCreateDirectoryExW(nullptr, c.folder.c_str(), nullptr);
+	if (e != ERROR_SUCCESS && !IsFolder(c.folder)) return Fail(L"This folder could not be made:", c.folder, e);
+	int there = Look(c.path);
+	if (there < 0) return false;
+	if (Same(c.path, *c.file)) return true;
+	wstring fresh = c.path + Tail() + L".new";
+	HANDLE f = CreateFileW(fresh.c_str(), GENERIC_WRITE, 0, nullptr, CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
+	if (f == INVALID_HANDLE_VALUE) return Fail(L"This file could not be written:", c.path, GetLastError());
+	c.fresh = fresh;
 	DWORD wrote = 0;
 	bool ok = WriteFile(f, bytes.data(), (DWORD)bytes.size(), &wrote, nullptr) && wrote == bytes.size() && FlushFileBuffers(f);
 	DWORD code = GetLastError();
 	CloseHandle(f);
-	if (ok && !Same(fresh, file)) { ok = false; code = ERROR_CRC; }
-	if (ok && file.plus && IsFile(path))                   // a show or a preset that the user may have changed: theirs is kept
+	if (ok && !Same(fresh, *c.file)) { ok = false; code = ERROR_CRC; }
+	if (ok && !c.file->plus && there)                      // a copy: the old one stays in its place until the new one takes it in one go
 	{
-		wstring name = file.name; size_t dot = name.rfind(L'.');
-		for (int n = 1; ok; n++)
+		wstring old = c.path + Tail() + L".old";
+		ok = CopyFileW(c.path.c_str(), old.c_str(), TRUE); code = GetLastError();
+		if (ok) c.old = old;
+	}
+	return ok || Fail(L"This file could not be written:", c.path, code);
+}
+
+static bool Place(Change& c)
+{
+	const File& file = *c.file; DWORD code = 0;
+	if (!file.plus)                                        // moved over the old file in one go: a pulled plug leaves one of them whole
+	{
+		c.placed = MoveFileExW(c.fresh.c_str(), c.path.c_str(), (c.old.empty() ? 0 : MOVEFILE_REPLACE_EXISTING) | MOVEFILE_WRITE_THROUGH);
+		return c.placed || Fail(L"This file could not be written:", c.path, GetLastError());
+	}
+	wstring name = file.name; size_t dot = name.rfind(L'.');
+	for (int tries = 1;; tries++)
+	{
+		int there = Look(c.path);
+		if (there < 0) return false;
+		for (int n = 1; there; n++)                        // a show or a preset that the user may have changed: theirs is kept
 		{
-			wstring kept = folder + L"\\" + name.substr(0, dot) + L" (your copy" + (n > 1 ? L" " + std::to_wstring(n) : L"") + L")" + (file.keepAs ? file.keepAs : name.substr(dot).c_str());
-			if (IsFile(kept)) continue;
-			ok = MoveFileExW(path.c_str(), kept.c_str(), 0); code = GetLastError();
-			break;
+			wstring kept = c.folder + L"\\" + name.substr(0, dot) + L" (your copy" + (n > 1 ? L" " + std::to_wstring(n) : L"") + L")" + (file.keepAs ? file.keepAs : name.substr(dot).c_str());
+			if (MoveFileExW(c.path.c_str(), kept.c_str(), 0)) { if (c.kept.empty()) c.kept = kept; break; }
+			code = GetLastError();
+			if (code != ERROR_ALREADY_EXISTS && code != ERROR_FILE_EXISTS) return Fail(L"This file could not be written:", c.path, code);
+		}
+		// Not over anything: what OneDrive or anybody has put there in the meantime is the user's too.
+		if (MoveFileExW(c.fresh.c_str(), c.path.c_str(), MOVEFILE_WRITE_THROUGH)) return c.placed = true;
+		code = GetLastError();
+		if ((code != ERROR_ALREADY_EXISTS && code != ERROR_FILE_EXISTS) || tries == 3) return Fail(L"This file could not be written:", c.path, code);
+	}
+}
+
+// Back to what was there. What cannot go back stays where it is, and the message says where.
+static void PutBack(Change& c)
+{
+	if (!c.file->plus && !c.old.empty())
+	{
+		if (c.placed && !MoveFileExW(c.old.c_str(), c.path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
+		{
+			gError += L"\nThe one from before is here:\n" + c.old;
+			c.old.clear();                                 // so that it is not tidied away
+		}
+		return;
+	}
+	if (c.placed && Same(c.path, *c.file)) DeleteFileW(c.path.c_str());
+	if (!c.kept.empty() && !MoveFileExW(c.kept.c_str(), c.path.c_str(), MOVEFILE_WRITE_THROUGH)) gError += L"\nThe one from before is here:\n" + c.kept;
+}
+
+// Everything is unpacked, written and checked before anything changes; when a step fails after that, the earlier ones are undone.
+static Result Install(const vector<wstring>& homes, bool plus)
+{
+	vector<vector<unsigned char>> bytes(std::size(kFiles));
+	vector<Change> all;
+	for (size_t i = 0; i < std::size(kFiles); i++)
+	{
+		const File& file = kFiles[i];
+		for (auto& home : homes)
+		{
+			if (file.plus && !(plus && Ends(home, L"\\Resolume Avenue"))) continue;       // the show is made for Avenue
+			if (bytes[i].empty() && !Unpack(file, bytes[i])) { Fail(L"This setup file is damaged. Please download it again.", file.name, ERROR_CRC); return kFailed; }
+			wstring folder = home + L"\\" + file.folder;
+			all.push_back({ &file, folder, folder + L"\\" + file.name });
 		}
 	}
-	if (ok) { ok = MoveFileExW(fresh.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH); code = GetLastError(); }
-	if (!ok) { DeleteFileW(fresh.c_str()); return Fail(L"This file could not be written:", path, code); }
-	return true;
-}
-
-static bool Install(const vector<wstring>& homes, bool plus)
-{
-	for (const File& file : kFiles)
+	Result r = kDone;
+	for (Change& c : all)
+		if (!Prepare(c, bytes[c.file - kFiles])) { r = kFailed; break; }
+	if (r == kDone && ResolumeRuns()) r = kRunning;        // it may have been started while we unpacked; nothing has changed yet
+	for (size_t i = 0; r == kDone && i < all.size(); i++)
+		if (!all[i].fresh.empty() && !Place(all[i]))
+		{
+			r = kFailed;
+			for (size_t n = i + 1; n--;) if (!all[n].fresh.empty()) PutBack(all[n]);
+		}
+	for (Change& c : all)                                  // our own temporary names, nothing else
 	{
-		if (file.plus && !plus) continue;
-		vector<unsigned char> bytes;
-		if (!Unpack(file, bytes)) return Fail(L"This setup file is damaged. Please download it again.", file.name, ERROR_CRC);
-		for (auto& home : homes)
-			if (!(file.plus && home.find(L"Resolume Avenue") == wstring::npos) && !Put(file, bytes, home)) return false;      // the show is made for Avenue
+		if (!c.fresh.empty() && !c.placed) Discard(c.fresh);
+		if (!c.old.empty()) Discard(c.old);
 	}
-	return true;
+	return r;
 }
 
-static bool Remove(const vector<wstring>& homes)
+// Both plugin files or neither: moved aside first, then marked for deletion (which can still be taken back), then let go.
+static Result Remove(const vector<wstring>& homes)
 {
+	vector<wstring> there;
 	for (const File& file : kFiles)
 		for (auto& home : homes)
 		{
+			if (file.plus) continue;
 			wstring path = home + L"\\" + file.folder + L"\\" + file.name;
-			if (!file.plus && IsFile(path) && !DeleteFileW(path.c_str())) return Fail(L"This file could not be removed:", path, GetLastError());
+			int look = Look(path);
+			if (look < 0) return kFailed;
+			if (look) there.push_back(path);
 		}
-	return true;
+	if (ResolumeRuns()) return kRunning;
+	const wstring tail = Tail() + L".old";
+	vector<HANDLE> marked; size_t moved = 0; DWORD code = 0; wstring stuck;
+	for (; moved < there.size(); moved++)
+		if (!MoveFileExW(there[moved].c_str(), (there[moved] + tail).c_str(), MOVEFILE_WRITE_THROUGH)) { code = GetLastError(); stuck = there[moved]; break; }
+	FILE_DISPOSITION_INFO gone{ TRUE }, stay{ FALSE };
+	for (size_t i = 0; stuck.empty() && i < there.size(); i++)
+	{
+		HANDLE f = CreateFileW((there[i] + tail).c_str(), DELETE, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, nullptr, OPEN_EXISTING, 0, nullptr);
+		if (f != INVALID_HANDLE_VALUE) marked.push_back(f);
+		if (f == INVALID_HANDLE_VALUE || !SetFileInformationByHandle(f, FileDispositionInfo, &gone, sizeof gone)) { code = GetLastError(); stuck = there[i]; }
+	}
+	for (HANDLE f : marked)
+	{
+		if (!stuck.empty()) SetFileInformationByHandle(f, FileDispositionInfo, &stay, sizeof stay);
+		CloseHandle(f);
+	}
+	if (stuck.empty()) return kDone;
+	Fail(L"This file could not be removed:", stuck, code);
+	while (moved--)
+		if (!MoveFileExW((there[moved] + tail).c_str(), there[moved].c_str(), MOVEFILE_WRITE_THROUGH)) gError += L"\nThe one from before is here:\n" + there[moved] + tail;
+	return kFailed;
 }
 
-static bool Installed(const vector<wstring>& homes)
+// 1 the plugin is there, 0 it is not, -1 Windows will not say.
+static int Installed(const vector<wstring>& homes)
 {
-	for (auto& home : homes) for (const File& f : kFiles) if (!f.plus && IsFile(home + L"\\" + f.folder + L"\\" + f.name)) return true;
-	return false;
+	for (auto& home : homes)
+		for (const File& f : kFiles)
+		{
+			int look = f.plus ? 0 : Look(home + L"\\" + f.folder + L"\\" + f.name);
+			if (look) return look;
+		}
+	return 0;
+}
+
+// One setup at a time on this computer's user.
+static Result Do(const vector<wstring>& homes, bool plus, bool remove)
+{
+	HANDLE one = CreateMutexW(nullptr, FALSE, L"Local\\3DsterSetup");
+	DWORD got = one ? WaitForSingleObject(one, 10000) : WAIT_FAILED;
+	Result r = kFailed;
+	if (got == WAIT_OBJECT_0 || got == WAIT_ABANDONED)
+	{
+		r = remove ? Remove(homes) : Install(homes, plus);
+		ReleaseMutex(one);
+	}
+	else gError = L"Another 3Dster setup is running. Let it finish, then try again.";
+	if (one) CloseHandle(one);
+	return r;
 }
 
 static HRESULT CALLBACK Links(HWND w, UINT what, WPARAM, LPARAM l, LONG_PTR)
@@ -187,12 +324,12 @@ static int Say(const wchar_t* head, const wstring& text, TASKDIALOG_COMMON_BUTTO
 	return pressed;
 }
 
-struct Job { const vector<wstring>* homes; bool plus, remove, ok; HWND window; };
+struct Job { const vector<wstring>* homes; bool plus, remove; Result result; HWND window; };
 
 static DWORD WINAPI Work(void* p)
 {
 	Job& j = *(Job*)p;
-	j.ok = j.remove ? Remove(*j.homes) : Install(*j.homes, j.plus);
+	j.result = Do(*j.homes, j.plus, j.remove);
 	PostMessageW(j.window, TDM_CLICK_BUTTON, IDOK, 0);
 	return 0;
 }
@@ -210,14 +347,14 @@ static HRESULT CALLBACK Busy(HWND w, UINT what, WPARAM button, LPARAM, LONG_PTR 
 	return what == TDN_BUTTON_CLICKED && button != IDOK ? S_FALSE : S_OK;              // it cannot be closed half way
 }
 
-static bool Run(const vector<wstring>& homes, bool plus, bool remove)
+static Result Run(const vector<wstring>& homes, bool plus, bool remove)
 {
-	Job j{ &homes, plus, remove, false, nullptr };
+	Job j{ &homes, plus, remove, kFailed, nullptr };
 	const wstring wait = L"A few seconds.";                                              // the dialog keeps a pointer into it
 	TASKDIALOGCONFIG c = Dialog(remove ? L"Removing 3Dster" : L"Installing 3Dster", wait);
 	c.dwFlags = TDF_SHOW_MARQUEE_PROGRESS_BAR | TDF_USE_HICON_MAIN; c.dwCommonButtons = TDCBF_OK_BUTTON; c.pfCallback = Busy; c.lpCallbackData = (LONG_PTR)&j;
-	if (FAILED(TaskDialogIndirect(&c, nullptr, nullptr, nullptr))) j.ok = remove ? Remove(homes) : Install(homes, plus);
-	return j.ok;
+	if (FAILED(TaskDialogIndirect(&c, nullptr, nullptr, nullptr))) j.result = Do(homes, plus, remove);
+	return j.result;
 }
 
 int WINAPI wWinMain(HINSTANCE module, HINSTANCE, PWSTR, int)
@@ -237,14 +374,16 @@ int WINAPI wWinMain(HINSTANCE module, HINSTANCE, PWSTR, int)
 	{
 		if (homes.empty()) return kNoFolder;
 		if (ResolumeRuns()) return kRunning;
-		return (remove ? Remove(homes) : Install(homes, plus)) ? kDone : kFailed;
+		return Do(homes, plus, remove);
 	}
 	while (homes.empty())
 	{
 		if (Say(L"Resolume was not found", L"There is no Resolume folder in your Documents:\n" + documents + L"\n\nInstall Resolume and start it once. Then press Retry.", TDCBF_RETRY_BUTTON | TDCBF_CANCEL_BUTTON) != IDRETRY) return kCancelled;
-		homes = Homes(documents);
+		documents = Documents(given); homes = Homes(documents);     // asked anew: OneDrive may have come back
 	}
-	bool have = Installed(homes), avenue = IsFolder(documents + L"\\Resolume Avenue");
+	int there = Installed(homes);
+	if (there < 0) { Say(L"That did not work", gError); return kFailed; }
+	bool have = there > 0, avenue = IsFolder(documents + L"\\Resolume Avenue");
 	wstring text = avenue ? L"The plugin, and a whole show ready to play: 28 tabs, 224 scenes, all moving to your music. Open it and click. A mouse is enough.\n\n"
 		L"Hey, got an Akai APC40 mkII? Its profile comes along too (optional)." : L"3D models that play your music. Free and open source.";
 	wstring where = L"It goes into:" + Join(homes) + L"\nNothing else on your computer is changed. Your own shows stay as they are.";
@@ -258,9 +397,14 @@ int WINAPI wWinMain(HINSTANCE module, HINSTANCE, PWSTR, int)
 	int pressed = 0;
 	if (FAILED(TaskDialogIndirect(&c, &pressed, nullptr, nullptr)) || pressed < 101 || pressed > 103) return kCancelled;
 	remove = pressed == 102; plus = pressed == 101;
-	while (ResolumeRuns())
-		if (Say(L"Please close Resolume", L"Save your show and close Resolume. Then press Retry.", TDCBF_RETRY_BUTTON | TDCBF_CANCEL_BUTTON) != IDRETRY) return kCancelled;
-	if (!Run(homes, plus, remove))
+	Result result;
+	do                                                     // started again while we were unpacking: ask again, nothing has changed
+	{
+		while (ResolumeRuns())
+			if (Say(L"Please close Resolume", L"Save your show and close Resolume. Then press Retry.", TDCBF_RETRY_BUTTON | TDCBF_CANCEL_BUTTON) != IDRETRY) return kCancelled;
+		result = Run(homes, plus, remove);
+	} while (result == kRunning);
+	if (result != kDone)
 	{
 		Say(L"That did not work", gError + L"\nYou can also copy the two files by hand: <a href=\"" + kPage + L"#install\">how to</a>");
 		return kFailed;
@@ -269,7 +413,7 @@ int WINAPI wWinMain(HINSTANCE module, HINSTANCE, PWSTR, int)
 	else
 	{
 		wstring next = plus ? L"1. Start Resolume.\n2. Choose Composition, Open, and pick \"3Dster Plus Pack\".\n3. Under Preferences, Audio, choose the input your music comes in on.\n4. Click any clip. Each of the 28 tabs is another world."
-			L"\n\nHey, got an APC40 mkII? The show brings its profile along: \"APC 40 MK II - 3Dster Plus Pack\"."
+			L"\n\nHey, got an APC40 mkII? Choose its profile once, under Shortcuts, Edit MIDI: \"APC 40 MK II - 3Dster Plus Pack\". The one you use now stays until you do."
 			L"\n\nFor your own shows: 3Dster is under Sources, 3Dster FX under Effects."
 			: L"1. Start Resolume.\n2. Look for 3Dster under Sources and drag it onto an empty clip.\n3. Does your music come from the sound input? Open the fold Sound and set Sound From to External.";
 		Say(L"3Dster is installed", next + L"\n\n<a href=\"" + kPage + L"#how\">Watch the how-to film</a>    <a href=\"" + kPage + L"guide.html\">Read the guide</a>");

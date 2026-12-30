@@ -87,6 +87,7 @@ void main()
 		col *= 1.0 - 0.55 * smoothstep( 0.35, -0.3, shade.x );
 		float hair = 0.10 * ( bumps( g * vec2( 60.0, 90.0 ) ) - 0.3 ), e = 4.6 / Size.y;
 		float w = length( vec2( beeAt( g + vec2( e, 0.0 ), 0.0 ).x, beeAt( g + vec2( 0.0, e ), 0.0 ).x ) - beeAt( g, 0.0 ).x );
+		w = max( w, 1e-6 );//Far from the bee nothing changes: two equal edges are anything.
 		float band = smoothstep( 0.35, 0.65, 0.5 + 0.5 * sin( 38.0 * bee.z + 1.0 ) );
 		vec3 coat = bee.z < -0.03 ? mix( vec3( 0.045, 0.026, 0.016 ), vec3( 0.72, 0.36, 0.05 ), band ) : bee.z < 0.20 ? vec3( 0.42, 0.24, 0.07 ) * ( 0.6 + bumps( g * 70.0 ) ) : vec3( 0.03, 0.02, 0.02 );
 		if( min( min( length( ( g + vec2( 0.20, 0.0 ) ) / vec2( 0.27, 0.13 ) ), length( ( g - vec2( 0.09, 0.0 ) ) / vec2( 0.13, 0.12 ) ) ), length( ( g - vec2( 0.245, 0.0 ) ) / vec2( 0.065, 0.085 ) ) ) > 1.0 ) coat = vec3( 0.05, 0.025, 0.012 );

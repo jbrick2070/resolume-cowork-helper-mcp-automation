@@ -583,6 +583,8 @@ vec3 satellites()
 		c = ink( 0.40 ) * 0.45 * exp( -9.0 * ( l - 1.0 ) ) * ( 0.4 + 0.6 * smoothstep( -1.0, 1.0, dot( p, sun.xy ) ) );
 	// The ring over the equator
 	vec2 flat_ = vec2( p.x, -p.y / s );
+	if( flat_ == vec2( 0.0 ) )                                           // the middle pixel of an odd size: atan and a division need a way to look
+		flat_.y = 1e-5;
 	float behind = step( flat_.y, 0.0 ) * step( l, 1.0 ), around = abs( length( flat_ ) - HIGH ) / length( vec2( flat_.x, flat_.y / s ) / max( length( flat_ ), 1e-3 ) );
 	c += ink( 0.45 ) * 0.45 * smoothstep( 0.006 + e, 0.006 - e, around ) * ( 1.0 - behind ) * step( 0.35, fract( atan( flat_.x, flat_.y ) * 24.0 / TAU - 24.0 * spin / TAU ) );
 	// Low ones hurry round in an hour and a half

@@ -1,7 +1,7 @@
-# APC40 mkII — Standard Layout (authoritative)
+# APC40 mkII — Standard Layout (proposed)
 
-The one layout the kit ships and the layout prompts generate. It maps **every** surface
-control, keeps effects off the clip grid's main flow, and is implementable with Avenue
+A proposed layout for the layout prompts; the shipped presets differ from it (section 6).
+It maps **every** surface control, keeps effects off the clip grid's main flow, and is implementable with Avenue
 7.27.1's native MIDI shortcuts. It supersedes the older "FX row on top" arrangement.
 
 Companion files (same folder):
@@ -111,7 +111,9 @@ Enforced by default, overridable per comp (`CONTROL_LOGIC.md` §5 is the full ta
 - **Beta reference presets:** `beta/controllers/APC 40 MK II - React v4.4.xml`
   (selected-clip knobs, freeze-safe) and
   `beta/controllers/APC 40 MK II - Orbit v1.xml`. These are not the verified
-  148-control Visual QA preset.
+  148-control Visual QA preset. They do not follow this layout everywhere: in both, **Record**
+  and the footswitch are the blackout, **Session Rec** bypasses the Bloom on layer 4, and **Play**
+  fires column 1.
 - **PROVEN and shippable now:** the Ease-of-Use core (grid launch + selected-clip knobs +
   faders). This is preset v4.4's proven material.
 - **DOC (documented, lower-risk):** the Tier-B layer-dashboard mechanism (CC16–23, Track-Select

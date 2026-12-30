@@ -49,6 +49,7 @@ public:
 
 	FFResult DeInitGL() override
 	{
+		Leaving();
 		if( AtHome() )
 			glDeleteTextures( 1, &picture );
 		picture = 0;
@@ -82,13 +83,16 @@ protected:
 			return;
 		}
 		Use( show, width, height, wave );
+		//Drive swells the picture, and brightens it with Glow: it is followed so that it cannot flash.
+		lit.To( P( kDrive ), dt, 0.32f, true );
+		show.Set( "Drive", lit.now );
 		Texture( show, "Picture", 0, picture );
 		show.Set( "Shape", float( pictureWidth ), float( pictureHeight ) );
 		show.Set( "Look", int( P( kLook ) + 0.5f ) );
-		show.Set( "Scale", 2.0f * P( kSize ) * ( 1.0f + ( P( kLook ) > 0.5f ? 0.03f : 0.12f ) * P( kDrive ) ) );
+		show.Set( "Scale", 2.0f * P( kSize ) * ( 1.0f + ( P( kLook ) > 0.5f ? 0.03f : 0.12f ) * lit.now ) );
 		show.Set( "Turn", ( P( kTiltX ) - 0.5f ) * 2.4f, ( P( kTiltY ) - 0.5f ) * 2.4f, ( P( kTurn ) - 0.5f ) * 6.2831853f );
 		show.Set( "Move", 2.0f * P( kMoveX ) - 1.0f, 2.0f * P( kMoveY ) - 1.0f );
-		show.Set( "Pen", P( kDraw ), P( kFlow ) * ( 1.0f + P( kDrive ) ), flow, P( kGlow ) );
+		show.Set( "Pen", P( kDraw ), P( kFlow ) * ( 1.0f + lit.now ), flow, P( kGlow ) );
 		show.Set( "Ripple", P( kRipple ) );
 		show.Set( "Dye", P( kHue ), P( kTint ) );
 		Quad();
@@ -142,6 +146,7 @@ private:
 	GLuint picture = 0;
 	int pictureWidth = 1, pictureHeight = 1;
 	FFGLShader show;
+	Slow lit;
 };
 
 PATH_PLUGIN( PathPicture, "PPIC", "Path Picture", FF_SOURCE, "A picture, or a schematic that draws itself and carries the music along its lines" )

@@ -10,7 +10,7 @@ somewhere else (another drive, a Mac, a shared folder), run this once:
     python relink_film.py /Users/me/Movies/studio_one
 
 It writes  "Studio One - War Of The Worlds 1938 FILM (relinked).avc"  next to the original,
-leaving the original untouched, and tells you if any of the 40 clips is missing from the folder.
+leaving the original untouched (and an earlier "(relinked)" file too: then the next is "(relinked 2)"), and tells you if any of the 40 clips is missing from the folder.
 Standard library only; works on Windows, macOS and Linux (Avenue and Arena are Windows/macOS).
 """
 import os
@@ -40,14 +40,20 @@ def main():
     if len(missing) == len(names) and os.path.isdir(os.path.join(folder, "studio_one")):
         folder = os.path.join(folder, "studio_one")
         missing = [n for n in names if not os.path.exists(os.path.join(folder, n))]
+    if len(missing) == len(names):
+        sys.exit("none of the %d clips is in %s: nothing written" % (len(names), folder))
     out = OLD.sub(lambda m: escape(os.path.join(folder, m.group(1)), {'"': "&quot;"}), xml)
-    with open(DST, "w", encoding="utf-8", newline="") as f:
+    dst, n = DST, 1
+    while os.path.exists(dst):               # never over an earlier one: somebody may have saved work in it
+        n += 1
+        dst = DST.replace("(relinked)", "(relinked %d)" % n)
+    with open(dst, "x", encoding="utf-8", newline="") as f:
         f.write(out)
     print("clips referenced: %d | found in %s: %d | missing: %d" % (
         len(names), folder, len(names) - len(missing), len(missing)))
     for n in missing[:10]:
         print("  missing:", n)
-    print("wrote", DST)
+    print("wrote", dst)
     print("Open that file in Resolume, and copy 'APC 40 MK II - Studio One FILM.xml' to "
           "Documents/Resolume Avenue/Shortcuts/MIDI to use the APC40 layout.")
     sys.exit(1 if missing else 0)

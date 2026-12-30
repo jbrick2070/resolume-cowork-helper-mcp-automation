@@ -48,14 +48,14 @@ def font(size):
 
 
 def temp_copy(src, tag):
-    """A temporary copy whose FILE NAME carries the tag. Avenue names an open composition after its
-    file, so the two builds get different names and a slow load can never be mistaken for the
-    new one."""
+    """A temporary copy that carries the tag in its file name and in the composition's name, so the two builds
+    get different names and a slow load can never be mistaken for the new one."""
     d = os.path.join(tempfile.gettempdir(), "resolume_gallery", tag)
     os.makedirs(d, exist_ok=True)
     stem, ext = os.path.splitext(os.path.basename(src))
     dst = os.path.join(d, "%s [%s]%s" % (stem, tag, ext))
     shutil.copy2(src, dst)
+    gallery.tag_name(dst, tag)
     return dst
 
 

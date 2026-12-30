@@ -215,10 +215,10 @@ def build():
         notes=["## How it is laid out", "",
                "The decks follow the packs of the Shader menu: TV, Sound, Circuit, Machine, Stage, Paper, World, Space, Time, Life, Matter, Countdown. LEFT and RIGHT walk through them. "
                "The last scenes of a pack are for the objects alone.", "",
-               "* **Row 1** is the shader, **row 3** the object, **row 4** the same object as light, **row 5** the name.",
+               "* **Row 1** is the shader, **row 3** the object, **row 4** the same object as light, **row 5** the name. In a crowd scene (TV 4, column 8, for example) row 3 holds the crowd and row 2 the object, large.",
                "* **Every clip shows its own picture** in the grid: the shader, the object, the crowd, the outline, the words.",
-               "* **Row 2** is a crowd of the same object. The scene buttons leave it alone: press a pad to add it, CLIP STOP 2 to send it away.",
-               "* **Only the shader?** Take faders 3 and 4 down. **Only the object?** Push the crossfader to the right: the shader goes, the object stays.",
+               "* **Row 2** is, in the other object scenes, a crowd of the same object. The scene buttons leave it alone: press a pad to add it, CLIP STOP 2 to send it away.",
+               "* **Only the shader?** Take faders 3 and 4 down, and press CLIP STOP 2 if the row 2 clip is on (or press SOLO 1). **Only the object?** Push the crossfader to the right: the shader goes, the object stays.",
                "* **No names on screen?** Fader 5 down.",
                "* The countdown shaders and Countdown Clock read this computer's clock."],
         full_centre=True, layer_blends=dict(zip("12345678", "Add Alpha Alpha Add Alpha Overlay Add Add".split())), ignore_column=[2], clip_pictures="3dster-plus-pack/clip_pictures",

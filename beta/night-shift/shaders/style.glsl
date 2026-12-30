@@ -61,10 +61,11 @@ void main(){
     vec4 m=texture(State,uv);
     float start=k==2?-.481:k==3?-.60:-.93;
     float stop=k==2?.29:k==5?.208:k==6?-.061:k==7?-.40:.91;
-    float tip=mix(start,stop,m.a);
+    float tip=mix(start,stop,clamp(m.a-2.*float(k),0.,1.));   // alpha: the tip, and twice the stage it was laid in
     if(p.x>tip)m.rgb=texture(State,vec2((tip-.008)*Size.y/Size.x+.5,uv.y)).rgb; // ahead of the tip: the glow of its round end
     float x=p.x, z=sqrt(m.r*m.r+pow(max(0.,x-tip+m.b),2.))/max(.0001,m.b);
     float activeWall=smoothstep(.002,.01,m.b);
+    if(k<2||int(floor(m.a*.5))!=k)activeWall=0.;   // no tube yet, or still the wall of another stage
     // The tube leaves the grain at its wall, not in the middle of its nucleus.
     if(k==2||k==3)activeWall*=smoothstep(-.02,.02,x-start-(k==2?.17:.075));
     vec3 c=vec3(0);

@@ -78,7 +78,7 @@ int main( int count, char** words )
 	height = std::min( std::max( height, 16 ), 4320 );
 	if( job.empty() )
 	{
-		std::fprintf( stderr, "PathTest --shot LOOK | --pace LOOK | --flash LOOK | --again LOOK | --film LOOK | --describe | --test | --compare\n" );
+		std::fprintf( stderr, "PathTest --shot LOOK | --pace LOOK | --flash LOOK | --again LOOK | --film LOOK | --describe | --test\n" );
 		return 1;
 	}
 

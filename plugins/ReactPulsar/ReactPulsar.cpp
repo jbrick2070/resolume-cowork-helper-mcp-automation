@@ -47,6 +47,7 @@ uniform float PhaseK;
 uniform float PhaseF;
 uniform float Stack;
 uniform float Beam;
+uniform float Fast;
 uniform float Dispersion;
 uniform float Glow;
 uniform vec2 Resolution;
@@ -134,6 +135,12 @@ void main()
 	const float hMax = 0.22;
 	float resY = max( Resolution.y, 1.0 );
 	float beamW = mix( 1.5, 6.0, clamp( Beam, 0.0, 1.0 ) ) / resY;
+	//Many thick lines may light half of the height between them and no more, or the picture flashes at any speed. In a
+	//picture of 1000 lines and more that is never reached.
+	beamW = min( beamW, 0.5 / float( N + 1 ) );
+	//More than three lines a second pass every place: then the beams may light only a small share of the height between
+	//them, or the picture flashes. Fast is 0 up to 3 lines a second.
+	beamW = mix( beamW, min( beamW, 0.12 / float( N + 1 ) ), Fast );
 	float coreGain = mix( 0.7, 1.6, clamp( Beam, 0.0, 1.0 ) );
 	float glowR = clamp( Glow, 0.0, 1.0 ) * 0.02 + 0.002;
 	float glowReach = glowR * 4.0 + beamW;
@@ -201,7 +208,7 @@ void main()
 ReactPulsar::ReactPulsar() :
 	level( 0.6f ), flux( 0.25f ), period( 0.45f ), stack( 0.5f ), beam( 0.5f ),
 	dispersion( 0.2f ), glow( 0.35f ),
-	lastHostTime( 0.0 ), localTime( 0.0 ), phaseAcc( 0.0 )
+	lastHostTime( -1.0 ), localTime( 0.0 ), phaseAcc( 0.0 )
 {
 	//This is a source plugin: no input textures.
 	SetMinInputs( 0 );
@@ -241,23 +248,42 @@ FFResult ReactPulsar::InitGL( const FFGLViewportStruct* vp )
 	//Use base-class init as success result so that it retains the viewport.
 	return CFFGLPlugin::InitGL( vp );
 }
+/// 0 up to 3 lines a second, 1 from 3.7 on, and smooth between.
+static double FastShare( double rate )
+{
+	const double x = ( rate < 3.0 ) ? 0.0 : ( ( rate > 3.7 ) ? 1.0 : ( rate - 3.0 ) / 0.7 );
+	return x * x * ( 3.0 - 2.0 * x );
+}
+
 FFResult ReactPulsar::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 {
 	//Advance the plugin clock: prefer host-provided time (SetTime), fall back to a 60 fps step.
 	double delta = hostTime - lastHostTime;
-	if( delta <= 0.0 || delta > 0.5 )
+	if( delta > 0.25 )//Resolume counts in thousandths of a second, other hosts in seconds.
+		delta *= 0.001;
+	if( !( lastHostTime >= 0.0 && delta > 0.0 && delta <= 0.25 ) )//The first picture, and a time that is not a number.
 		delta = 1.0 / 60.0;
 	localTime += delta;
-	lastHostTime = hostTime;
+	if( std::isfinite( hostTime ) )
+		lastHostTime = hostTime;
 	float shaderTime = static_cast< float >( fmod( localTime, 86400.0 ) );
+
+	since += static_cast< float >( delta );
+	drawnLevel.To( level, delta, since );
+	drawnPeriod.Step( period, delta, since );
+	drawnStack.Step( stack, delta, since );
+	drawnBeam.To( beam, delta, since );
+	drawnDispersion.To( dispersion, delta, since );
+	drawnGlow.To( glow, delta, since );
 
 	//Integrate scroll phase in double at the CURRENT rate: log-spaced
 	//0.5..30 lines/sec (VISUAL range; the placard cites the real
 	//1.4 ms .. 1.34 s pulsar periods). Integration - not Time * rate -
 	//keeps live Period sweeps smooth and overnight runs precise.
-	const double p = ( period < 0.0f ) ? 0.0 : ( ( period > 1.0f ) ? 1.0 : static_cast< double >( period ) );
+	const double p = drawnPeriod.now;
 	const double rate = exp( ( 1.0 - p ) * log( 0.5 ) + p * log( 30.0 ) );
-	phaseAcc += delta * rate;
+	//While the beams are still getting narrower it stays at three lines a second: wide ones that are faster would flash.
+	phaseAcc += delta * ( ( rate > 3.0 && rate < 3.7 ) ? 3.0 : rate );
 	//Keep the accumulator bounded (fract precision stays maximal forever).
 	//Folding at the seed modulus preserves both k mod 2^23 and the fract.
 	if( phaseAcc >= 8388608.0 )
@@ -272,14 +298,15 @@ FFResult ReactPulsar::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 	ScopedShaderBinding shaderBinding( shader.GetGLID() );
 
 	shader.Set( "Time", shaderTime );
-	shader.Set( "Level", level );
+	shader.Set( "Level", drawnLevel.now );
 	shader.Set( "Flux", flux );
 	shader.Set( "PhaseK", phaseK );
 	shader.Set( "PhaseF", phaseF );
-	shader.Set( "Stack", stack );
-	shader.Set( "Beam", beam );
-	shader.Set( "Dispersion", dispersion );
-	shader.Set( "Glow", glow );
+	shader.Set( "Stack", drawnStack.now );
+	shader.Set( "Beam", drawnBeam.now );
+	shader.Set( "Fast", static_cast< float >( FastShare( rate ) ) );
+	shader.Set( "Dispersion", drawnDispersion.now );
+	shader.Set( "Glow", drawnGlow.now );
 	shader.Set( "Resolution",
 				static_cast< float >( currentViewport.width ),
 				static_cast< float >( currentViewport.height ) );
@@ -303,6 +330,11 @@ FFResult ReactPulsar::DeInitGL()
 
 FFResult ReactPulsar::SetFloatParameter( unsigned int dwIndex, float value )
 {
+	//A value that is not a number would stay in what is added up over time, and in the drawn knobs, for good.
+	if( !std::isfinite( value ) )
+		return FF_FAIL;
+	value = ( value < 0.0f ) ? 0.0f : ( ( value > 1.0f ) ? 1.0f : value );
+
 	switch( dwIndex )
 	{
 	case PT_LEVEL:

@@ -12,7 +12,7 @@
 
 1. Faites glisser **3Dster** sur un clip vide. Il tourne tout seul. Réglez **Sound From** (dans le volet **Sound**) sur **External** et il bouge avec votre entrée audio. Pour une musique jouée dans un clip de Resolume, laissez **Composition**.
 2. Appuyez sur **Next Scene**. Chacune des 76 scènes règle ensemble l'aspect, la lumière et le mouvement.
-3. Appuyez sur **Next Model** pour l'un des 38 modèles, ou faites glisser votre propre fichier 3D sur **File**.
+3. Appuyez sur **Next Model** pour l'un des 38 modèles, ou réglez Model sur **My File** et faites glisser votre propre fichier 3D sur **File**.
 4. Appuyez sur **Next Shader** pour l'une des 163 images animées derrière lui. Avec **No Model** dans le menu Model, on voit le shader seul.
 5. Choisissez le modèle **Robot** et la scène **Dance Floor**. Il trouve le rythme et danse.
 
@@ -40,7 +40,7 @@ La plupart des réglages se trouvent dans des volets, comme **Sound** et **Look*
 
 ## Vos propres modèles
 
-- `.glb` est le choix le plus sûr : couleurs, images, squelette et danses sont inclus.
+- `.glb` est le choix le plus sûr : couleurs, images, squelette et jusqu'à huit danses sont inclus, mais pas les clés de forme (morph targets).
 - `.gltf`, `.fbx` et `.obj` gardent aussi leurs couleurs si leurs images se trouvent à côté. `.stl` ne contient que la forme.
 - Convertissez les textes et les courbes en maillage avant l'export, et masquez le sol du studio.
 - Un matériau dont le nom contient `screen` montre le clip ou le shader.
@@ -51,7 +51,7 @@ La plupart des réglages se trouvent dans des volets, comme **Sound** et **Look*
 - Choisissez **Your Words** dans le menu Model et écrivez dans **Text**. `|` commence une nouvelle ligne. **Font** prend le nom d'une police de votre ordinateur.
 - **Shader Letters** montre les mêmes mots, remplis par le shader, ou par le clip dans **3Dster FX**.
 - Une étoile, un cœur, un anneau, un éclair, un bloc, une flèche et un hexagone se trouvent à la fin du menu.
-- Un dessin `.svg` déposé sur **File** devient une forme en volume. Convertissez d'abord son texte en tracés.
+- Avec Model sur **My File**, un dessin `.svg` déposé sur **File** devient une forme en volume. Convertissez d'abord son texte en tracés et dissociez ses clones (`<use>`).
 
 ## Le réveillon
 
@@ -63,9 +63,9 @@ Les six shaders du pack **Countdown** comptent jusqu'à minuit le 31 décembre, 
 - **La première fois :** un shader qui n'a jamais tourné sur cet ordinateur peut accrocher un instant. Passez une fois vos scènes en revue avant le spectacle, et tout reste fluide ensuite.
 - **3Dster FX** a besoin des deux fichiers dans le même dossier.
 - **Autre ordinateur :** mettez vos modèles dans un dossier nommé `models` à côté des deux fichiers du plugin.
-- **Mises à jour :** une fois par jour, 3Dster demande à GitHub s'il existe une version plus récente. Il n'envoie que son numéro de version. Comme pour toute page web, GitHub voit aussi votre adresse internet. Rien n'est téléchargé tout seul. Pour l'arrêter, ouvrez **3Dster 1.3.1** et appuyez sur **Check: On**.
+- **Mises à jour :** une fois par jour, 3Dster demande à GitHub s'il existe une version plus récente. Il n'envoie que son numéro de version. Comme pour toute page web, GitHub voit aussi votre adresse internet. Rien n'est téléchargé tout seul. Pour l'arrêter, ouvrez le volet qui porte le numéro de version, sous **Drive**, et appuyez sur **Check: On**.
 - **Désinstaller :** supprimez les deux fichiers et le dossier `%LOCALAPPDATA%\3Dster`.
-- **Flashs :** 3Dster est conçu pour rester sous trois flashs par seconde sur un quart de l'image. Nous le vérifions avec notre propre outil de mesure, qui n'est pas certifié.
+- **Flashs :** 3Dster est conçu pour au plus trois grands flashs (plus d'un quart de l'image) par seconde. Nous le vérifions avec notre propre outil de mesure, qui n'est pas certifié. Regardez votre propre spectacle avant de le montrer à un public.
 
 ## En bref
 

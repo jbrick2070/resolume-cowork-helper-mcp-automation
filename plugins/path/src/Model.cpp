@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstring>
 #include <map>
+#include <memory>
 #include <numeric>
 #include <unordered_map>
 #define CGLTF_IMPLEMENTATION
@@ -269,6 +270,15 @@ struct Reading
 			return -1;
 		//A file can bring the same picture twice, for old readers and for new ones.
 		const cgltf_image* image = view.texture->image ? view.texture->image : view.texture->webp_image ? view.texture->webp_image : view.texture->basisu_image;
+		const cgltf_sampler* sampler = view.texture->sampler;
+		std::array< size_t, 3 > key = {};
+		if( image )//Before a file beside the model is read: many materials may share one.
+		{
+			key = { size_t( image - data->images ), bumps ? size_t( 2 ) : size_t( colour ), sampler ? size_t( sampler->wrap_s ) << 32 | size_t( sampler->wrap_t ) : 0 };
+			const auto found = images.find( key );
+			if( found != images.end() )
+				return found->second;
+		}
 		std::vector< char > beside;
 		const bool inside = image && image->buffer_view && cgltf_buffer_view_data( image->buffer_view );
 		if( image && !inside && image->uri && !IsInside( path ) )
@@ -276,13 +286,8 @@ struct Reading
 		if( !inside && beside.empty() )
 		{
 			Warn( image && image->uri ? "a picture is missing: put it beside the model" : "a picture is in a format it cannot read (use PNG or JPEG)" );
-			return -1;
+			return image ? images[ key ] = -1 : -1;
 		}
-		const cgltf_sampler* sampler = view.texture->sampler;
-		const std::array< size_t, 3 > key = { size_t( image - data->images ), bumps ? size_t( 2 ) : size_t( colour ), sampler ? size_t( sampler->wrap_s ) << 32 | size_t( sampler->wrap_t ) : 0 };
-		const auto found = images.find( key );
-		if( found != images.end() )
-			return found->second;
 		Image full = inside ? ReadImage( cgltf_buffer_view_data( image->buffer_view ), image->buffer_view->size, 8192 ) : ReadImage( reinterpret_cast< const unsigned char* >( beside.data() ), beside.size(), 8192 );
 		if( !full.error.empty() )
 		{
@@ -405,7 +410,7 @@ struct Reading
 			for( size_t i = 0; i < skin->joints_count; ++i )
 			{
 				M4 inverse;
-				if( skin->inverse_bind_matrices )
+				if( skin->inverse_bind_matrices && i < skin->inverse_bind_matrices->count )
 					cgltf_accessor_read_float( skin->inverse_bind_matrices, i, inverse.m, 16 );
 				joints.push_back( AddJoint( int( skin->joints[ i ] - data->nodes ), inverse ) );
 			}
@@ -446,6 +451,11 @@ struct Reading
 		if( Triangles( p ) > kAbsurd )
 		{
 			Warn( "more than 20 million triangles: some are left out" );
+			return;
+		}
+		if( position->count > 3 * kAbsurd )//Room is made for every point before a triangle is looked at.
+		{
+			Warn( "more than 60 million points: some are left out" );
 			return;
 		}
 		if( seen > kPatience )
@@ -497,6 +507,10 @@ struct Reading
 			}
 			if( colour )
 				cgltf_accessor_read_float( colour, k, v.colour, std::min< cgltf_size >( 4, cgltf_num_components( colour->type ) ) );//A file may call anything a colour.
+			for( float& u : v.uv )
+				u = std::isfinite( u ) ? u : 0.0f;
+			for( float& c3 : v.colour )
+				c3 = std::isfinite( c3 ) ? c3 : 0.0f;
 			if( skinned && joint && weight )
 			{
 				cgltf_uint j[ 4 ] = {};
@@ -611,10 +625,18 @@ struct Reading
 				t.node = int( c.target_node - data->nodes );
 				t.times.resize( in->count );
 				t.values.resize( need * wide );
+				bool rising = true;//A key is searched for by its time: every one has to be a number, and none before the last.
 				for( size_t j = 0; j < in->count; ++j )
+				{
 					cgltf_accessor_read_float( in, j, &t.times[ j ], 1 );
+					rising = rising && std::isfinite( t.times[ j ] ) && ( j == 0 || t.times[ j ] >= t.times[ j - 1 ] );
+				}
+				if( !rising )
+					continue;
 				for( size_t j = 0; j < need; ++j )
 					cgltf_accessor_read_float( out, j, &t.values[ j * wide ], wide );
+				for( float& v : t.values )
+					v = std::isfinite( v ) ? v : 0.0f;
 				dance.seconds = std::max( dance.seconds, t.times.back() );
 				dance.tracks.push_back( std::move( t ) );
 			}
@@ -1174,6 +1196,17 @@ void Sprinkle( Model& model )
 		if( !model.skins.empty() )
 			model.skins.push_back( model.skins[ 3 * t + nearest ] );
 	}
+	//They were made in the order of the surface, and with many copies only the first quarter or sixth is drawn: so they are
+	//put in an order in which any beginning is spread over all of it. Place j takes point j * 49443 % count, which is each
+	//point once, as the two numbers share no divisor. Every sixteenth place still takes a sixteenth point, for Tie().
+	const auto spread = [ & ]( auto& all ) {
+		const std::decay_t< decltype( all ) > made( all.begin() + corners, all.end() );//The points only, not the triangles.
+		for( size_t j = 0; j < size_t( count ); ++j )
+			all[ corners + j ] = made[ j * 49443 % count ];
+	};
+	spread( model.vertices );
+	if( !model.skins.empty() )
+		spread( model.skins );
 }
 
 /// Strings from point to point over the surface: every sixteenth point is tied to a few of its nearest ones.
@@ -1358,6 +1391,36 @@ void Reading::Finish()
 	for( size_t i = 0; i < model.joints.size(); ++i )
 		model.joints[ i ].stored = model.joints[ i ].stored * Inverse( stands[ i ] ) * back;
 }
+
+/// Whether `count` pieces of `size` bytes, `step` apart from `offset` on, lie within `room`. Divided, never multiplied: a file may
+/// name any number, and a product of it can come round to a small one.
+bool Within( cgltf_size room, cgltf_size offset, cgltf_size step, cgltf_size size, cgltf_size count )
+{
+	return count == 0 || ( step > 0 && offset <= room && size <= room - offset && count - 1 <= ( room - offset - size ) / step );
+}
+
+/// cgltf_validate adds and multiplies without looking for overflow, and reads with what comes of it. So this is asked first.
+bool Within( const cgltf_data* data )
+{
+	for( size_t i = 0; i < data->buffer_views_count; ++i )
+		if( const cgltf_buffer_view& v = data->buffer_views[ i ]; v.buffer && ( v.offset > v.buffer->size || v.size > v.buffer->size - v.offset ) )
+			return false;
+	for( size_t i = 0; i < data->accessors_count; ++i )
+	{
+		const cgltf_accessor& a = data->accessors[ i ];
+		if( a.buffer_view && !Within( a.buffer_view->size, a.offset, a.stride, 0, a.count ) )
+			return false;
+		if( !a.is_sparse )
+			continue;
+		const cgltf_accessor_sparse& s = a.sparse;
+		const cgltf_size index = cgltf_component_size( s.indices_component_type ), value = cgltf_calc_size( a.type, a.component_type );
+		//cgltf takes the values as far apart as the accessor's own, not close together.
+		if( s.count > a.count || index == 0 || value == 0 || !Within( s.indices_buffer_view->size, s.indices_byte_offset, index, index, s.count )
+			|| !Within( s.values_buffer_view->size, s.values_byte_offset, std::max( a.stride, value ), value, s.count ) )
+			return false;
+	}
+	return true;
+}
 }// namespace
 
 M4 operator*( const M4& a, const M4& b )
@@ -1472,14 +1535,15 @@ std::shared_ptr< Model > LoadModel( const std::string& path, bool forCrowd )
 	ReadBeside( options, path );
 	cgltf_data* data = nullptr;
 	Unpacked held;
-	if( cgltf_parse( &options, bytes.data(), bytes.size(), &data ) != cgltf_result_success )
+	const cgltf_result parsed = cgltf_parse( &options, bytes.data(), bytes.size(), &data );
+	const std::unique_ptr< cgltf_data, void ( * )( cgltf_data* ) > owned( data, cgltf_free );//Also when reading runs out of memory.
+	if( parsed != cgltf_result_success )
 		model->error = "is not a 3D file it can read (use .glb, .gltf, .fbx, .obj, .stl or .svg)";
 	else if( cgltf_load_buffers( &options, data, path.c_str() ) != cgltf_result_success )
 		model->error = "keeps its data in another file (a .bin) that is not beside it";
-	else if( cgltf_validate( data ) != cgltf_result_success || !Unpack( data, held ) )
+	else if( !Within( data ) || cgltf_validate( data ) != cgltf_result_success || !Unpack( data, held ) )
 		model->error = "is damaged";
 	else
 		Reading{ *model, data, forCrowd ? kCrowd : kPlenty, path }.Read();
-	cgltf_free( data );
 	return model;
 }

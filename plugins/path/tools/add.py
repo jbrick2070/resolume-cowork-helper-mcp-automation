@@ -35,9 +35,9 @@ rd=lambda n:open(R+n,encoding="utf-8",newline="").read()
 def wr(n,t): open(R+n,"w",encoding="utf-8",newline="").write(t)
 new=[x.split("|") for x in sys.argv[1:]]
 s=rd("PathSignal.cpp"); m=rd("PathModel.cpp")
-a=re.search(r"(Titles\(\).*?=\s*\{.*?)( \};)",s,re.S); s=s[:a.end(1)]+",\n			"+", ".join('"%s"'%n[1] for n in new)+s[a.end(1):]
+a=re.search(r"(Titles\(\).*?std::string >\{.*?)( \};)",s,re.S); s=s[:a.end(1)]+",\n			"+", ".join('"%s"'%n[1] for n in new)+s[a.end(1):]
 a=re.search(r"(others\[\] = \{.*?)( \};)",s,re.S); s=s[:a.end(1)]+",\n			"+", ".join("glsl::"+n[2] for n in new)+s[a.end(1):]
-t=re.findall(r'"([^"]+)"',re.search(r"Titles\(\).*?=\s*\{(.*?)\};",s,re.S).group(1)); o=re.findall(r"glsl::\w+",re.search(r"others\[\] = \{(.*?)\};",s,re.S).group(1)); assert len(t)==len(o)+15 and len(set(t))==len(t),(len(t),len(o))
+t=re.findall(r'"([^"]+)"',re.search(r"Titles\(\).*?std::string >\{(.*?)\};",s,re.S).group(1)); o=re.findall(r"glsl::\w+",re.search(r"others\[\] = \{(.*?)\};",s,re.S).group(1)); assert len(t)==len(o)+15 and len(set(t))==len(t),(len(t),len(o))
 i=m.index("struct Backdrop"); j=m.index("struct Scene"); b=m[i:j]
 for p,n,_ in new:
     assert '"%s", 5'%n not in b

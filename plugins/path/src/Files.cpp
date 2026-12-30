@@ -1,7 +1,9 @@
 #include "Files.h"
 #include "Outline.h"
+#include <string_view>
 #include <algorithm>
 #include <atomic>
+#include <exception>
 #include <filesystem>
 #include <fstream>
 #include <thread>
@@ -89,6 +91,24 @@ bool AskSystem( const unsigned char* data, size_t size, int most, Image& out )
 	return good;
 }
 #endif
+
+/// Half as wide and half as high, each point the middle of four. `from` may be what `image` holds now.
+void Halve( const unsigned char* from, Image& image )
+{
+	const int w = std::max( 1, image.width / 2 ), h = std::max( 1, image.height / 2 );
+	const size_t row = size_t( image.width ) * 4;
+	std::vector< unsigned char > half( size_t( w ) * h * 4 );
+	for( int y = 0; y < h; ++y )
+		for( int x = 0; x < w; ++x )
+			for( int k = 0; k < 4; ++k )
+			{
+				const size_t at = 2 * y * row + size_t( 8 ) * x + k, right = image.width > 1 ? 4 : 0, below = image.height > 1 ? row : 0;
+				half[ ( size_t( y ) * w + x ) * 4 + k ] = ( unsigned char )( ( from[ at ] + from[ at + right ] + from[ at + below ] + from[ at + below + right ] + 2 ) / 4 );
+			}
+	image.pixels.swap( half );
+	image.width = w;
+	image.height = h;
+}
 }// namespace
 
 Image ReadImage( const unsigned char* data, size_t size, int most )
@@ -97,14 +117,17 @@ Image ReadImage( const unsigned char* data, size_t size, int most )
 	int channels = 0;
 	if( size < 0x7fffffff && stbi_info_from_memory( data, int( size ), &out.width, &out.height, &channels ) && out.width <= 4 * most && out.height <= 4 * most )
 	{
-		stbi_uc* pixels = stbi_load_from_memory( data, int( size ), &out.width, &out.height, &channels, 4 );
+		const std::unique_ptr< stbi_uc, void ( * )( void* ) > pixels( stbi_load_from_memory( data, int( size ), &out.width, &out.height, &channels, 4 ), stbi_image_free );
 		if( !pixels )
 		{
 			out.error = "is damaged";
 			return out;
 		}
-		out.pixels.assign( pixels, pixels + size_t( out.width ) * out.height * 4 );
-		stbi_image_free( pixels );
+		//A picture that is too large is halved straight from there: all of it is not copied first.
+		if( out.width > most || out.height > most )
+			Halve( pixels.get(), out );
+		else
+			out.pixels.assign( pixels.get(), pixels.get() + size_t( out.width ) * out.height * 4 );
 	}
 	else if( size >= 0x7fffffff || size == 0 || !AskSystem( data, size, most, out ) )
 	{
@@ -113,21 +136,7 @@ Image ReadImage( const unsigned char* data, size_t size, int most )
 		return out;
 	}
 	while( out.width > most || out.height > most )
-	{
-		const int w = std::max( 1, out.width / 2 ), h = std::max( 1, out.height / 2 );
-		const size_t row = size_t( out.width ) * 4;
-		std::vector< unsigned char > half( size_t( w ) * h * 4 );
-		for( int y = 0; y < h; ++y )
-			for( int x = 0; x < w; ++x )
-				for( int k = 0; k < 4; ++k )
-				{
-					const size_t at = 2 * y * row + size_t( 8 ) * x + k, right = out.width > 1 ? 4 : 0, below = out.height > 1 ? row : 0;
-					half[ ( size_t( y ) * w + x ) * 4 + k ] = ( unsigned char )( ( out.pixels[ at ] + out.pixels[ at + right ] + out.pixels[ at + below ] + out.pixels[ at + below + right ] + 2 ) / 4 );
-				}
-		out.pixels.swap( half );
-		out.width = w;
-		out.height = h;
-	}
+		Halve( out.pixels.data(), out );
 	return out;
 }
 
@@ -180,21 +189,23 @@ struct Question
 	std::wstring drive;
 	HMODULE self = nullptr;
 	std::atomic< bool > yes = false;
+	std::filesystem::file_time_type when{};///< When it was saved last. Written before `yes`.
 	bool answered = false;///< Under silentLock.
 };
-#ifdef _WIN32
-std::mutex silentLock;
-std::map< std::wstring, bool > silent;///< Drives that did not answer in time. True while somebody asks them.
-#else
 std::mutex& silentLock = *new std::mutex;//Never taken apart, see Reader.
-std::map< std::wstring, bool >& silent = *new std::map< std::wstring, bool >;
-#endif
+std::map< std::wstring, bool >& silent = *new std::map< std::wstring, bool >;///< Drives that did not answer in time. True while somebody asks them.
 
 /// The drive a file is on, and whether it is on the network.
 std::pair< std::wstring, bool > DriveOf( const fs::path& file )
 {
 #ifdef _WIN32
-	const std::wstring drive = file.root_name().wstring();
+	//PathOf() puts \\?\ in front of a very long name. That does not make its drive one of the network.
+	std::wstring asked = file.wstring();
+	if( asked.compare( 0, 8, L"\\\\?\\UNC\\" ) == 0 )
+		asked.erase( 2, 6 );
+	else if( asked.compare( 0, 4, L"\\\\?\\" ) == 0 )
+		asked.erase( 0, 4 );
+	const std::wstring drive = fs::path( asked ).root_name().wstring();
 	return { drive, drive.size() > 2 && drive != L"\\\\?" ? true : drive.size() == 2 && GetDriveTypeW( ( drive + L"\\" ).c_str() ) == DRIVE_REMOTE };
 #else
 	//The list as the system remembers it: to ask the drive itself could take as long as asking for the file.
@@ -222,7 +233,10 @@ DWORD WINAPI Ask( void* p )
 		Question& q = **held;
 		self = q.self;
 		std::error_code failed;
-		q.yes = fs::is_regular_file( q.file, failed );
+		const bool there = fs::is_regular_file( q.file, failed );
+		if( there )//Asked here as well: a drive that falls silent must not hold up whoever wants the time.
+			q.when = fs::last_write_time( q.file, failed );
+		q.yes = there;
 		std::lock_guard< std::mutex > hold( silentLock );
 		q.answered = true;
 		if( q.yes )
@@ -234,14 +248,20 @@ DWORD WINAPI Ask( void* p )
 		FreeLibraryAndExitThread( self, 0 );
 	return 0;
 }
-}// namespace
 
-bool IsThere( const fs::path& file )
+/// Whether there is such a file and, when `when` is asked for, the time it was saved.
+bool Find( const fs::path& file, fs::file_time_type* when )
 {
 	std::error_code failed;
 	const auto [ drive, remote ] = DriveOf( file );
 	if( !remote )
-		return fs::is_regular_file( file, failed );
+	{
+		if( !fs::is_regular_file( file, failed ) )
+			return false;
+		if( when )
+			*when = fs::last_write_time( file, failed );
+		return true;
+	}
 	bool wait = true;
 	{
 		std::lock_guard< std::mutex > hold( silentLock );
@@ -253,9 +273,9 @@ bool IsThere( const fs::path& file )
 	}
 	const auto question = std::make_shared< Question >();
 	question->file = file, question->drive = drive;
-	GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast< LPCWSTR >( &Ask ), &question->self );
 	auto* const held = new std::shared_ptr< Question >( question );
-	const HANDLE thread = CreateThread( nullptr, 0, &Ask, held, 0, nullptr );
+	const HANDLE thread = GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast< LPCWSTR >( &Ask ), &question->self )
+		? CreateThread( nullptr, 0, &Ask, held, 0, nullptr ) : nullptr;
 	if( !thread )
 	{
 		delete held;
@@ -274,7 +294,17 @@ bool IsThere( const fs::path& file )
 		if( !question->answered )//It may have come just now.
 			silent[ drive ] = true;
 	}
-	return answered && question->yes;
+	if( !answered || !question->yes )
+		return false;
+	if( when )
+		*when = question->when;
+	return true;
+}
+}// namespace
+
+bool IsThere( const fs::path& file )
+{
+	return Find( file, nullptr );
 }
 
 namespace
@@ -398,13 +428,18 @@ std::string FindFile( const std::string& path, const wchar_t* folder, const wcha
 	{
 		fs::path only = given.filename();
 #ifndef _WIN32
-		//A show from Windows names its files with that system's strokes.
-		if( path.size() > 2 && ( path[ 1 ] == ':' || path.compare( 0, 2, "\\\\" ) == 0 ) )
-			only = PathOf( path.substr( path.find_last_of( "\\/:" ) + 1 ) );
+		//A show from Windows names its files with that system's strokes, with a drive or without. A name here may have one in
+		//it: a file of just that name comes first.
+		const bool drive = path.size() > 2 && path[ 1 ] == ':';
+		if( ( drive || path.find( '\\' ) != std::string::npos ) && !fs::is_regular_file( beside / only, ignored ) )
+			only = PathOf( path.substr( path.find_last_of( drive ? "\\/:" : "\\/" ) + 1 ) );
 #endif
 		if( !only.empty() && fs::is_regular_file( beside / only, ignored ) )
 			return ( beside / only ).u8string();
-		const std::string inside = kInside + only.stem().u8string();
+		std::string stem = only.stem().u8string();
+		for( char& c : stem )//The built-in ones are all in small letters, and only Windows finds them in any.
+			c = c >= 'A' && c <= 'Z' ? char( c - 'A' + 'a' ) : c;
+		const std::string inside = kInside + stem;
 		return FileSize( inside ) ? inside : "";
 	}
 	std::vector< fs::path > all;
@@ -426,11 +461,11 @@ std::vector< fs::directory_entry > Entries( const fs::path& folder )
 
 namespace
 {
-const std::string kCrowd = "crowd:";
+constexpr std::string_view kCrowd = "crowd:";//Nothing that is taken apart when Resolume ends: a thread may still be reading.
 }
 std::string ForCrowd( const std::string& path )
 {
-	return kCrowd + path;
+	return std::string( kCrowd ) + path;
 }
 bool IsForCrowd( const std::string& name )
 {
@@ -443,14 +478,14 @@ std::string FileOf( const std::string& name )
 
 std::string Stamp( const std::string& name )
 {
-	std::error_code ignored;
 	const std::string path = FileOf( name );
 	if( IsMade( path ) )
 		return {};
 	if( IsInside( path ) )//The size will do: another one comes with another plugin.
 		return "|" + std::to_string( FileSize( path ) );
-	const fs::path file = PathOf( path );
-	return "|" + std::to_string( path.empty() || !IsThere( file ) ? 0 : static_cast< long long >( fs::last_write_time( file, ignored ).time_since_epoch().count() ) );
+	fs::file_time_type when{};
+	const bool there = !path.empty() && Find( PathOf( path ), &when );
+	return "|" + std::to_string( there ? static_cast< long long >( when.time_since_epoch().count() ) : 0 );
 }
 
 thread_local bool inNoHurry = false;
@@ -459,20 +494,38 @@ void Share( size_t count, const std::function< void( size_t, size_t ) >& work )
 {
 	const size_t hands = inNoHurry || count < 2000 ? 1 : std::min< size_t >( 6, std::max( 1u, std::thread::hardware_concurrency() / 2 ) );
 	std::vector< std::thread > others;
+	others.reserve( hands - 1 );//Before the first thread: from then on nothing may leave before all are back.
+	std::mutex lock;
+	std::exception_ptr first;
+	//An exception that leaves a thread, or that leaves here while others run, ends Resolume. It is kept for the caller.
+	const auto part = [ & ]( size_t a, size_t b ) {
+		try
+		{
+			work( a, b );
+		}
+		catch( ... )
+		{
+			std::lock_guard< std::mutex > hold( lock );
+			if( !first )
+				first = std::current_exception();
+		}
+	};
 	size_t from = 0;
 	for( size_t i = 1; i < hands; ++i, from += count / hands )
 		try
 		{
 			others.emplace_back( [ & ]( size_t a, size_t b ) {
 				SetThreadPriority( GetCurrentThread(), THREAD_PRIORITY_BELOW_NORMAL );
-				work( a, b );
+				part( a, b );
 			}, from, from + count / hands );
 		}
-		catch( const std::system_error& )//No more threads: this one does the rest.
+		catch( ... )//No more threads, or no room for one: this one does the rest.
 		{
 			break;
 		}
-	work( from, count );
+	part( from, count );
 	for( std::thread& other : others )
 		other.join();
+	if( first )
+		std::rethrow_exception( first );
 }

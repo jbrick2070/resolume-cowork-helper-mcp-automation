@@ -57,6 +57,7 @@ public:
 	}
 	FFResult DeInitGL() override
 	{
+		Leaving();
 		for( Stage& s : stages )
 			if( s.ready )
 				s.plugin->DeInitGL();
@@ -185,8 +186,23 @@ protected:
 			ProcessOpenGLStruct gl = { s.generator ? 0u : 1u, pictures, last ? frame->HostFBO : input.Write() };
 			s.plugin->Resize( last ? &currentViewport : &inside );
 			s.plugin->SetTime( hostTime );
-			s.plugin->ProcessOpenGL( &gl );
-			if( !last )
+			const FFResult drawn = s.plugin->ProcessOpenGL( &gl );
+			if( last )
+			{
+				//A generator that has not drawn leaves the host's picture as it was: it is made black.
+				if( s.generator && !s.plugin->Drawing() )
+				{
+					ToHost();
+					const GLfloat black[ 4 ] = { 0, 0, 0, 1 };
+					glClearBufferfv( GL_COLOR, 0, black );
+				}
+				continue;
+			}
+			//A generator that is still compiling has drawn nothing: the stages after it get black, not what lies in the buffer.
+			//An effect passes its input on meanwhile.
+			if( s.generator && !s.plugin->Drawing() )
+				Blank();
+			else if( drawn == FF_SUCCESS )
 				input.Swap();
 		}
 		if( chain.empty() )

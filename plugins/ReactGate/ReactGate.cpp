@@ -140,7 +140,7 @@ void main()
 	vec3 graded = sepia * wNitrate + silver * wSilver + super8 * wSuper8;
 
 	//--- Flicker: smooth-noise luminance wobble plus a pulsing radial falloff. ---
-	float flick = 1.0 + Flicker * 0.25 * ( vnoise1( Time * 11.0 ) * 2.0 - 1.0 );
+	float flick = 1.0 + Flicker * 0.25 * ( vnoise1( Time * 6.0 ) * 2.0 - 1.0 );
 	float vigBase = 0.85 * wNitrate + 0.55 * wSilver + 0.35 * wSuper8;
 	float pulse = sin( Time * 5.3 ) * 0.5 + 0.5;
 	float vigAmt = vigBase * ( 1.0 + Flicker * 0.20 * ( pulse - 0.5 ) );
@@ -204,7 +204,7 @@ void main()
 
 ReactGate::ReactGate() :
 	weave( 0.3f ), judder( 0.25f ), dust( 0.35f ), flicker( 0.4f ), era( 0.0f ), grain( 0.3f ), mixAmount( 1.0f ),
-	lastHostTime( 0.0 ), localTime( 0.0 )
+	lastHostTime( -1.0 ), localTime( 0.0 )
 {
 	SetMinInputs( 1 );
 	SetMaxInputs( 1 );
@@ -253,11 +253,19 @@ FFResult ReactGate::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 
 	//Advance the plugin clock: prefer host-provided time (SetTime), fall back to a 60 fps step.
 	double delta = hostTime - lastHostTime;
-	if( delta <= 0.0 || delta > 0.5 )
+	if( delta > 0.25 )//Resolume counts in thousandths of a second, other hosts in seconds.
+		delta *= 0.001;
+	if( !( lastHostTime >= 0.0 && delta > 0.0 && delta <= 0.25 ) )//The first picture, and a time that is not a number.
 		delta = 1.0 / 60.0;
 	localTime += delta;
-	lastHostTime = hostTime;
+	if( std::isfinite( hostTime ) )
+		lastHostTime = hostTime;
 	float shaderTime = static_cast< float >( fmod( localTime, 86400.0 ) );
+
+	since += static_cast< float >( delta );
+	drawnFlicker.To( flicker, delta, since );
+	drawnEra.Step( era, delta, since );
+	drawnMix.To( mixAmount, delta, since );
 
 	//FFGL requires us to leave the context in a default state on return.
 	ScopedShaderBinding shaderBinding( shader.GetGLID() );
@@ -273,10 +281,10 @@ FFResult ReactGate::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 	shader.Set( "Weave", weave );
 	shader.Set( "Judder", judder );
 	shader.Set( "Dust", dust );
-	shader.Set( "Flicker", flicker );
-	shader.Set( "Era", era );
+	shader.Set( "Flicker", drawnFlicker.now );
+	shader.Set( "Era", drawnEra.now );
 	shader.Set( "Grain", grain );
-	shader.Set( "MixVal", mixAmount );
+	shader.Set( "MixVal", drawnMix.now );
 
 	quad.Draw();
 
@@ -297,6 +305,11 @@ FFResult ReactGate::DeInitGL()
 
 FFResult ReactGate::SetFloatParameter( unsigned int dwIndex, float value )
 {
+	//A value that is not a number would stay in what is added up over time, and in the drawn knobs, for good.
+	if( !std::isfinite( value ) )
+		return FF_FAIL;
+	value = ( value < 0.0f ) ? 0.0f : ( ( value > 1.0f ) ? 1.0f : value );
+
 	switch( dwIndex )
 	{
 	case PT_WEAVE:

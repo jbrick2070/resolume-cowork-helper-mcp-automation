@@ -26,8 +26,8 @@ void main()
 {
 	readClock();
 	float wide = 0.5 * Size.x / Size.y, px = 1.0 / Size.y;
-	vec2 p = ( uv - 0.5 ) * vec2( Size.x / Size.y, 1.0 ), b = vec2( wide - 0.095, 0.405 );
-	float r = min( 0.17, 0.8 * min( b.x, b.y ) ), gone = party ? 0.0 : 60.0 - mod( Left, 60.0 );//how many seconds of this minute are over
+	vec2 p = ( uv - 0.5 ) * vec2( Size.x / Size.y, 1.0 ), b = vec2( wide - 0.095 * min( 1.0, wide / 0.22 ), 0.405 );//Narrow and upright: less margin.
+	float r = min( 0.17, 0.8 * min( b.x, b.y ) ), gone = party ? 0.0 : 60.0 - Minute;//how many seconds of this minute are over
 	if( !party && gone >= 60.0 )
 		gone = 0.0;
 	//Felt.
@@ -93,7 +93,7 @@ void main()
 	col = col * ( 1.0 - shade ) + glow * ( 1.0 - 0.6 * shade );
 	col = mix( col, over, cover );
 	//The figures are inlaid in the table: ivory with a dark edge.
-	float d = clockAt( p, b - vec2( 0.125, 0.115 ) ), strike = lastMinute || party ? exp( -5.0 * tick ) : 0.0;
+	float d = clockAt( p, vec2( max( b.x - 0.125, 0.215 * wide ), b.y - 0.115 ) ), strike = lastMinute || party ? exp( -5.0 * tick ) : 0.0;
 	col = mix( col, col * 0.18, smoothstep( 0.022, 0.0, d - 0.004 ) );
 	vec3 ink = party ? 0.45 + 0.55 * seaOf( 0.5 * p.x - 0.1 * Time ) : mix( vec3( 0.86, 0.80, 0.66 ), vec3( 1.0, 0.62, 0.22 ), strike );
 	ink *= ( 0.62 + 0.25 * rough( vec2( p.x * 40.0, p.y * 9.0 ), 3 ) ) * ( 0.95 + 0.7 * strike + 0.20 * Bass );

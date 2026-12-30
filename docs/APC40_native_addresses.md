@@ -1,7 +1,7 @@
 # APC40 mkII — Native MIDI Address Reference (every surface)
 
 Complete decode of every control on the APC40 mkII. **Rig-confirmed** entries were decoded
-from `beta/controllers/APC 40 MK II - React v4.4.xml` (86 mapped controls);
+from `beta/controllers/APC 40 MK II - React v4.4.xml`;
 the rest are filled from the official
 **Akai APC40 Mk2 Communications Protocol v1.2**. Companion diagram: `APC40_native_addresses.svg`.
 
@@ -60,7 +60,7 @@ Eight physical copies of each, one per track column; only the channel differs.
 |---|---|---|---|
 | Track Control knobs 1-8 (top) | CC48-55 | ch1 | absolute |
 | Device Control knobs 1-8 (right) | CC16-23 | ch1 (ch=track in Mode 0) | absolute |
-| Cue Level | CC47 | ch1 | absolute |
+| Cue Level | CC47 | ch1 | **relative** (1-63 = +, 127-64 = -) |
 | Tempo knob | CC13 | ch1 | **relative** (1-63 = +, 127-64 = -) |
 | Track faders 1-8 | CC7 | ch1-8 | one per track, channel = track |
 | Master fader | CC14 | ch1 | absolute |
@@ -68,10 +68,12 @@ Eight physical copies of each, one per track column; only the channel differs.
 | Footswitch | CC64 | ch1 | 0x7F down / 0x00 up |
 
 ## Your preset's re-mappings (rig-confirmed, for reference)
-- Grid n8-39 -> clip connect (layers 1-4 x cols 1-8); n1-5 -> comp FX bypass; n7 -> comp bypass (blackout).
+- Grid n8-39 -> clip connect (layers 1-4 x cols 1-8). n0 -> bypass the Bloom on layer 4; n1-5 -> composition
+  effect bypass; n6 -> reset effects; n7 -> composition bypass.
 - n48 ch1-4 -> layer bypass; n49 ch1-4 -> layer solo; n51 ch1-8 -> column connect; n52 ch1-4 -> layer clear.
-- n81 -> disconnect all; n86 -> select next deck; n91 -> resync; n96/n97 -> next/prev column; n99 -> tap tempo.
-- CC7 ch1-4 -> layer opacity; CC14 -> master; CC15 -> crossfader; CC47 -> selected-clip position;
-  CC48-55 -> selected-clip dashboard link 1-8; CC16-23 (17-22 used) -> effect params.
+- n81 and n92 -> disconnect all; n86 -> next deck; n90 -> tempo resync; n91 -> column 1; n93 (Record) -> blackout;
+  n94/n95 -> next/previous column; n96/n97 -> next/previous deck; n99 -> tap tempo.
+- CC7 ch1-4 -> layer opacity; CC14 -> master; CC15 -> crossfader; CC13 -> FFT input gain; CC47 -> composition speed;
+  CC48-55 -> selected-clip dashboard link 1-8; CC16-23 -> effect params; CC64 (footswitch) -> blackout.
 
 Source: Akai APC40 Mk2 Communications Protocol v1.2 (2015-01-19) + decoded React v4.4 preset.

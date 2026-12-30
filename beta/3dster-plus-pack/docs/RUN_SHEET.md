@@ -6,7 +6,7 @@
 2. **Plugins.** Copy `3Dster.dll` and `3DsterFX.dll` from `plugins/path/bin` into `Documents/Resolume Avenue/Extra Effects` and restart Avenue. Without them the picture is missing. They are for 64-bit Windows only. If the `Extra Effects` folder is missing, create it.
 3. **Audio in.** Preferences > Audio: choose the input your music comes in on: line-in, microphone or a virtual cable such as VB-Audio. The composition listens to it through the external FFT; without an input nothing follows the music.
 4. **Controller.** Preferences > MIDI: `APC40 mkII` as input AND output (the output lights the pads).
-5. Open the composition. It selects its own MIDI preset.
+5. Open the composition. With an APC40, choose the preset once: Shortcuts > Edit MIDI, then `APC 40 MK II - 3Dster Plus Pack`. The show leaves the control file you use alone, so nobody loses their own.
 6. All eight faders up, the CROSSFADER in the centre.
 
 ## Opening

@@ -7,6 +7,7 @@ the bible and the build manifest so they cannot drift from the files.
 import json
 import os
 
+from . import instrument as INST
 from .pack import safe_name
 
 
@@ -88,10 +89,14 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
     A("## How it plays")
     A("")
     A("* **Decks are worlds.** LEFT / RIGHT walk the %s deck tabs." % nword)
+    # A row the pack keeps out of the column trigger (bible "ignore_column") is not fired by a scene; the SCOPE never is.
+    left = [INST.LAYER_ROLES[n - 1] for n in sorted(set(bible.get("ignore_column") or []) - {INST.SCOPE_LAYER})]
+    fired = "seven layers at once" if not left else "%s layers at once (%s and SCOPE are left alone)" % (
+        {6: "six", 5: "five", 4: "four", 3: "three"}.get(7 - len(left), str(7 - len(left))), ", ".join(left))
     A("* **Columns are scenes.** Scene Launch 1-5 fire scenes 1-5; UP / "
-      "DOWN walk all eight. A scene fires seven layers at once, "
+      "DOWN walk all eight. A scene fires %s, "
       "composed as one picture; the SCOPE starts with PLAY or SHIFT and "
-      "then keeps running.")
+      "then keeps running." % fired)
     A("* **Pads are the five playable layers.** Bottom row = BED, then BODY, "
       "FIGURE, LIGHT, TEXT. Mix any pad with any other; AURA and GRAIN "
       "only change with a scene.")
@@ -147,7 +152,9 @@ def write_docs(out_dir, bible, manifest, extra_notes=None):
               "virtual cable such as VB-Audio. The composition listens to it through the external FFT; without an input "
               "nothing follows the music.",
               "**Controller.** Preferences > MIDI: `APC40 mkII` as input AND output (the output lights the pads).",
-              "Open the composition. It selects its own MIDI preset.",
+              "Open the composition. It selects its own MIDI preset." if bible.get("selects_preset", True) else
+              "Open the composition. With an APC40, choose the preset once: Shortcuts > Edit MIDI, then `%s`. The show leaves the control "
+              "file you use alone, so nobody loses their own." % preset,
               "All eight faders up. The CROSSFADER does nothing in this pack." if free else
               "All eight faders up, the CROSSFADER in the centre."]
     for i, step in enumerate(steps, start=1):

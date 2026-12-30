@@ -34,8 +34,9 @@ const unsigned int kInks[][ 5 ] = {
 };
 // A deck of clips would otherwise keep every target it ever drew: about 33 MB each at 1080p.
 const std::chrono::seconds kIdle( 10 );
-std::mutex liveLock;
-std::vector< PathPlugin* > live;
+//These and all others like them are never taken apart: when Resolume ends, one of its threads may still be in here.
+std::mutex& liveLock = *new std::mutex;
+std::vector< PathPlugin* >& live = *new std::vector< PathPlugin* >;
 
 const int kInkCount = sizeof( kInks ) / sizeof( kInks[ 0 ] );
 
@@ -152,9 +153,9 @@ private:
 	static inline thread_local std::chrono::steady_clock::duration spent;
 };
 
-std::mutex programLock;
-std::map< std::pair< void*, std::string >, std::weak_ptr< PathPlugin::Shader::Program > > programCache;
-std::vector< std::shared_ptr< PathPlugin::Shader::Program > > leaving;///< Nobody wants them any more, but the driver is still compiling.
+std::mutex& programLock = *new std::mutex;
+auto& programCache = *new std::map< std::pair< void*, std::string >, std::weak_ptr< PathPlugin::Shader::Program > >;
+auto& leaving = *new std::vector< std::shared_ptr< PathPlugin::Shader::Program > >;///< Nobody wants them any more, but the driver is still compiling.
 std::atomic< bool > anyLeaving = false;
 }// namespace
 
@@ -273,7 +274,7 @@ void Keep( const std::shared_ptr< PathPlugin::Shader::Program >& program, void* 
 /// until it is finished, and whoever asks for the same shader meanwhile gets it back.
 void PathPlugin::Shader::Release()
 {
-	if( program && program.use_count() == 1 && program->started && !program->settled && program->context == wglGetCurrentContext() )
+	if( program && program->context == wglGetCurrentContext() && program.use_count() == 1 && program->started && !program->settled )
 	{
 		std::lock_guard< std::mutex > hold( programLock );
 		leaving.push_back( std::move( program ) );
@@ -447,7 +448,7 @@ void PathPlugin::FreeIdle()
 	std::lock_guard< std::mutex > hold( liveLock );
 	drawn = std::chrono::steady_clock::now();
 	for( PathPlugin* p : live )
-		if( p->home == home && p->width > 0 && drawn - p->drawn > kIdle )
+		if( !p->going && p->home == home && p->width > 0 && drawn - p->drawn > kIdle )
 		{
 			p->Free();
 			p->width = p->height = 0;//It allocates again if it is ever drawn again.
@@ -459,6 +460,7 @@ FFResult PathPlugin::InitGL( const FFGLViewportStruct* vp )
 	{
 		std::lock_guard< std::mutex > hold( liveLock );
 		home = wglGetCurrentContext();
+		going = false;
 	}
 	settled = broken = false;
 	if( !quad.Initialise() || !Compile() || ( Settled() && broken ) )
@@ -502,8 +504,16 @@ void PathPlugin::Pass()
 	glDeleteFramebuffers( 1, &from );
 }
 
+/// Another clip may be freeing the textures of this one right now, because it was not drawn for a while. This waits until it is done.
+void PathPlugin::Leaving()
+{
+	std::lock_guard< std::mutex > hold( liveLock );
+	going = true;
+}
+
 FFResult PathPlugin::DeInitGL()
 {
+	Leaving();
 	//Avenue draws a new plugin's preview in a second GL context and cleans up from its main one. Framebuffers and
 	//vertex arrays are numbered per context, so deleting ours there would delete Avenue's own and flatten its whole
 	//picture until a restart. Leaving a 320x240 preview behind, once per install, is the lesser evil.
@@ -646,6 +656,12 @@ FFResult PathPlugin::ProcessOpenGL( ProcessOpenGLStruct* gl )
 	glCullFace( cull );
 	glUseProgram( 0 );
 	return FF_SUCCESS;
+}
+
+FFResult PathPlugin::SetTime( double time )
+{
+	//A time that is no number would stay in the clock, and in all that is counted from it, for good.
+	return std::isfinite( time ) ? CFFGLPlugin::SetTime( time ) : FF_FAIL;
 }
 
 /// The time since the last frame.

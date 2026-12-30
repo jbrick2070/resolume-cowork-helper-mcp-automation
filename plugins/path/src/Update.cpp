@@ -1,5 +1,6 @@
 #include "Update.h"
 #include "Files.h"
+#include <algorithm>
 #include <array>
 #include <atomic>
 #include <cctype>
@@ -7,6 +8,7 @@
 #include <cstdlib>
 #include <ctime>
 #include <fstream>
+#include <vector>
 #ifdef _WIN32
 #include <shellapi.h>
 #include <winhttp.h>
@@ -29,6 +31,12 @@ namespace
 #define DSTER_ASK "/repos/jbrick2070/resolume-cowork-helper-mcp-automation/releases?per_page=100"
 #define DSTER_PAGE "https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/"
 const char kTag[] = "3dster-";
+//How the file for this system ends. A release counts only once that is there: the two are not always uploaded together.
+#ifdef _WIN32
+const char kEnding[] = "-setup.exe";
+#else
+const char kEnding[] = "-mac.dmg";
+#endif
 const int64_t kDay = 24 * 60 * 60, kHour = 60 * 60;
 const size_t kMostAnswer = size_t( 4 ) << 20;
 const int kPatience = 5;///< Seconds, for all of it.
@@ -43,6 +51,7 @@ struct State
 {
 	std::mutex lock;///< Held only to copy.
 	std::string latest;
+	std::string heard;///< An answer that could not be written: kept for this run.
 	bool on = true;
 	bool unsaved = false;///< The hand has switched, and the disk does not know yet.
 	fs::file_time_type when;///< When it did.
@@ -236,19 +245,20 @@ struct Turn
 	}
 #else
 	int mine = -1;
+	bool held = false;
 	explicit Turn( const fs::path& file )
 	{
 		std::error_code problem;
 		fs::create_directories( file.parent_path(), problem );
 		mine = open( ( file.parent_path() / "updates.lock" ).c_str(), O_CREAT | O_RDWR | O_CLOEXEC, 0644 );
-		for( int i = 0; mine >= 0 && flock( mine, LOCK_EX | LOCK_NB ) != 0 && i < 100; ++i )
+		for( int i = 0; mine >= 0 && !( held = flock( mine, LOCK_EX | LOCK_NB ) == 0 ) && i < 100; ++i )
 			usleep( 50000 );
 	}
 	void End()
 	{
 		if( mine >= 0 )
 			close( mine );
-		mine = -1;
+		mine = -1, held = false;
 	}
 #endif
 	~Turn() { End(); }
@@ -256,10 +266,12 @@ struct Turn
 	Turn& operator=( const Turn& ) = delete;
 };
 
-void Show( bool on, const std::string& latest )
+void Show( bool on, std::string latest )
 {
 	State& s = Mine();
 	std::lock_guard< std::mutex > hold( s.lock );
+	if( update::IsNewer( s.heard, latest.empty() ? "0.0.0" : latest ) )
+		latest = s.heard;
 	if( s.unsaved || s.alone )//The hand was faster than the disk.
 		on = s.on;
 	if( s.on != on || s.latest != latest )
@@ -305,7 +317,11 @@ void Save( const fs::path& file )
 	else
 	{
 		fs::create_directories( file.parent_path(), problem );
+		std::error_code none, ignored;
+		const auto before = fs::last_write_time( OffPlace( file ), none );
 		std::ofstream( OffPlace( file ) ) << "3Dster does not ask for updates while this file is here.\n";
+		//It bears the time of the hand, not of the writing: a hand that switched on while this was written is the later one.
+		fs::last_write_time( OffPlace( file ), !none && before > when ? before : when, ignored );
 	}
 	const bool there = fs::exists( OffPlace( file ), problem ), taken = !problem && there == !on;
 	std::lock_guard< std::mutex > hold( s.lock );
@@ -327,6 +343,8 @@ void Work()
 	if( file.empty() )
 		return;
 	Turn turn( file );
+	if( !turn.held )//Without the lock nothing: the next look, in a minute, tries again.
+		return;
 	Save( file );
 	Known now = Read( file );
 	Show( !IsOff( file ), now.latest );
@@ -334,8 +352,9 @@ void Work()
 	if( !May( file ) || ( time >= now.asked && time - now.asked < kDay ) )
 		return;
 	//First it says that it has asked: another program, or the other plugin, then does not ask as well. If that cannot be
-	//written, it does not ask at all, or it would ask every minute.
-	now.asked = time;
+	//written, it does not ask at all, or it would ask every minute. It says so for an hour only: the day is for an answer that
+	//could be read, also when Resolume ends before one comes.
+	now.asked = time - kDay + kHour;
 	if( !Write( file, now ) || !May( file ) )
 		return;
 #ifndef _WIN32
@@ -345,13 +364,40 @@ void Work()
 #endif
 	turn.End();
 	int status = 0;
-	const std::string latest = update::Newest( Ask( status ) );
+	const std::string answer = Ask( status );
+	const std::optional< std::string > found = update::Newest( answer, kEnding );
+	const bool good = status == 200 && found;//No answer, half of one and a refusal are all asked again.
+	if( good )
+	{
+		now.asked = time;
+		if( !found->empty() )
+			now.latest = *found;
+	}
 	Turn again( file );
-	if( status == 0 )
-		now.asked = time - kDay + kHour;
-	else if( !latest.empty() )
-		now.latest = latest;
-	Write( file, now );
+	if( !again.held )
+	{
+		if( good && !found->empty() )
+		{
+			State& s = Mine();
+			std::lock_guard< std::mutex > hold( s.lock );
+			s.heard = s.latest = *found;
+			++s.changes;
+		}
+		return;
+	}
+	if( good && Write( file, now ) )
+	{
+		State& s = Mine();
+		std::lock_guard< std::mutex > hold( s.lock );
+		s.heard.clear();
+	}
+	else if( good && !found->empty() )//It could not be written: kept for this run, as without the lock.
+	{
+		State& s = Mine();
+		std::lock_guard< std::mutex > hold( s.lock );
+		s.heard = s.latest = *found;
+		++s.changes;
+	}
 	Save( file );
 	Show( !IsOff( file ), now.latest );
 }
@@ -392,6 +438,41 @@ DWORD WINAPI Run( void* self )
 	return 0;
 }
 
+/// Only puts the choice on the disk: the other thread may be waiting for the network just now.
+DWORD WINAPI Keep( void* self )
+{
+	try
+	{
+		const fs::path file = Place();
+		if( !file.empty() )
+		{
+			Turn turn( file );
+			if( turn.held )
+				Save( file );
+		}
+	}
+	catch( ... )
+	{
+	}
+	if( self )
+		FreeLibraryAndExitThread( static_cast< HMODULE >( self ), 0 );
+	return 0;
+}
+
+/// A thread that holds the plugin in memory while it runs. False: there is none.
+bool Start( DWORD( WINAPI* work )( void* ) )
+{
+	HMODULE self = nullptr;
+	if( !GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast< LPCWSTR >( work ), &self ) )
+		return false;//Nothing would keep the plugin in memory under the thread.
+	const HANDLE thread = CreateThread( nullptr, 0, work, self, 0, nullptr );
+	if( thread )
+		return CloseHandle( thread ), true;
+	if( self )
+		FreeLibrary( self );
+	return false;
+}
+
 void Soon()
 {
 	State& s = Mine();
@@ -399,18 +480,8 @@ void Soon()
 	if( s.busy.exchange( true ) )
 		return;
 	s.looked = Steady();
-	HMODULE self = nullptr;
-	if( !GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast< LPCWSTR >( &Run ), &self ) )
-	{
-		s.busy = false;//Nothing would keep the plugin in memory under the thread.
-		return;
-	}
-	const HANDLE thread = CreateThread( nullptr, 0, &Run, self, 0, nullptr );
-	if( thread )
-		return CloseHandle( thread ), void();
-	s.busy = false;
-	if( self )
-		FreeLibrary( self );
+	if( !Start( &Run ) )
+		s.busy = false;
 }
 }// namespace
 
@@ -438,7 +509,10 @@ void update::Switch( bool on )
 		++s.changes;
 	}
 	if( !Silent() )
+	{
+		Start( &Keep );//At once, however long the network takes.
 		Soon();
+	}
 }
 
 std::string update::Newer()
@@ -463,17 +537,21 @@ bool update::IsNewer( const std::string& version, const std::string& than )
 	return Numbers( version, a ) && Numbers( than, b ) && a > b;
 }
 
-std::string update::Newest( const std::string& answer )
+std::optional< std::string > update::Newest( const std::string& answer, const std::string& ending )
 {
-	//A list of releases. Only what stands directly in one of them counts, so nothing in its notes or files can pass for a name.
-	std::string best, word, key, tag;
-	int depth = 0;
-	bool open = false, wanted = false;
+	//A list of releases. Only what stands directly in one of them counts, and of its files only what stands directly in one of
+	//its assets, so nothing in notes or file names can pass for a version.
+	std::string best, word, key, field, tag, name, state, open;///< open: the brackets we are inside.
+	std::vector< std::string > files;///< Of this release, the finished ones.
+	bool release = false, wanted = false, assets = false, asset = false, whole = false;
 	const size_t n = answer.size();
 	const auto literal = [ & ]( size_t at, const char* what ) { return answer.compare( at, std::char_traits< char >::length( what ), what ) == 0; };
 	for( size_t i = 0; i < n; ++i )
 	{
 		const char c = answer[ i ];
+		const size_t depth = open.size();
+		if( depth == 0 && c != '[' && !std::isspace( static_cast< unsigned char >( c ) ) )
+			return std::nullopt;
 		if( c == '"' )
 		{
 			word.clear();
@@ -485,40 +563,57 @@ std::string update::Newest( const std::string& answer )
 					word += answer[ i ];
 			}
 			if( i >= n )
-				return std::string();
+				return std::nullopt;
 			if( depth == 2 && key == "tag_name" )
 				tag = word;
-			else if( depth == 2 && key.empty() )
+			else if( depth == 4 && asset && field == "name" )
+				name = word;
+			else if( depth == 4 && asset && field == "state" )
+				state = word;
+			else if( ( depth == 2 && key.empty() ) || ( depth == 4 && field.empty() ) )
 			{
 				size_t next = i + 1;
 				while( next < n && std::isspace( static_cast< unsigned char >( answer[ next ] ) ) )
 					++next;
 				if( next < n && answer[ next ] == ':' )
-					key = word;
+					( depth == 2 ? key : field ) = word;
 			}
 		}
 		else if( c == '{' || c == '[' )
 		{
-			if( ++depth > 32 || ( depth == 1 && c != '[' ) )
-				return std::string();
-			if( depth == 2 )
-				open = wanted = c == '{', key.clear(), tag.clear();
+			if( depth >= 32 || ( depth == 0 && whole ) )
+				return std::nullopt;
+			open += c;
+			if( depth == 1 )
+				release = wanted = c == '{', key.clear(), tag.clear(), files.clear();
+			else if( depth == 2 )
+				assets = release && c == '[' && key == "assets";
+			else if( depth == 3 )
+				asset = assets && c == '{', field.clear(), name.clear(), state.clear();
 		}
 		else if( c == '}' || c == ']' )
 		{
-			if( depth == 2 && open && wanted && tag.compare( 0, sizeof( kTag ) - 1, kTag ) == 0 )
+			if( depth == 0 || open.back() != ( c == '}' ? '{' : '[' ) )
+				return std::nullopt;
+			if( depth == 4 && asset && state == "uploaded" )
+				files.push_back( name );
+			if( depth == 2 && release && wanted && tag.compare( 0, sizeof( kTag ) - 1, kTag ) == 0 )
 			{
 				const std::string version = tag.substr( sizeof( kTag ) - 1 );
-				if( IsNewer( version, best.empty() ? "0.0.0" : best ) )
+				if( IsNewer( version, best.empty() ? "0.0.0" : best ) && std::find( files.begin(), files.end(), "3Dster-" + version + ending ) != files.end() )
 					best = version;
 			}
-			if( --depth < 0 )
-				return std::string();
+			open.pop_back();
+			whole = open.empty();
 		}
 		else if( c == ',' && depth == 2 )
 			key.clear();
+		else if( c == ',' && depth == 4 )
+			field.clear();
 		else if( depth == 2 && ( key == "draft" || key == "prerelease" ) && literal( i, "true" ) )
 			wanted = false;
 	}
-	return depth == 0 ? best : std::string();
+	if( !whole )
+		return std::nullopt;
+	return best;
 }

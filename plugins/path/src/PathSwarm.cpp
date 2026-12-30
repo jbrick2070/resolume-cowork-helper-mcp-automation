@@ -25,6 +25,7 @@ protected:
 	}
 	FFResult DeInitGL() override
 	{
+		Leaving();
 		if( AtHome() )
 			glDeleteVertexArrays( 1, &noVertices );
 		noVertices = 0;

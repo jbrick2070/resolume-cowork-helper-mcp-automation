@@ -119,7 +119,7 @@ void main()
 
 ReactAnamorphic::ReactAnamorphic() :
 	streak( 0.5f ), threshold( 0.7f ), squeeze( 0.3f ), fringe( 0.35f ), breathe( 0.2f ), mixAmount( 1.0f ),
-	lastHostTime( 0.0 ), localTime( 0.0 )
+	lastHostTime( -1.0 ), localTime( 0.0 )
 {
 	SetMinInputs( 1 );
 	SetMaxInputs( 1 );
@@ -167,11 +167,20 @@ FFResult ReactAnamorphic::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 
 	//Advance the plugin clock: prefer host-provided time (SetTime), fall back to a 60 fps step.
 	double delta = hostTime - lastHostTime;
-	if( delta <= 0.0 || delta > 0.5 )
+	if( delta > 0.25 )//Resolume counts in thousandths of a second, other hosts in seconds.
+		delta *= 0.001;
+	if( !( lastHostTime >= 0.0 && delta > 0.0 && delta <= 0.25 ) )//The first picture, and a time that is not a number.
 		delta = 1.0 / 60.0;
 	localTime += delta;
-	lastHostTime = hostTime;
+	if( std::isfinite( hostTime ) )
+		lastHostTime = hostTime;
 	float shaderTime = static_cast< float >( fmod( localTime, 86400.0 ) );
+
+	since += static_cast< float >( delta );
+	drawnStreak.To( streak, delta, since );
+	drawnThreshold.To( threshold, delta, since );
+	drawnSqueeze.To( squeeze, delta, since );
+	drawnMix.To( mixAmount, delta, since );
 
 	//FFGL requires us to leave the context in a default state on return.
 	ScopedShaderBinding shaderBinding( shader.GetGLID() );
@@ -184,12 +193,12 @@ FFResult ReactAnamorphic::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 	shader.Set( "MaxUV", maxCoords.s, maxCoords.t );
 
 	shader.Set( "Time", shaderTime );
-	shader.Set( "Streak", streak );
-	shader.Set( "Threshold", threshold );
-	shader.Set( "Squeeze", squeeze );
+	shader.Set( "Streak", drawnStreak.now );
+	shader.Set( "Threshold", drawnThreshold.now );
+	shader.Set( "Squeeze", drawnSqueeze.now );
 	shader.Set( "Fringe", fringe );
 	shader.Set( "Breathe", breathe );
-	shader.Set( "MixVal", mixAmount );
+	shader.Set( "MixVal", drawnMix.now );
 
 	quad.Draw();
 
@@ -210,6 +219,11 @@ FFResult ReactAnamorphic::DeInitGL()
 
 FFResult ReactAnamorphic::SetFloatParameter( unsigned int dwIndex, float value )
 {
+	//A value that is not a number would stay in what is added up over time, and in the drawn knobs, for good.
+	if( !std::isfinite( value ) )
+		return FF_FAIL;
+	value = ( value < 0.0f ) ? 0.0f : ( ( value > 1.0f ) ? 1.0f : value );
+
 	switch( dwIndex )
 	{
 	case PT_STREAK:

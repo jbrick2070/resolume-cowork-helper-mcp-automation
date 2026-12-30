@@ -105,8 +105,9 @@ public:
 		work->key = key;
 		work->load = load;
 		const Job job = work->job;
-		GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast< LPCWSTR >( &Now ), &work->self );
-		const HANDLE thread = CreateThread( nullptr, 0, &Now, work.get(), 0, nullptr );
+		//Only while it can hold the plugin in memory: the show may be closed before it is done.
+		const HANDLE thread = GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast< LPCWSTR >( &Now ), &work->self )
+			? CreateThread( nullptr, 0, &Now, work.get(), 0, nullptr ) : nullptr;
 		if( !thread )
 		{
 			if( work->self )
@@ -147,8 +148,8 @@ public:
 		if( !s.busy )
 		{
 			HMODULE self = nullptr;
-			GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast< LPCWSTR >( &Later ), &self );
-			const HANDLE thread = CreateThread( nullptr, 0, &Later, self, 0, nullptr );
+			const HANDLE thread = GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast< LPCWSTR >( &Later ), &self )
+				? CreateThread( nullptr, 0, &Later, self, 0, nullptr ) : nullptr;
 			if( !thread )
 			{
 				if( self )
@@ -195,11 +196,7 @@ private:
 	};
 	static State& Shared()
 	{
-#ifdef _WIN32
-		static State state;
-#else
 		static State& state = *new State;//Never taken apart: when Resolume ends, a thread may still be reading.
-#endif
 		return state;
 	}
 	static Job Ready( const Result& result )
@@ -228,7 +225,10 @@ private:
 		State& s = Shared();
 		{
 			std::lock_guard< std::mutex > hold( s.lock );
-			s.known[ work.key ] = result;
+			for( auto i = s.known.begin(); i != s.known.end(); )//Or every file there ever was would stay in the list.
+				i = i->second.expired() ? s.known.erase( i ) : std::next( i );
+			if( result && result->error.empty() )//A failed one is read again when asked again: what was missing may be there.
+				s.known[ work.key ] = result;
 			s.reading.erase( work.key );
 		}
 		work.done.set_value( result );

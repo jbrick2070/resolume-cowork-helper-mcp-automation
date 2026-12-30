@@ -86,6 +86,7 @@ void main() {
             vec2 ell = rel * vec2(1.0, 0.68);
             float rEll = length(ell);
             float outerR = spacing * mix(0.30, 0.40, Shell);
+            aperture = min(aperture, 0.88 * outerR);   // never past the rim: the comb between them would flood the screen
 
             float peritreme = smoothstep(0.016, 0.003, abs(rEll - outerR));
             float valve = smoothstep(0.012, 0.002, abs(rEll - aperture));

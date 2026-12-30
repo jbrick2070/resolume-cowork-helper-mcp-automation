@@ -6,8 +6,9 @@ Writes <folder>/plugins/*.dll and <folder>/plugins.json (what resolume_build kno
 A plugin's four-letter id is the prefix and its number, e.g. N001: keep the prefix different for every pack. A shader keeps
 the id that plugins.json already has for its name, so compositions keep finding it; a new name gets the next number.
 """
-import argparse, json, os, re, shutil, subprocess, tempfile
+import argparse, json, os, shutil, subprocess, tempfile
 import shaderlib
+from shaderlib import dll_name
 HERE = os.path.dirname(os.path.abspath(__file__))
 CMAKE = shutil.which("cmake") or r"C:\Program Files\CMake\bin\cmake.exe"
 TAKEN = "AFHJMPRS"                          # first letters of Resolume's own ids and of our older plugins; A006 is its Alpha blend
@@ -52,7 +53,7 @@ def main():
     built = set()
     with tempfile.TemporaryDirectory() as tmp:
         for s, p in zip(shaders, listed):
-            dll = re.sub(r"\W", "", s["name"].title())
+            dll = dll_name(s["name"])
             built.add(dll + ".dll")
             d = os.path.join(tmp, "generated", dll)
             os.makedirs(d)
@@ -63,9 +64,16 @@ def main():
                         "-DOUT=" + fwd(out)], check=True, stdout=subprocess.DEVNULL)
         r = subprocess.run([CMAKE, "--build", os.path.join(tmp, "b"), "--config", "Release", "--parallel"], capture_output=True, text=True)
         if r.returncode:
-            raise SystemExit(r.stdout[-3000:])
+            raise SystemExit(r.stdout[-3000:] + "\n" + r.stderr[-3000:])
+    # Only what is this tool's own goes: the DLL of a shader that was renamed or removed (plugins.json knows it), and the
+    # linker's leftovers beside a DLL it knows. Folders and other people's files stay.
+    now = {f.lower() for f in built}
+    own = now | {(dll_name(p["name"]) + ".dll").lower() for p in known}
     for f in os.listdir(out):
-        if f not in built:                      # linker leftovers, and the DLL of a shader that was renamed or removed
+        stem, ext = os.path.splitext(f.lower())
+        gone = ext == ".dll" and f.lower() in own and f.lower() not in now
+        leftover = ext in (".lib", ".exp", ".pdb") and stem + ".dll" in own
+        if (gone or leftover) and os.path.isfile(os.path.join(out, f)):
             os.remove(os.path.join(out, f))
     with open(listing, "w", encoding="utf-8") as f:
         f.write("[\n" + ",\n".join("  " + json.dumps(p) for p in listed) + "\n]\n")

@@ -69,7 +69,8 @@ vec3 studio( vec3 d, float rough )
 	if( Look == 6 && Gel < 1.0 )
 	{
 		// Chrome is only as good as the room it stands in: a tall window of four panes, a sky that darkens upwards, a horizon and a dark floor.
-		vec3 across = normalize( vec3( KeyDir.z, 0.0, -KeyDir.x ) ), upwards = cross( KeyDir, across );
+		vec3 level = vec3( KeyDir.z, 0.0, -KeyDir.x );   // nothing when the light stands straight above
+		vec3 across = dot( level, level ) > 1e-12 ? normalize( level ) : vec3( 1, 0, 0 ), upwards = cross( KeyDir, across );
 		float ahead = dot( d, KeyDir ), blur = 0.02 + 0.7 * rough;
 		vec2 q = vec2( dot( d, across ), dot( d, upwards ) ) / max( ahead, 0.05 );
 		float window = ahead > 0.05 ? line( q.x, 0.46, blur ) * line( q.y, 0.62, blur ) : 0.0;
@@ -273,7 +274,7 @@ void main()
 		drawn = mix( drawn, Look == 4 ? 0.10 + 0.42 * turned * turned : 0.0, tiny ); // too small to be lines: a faint skin, brighter where it turns away
 		if( Look == 3 )
 		{
-			float scan = 0.5 + 0.5 * sin( at.y * 95.0 - 6.0 * Time ), off = fract( 0.5 * at.y - 0.12 * Time ) - 0.5, band = exp( -40.0 * off * off );
+			float scan = 0.5 + 0.5 * sin( at.y * 95.0 - 6.0 * Time ), off = fract( 0.5 * at.y - 151.0 / 1256.6370614 * Time ) - 0.5, band = exp( -40.0 * off * off );
 			float light = 0.05 + 0.36 * pow( turned, 2.2 ) + 0.10 * drawn + 0.06 * band;
 			light = light * ( 0.72 + 0.28 * scan ) + 0.5 * lips + 0.5 * laser;
 			picture = vec4( ( ink + 0.10 ) * 1.7 * light * Lamp.y, light ) * ( Image.x > 0.0 ? there : 1.0 );
@@ -383,7 +384,8 @@ void main()
 		float nv = max( dot( n, v ), 1e-3 ), nl = max( dot( n, KeyDir ), 0.0 ), from = 1.0 - nv, key = nl > 0.0 ? lit( 0, smoothed ) : 0.0;
 		vec3 f0 = mix( vec3( 0.04 ), base.rgb, metal );
 		vec3 fresnel = f0 + ( max( vec3( 1.0 - rough ), f0 ) - f0 ) * ( from * from * from * from * from );
-		vec3 mirror = Studio * ( fresnel * studio( normalize( reflect( -v, n ) + 0.34 * at ), rough ) + f0 * gleam( n, v, KeyDir, nl, nv, rough ) * nl * key * 2.4 );
+		vec3 aim = reflect( -v, n ) + 0.34 * at;
+		vec3 mirror = Studio * ( fresnel * studio( aim * inversesqrt( max( dot( aim, aim ), 1e-12 ) ), rough ) + f0 * gleam( n, v, KeyDir, nl, nv, rough ) * nl * key * 2.4 );
 		// The dancing lamps: near, so that their light runs over the shape as they pass.
 		vec3 danced = vec3( 0 ), sparkle = vec3( 0 );
 		for( int i = 0; i < Orbs; ++i )

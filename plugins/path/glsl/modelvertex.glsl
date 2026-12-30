@@ -118,8 +118,12 @@ void main()
 	if( Kind == 2 )
 	{
 		vec3 luck = chance( position );
-		float life = mix( 0.8, 2.1, luck.y ), turns = Time / life + luck.x, again = floor( turns );
+		//A whole number of lives in the 400 pi seconds after which Time starts again, so that no spark jumps then.
+		float lives = round( 1256.6370614 / mix( 0.8, 2.1, luck.y ) ), life = 1256.6370614 / lives;
+		float turns = Time / 1256.6370614 * lives + luck.x, again = floor( turns );
 		u = turns - again;
+		if( again >= lives )
+			again -= lives;
 		age = u * life;
 		float late = lateAt( gl_InstanceID ) * Echo * 126.0;
 		sparkNow = chance( position + 0.0137 * again );
@@ -248,7 +252,7 @@ void main()
 		float wave = pastAt( lateAt( gl_InstanceID ) * Echo * 126.0 + 16.0 * where );
 		float open = clamp( Bend.x * ( 1.0 + 0.9 * wave ), 0.0, 1.0 );
 		float gone = smoothstep( 0.45 * seed.x, 0.45 * seed.x + 0.55, open );
-		mat3 tumble = about( normalize( seed - 0.5 + 1e-3 ), gone * ( seed.y - 0.35 ) * mix( 0.9, 9.0, dust ) + dust * gone * Time * ( seed.z - 0.5 ) );
+		mat3 tumble = about( normalize( seed - 0.5 + 1e-3 ), gone * ( seed.y - 0.35 ) * mix( 0.9, 9.0, dust ) + dust * gone * Time * ( round( ( seed.z - 0.5 ) * 200.0 ) / 200.0 ) );
 		p = pivot + tumble * ( p - pivot ) * ( 1.0 - 0.6 * dust * gone );
 		n = tumble * n;
 		vec3 out_ = pivot * ( 1.3 + 0.5 * seed.z ) + mix( 0.35 * plates, 1.8, dust ) * ball( seed );

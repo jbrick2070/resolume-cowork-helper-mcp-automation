@@ -1,7 +1,7 @@
 # Path
 
-Fourteen FFGL plugins for Resolume Avenue and Arena (Windows, 64-bit), and Path Player, a small app that runs them without
-Resolume. The shaders were written for this repository, after working through a shader course; none of its code is here.
+Fourteen FFGL plugins for Resolume Avenue and Arena (Windows, 64-bit; 3Dster and 3Dster FX also for the Mac), and Path Player, a small app that runs
+them without Resolume. The shaders were written for this repository, after working through a shader course; none of its code is here.
 
 | plugin | what it does |
 |---|---|
@@ -43,6 +43,8 @@ mkII works if you plug it in before you start the app: the pads are the looks.
 | S | save the look to `looks.txt` |
 | P | save a picture |
 | Space, B, F, Tab | pause, blackout, full screen, hide the panel |
+
+Installing, building or downloading the player again can replace `looks.txt`: keep a copy of your saved looks first.
 
 Drag a slider to set it. Click the number beside it to hang it on a band of the music; the wheel sets how much.
 

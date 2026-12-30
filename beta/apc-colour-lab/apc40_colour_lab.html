@@ -690,7 +690,7 @@ const THEME_ORDER = ["pack", "halloween", "christmas", "valentine", "stars", "mu
     const b = e.target.closest(".pad");
     if (b) { press(+b.dataset.note, now()); }
   });
-  $("bpm").addEventListener("input", (e) => { bpm = +e.target.value; $("bpm-out").textContent = bpm + " bpm"; });
+  $("bpm").addEventListener("input", (e) => { bpm = router.bpm = +e.target.value; $("bpm-out").textContent = bpm + " bpm"; });
   $("auto").addEventListener("click", (e) => { auto = !auto; e.target.setAttribute("aria-pressed", auto); });
   $("pause").addEventListener("click", (e) => {
     paused = !paused; e.target.setAttribute("aria-pressed", paused); e.target.textContent = paused ? "Resume" : "Pause";

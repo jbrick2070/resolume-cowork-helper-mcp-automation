@@ -139,9 +139,10 @@ Treat Avenue as a single-writer target. Subagents may inspect files, design,
 calculate geometry, or run offline validation, but only the root agent may
 mutate the live composition.
 
-## Explicit permissions for tonight
+## Permissions
 
-I explicitly authorize you to:
+Pasting this prompt permits nothing. Before your first change, list the items
+below and ask me which of them I allow for tonight:
 
 - create and switch to the branch `codex/apc40-v2-overnight`;
 - create a new V2 candidate by Save As or another non-destructive copy
@@ -149,11 +150,10 @@ I explicitly authorize you to:
 - save the **new V2 candidate** as often as needed;
 - add up to three new append-only decorative/chassis layers to that candidate;
 - write focused V2 source, validation, screenshot, and handoff files;
-- commit and push the V2 branch after the automated gates pass.
+- commit on the V2 branch after the automated gates pass.
 
-This is explicit save permission only for newly named V2 artifacts. It is also
-explicit confirmation to create the V2 candidate and add those append-only
-layers.
+A yes covers only newly named V2 artifacts. Do not push: that needs a separate
+request from me in this chat.
 
 I do **not** authorize:
 
@@ -164,7 +164,7 @@ I do **not** authorize:
   indices;
 - quitting or restarting Avenue;
 - installing or activating a new MIDI preset;
-- merging or pushing V2 directly to `main`;
+- merging into `main`, or pushing anything;
 - claiming physical-controller tests that no human performed.
 
 ## Candidate names and location
@@ -270,7 +270,7 @@ amber, and RGB witness remains legible.
 - Hash and semantically inspect R1.
 - Record live composition name, layer/clip/column/deck counts, resolution,
   active preset, FPS/frame time, and current process topology.
-- Create the V2 branch.
+- Create the V2 branch, if I allowed it.
 
 If the worktree is unexpectedly dirty, do not discard or overwrite anything.
 Identify ownership, preserve it, and use a safe worktree or stop only the
@@ -350,7 +350,7 @@ evidence; never improvise around a hard stop.
 - Run file-format and semantic validators.
 - Ensure no absolute personal path appears in a public artifact.
 - Re-open generated spreadsheet or structured files if any were changed.
-- Commit and push only `codex/apc40-v2-overnight`; do not merge it.
+- If I allowed it, commit only on `codex/apc40-v2-overnight`; do not push or merge it.
 
 ## Persistence
 

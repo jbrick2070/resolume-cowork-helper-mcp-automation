@@ -10,12 +10,14 @@ void main(){
     vec2 p=(uv-.5)*vec2(Size.x/Size.y,1.);
     int k=int(round(Stage*7.));
     vec4 last=texture(State,uv);
-    if(Frame==0)last=vec4(0);
+    // Beside the tip the alpha keeps the stage, as tip+2k, the same all over: another stage begins anew.
+    bool fresh=Frame==0||int(floor(last.a*.5))!=k;
+    if(fresh)last=vec4(0);
     float start=k==2?-.481:k==3?-.60:-.93;
     float stop=k==2?.29:k==5?.208:k==6?-.061:k==7?-.40:.91;
     float u=clamp((p.x-start)/(stop-start),0.,1.);
     float advance=Speed*(.0041+.0046*Drive);
-    float tip=Frame==0?(k>=6?.995:.21):min(1.,last.a+advance);
+    float tip=fresh?(k>=6?.995:.21):min(1.,last.a-2.*float(k)+advance);
     float dist=100.;
     for(int i=-1;i<=1;i++){
         if(k!=3&&i!=0)continue;
@@ -32,5 +34,5 @@ void main(){
         // A small, permanently recorded variation in tube calibre.
         last.rgb=vec3(abs(dist),T,radius*(.87+.19*Drive+.03*sin(35.*u)));
     }
-    next=vec4(last.rgb,tip);
+    next=vec4(last.rgb,tip+2.*float(k));
 }

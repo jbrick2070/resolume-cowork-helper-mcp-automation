@@ -7,7 +7,7 @@ void main()
 	readClock();
 	float wide = 0.5 * Size.x / Size.y, px = 1.0 / Size.y;
 	vec2 p = ( uv - 0.5 ) * vec2( Size.x / Size.y, 1.0 ), plate = vec2( max( wide - 0.245, 0.10 ), 0.255 );
-	float rest = party ? 0.0 : mod( Left, 60.0 ) / 60.0 * TURNS;
+	float rest = party ? 0.0 : Minute / 60.0 * TURNS;
 	if( !party && Left >= 60.0 && rest == 0.0 )
 		rest = TURNS;
 	//Where on the cord is this place? How far outside, and how far round.

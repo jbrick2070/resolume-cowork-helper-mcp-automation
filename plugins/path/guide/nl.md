@@ -12,7 +12,7 @@
 
 1. Sleep **3Dster** op een lege clip. Het draait vanzelf. Zet **Sound From** (in de groep **Sound**) op **External** en het beweegt mee met je geluidsingang. Voor muziek die in een clip van Resolume speelt, laat je het op **Composition** staan.
 2. Druk op **Next Scene**. Elk van de 76 scènes stelt uiterlijk, licht en beweging samen in.
-3. Druk op **Next Model** voor een van de 38 modellen, of sleep je eigen 3D-bestand op **File**.
+3. Druk op **Next Model** voor een van de 38 modellen, of zet Model op **My File** en sleep je eigen 3D-bestand op **File**.
 4. Druk op **Next Shader** voor een van de 163 bewegende beelden erachter. Met **No Model** in het menu Model zie je alleen de shader.
 5. Kies het model **Robot** en de scène **Dance Floor**. Hij vindt de beat en danst.
 
@@ -40,7 +40,7 @@ De meeste knoppen zitten in uitklapbare groepen, zoals **Sound** en **Look**. Kl
 
 ## Je eigen modellen
 
-- `.glb` is de veiligste keuze: kleuren, beelden, botten en dansen komen mee.
+- `.glb` is de veiligste keuze: kleuren, beelden, botten en tot acht dansen komen mee, shape keys (morph targets) niet.
 - `.gltf`, `.fbx` en `.obj` brengen ook hun kleuren mee, als hun beelden ernaast staan. `.stl` is alleen de vorm.
 - Zet tekst en curves om in een mesh voordat je exporteert, en verberg de studiovloer.
 - Een materiaal met `screen` in de naam toont de clip of de shader.
@@ -51,7 +51,7 @@ De meeste knoppen zitten in uitklapbare groepen, zoals **Sound** en **Look**. Kl
 - Kies **Your Words** in het menu Model en typ in **Text**. `|` begint een nieuwe regel. **Font** neemt de naam van een lettertype op je computer.
 - **Shader Letters** zijn dezelfde woorden, gevuld met de shader, of met de clip in **3Dster FX**.
 - Een ster, een hart, een ring, een bliksemschicht, een blok, een pijl en een zeshoek staan aan het eind van het menu.
-- Een `.svg`-tekening op **File** wordt een massieve vorm. Zet de tekst erin eerst om in paden.
+- Met Model op **My File** wordt een `.svg`-tekening op **File** een massieve vorm. Zet de tekst erin eerst om in paden en ontkoppel de klonen (`<use>`).
 
 ## Oudejaarsavond
 
@@ -63,9 +63,9 @@ De zes shaders van het pack **Countdown** tellen af naar middernacht op oudejaar
 - **De eerste keer:** een shader die nog nooit op deze computer heeft gedraaid, kan even haperen. Druk vóór de show één keer door je scènes heen, daarna loopt het soepel.
 - **3Dster FX** heeft beide bestanden in dezelfde map nodig.
 - **Andere computer:** zet je modellen in een map met de naam `models` naast de twee pluginbestanden.
-- **Updates:** één keer per dag vraagt 3Dster aan GitHub of er een nieuwere versie is. Het stuurt alleen zijn versienummer mee. Zoals bij elke webpagina ziet GitHub ook je internetadres. Er wordt niets vanzelf gedownload. Uitzetten: open **3Dster 1.3.1** en druk op **Check: On**.
+- **Updates:** één keer per dag vraagt 3Dster aan GitHub of er een nieuwere versie is. Het stuurt alleen zijn versienummer mee. Zoals bij elke webpagina ziet GitHub ook je internetadres. Er wordt niets vanzelf gedownload. Uitzetten: open de groep met het versienummer, onder **Drive**, en druk op **Check: On**.
 - **Verwijderen:** wis beide bestanden en de map `%LOCALAPPDATA%\3Dster`.
-- **Flitsen:** 3Dster is gemaakt om onder drie flitsen per seconde op een kwart van het beeld te blijven. We controleren dat met een eigen meter, niet met een gecertificeerde.
+- **Flitsen:** 3Dster is gemaakt voor hoogstens drie grote flitsen (over meer dan een kwart van het beeld) per seconde. We controleren dat met een eigen meter, niet met een gecertificeerde. Bekijk je eigen show voordat je hem voor publiek speelt.
 
 ## Kortom
 

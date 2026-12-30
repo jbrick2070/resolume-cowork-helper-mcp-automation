@@ -691,11 +691,11 @@ class Composition(object):
                  % esc(self.name))
         p.append(prange(2, "Speed", 1, self.speed))
         p.append('\t\t<Param name="KeyboardShortcutPreset" T="STRING" '
-                 'default="" value="Default" />')
+                 'default="" value="%s" />' % ("Default" if self.midi_preset else ""))   # without a preset of its own the show leaves all three alone
         p.append('\t\t<Param name="MidiShortcutPreset" T="STRING" default="" '
                  'value="%s" />' % esc(self.midi_preset))
         p.append('\t\t<Param name="OscShortcutPreset" T="STRING" default="" '
-                 'value="OutputAllMessages" />')
+                 'value="%s" />' % ("OutputAllMessages" if self.midi_preset else ""))
         p.append('\t</Params>')
         if self.dashboard:
             p.append('\t<Params name="Dashboard">')

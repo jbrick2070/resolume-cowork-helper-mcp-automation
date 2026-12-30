@@ -1,4 +1,5 @@
 #include "ReactScanline.h"
+#include <cmath>
 using namespace ffglex;
 
 enum ParamType : FFUInt32
@@ -127,6 +128,9 @@ ReactScanline::ReactScanline() :
 	SetMinInputs( 1 );
 	SetMaxInputs( 1 );
 
+	//The SDK does not initialise hostTime; zero it so our clock fallback is deterministic.
+	hostTime = 0.0;
+
 	SetParamInfo( PT_LINES, "Lines", FF_TYPE_STANDARD, 0.25f );
 	SetParamInfo( PT_DISPLACE, "Displace", FF_TYPE_STANDARD, 0.35f );
 	SetParamInfo( PT_THICKNESS, "Thickness", FF_TYPE_STANDARD, 0.5f );
@@ -164,6 +168,20 @@ FFResult ReactScanline::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 	if( pGL->inputTextures[ 0 ] == NULL )
 		return FF_FAIL;
 
+	//The time since the last picture: the host's (SetTime), else a 60 fps step.
+	double delta = hostTime - lastHostTime;
+	if( delta > 0.25 )//Resolume counts in thousandths of a second, other hosts in seconds.
+		delta *= 0.001;
+	if( !( lastHostTime >= 0.0 && delta > 0.0 && delta <= 0.25 ) )//The first picture, and a time that is not a number.
+		delta = 1.0 / 60.0;
+	if( std::isfinite( hostTime ) )
+		lastHostTime = hostTime;
+	since += static_cast< float >( delta );
+	drawnDisplace.To( displace, delta, since );
+	drawnThickness.To( thickness, delta, since );
+	drawnGlow.To( glow, delta, since );
+	drawnMix.To( mixAmount, delta, since );
+
 	//FFGL requires us to leave the context in a default state on return.
 	ScopedShaderBinding shaderBinding( shader.GetGLID() );
 	ScopedSamplerActivation activateSampler( 0 );
@@ -176,10 +194,10 @@ FFResult ReactScanline::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 
 	float lineCount = MIN_LINE_COUNT + lines * ( MAX_LINE_COUNT - MIN_LINE_COUNT );
 	shader.Set( "LineCount", lineCount );
-	shader.Set( "Displace", displace );
-	shader.Set( "Thickness", thickness );
-	shader.Set( "Glow", glow );
-	shader.Set( "MixVal", mixAmount );
+	shader.Set( "Displace", drawnDisplace.now );
+	shader.Set( "Thickness", drawnThickness.now );
+	shader.Set( "Glow", drawnGlow.now );
+	shader.Set( "MixVal", drawnMix.now );
 
 	quad.Draw();
 
@@ -200,6 +218,11 @@ FFResult ReactScanline::DeInitGL()
 
 FFResult ReactScanline::SetFloatParameter( unsigned int dwIndex, float value )
 {
+	//A value that is not a number would stay in what is added up over time, and in the drawn knobs, for good.
+	if( !std::isfinite( value ) )
+		return FF_FAIL;
+	value = ( value < 0.0f ) ? 0.0f : ( ( value > 1.0f ) ? 1.0f : value );
+
 	switch( dwIndex )
 	{
 	case PT_LINES:

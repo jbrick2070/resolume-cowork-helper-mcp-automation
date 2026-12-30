@@ -88,12 +88,13 @@ def main():
     check("4 macros armed", sum(1 for v in byp.values() if v is False) == 4)
     blends = PACK.blends_of(bible, {int(k): v for k, v in (x.split(":", 1) for x in a.layer_blends.split(","))}
                             if a.layer_blends else None)
+    alone = {INST.SCOPE_LAYER} | set(bible.get("ignore_column") or [])      # as pack.py builds them
     for i, L in enumerate(c["layers"], start=1):
         want_xf = ("None", "A", "B")[INST.crossfader_side(i, blends[i], bible.get("full_centre"))]
         check("layer %d %s" % (i, L["name"]["value"]),
               L["name"]["value"] == INST.LAYER_ROLES[i - 1]
               and L["crossfadergroup"]["value"] == want_xf
-              and L["ignorecolumntrigger"]["value"] == (i == 8)
+              and L["ignorecolumntrigger"]["value"] == (i in alone)
               and L["video"]["mixer"]["Blend Mode"]["value"]
               == blends[i],
               "xf=%s ign=%s blend=%s" % (L["crossfadergroup"]["value"],

@@ -104,8 +104,13 @@ def rest_put(path, value):
         return r.status
 
 
-def nudge(param_id, value):
+_before = {}          # id -> the value found, of every parameter this run changes
+
+
+def nudge(param, value):
     """Change a parameter and return every OSC address Resolume emitted."""
+    param_id = param["id"]
+    _before.setdefault(param_id, param["value"])
     with _lock:
         _seen.clear()
     rest_put("/parameter/by-id/%d" % param_id, value)
@@ -121,15 +126,30 @@ def main():
 
     comp = rest_get("/composition")
     print("composition: %s" % comp["name"]["value"])
+    try:
+        walk(comp)
+    finally:                      # also after an error or Ctrl+C: the show is left as it was found
+        for param_id, value in _before.items():
+            try:
+                rest_put("/parameter/by-id/%d" % param_id, value)
+            except Exception as exc:
+                print("  NOT restored: parameter %d, was %r (%s)" % (param_id, value, exc))
+
+    _stop.set()
+    time.sleep(0.5)
+    return 0
+
+
+def walk(comp):
 
     # Are we hearing anything at all?
-    probe = nudge(comp["dashboard"]["Link 8"]["id"], 0.42)
+    probe = nudge(comp["dashboard"]["Link 8"], 0.42)
     if not probe:
         sys.exit("No OSC received on port %d. Enable Preferences > OSC > "
                  "OSC Output (127.0.0.1, port %d)." % (OSC_LISTEN_PORT,
                                                        OSC_LISTEN_PORT))
     print("OSC output confirmed: %s\n" % probe[0][0])
-    rest_put("/parameter/by-id/%d" % comp["dashboard"]["Link 8"]["id"], 1.0)
+    rest_put("/parameter/by-id/%d" % comp["dashboard"]["Link 8"]["id"], comp["dashboard"]["Link 8"]["value"])
 
     print("=== effect bypass addresses ===")
     results = {}
@@ -139,7 +159,7 @@ def main():
             continue
         bid = e["bypassed"]["id"]
         cur = e["bypassed"]["value"]
-        got = nudge(bid, not cur)
+        got = nudge(e["bypassed"], not cur)
         addr = next((a for a, _ in got if a.endswith("/bypassed")), None)
         results[name] = addr
         print("  %-16s %s" % (name, addr or "(no address emitted)"))
@@ -160,26 +180,21 @@ def main():
             print("  %-16s %-18s (not found)" % (ename, pname))
             continue
         p = e["params"][pname]
-        got = nudge(p["id"], (p["value"] + 0.05) % 1.0)
+        got = nudge(p, (p["value"] + 0.05) % 1.0)
         addr = next((a for a, _ in got if "/effects/" in a), None)
         print("  %-16s %-18s %s" % (ename, pname, addr or "(none)"))
         rest_put("/parameter/by-id/%d" % p["id"], p["value"])
         time.sleep(0.2)
 
     print("\n=== composition-level addresses ===")
-    for label, pid, val in (
-            ("master", comp["master"]["id"], 0.9),
-            ("crossfader phase", comp["crossfader"]["phase"]["id"], 0.4),
-            ("layer 1 master", comp["layers"][0]["master"]["id"], 0.9),
-            ("layer 2 opacity", comp["layers"][1]["video"]["opacity"]["id"],
-             0.4)):
-        got = nudge(pid, val)
+    for label, param, val in (
+            ("master", comp["master"], 0.9),
+            ("crossfader phase", comp["crossfader"]["phase"], 0.4),
+            ("layer 1 master", comp["layers"][0]["master"], 0.9),
+            ("layer 2 opacity", comp["layers"][1]["video"]["opacity"], 0.4)):
+        got = nudge(param, val)
         addr = got[0][0] if got else None
         print("  %-18s %s" % (label, addr or "(none)"))
-
-    _stop.set()
-    time.sleep(0.5)
-    return 0
 
 
 if __name__ == "__main__":

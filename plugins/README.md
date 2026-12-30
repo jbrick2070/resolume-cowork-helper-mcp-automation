@@ -2,12 +2,12 @@
 
 Extra sources and effects for Resolume Avenue and Arena 7, as FFGL plugins
 (the plugin format that Resolume uses). Everything here is for 64-bit
-Windows; there is no Mac version. There are three groups:
+Windows; 3Dster and 3Dster FX are also there for the Mac. There are three groups:
 
 | Group | What it is | Where |
 |---|---|---|
 | React plugins | five plugins: four imitate old film and video machines, one draws a pulsar | this page; DLLs in [`dll/`](dll) |
-| Path plugins | thirteen plugins: [3Dster](path/3DSTER.md), which plays any 3D model with your music, and noise, cells, fractals, particles, feedback, pixel sorting and schematics; and Path Player, an app that runs them without Resolume | [`path/`](path/README.md); DLLs in [`path/bin/`](path/bin) |
+| Path plugins | fourteen plugins: [3Dster](path/3DSTER.md), which plays any 3D model with your music, and noise, cells, fractals, particles, feedback, pixel sorting and schematics; and Path Player, an app that runs them without Resolume | [`path/`](path/README.md); DLLs in [`path/bin/`](path/bin) |
 | From GLSL | a tool that turns a GLSL shader into a Resolume source | [`from-glsl/`](from-glsl/README.md) |
 
 Three packs bring their own plugins, made with that tool:
@@ -45,9 +45,19 @@ Every parameter, its default and suggested FFT links:
 SmartScreen may warn on unsigned DLLs - that is expected for community
 plugins.
 
-The DLLs in `dll/` were built on 24 December 2026. They replace a build from
-July 2026 that has the same shaders. Avenue 7.28.1 and 7.29.0 loaded the July
-build. The new build has not been tried in Avenue yet.
+All ready-made DLLs in this repository (these five, the ones in `path/bin/` and
+those in the packs' `plugins` folders) were built on 30 December 2026 from the
+sources beside them. Take these if you copied older ones: with those, Resolume
+could crash when you changed tabs quickly. Names, knobs and menus are the same,
+so your shows open as before. Some pictures move a little differently: the
+animated React plugins now run at the right speed at every frame rate, and fast
+music no longer makes them flash: a knob that brightens the picture still jumps
+with a hit, but at most about three times a second, and falls softly. That goes
+for the five React plugins, the plugins of the packs, Path Field, Path Cells,
+Path Escape, Path Picture and Path Relief. All 42 passed our own tests, in which
+clips are opened, drawn, turned and closed on several threads at once. The shows
+Ecdysis, The Night Shift, Open House and 3Dster Plus Pack were also played in
+Avenue 7.29 on Windows, with two to three tab changes a second.
 
 ## Build from source
 
@@ -59,8 +69,9 @@ this repository: they use the source code of Resolume's FFGL SDK and import
    and run `git checkout b1afaf9` in its folder. This is the master branch of
    June 2023; newer commits have not been tried. The 2.2 release is older than
    the GLEW files that these projects need.
-2. Copy the five `React...` folders from here into the SDK's
-   `source/plugins/`.
+2. Copy the five `React...` folders and `path/src/Main.cpp` from here into the
+   SDK's `source/plugins/`. `Main.cpp` takes the place of the SDK's `FFGL.cpp`:
+   with that one, Resolume can crash when tabs are changed quickly.
 3. Copy the `.vcxproj` files from `build/` into the SDK's `build/windows/`.
 4. Open "Developer Command Prompt for VS 2022" (part of Visual Studio 2022
    and of its Build Tools; you need the C++ tools), go to the SDK folder and

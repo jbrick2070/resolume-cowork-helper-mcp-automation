@@ -29,13 +29,13 @@ float noise( vec2 p )
 	return mix( mix( hash2( i ), hash2( i + ivec2( 1, 0 ) ), f.x ), mix( hash2( i + ivec2( 0, 1 ) ), hash2( i + ivec2( 1, 1 ) ), f.x ), f.y );
 }
 float ease( float t ) { t = clamp( t, 0.0, 1.0 ); return t * t * ( 3.0 - 2.0 * t ); }
-float sdSegment( vec2 p, vec2 a, vec2 b ) { vec2 d = b - a; return length( p - a - d * clamp( dot( p - a, d ) / dot( d, d ), 0.0, 1.0 ) ); }
+float sdSegment( vec2 p, vec2 a, vec2 b ) { vec2 d = b - a; return length( p - a - d * clamp( dot( p - a, d ) / max( dot( d, d ), 1e-12 ), 0.0, 1.0 ) ); }
 float sdBox( vec2 p, vec2 reach, float round ) { vec2 q = abs( p ) - reach + round; return length( max( q, 0.0 ) ) + min( max( q.x, q.y ), 0.0 ) - round; }
 //A rod that is thicker at one end.
 float rod( vec2 p, vec2 a, vec2 b, float ra, float rb )
 {
 	vec2 d = b - a;
-	float t = clamp( dot( p - a, d ) / dot( d, d ), 0.0, 1.0 );
+	float t = clamp( dot( p - a, d ) / max( dot( d, d ), 1e-12 ), 0.0, 1.0 );
 	return length( p - a - d * t ) - mix( ra, rb, t );
 }
 //How much of the light a shape takes: 1 inside, 0 outside, with a penumbra `soft` wide on either side of the edge.

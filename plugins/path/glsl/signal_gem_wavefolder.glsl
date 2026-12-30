@@ -220,7 +220,7 @@ float rawVideoField( vec2 at, float phase )
 {
     vec2 q = ( at - 0.5 ) * vec2( Size.x / Size.y, 1.0 );
     float r = length( q );
-    float ang = atan( q.y, q.x );
+    float ang = atan( q.y, r > 0.0 ? q.x : 1.0 );
     float sBand = sampleSound( clamp( r * 0.85, 0.0, 0.95 ), 0.18 + 0.65 * ( 0.5 + 0.5 * sin( ang * 2.0 ) ) );
     float osc1 = 0.5 + 0.5 * sin( q.x * 8.5 + phase + 2.2 * sBand );
     float osc2 = 0.5 + 0.5 * cos( q.y * 7.0 - phase * 0.7 + 1.8 * sin( r * 9.0 - phase ) );

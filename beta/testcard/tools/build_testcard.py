@@ -21,7 +21,7 @@
 #
 # Glyph inventory: v1-verified renders (- . ... blocks \ # ( ) / + 0) plus plain
 # ASCII. No box-drawing, no bullets - nothing outside what the rig has shown.
-import re
+import os, re, shutil
 import xml.etree.ElementTree as ET
 
 OUT = 'Res React Test Card.avc'
@@ -651,6 +651,22 @@ assert data.count('<PhaseSourceFFT ') == 3 * 8 * 3, 'FFT clip count'
 assert u('�') not in data
 labels = [(d, r, l) for d, _, _, r, _, _, l, _, _ in manifest]
 assert len(labels) == len(set(labels)), 'duplicate pad labels within a deck row'
+def keep_previous(path, new):
+    """Somebody may have edited the file: if it differs from what is about to be written, a copy stays beside it."""
+    if not os.path.isfile(path):
+        return
+    with open(path, 'rb') as f:
+        if f.read() == new:
+            return
+    kept, n = path + '.previous', 1
+    while os.path.exists(kept):
+        n += 1
+        kept = '%s.previous%d' % (path, n)
+    shutil.copy2(path, kept)
+    print('%s was different: kept as %s' % (path, kept))
+
+
+keep_previous(OUT, data.encode('latin-1'))
 open(OUT, 'w', encoding='latin-1', newline='').write(data)
 
 with open('_testcard_manifest.tsv', 'w', encoding='utf-8', newline='\n') as fh:

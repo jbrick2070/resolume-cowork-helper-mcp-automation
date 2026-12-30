@@ -1,4 +1,5 @@
-"""python models/heads.py buddha.npy president.npy: writes plugins/path/src/heads.h, the three faces of the picture "Talking Head".
+"""python models/heads.py buddha.npy president.npy [sheet.png]: writes plugins/path/src/heads.h, the three faces of the picture "Talking Head",
+and a picture of them to look at if a name for it is given.
 
 A face is how far each place stands out, 120 x 160 places, from the bottom up; 0 is nothing. 65535 = the whole height of the picture / 2.
 The first two are measured from our own sculptures (depth along the view, 9 = nothing there); the president gets other proportions,
@@ -9,6 +10,21 @@ from PIL import Image
 W, H = 120, 160
 Y, X = np.mgrid[0:H, 0:W]
 x, y = ((X + .5) / W - .5) * 1.5, ((Y + .5) / H - .5) * 2          # -.75 .. .75 and -1 .. 1
+
+
+# Everything is looked at before anything is written.
+here = os.path.dirname(os.path.abspath(__file__))
+if len(sys.argv) not in (3, 4):
+    sys.exit("give the two depth pictures: python models/heads.py buddha.npy president.npy [sheet.png]")
+for path in sys.argv[1:3]:
+    if not os.path.isfile(path):
+        sys.exit("missing: %s" % path)
+if not os.path.isdir(os.path.join(here, "../plugins/path/src")):
+    sys.exit("missing: the folder plugins/path/src, where heads.h goes")
+sheet_path = sys.argv[3] if len(sys.argv) > 3 else None
+if sheet_path and (os.path.splitext(sheet_path)[1].lower() not in Image.registered_extensions()
+                   or not os.path.isdir(os.path.dirname(os.path.abspath(sheet_path)))):
+    sys.exit("cannot write a picture at %s: missing folder or unknown file type" % sheet_path)
 
 
 def measured(path, tall, back):
@@ -62,14 +78,15 @@ robot -= .10 * grille * (.5 + .5 * np.cos(x * 2 * np.pi / .068))
 robot += .03 * smooth(abs(y - .48) - .02, .02) * smooth(abs(x) - .40, .03)
 
 faces = [np.clip(np.rint(a * 65535 / 1.25), 0, 65535).astype(int) for a in (buddha, p, robot)]
-here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, "../plugins/path/src/heads.h"), "w", newline="\n") as f:
     f.write("#pragma once\n// Three faces: how far each place stands out. Written by models/heads.py.\n#include <cstdint>\nconst int kHeadWide = %d, kHeadHigh = %d, kHeadCount = 3;\nconst uint16_t kHeads[] = {\n" % (W, H))
     flat = np.concatenate([a.ravel() for a in faces])
     for i in range(0, len(flat), 40):
         f.write(",".join("%d" % v for v in flat[i:i + 40]) + ",\n")
     f.write("};\n")
+if not sheet_path:
+    sys.exit()
 sheet = np.concatenate([a[::-1] for a in faces], 1)
 gy, gx = np.gradient(sheet / 65535 * 1.25 * H / 2)
 light = np.clip((.5 - .5 * gx - .6 * gy) / np.sqrt(1 + gx ** 2 + gy ** 2), 0, 1) * (sheet > 0)
-Image.fromarray((light * 255).astype("u1")).resize((W * 9, H * 3 * 1), Image.LANCZOS).save(sys.argv[3])
+Image.fromarray((light * 255).astype("u1")).resize((W * 9, H * 3 * 1), Image.LANCZOS).save(sheet_path)

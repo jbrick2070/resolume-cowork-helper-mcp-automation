@@ -32,6 +32,9 @@ Free and open source (MIT). The files are not signed, so Windows may warn about 
 Not an official Resolume product.
 """
 
+with open(os.path.join(PACK, "3Dster Plus Pack.avc"), "rb") as f:
+    if re.search(rb'ShortcutPreset"[^>]* value="[^"]', f.read()):
+        sys.exit("The show names a control file: opening it would switch the one a person uses.")
 with zipfile.ZipFile(PACKAGE) as p, zipfile.ZipFile(sys.argv[1], "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
     z.writestr("START HERE.txt", START.replace("\n", "\r\n"))
     for name in ("3Dster.dll", "3DsterFX.dll"):

@@ -4,6 +4,8 @@
 # Requires: Preferences > Webserver > "Enable Webserver & REST API" on port 8080.
 # Nothing here is destructive: it opens the composition, exercises the three
 # safety controls, measures sync, and reports. It never saves.
+# If another composition is open it stops before touching it, and the eight
+# dashboard links are put back to where they were.
 #
 #   powershell -File verify_on_rig.ps1
 #   powershell -File verify_on_rig.ps1 -SkipOpen      (test what is loaded now)
@@ -55,6 +57,10 @@ if (-not $SkipOpen) {
 }
 
 $c = Comp
+if ($c.name.value -ne 'EarthSearch_EP01_Live_Mix') {
+  "STOPPED: the open composition is '$($c.name.value)', not EarthSearch_EP01_Live_Mix. Nothing in it was changed."
+  exit 1
+}
 ""
 "--- structure ---"
 Check "composition name"  ($c.name.value -eq 'EarthSearch_EP01_Live_Mix') $c.name.value
@@ -148,15 +154,21 @@ Check "overlay launches leave the masters running" `
 
 ""
 "--- CLEAN / ALL FX OFF (composition dashboard links 1-8 to zero) ---"
-foreach ($n in 1..8) { SetParam $c.dashboard."Link $n".id 0.0 }
-Start-Sleep -Seconds 2
-$c = Comp
-$allZero = $true
-foreach ($n in 1..8) { if ($c.dashboard."Link $n".value -gt 0.001) { $allZero = $false } }
-Check "all eight CLEAN links reach zero" $allZero ""
-$stillPlaying = $c.layers[0].clips[0].connected.value -like 'Connected*'
-Check "CLEAN did not touch playback" $stillPlaying ""
-foreach ($n in 1..8) { SetParam $c.dashboard."Link $n".id 1.0 }
+$links = @(foreach ($n in 1..8) { $c.dashboard."Link $n" })   # ids and the values to put back
+try {
+  foreach ($l in $links) { SetParam $l.id 0.0 }
+  Start-Sleep -Seconds 2
+  $c = Comp
+  $allZero = $true
+  foreach ($n in 1..8) { if ($c.dashboard."Link $n".value -gt 0.001) { $allZero = $false } }
+  Check "all eight CLEAN links reach zero" $allZero ""
+  $stillPlaying = $c.layers[0].clips[0].connected.value -like 'Connected*'
+  Check "CLEAN did not touch playback" $stillPlaying ""
+} finally {
+  foreach ($l in $links) {
+    try { SetParam $l.id $l.value } catch { "  NOT restored: link id $($l.id), was $($l.value)" }
+  }
+}
 
 ""
 "--- colours load as written (ParamColor is ABGR, not ARGB) ---"

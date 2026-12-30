@@ -19,6 +19,9 @@ protected:
 		CopyInput( true );
 		ToHost();
 		Use( relief, width, height, 0.0f );
+		//Drive deepens the relief and its light: it is followed so that it cannot flash.
+		lit.To( P( DRIVE ), dt, 0.32f, true );
+		relief.Set( "Drive", lit.now );
 		Texture( relief, "Copy", 0, input.Read() );
 		relief.Set( "Radius", P( RADIUS ) );
 		relief.Set( "Edge", P( EDGE ) );
@@ -32,6 +35,7 @@ protected:
 
 private:
 	ffglex::FFGLShader relief;
+	Slow lit;
 };
 
 PATH_PLUGIN( PathRelief, "PRLF", "Path Relief", FF_EFFECT, "Edges, emboss lighting and an ink ramp" )

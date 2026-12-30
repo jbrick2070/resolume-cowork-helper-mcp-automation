@@ -72,6 +72,12 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def sha256_composition(path: Path) -> str:
+    """The sum of a composition with CRLF line ends, as the recorded sums were taken: a clone may have LF."""
+    text = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(text.replace(b"\n", b"\r\n")).hexdigest()
+
+
 def load_source_geometry(repo_root: Path) -> dict[str, Any]:
     proc = subprocess.run(
         ["git", "show", f"{SOURCE_COMMIT}:{SOURCE_BLOB}"],
@@ -726,7 +732,7 @@ def grid_text(
 
 def build(repo_root: Path) -> dict[str, Any]:
     baseline_path = repo_root / R1_COMPOSITION
-    baseline_sha = sha256_file(baseline_path)
+    baseline_sha = sha256_composition(baseline_path)
     if baseline_sha != R1_SHA256:
         raise AssertionError(
             f"R1 hash mismatch: expected {R1_SHA256}, found {baseline_sha}"

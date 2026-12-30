@@ -14,7 +14,7 @@
 # Lexicon II build (itself cloned from rig files), Shaper / Static /
 # Stroboscope generator blocks from "Res React Orbit Gen.avc" and "Res React
 # Live Gen.avc", Transform-with-params from "APC40_Visual_QA_148.avc".
-import os, re, sys, io
+import os, re, shutil, sys, io
 import xml.etree.ElementTree as ET
 from telemetry_content import DECKS, COLUMNS, GRID
 
@@ -976,6 +976,22 @@ for col in range(1, 6):
     assert max(widths) - min(widths) < EPS, 'VU c%d columns differ in width' % col
     assert len(set(c['box'][1] for c in trio)) == 1, 'VU c%d columns differ in height' % col
 
+def keep_previous(path, new):
+    """Somebody may have edited the file: if it differs from what is about to be written, a copy stays beside it."""
+    if not os.path.isfile(path):
+        return
+    with open(path, 'rb') as f:
+        if f.read() == new:
+            return
+    kept, n = path + '.previous', 1
+    while os.path.exists(kept):
+        n += 1
+        kept = '%s.previous%d' % (path, n)
+    shutil.copy2(path, kept)
+    print('%s was different: kept as %s' % (path, kept))
+
+
+keep_previous(OUT, data.encode('latin-1'))
 open(OUT, 'w', encoding='latin-1', newline='').write(data)
 
 with io.open(MANIFEST, 'w', encoding='utf-8', newline='\n') as fh:

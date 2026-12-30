@@ -40,10 +40,12 @@ class Shader:
             state.use(0)
             prog["State"].value = 0
 
-    def run(self, values, times, drive, size=(960, 540), left=3600.0):
-        """Images at `times` seconds. `drive` is a number, as the music would hold it. `left` is Left at time 0."""
+    def run(self, values, times, drive, size=(960, 540), left=None):
+        """Images at `times` seconds. `drive` is a number, as the music would hold it. `left` is Left at time 0; without it an hour, or Cue x 60 seconds."""
         values = dict(self.s["params"], **values)
         speed = values.get("Speed", 0.5)
+        if left is None:                                     # as Shader.cpp: Cue above 0 puts midnight that soon after launch
+            left = 60.0 * values["Cue"] if values.get("Cue", 0) > 0 else 3600.0
         out = ctx.texture(size, 4)
         target = ctx.framebuffer([out])
         k = 2 if self.s["memory"] == "half" else 1
@@ -54,7 +56,7 @@ class Shader:
             f.clear()
         shots, front, n, ms = [], 0, 0, 0.0
         for t in times:
-            while self.step and n < int(t * 60) * self.s["steps"]:
+            while self.step and n < max(1, int(t * 60)) * self.s["steps"]:
                 self.use(self.step, loop[0].size, n / 60.0 / self.s["steps"] * 2 * speed, drive, values, loop[front], n,
                          left - n / 60.0 / self.s["steps"])
                 fbos[1 - front].use()
@@ -114,7 +116,9 @@ def main(folder=HERE):
             sheet([("%s  %ds  Drive %d" % (name, t, d), x) for d, r in ((0, quiet), (1, loud)) for t, x in zip((2, 8, 20), r)],
                   3, os.path.join(folder, "renders", sh.s["slug"] + ".png"))
         return
-    decks = json.load(open(os.path.join(folder, "decks.json"), encoding="utf-8"))["decks"]
+    decks = json.load(open(os.path.join(folder, "decks.json"), encoding="utf-8"))
+    if isinstance(decks, dict):                  # build_cli writes the bare list
+        decks = decks["decks"]
     for i, deck in enumerate(decks, 1):
         grid = {(c["layer"], c["column"]): c for c in deck["clips"]}
         cells = []
@@ -122,7 +126,7 @@ def main(folder=HERE):
             for col in range(1, 9):
                 c = grid.get((layer, col), {"name": "-", "source": "-"})
                 sh = ready.get(c["source"])
-                shot = sh.run({k: v for k, v in c["params"].items() if k != "Drive"}, (8,), 0.5, (480, 270))[0][0] if sh else None
+                shot = sh.run({k: v for k, v in c.get("params", {}).items() if k != "Drive"}, (8,), 0.5, (480, 270))[0][0] if sh else None
                 cells.append(("%s | %s" % (c["name"], c["source"]), shot))
         sheet(cells, 8, os.path.join(folder, "renders", "deck%d.png" % i), (320, 180))
 

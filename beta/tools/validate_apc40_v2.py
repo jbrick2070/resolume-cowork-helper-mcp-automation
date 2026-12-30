@@ -106,6 +106,12 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def sha256_composition(path: Path) -> str:
+    """The sum of a composition with CRLF line ends, as the recorded sums were taken: a clone may have LF."""
+    text = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(text.replace(b"\n", b"\r\n")).hexdigest()
+
+
 def approx(actual: float, expected: float, tolerance: float = 1e-9) -> bool:
     return abs(actual - expected) <= tolerance
 
@@ -749,7 +755,7 @@ def main() -> int:
         if not condition:
             failures.append(check_id)
 
-    r1_sha = sha256_file(r1_path)
+    r1_sha = sha256_composition(r1_path)
     # The canonical R1 controller hash is the LF-normalized digest. Windows
     # checkouts store this text file with CRLF, so the raw-byte digest differs
     # while the file remains the accepted R1 export byte-for-byte. Normalize
@@ -757,7 +763,7 @@ def main() -> int:
     controller_sha = hashlib.sha256(
         controller_path.read_bytes().replace(b"\r\n", b"\n")
     ).hexdigest()
-    candidate_sha = sha256_file(candidate_path)
+    candidate_sha = sha256_composition(candidate_path)
     candidate_xml_text = candidate_path.read_text(encoding="utf-8")
     check(
         "r1_composition_hash_after",

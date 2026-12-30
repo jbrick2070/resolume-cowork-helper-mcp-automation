@@ -132,7 +132,7 @@ Scenes: Sky Lanterns -> Mirror Ball -> Midnight Tubes -> Sixty Stones -> Last Gl
 ## How it plays
 
 * **Decks are worlds.** LEFT / RIGHT walk the 28 deck tabs.
-* **Columns are scenes.** Scene Launch 1-5 fire scenes 1-5; UP / DOWN walk all eight. A scene fires seven layers at once, composed as one picture; the SCOPE starts with PLAY or SHIFT and then keeps running.
+* **Columns are scenes.** Scene Launch 1-5 fire scenes 1-5; UP / DOWN walk all eight. A scene fires six layers at once (BODY and SCOPE are left alone), composed as one picture; the SCOPE starts with PLAY or SHIFT and then keeps running.
 * **Pads are the five playable layers.** Bottom row = BED, then BODY, FIGURE, LIGHT, TEXT. Mix any pad with any other; AURA and GRAIN only change with a scene.
 * **The crossfader:** hard left takes out LIGHT, hard right takes out BED and AURA. BODY, FIGURE, TEXT, GRAIN and SCOPE are on no side and stay up. The centre shows everything at full brightness.
 * **The rack** is 30 effects in four banks on the button rows (RECORD ARM, CROSSFADE A/B, the DEVICE row, and PAN/SENDS/USER/NUDGE/SESSION REC), each bank's wetness on Device knobs 1-4, plus four always-armed macros on knobs 5-8: GLOW, ECHO, FRINGE, VOID. BANK LOCK is CLEAN - every link to zero.
@@ -142,10 +142,10 @@ Scenes: Sky Lanterns -> Mirror Ball -> Midnight Tubes -> Sixty Stones -> Last Gl
 
 The decks follow the packs of the Shader menu: TV, Sound, Circuit, Machine, Stage, Paper, World, Space, Time, Life, Matter, Countdown. LEFT and RIGHT walk through them. The last scenes of a pack are for the objects alone.
 
-* **Row 1** is the shader, **row 3** the object, **row 4** the same object as light, **row 5** the name.
+* **Row 1** is the shader, **row 3** the object, **row 4** the same object as light, **row 5** the name. In a crowd scene (TV 4, column 8, for example) row 3 holds the crowd and row 2 the object, large.
 * **Every clip shows its own picture** in the grid: the shader, the object, the crowd, the outline, the words.
-* **Row 2** is a crowd of the same object. The scene buttons leave it alone: press a pad to add it, CLIP STOP 2 to send it away.
-* **Only the shader?** Take faders 3 and 4 down. **Only the object?** Push the crossfader to the right: the shader goes, the object stays.
+* **Row 2** is, in the other object scenes, a crowd of the same object. The scene buttons leave it alone: press a pad to add it, CLIP STOP 2 to send it away.
+* **Only the shader?** Take faders 3 and 4 down, and press CLIP STOP 2 if the row 2 clip is on (or press SOLO 1). **Only the object?** Push the crossfader to the right: the shader goes, the object stays.
 * **No names on screen?** Fader 5 down.
 * The countdown shaders and Countdown Clock read this computer's clock.
 

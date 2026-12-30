@@ -89,17 +89,15 @@ def same_menus():
 
 def mac_guide():
     """The guide in 13 languages, with the names a Mac has for things."""
-    other = {"Windows'ta": "macOS'te", "Windows": "macOS", "3Dster.dll": "3Dster.bundle", "3DsterFX.dll": "3DsterFX.bundle",
-             "Documents\\Resolume Avenue\\Extra Effects": "Documents/Resolume Avenue/Extra Effects", "`%LOCALAPPDATA%\\3Dster`": "`~/Library/Caches/3Dster` + `~/Library/Application Support/3Dster`"}
     articles = []
     for code in guide.NAMES:
         with open(os.path.join(PLUGIN, "guide", code + ".md"), encoding="utf-8") as f:
             text = f.read()
-        for a, b in other.items():
+        for a, b in guide.MAC.items():
             text = text.replace(a, b)
         if "\\" in text or ".dll" in text or text.count("macOS") != 1 or text.count("Library/Caches") != 1 or text.count("Library/Application Support") != 1:
             sys.exit("%s.md still speaks of Windows" % code)
-        articles.append('<article id="%s" lang="%s"%s>\n%s\n</article>' % (code, code, ' dir="rtl"' if code == "ar" else "", guide.page(text)))
+        articles.append(guide.article(code, text))
     head = " ".join('<a href="#%s" lang="%s">%s</a>' % (c, c, n) for c, n in guide.NAMES.items())
     return (guide.PAGE % (head, "\n".join(articles))).replace('"Segoe UI",', '-apple-system, "Segoe UI",')
 
@@ -155,6 +153,9 @@ def main():
     run("iconutil", "-c", "icns", os.path.join(WORK, "icon.iconset"), "-o", os.path.join(inside, "icon.icns"))
     for b in bundles:
         run("ditto", b, os.path.join(inside, "payload", "Extra Effects", os.path.basename(b)))
+    with open(os.path.join(PACK, "3Dster Plus Pack.avc"), "rb") as f:
+        if re.search(rb'ShortcutPreset"[^>]* value="[^"]', f.read()):
+            sys.exit("The show names a control file: opening it would switch the one a person uses.")
     for source, folder in (("3Dster Plus Pack.avc", "Compositions"), (PRESET, "Shortcuts/MIDI")):
         os.makedirs(os.path.join(inside, "payload", folder), exist_ok=True)
         shutil.copyfile(os.path.join(PACK, source), os.path.join(inside, "payload", folder, source))

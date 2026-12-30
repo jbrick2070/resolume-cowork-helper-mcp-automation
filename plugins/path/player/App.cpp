@@ -4,6 +4,7 @@
 #include <cmath>
 #include <ctime>
 #include <fstream>
+#include <shlobj.h>
 #include <windowsx.h>
 
 namespace
@@ -21,6 +22,12 @@ double Now()
 float Clamp( float v )
 {
 	return std::min( std::max( v, 0.0f ), 1.0f );
+}
+/// A knob's value for a place from 0 to 1 on a slider or a controller: a menu counts in whole lines.
+float Scaled( const Plugin::Param& p, float at )
+{
+	const float v = Clamp( at ) * p.max;
+	return p.menu.empty() ? v : std::round( v );
 }
 std::string Short( float v )
 {
@@ -64,8 +71,10 @@ int App::Run()
 			Controller( m );
 		bands = audio.Read( dt, gain );
 		if( !paused )
+		{
 			time += dt;
-		fade = std::min( fade + dt / std::max( fadeSeconds, 0.001 ), 1.0 );
+			fade = std::min( fade + dt / std::max( fadeSeconds, 0.001 ), 1.0 );
+		}
 		if( fade >= 1.0 )
 			previous.reset();
 		Frame();
@@ -96,19 +105,35 @@ void App::Launch( int index )
 		return;
 	std::string error;
 	auto next = library.Parse( lines[ index ], width, height, error );
+	current = index;//Also when the line cannot be loaded: the arrow keys go on from here.
 	if( !next )
 		return Say( "Look " + std::to_string( index + 1 ) + ": " + error );
-	current = index;
 	Swap( std::move( next ), shift );
 }
 
 void App::Swap( std::unique_ptr< Look > next, bool cut )
 {
-	previous = std::move( look );
+	//While paused a look that was launched may never have been seen: then the one before it stays on the screen.
+	if( cut || !previous || fade > 0.0 )
+	{
+		previous = std::move( look );
+		older = picture;
+	}
 	look = std::move( next );
+	picture = 0;
 	fade = cut || !previous ? 1.0 : 0.0;
 	selected = look->slots.size() - 1;
-	holding = false;
+	Let();
+}
+
+void App::Let()
+{
+	zones.clear();//They point into the slots. They are made again with the next picture.
+	if( holding )
+	{
+		holding = false;
+		ReleaseCapture();
+	}
 }
 
 void App::Save()
@@ -116,8 +141,15 @@ void App::Save()
 	if( !look )
 		return;
 	look->name = "Saved " + std::to_string( lines.size() + 1 );
+	//A file that does not end in a new line would get the new look glued to its last one.
+	char last = '\n';
+	if( std::ifstream old{ looksFile, std::ios::binary | std::ios::ate }; old && old.tellg() > 0 )
+	{
+		old.seekg( -1, std::ios::end );
+		old.get( last );
+	}
 	std::ofstream file( looksFile, std::ios::app );
-	if( !( file << look->Text() << "\n" ) )
+	if( !( file << ( last == '\n' ? "" : "\n" ) << look->Text() << "\n" ) )
 		return Say( "Could not write the looks file" );
 	lines.push_back( look->Text() );
 	current = int( lines.size() ) - 1;
@@ -126,20 +158,30 @@ void App::Save()
 
 void App::Snapshot()
 {
-	wchar_t folder[ MAX_PATH ], name[ 64 ];
-	if( !picture || !GetEnvironmentVariableW( L"USERPROFILE", folder, MAX_PATH ) )
+	if( !picture )
 		return;
+	//The Pictures folder can be elsewhere, with OneDrive for one.
+	PWSTR folder = nullptr;
+	const bool found = SUCCEEDED( SHGetKnownFolderPath( FOLDERID_Pictures, 0, nullptr, &folder ) );
+	const std::wstring pictures = found ? folder : L"";
+	CoTaskMemFree( folder );
+	if( !found )
+		return Say( "Could not find the Pictures folder" );
+	wchar_t name[ 64 ];
 	const std::time_t t = std::time( nullptr );
-	std::wcsftime( name, 64, L"\\Pictures\\path-%Y%m%d-%H%M%S.png", std::localtime( &t ) );
-	Say( SavePng( std::wstring( folder ) + name, width, height, ReadBack( picture, width, height ) ) ? "Picture saved in Pictures" : "Could not save the picture" );
+	std::wcsftime( name, 64, L"\\path-%Y%m%d-%H%M%S", std::localtime( &t ) );
+	std::wstring file = pictures + name + L".png";
+	for( int i = 2; GetFileAttributesW( file.c_str() ) != INVALID_FILE_ATTRIBUTES; ++i )//Two in one second both stay.
+		file = pictures + name + L"-" + std::to_wstring( i ) + L".png";
+	Say( SavePng( file, width, height, ReadBack( picture, width, height ) ) ? "Picture saved in Pictures" : "Could not save the picture" );
 }
 
 void App::Mutate( Slot& slot )
 {
 	std::normal_distribution< float > nudge( 0.0f, 0.12f );
 	for( size_t i = 1; i < slot.values.size(); ++i )
-		if( slot.plugin.params[ i ].name != "Mix" )
-			slot.values[ i ].base = Clamp( slot.values[ i ].base + nudge( rng ) );
+		if( const Plugin::Param& p = slot.plugin.params[ i ]; p.name != "Mix" && !p.isFile && !p.isButton && !p.isSound )
+			slot.values[ i ].base = Scaled( p, slot.values[ i ].base / std::max( p.max, 1.0f ) + nudge( rng ) );
 }
 
 void App::Reset( Slot& slot )
@@ -151,7 +193,10 @@ void App::Reset( Slot& slot )
 void App::Replace( size_t at, int step )
 {
 	if( const Slot* slot = SlotAt( at ) )
+	{
+		Let();
 		look->slots[ at ] = std::make_unique< Slot >( *library.Next( slot->plugin, step ), width, height );
+	}
 }
 
 void App::AddEffect()
@@ -168,7 +213,10 @@ void App::AddEffect()
 void App::Remove( size_t at )
 {
 	if( SlotAt( at ) && look->slots.size() > 1 )
+	{
+		Let();
 		look->slots.erase( look->slots.begin() + at );
+	}
 	selected = std::min( selected, look->slots.size() - 1 );
 }
 
@@ -300,10 +348,19 @@ void App::Knob( const Midi::Message& m )
 {
 	const float v = m.value / 127.0f;
 	const int turn = m.value < 64 ? m.value : m.value - 128;//CUE and TEMPO send steps, not positions.
+	static float stood[ 16 ][ 128 ];//Where each controller was: a button is pressed as it passes the middle.
+	float& before = stood[ m.channel & 15 ][ m.number & 127 ];
+	const bool press = before < 0.5f && v >= 0.5f;
+	before = v;
 	auto set = [ & ]( size_t slot, size_t param ) {
 		if( Slot* s = SlotAt( slot ) )
-			if( param < s->values.size() )
-				s->values[ param ].base = v;
+			if( param < s->values.size() && !s->plugin.params[ param ].isFile && !s->plugin.params[ param ].isSound )
+			{
+				if( !s->plugin.params[ param ].isButton )
+					s->values[ param ].base = Scaled( s->plugin.params[ param ], v );
+				else if( press )
+					s->values[ param ].base = 1.0f;
+			}
 	};
 	if( m.number == 7 )
 		set( 0, m.channel );
@@ -349,13 +406,14 @@ void App::Button( const Midi::Message& m )
 	{
 		if( look )
 			for( auto& s : look->slots )
-				s->values[ 0 ] = { s->values[ 0 ].base, s->values[ 0 ].amount == 0.0f ? 1.0f : s->values[ 0 ].amount, n - 87 };
+				if( !s->values.empty() )
+					s->values[ 0 ] = { s->values[ 0 ].base, s->values[ 0 ].amount == 0.0f ? 1.0f : s->values[ 0 ].amount, n - 87 };
 		return;
 	}
 	switch( n )
 	{
 	case 48: if( slot ) Mutate( *slot ); return;
-	case 49: if( slot ) slot->values[ 0 ].amount = slot->values[ 0 ].amount == 0.0f ? 1.0f : 0.0f; return;
+	case 49: if( slot && !slot->values.empty() ) slot->values[ 0 ].amount = slot->values[ 0 ].amount == 0.0f ? 1.0f : 0.0f; return;
 	case 50: if( slot ) slot->bypass = !slot->bypass; return;
 	case 51: if( slot ) selected = track; return;
 	case 52: if( slot ) Reset( *slot ); return;
@@ -386,7 +444,7 @@ void App::Lights()
 		const Slot* slot = SlotAt( i );
 		midi.Light( i + 1, 50, slot && !slot->bypass );
 		midi.Light( i + 1, 51, slot && selected == size_t( i ) );
-		midi.Light( i + 1, 49, slot && slot->values[ 0 ].amount != 0.0f );
+		midi.Light( i + 1, 49, slot && !slot->values.empty() && slot->values[ 0 ].amount != 0.0f );
 		if( i < 5 )
 			midi.Light( 1, 82 + i, slot ? ( selected == size_t( i ) ? 9 : 43 ) : 0 );
 	}
@@ -402,8 +460,14 @@ void App::Frame()
 	RECT client;
 	GetClientRect( window.handle, &client );
 	const int w = std::max( 1, int( client.right ) ), h = std::max( 1, int( client.bottom ) );
-	const GLuint old = previous ? previous->Render( time, bands ) : 0;
-	picture = look ? look->Render( time, bands ) : 0;
+	//Paused, the last picture is shown again: the plugins would go on, as they take a step when the time stands still.
+	if( !paused || picture == 0 )
+	{
+		if( !paused && previous )
+			older = previous->Render( time, bands );
+		picture = look ? look->Render( time, bands ) : 0;
+	}
+	const GLuint old = previous ? older : 0;
 
 	glBindFramebuffer( GL_FRAMEBUFFER, 0 );
 	glViewport( 0, 0, w, h );
@@ -433,19 +497,22 @@ void App::Slider( float x, float y, float w, Slot& slot, size_t i )
 {
 	const float line = float( ui.lineHeight ), label = w * 0.32f, bar = w * 0.44f;
 	Value& v = slot.values[ i ];
-	const float now = v.At( bands );
+	const Plugin::Param& knob = slot.plugin.params[ i ];
+	const float most = std::max( knob.max, 1.0f ), now = v.At( bands, knob.max );
 	ui.Text( x, y, slot.plugin.params[ i ].name, kQuiet );
 	const float top = y + line * 0.42f, thick = std::max( 2.0f, line * 0.2f );
 	ui.Box( x + label, top, bar, thick, { 1, 1, 1, 0.16f } );
-	ui.Box( x + label, top, bar * v.base, thick, { 0.85f, 0.85f, 0.83f, 1.0f } );
+	ui.Box( x + label, top, bar * Clamp( v.base / most ), thick, { 0.85f, 0.85f, 0.83f, 1.0f } );
 	if( v.amount != 0.0f )
-		ui.Box( x + label + bar * std::min( v.base, now ), top, bar * std::fabs( now - v.base ), thick, kAccent );
-	ui.Text( x + label + bar + line * 0.4f, y, v.amount != 0.0f ? std::string( kBandNames[ v.band ] ) + " " + Short( v.amount ).substr( 0, 3 ) : Short( v.base ), v.amount != 0.0f ? kAccent : kQuiet );
+		ui.Box( x + label + bar * Clamp( std::min( v.base, now ) / most ), top, bar * Clamp( std::fabs( now - v.base ) / most ), thick, kAccent );
+	ui.Text( x + label + bar + line * 0.4f, y, v.amount != 0.0f ? std::string( kBandNames[ v.band ] ) + " " + Short( v.amount ).substr( 0, v.amount < 0.0f ? 4 : 3 ) : Short( v.base ), v.amount != 0.0f ? kAccent : kQuiet );
 
 	Value* value = &v;
 	const float initial = slot.plugin.params[ i ].initial;
 	auto wheel = [ value ]( int step ) { value->amount = std::round( std::min( std::max( value->amount + 0.1f * step, -1.0f ), 1.0f ) * 10.0f ) / 10.0f; };
-	zones.push_back( { x + label, y, bar, line, [ value ]( float at ) { value->base = at; }, [ value, initial ] { *value = { initial }; }, wheel, true } );
+	const Plugin::Param* param = &knob;//The plugin's own list: it stays as long as the player runs.
+	//A button is pressed once by a click, not again and again by dragging.
+	zones.push_back( { x + label, y, bar, line, [ value, param ]( float at ) { value->base = param->isButton ? 1.0f : Scaled( *param, at ); }, [ value, initial ] { *value = { initial }; }, wheel, !knob.isButton } );
 	zones.push_back( { x + label + bar, y, w - label - bar, line, [ value ]( float ) {
 						  if( value->amount == 0.0f )
 							  value->amount = 0.5f;
@@ -496,7 +563,7 @@ void App::Panel()
 		zones.push_back( { pad, y, start - pad, line, [ this, s ]( float ) { selected = s; }, nullptr, nullptr, false } );
 		y += line * 1.25f;
 		for( size_t i = 0; i < slot.values.size() && ( !folded || s == selected ); ++i )
-			if( !slot.plugin.params[ i ].isSound )
+			if( !slot.plugin.params[ i ].isSound && !slot.plugin.params[ i ].isFile )//A file or a text has no slider.
 				Slider( pad, y, inner, slot, i ), y += line * 1.1f;
 		y += line * 0.65f;
 	}

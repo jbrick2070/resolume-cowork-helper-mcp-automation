@@ -47,7 +47,8 @@ struct Backdrop
 };
 const std::vector< Backdrop >& Backdrops()
 {
-	static const std::vector< Backdrop > all = {
+	//Never taken apart: when Resolume ends, a thread may still be reading. So it is with all the tables here.
+	static const auto& all = *new std::vector< Backdrop >{
 		{ "TV", "Magnet", 5, { { "Picture", 0.0f }, { "Palette", 0.4f } } },
 		{ "TV", "Sinogram", 5, { { "Picture", 114.0f } } },
 		{ "TV", "Paper Birds", 5, { { "Picture", 36.0f } } },
@@ -238,7 +239,7 @@ struct Scene
 };
 const std::vector< Scene >& Scenes()
 {
-	static const std::vector< Scene > all = {
+	static const auto& all = *new std::vector< Scene >{
 		{ "TV", "On Air", "Video Wall", { { kLevel, 0.5f }, { kFloor, 0.55f }, { kSpin, 0.54f }, { kLight, 0.35f } } },
 		{ "TV", "World Relay", "Satellites", { { kLook, kChrome }, { kSize, 0.36f }, { kSpin, 0.56f }, { kMirror, 0.8f }, { kGlow, 0.2f } } },
 		{ "TV", "Live By Satellite", "Paper Birds", { { kSize, 0.42f }, { kSpin, 0.54f }, { kLevel, 0.6f }, { kGlow, 0.15f } } },
@@ -598,8 +599,8 @@ struct UploadGate
 	}
 };
 
-std::mutex gateLock;
-std::map< HGLRC, UploadGate > uploadGates;
+std::mutex& gateLock = *new std::mutex;
+auto& uploadGates = *new std::map< HGLRC, UploadGate >;
 
 /// One model on the graphics card, shared by all clips that show it.
 class OnCard
@@ -641,8 +642,10 @@ public:
 		if( !Ready() || tidy )
 			return;
 		// Forget from Reader cache BEFORE checking use_count so another thread cannot lock weak_ptr concurrently.
-		Reader< Model >::Forget( model );
-		if( model.use_count() != 1 )
+		if( !forgotten )
+			Reader< Model >::Forget( model );
+		forgotten = true;
+		if( model.use_count() != 1 )//Another clip still holds it: asked again in a later frame.
 			return;
 		tidy = true;
 		auto trash = std::make_unique< AsyncTrash >();
@@ -655,8 +658,8 @@ public:
 			trash->levels.emplace_back();
 			trash->levels.back().swap( t.levels );
 		}
-		GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast< LPCWSTR >( &FreeTrashThread ), &trash->self );
-		const HANDLE thread = CreateThread( nullptr, 0, &FreeTrashThread, trash.get(), 0, nullptr );
+		const HANDLE thread = GetModuleHandleExW( GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS, reinterpret_cast< LPCWSTR >( &FreeTrashThread ), &trash->self )
+			? CreateThread( nullptr, 0, &FreeTrashThread, trash.get(), 0, nullptr ) : nullptr;
 		if( thread )
 		{
 			CloseHandle( thread );
@@ -751,10 +754,12 @@ public:
 		{
 			if( stage == kTexAlloc )
 			{
-				AllocTexture( texIndex );
-				stage = kTexData;
 				sent = 0;
 				smaller = 0;
+				if( !AllocTexture( texIndex ) )
+					stage = kTexData;
+				else
+					stage = ++texIndex < textures.size() ? kTexAlloc : kDone;
 				left = 0;//Making a large texture is work enough for one frame.
 				break;
 			}
@@ -899,13 +904,15 @@ private:
 		glBindBuffer( GL_ELEMENT_ARRAY_BUFFER, 0 );
 	}
 
-	void AllocTexture( size_t t )
+	/// True when all that is in the texture went to the card with it.
+	bool AllocTexture( size_t t )
 	{
 		const Model::Texture& from = model->textures[ t ];
 		glGenTextures( 1, &textures[ t ] );
 		glBindTexture( GL_TEXTURE_2D, textures[ t ] );
 		const GLenum internal = Format( from );
-		if( GLEW_ARB_texture_storage && glTexStorage2D )
+		const bool storage = GLEW_ARB_texture_storage && glTexStorage2D;
+		if( storage )
 			glTexStorage2D( GL_TEXTURE_2D, GLsizei( from.levels.size() ), internal, from.width, from.height );
 		else
 			for( size_t level = 0; level < from.levels.size(); ++level )
@@ -920,19 +927,21 @@ private:
 		glTexParameteri( GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR );
 		if( GLEW_EXT_texture_filter_anisotropic )
 			glTexParameterf( GL_TEXTURE_2D, GL_TEXTURE_MAX_ANISOTROPY_EXT, 8.0f );
+		//Without storage a packed one is made with its blocks in it, as not every card makes one without: not sent again.
+		return !storage && from.packing != Packing::None;
 	}
 
 	HGLRC context;
 	Stage stage = kInit;
 	size_t texIndex = 0, sent = 0;
 	int smaller = 0;
-	bool tidy = false;
+	bool tidy = false, forgotten = false;
 	GLuint pbo[ 2 ] = {};
 	int pboIndex = 0;
 };
 
-std::mutex cardLock;
-std::map< std::pair< HGLRC, std::string >, std::weak_ptr< OnCard > > cards;
+std::mutex& cardLock = *new std::mutex;
+auto& cards = *new std::map< std::pair< HGLRC, std::string >, std::weak_ptr< OnCard > >;
 }// namespace
 
 /// A .glb file, lit, turned, danced and taken apart live. Transparent where the model is not.
@@ -1007,7 +1016,9 @@ public:
 		//Saving a model again and picking it again shows the new one. A host that sends the name with every picture is not
 		//somebody picking it, and must not make the disk answer every time.
 		const auto now = std::chrono::steady_clock::now();
-		const bool hand = now - named > std::chrono::milliseconds( 500 );
+		//After a file that could not be read (its key is empty then) the pause has to be longer: a host that says the name every
+		//second must not have it read and refused for ever.
+		const bool hand = now - named > std::chrono::milliseconds( key.second.empty() ? 3000 : 500 );
 		named = now;
 		if( wanted != name || !asked || ( hand && int( P( kModel ) + 0.5f ) == kMyFile && Saved() ) )
 		{
@@ -1034,6 +1045,7 @@ public:
 
 	FFResult DeInitGL() override
 	{
+		Leaving();
 		//In another context these numbers belong to somebody else: then they are only forgotten.
 		if( AtHome() )
 		{
@@ -1215,8 +1227,8 @@ protected:
 
 	static std::shared_ptr< Scratch > AcquireScratch( int w, int h, bool wantShape, bool wantEnv )
 	{
-		static std::mutex lock;
-		static std::map< std::tuple< HGLRC, int, int, bool, bool >, std::weak_ptr< Scratch > > pool;
+		static std::mutex& lock = *new std::mutex;
+		static auto& pool = *new std::map< std::tuple< HGLRC, int, int, bool, bool >, std::weak_ptr< Scratch > >;
 		const auto key = std::make_tuple( wglGetCurrentContext(), w, h, wantShape, wantEnv );
 		std::lock_guard< std::mutex > hold( lock );
 		if( auto found = pool[ key ].lock() )
@@ -1296,8 +1308,8 @@ protected:
 		if( !scratch || warm )
 			return;
 		warm = true;
-		static std::mutex warmLock;
-		static std::set< std::pair< HGLRC, GLuint > > warmed;
+		static std::mutex& warmLock = *new std::mutex;
+		static auto& warmed = *new std::set< std::pair< HGLRC, GLuint > >;
 		const auto key = std::make_pair( wglGetCurrentContext(), solid.GetGLID() );
 		{
 			std::lock_guard< std::mutex > hold( warmLock );
@@ -1524,13 +1536,14 @@ protected:
 		const double most = std::max( std::fabs( fastest ), 0.05 ), hold = more && sum > most ? most / sum : 1.0;
 		double swirl = 6.283185307 * ( more ? wanted * hold : std::min( std::max( wanted, -fastest ), fastest ) ), ownSwirl = 6.283185307 * ownWanted * hold, orbitSwirl = 6.283185307 * orbitWanted * hold;
 		//The camera's turning counts, too: at the limit the three spins make room for it. It never takes more than half of what there is.
-		if( const double all = ( std::fabs( swirl ) + std::fabs( ownSwirl ) + std::fabs( orbitSwirl ) ) / 6.283185307; turning > 0.0 && all + turning > most )
+		if( const double all = ( std::fabs( swirl ) + std::fabs( ownSwirl ) + std::fabs( orbitSwirl ) ) / 6.283185307; turning > 0.0 && all > 0.0 && all + turning > most )
 		{
 			const double left = std::max( most - turning, 0.0 ) / all;
 			swirl *= left, ownSwirl *= left, orbitSwirl *= left;
 		}
 		pace = 0.5 * ( Copies() > 1 ? std::min( most, laps ) : most );
-		const float spin = float( std::fmod( Drift( 0, swirl ), 6.283185307 ) );
+		//Spin wraps after twenty turns: the ring and the swarm move by 0.35, 0.65, 1.35 and 0.5 of it, whole turns only then.
+		const float spin = float( std::fmod( Drift( 0, swirl ), 20.0 * 6.283185307179586 ) );
 		const float ownTurn = ( ear[ kOwnTurn ] - 0.5f ) * 2.0f * kPi + float( std::fmod( Drift( 4, ownSwirl ), 6.283185307 ) );
 		const float orbit = ( ear[ kOrbit ] - 0.5f ) * 2.0f * kPi + float( std::fmod( Drift( 5, orbitSwirl ), 6.283185307 ) ) + float( shot.turn );
 		//Time runs for hours: every wave takes it modulo a whole number of its own turns.
@@ -1646,6 +1659,7 @@ protected:
 			else if( star < 0 || star >= copies )//The one that is nearest to the middle and to us comes forward, and stays the one.
 			{
 				float best = -1e9f;
+				star = 0;//Should no copy score, it is the first one, never none.
 				for( int i = 0; i < copies; ++i )
 				{
 					const GLfloat* const p = place[ i ];
@@ -1839,7 +1853,7 @@ protected:
 					{
 						if( b.glass )
 							continue;
-						const bool needAlpha = latheAmt > 0.0f || ( b.cutoff > 0.0f && b.colourImage >= 0 );
+						const bool needAlpha = latheAmt > 0.0f || b.cutoff > 0.0f;
 						const int wantMode = needAlpha ? 1 : 0;
 						if( wantMode != mode )
 						{
@@ -1867,7 +1881,8 @@ protected:
 						}
 						if( mode == 1 )
 						{
-							spark.Set( "Cutoff", b.colourImage >= 0 ? b.cutoff : 0.0f );
+							spark.Set( "Cutoff", b.cutoff );
+							spark.Set( "Cover", b.colour[ 3 ], b.colourImage >= 0 ? 1.0f : 0.0f );
 							if( b.cutoff > 0.0f && b.colourImage >= 0 )
 							{
 								glActiveTexture( GL_TEXTURE0 );
@@ -2266,7 +2281,7 @@ private:
 	{
 		if( number < 1 || number > int( Scenes().size() ) )
 			return;
-		static const std::vector< Param > start = Knobs();
+		static const auto& start = *new std::vector< Param >( Knobs() );
 		const Scene& scene = Scenes()[ number - 1 ];
 		for( int k = 0; k < kKnobs; ++k )
 		{
@@ -2276,6 +2291,8 @@ private:
 			for( const auto& knob : scene.knobs )
 				if( knob.first == k )
 					to = knob.second;
+			if( k == kBehind && to < 0.5f && !kOnto && Bare() )//Without a model there has to be something to see.
+				to = P( kBehind ) > 0.5f ? P( kBehind ) : 1.0f;
 			Turn( k, to );
 		}
 	}
@@ -2347,7 +2364,7 @@ private:
 	/// a mess, or black. Every knob starts where it starts and is turned within what the scenes have shown to look good.
 	void Surprise()
 	{
-		static const std::vector< Param > start = Knobs();
+		static const auto& start = *new std::vector< Param >( Knobs() );
 		const auto between = [ this ]( float from, float to ) { return std::uniform_real_distribution< float >( from, to )( dice ); };
 		const auto chance = [ & ]( float of ) { return between( 0.0f, 1.0f ) < of; };
 		const auto one = [ this ]( const std::vector< int >& from ) { return from[ std::uniform_int_distribution< size_t >( 0, from.size() - 1 )( dice ) ]; };
@@ -2608,7 +2625,7 @@ private:
 			case 4: generator = std::make_unique< PathSwarm >(); break;
 			default: generator = std::make_unique< PathSignal >();
 			}
-		static const std::vector< Param > starts[] = { PathField().Params(), PathCells().Params(), PathEscape().Params(), PathReaction().Params(), PathSwarm().Params(), PathSignal().Params() };
+		static const std::vector< Param >* const starts = new std::vector< Param >[ 6 ]{ PathField().Params(), PathCells().Params(), PathEscape().Params(), PathReaction().Params(), PathSwarm().Params(), PathSignal().Params() };
 		const std::vector< Param >& start = starts[ b.kind ];
 		for( unsigned int i = 0; i < start.size(); ++i )
 		{
@@ -2669,6 +2686,9 @@ private:
 
 	void Load()
 	{
+		for( OnCard* const held : { full.get(), crowd.get() } )
+			if( held )
+				held->Tidy();//Until it has worked. After that, and before it is all there, this costs nothing.
 		if( typed != std::chrono::steady_clock::time_point() && std::chrono::steady_clock::now() - typed > std::chrono::milliseconds( 200 ) )
 		{
 			typed = {};
@@ -2733,7 +2753,10 @@ private:
 				FFGLLog::LogToHost( ( "3Dster: " + ( Lettered() ? "the text" : name ) + ( model->error.empty() ? ": " + model->warning : " " + model->error ) ).c_str() );
 			Say( model->error );
 			if( !model->error.empty() )
+			{
+				key.second.clear();//Picking the same file again reads it again: what was missing may be there now.
 				return;//The last model stays.
+			}
 			std::lock_guard< std::mutex > hold( cardLock );
 			for( auto old = cards.begin(); old != cards.end(); )//Every word that was typed had a name of its own.
 				old = old->second.expired() ? cards.erase( old ) : std::next( old );
@@ -2783,6 +2806,12 @@ private:
 		if( !full )
 			return;
 		const bool many = Triangles( *full->model ) * size_t( Copies() ) > kMostDrawn;
+		//A lighter one that is not wanted any more is let go before it is done. A short while is waited: Copies may hang on a
+		//beat and come straight back.
+		if( many )
+			crowded = clock;
+		else if( clock - crowded > 2.0 )
+			crowdNext.reset(), crowdJob = {};
 		if( many && !crowd && !crowdNext && !crowdName.empty() )
 		{
 			const std::pair< HGLRC, std::string > its = { wglGetCurrentContext(), crowdKey };
@@ -3026,7 +3055,7 @@ private:
 		}
 		const float echo = ear[ kEcho ], echoStep = 0.05f / std::max( echo, 0.05f );
 		auto pastAt = [ & ]( float age ) {
-			const float p = std::min( std::max( age * echo * 126.0f, 0.0f ), 127.0f );
+			const float p = std::min( std::max( 0.0f, age * echo * 126.0f ), 127.0f );//This way round it is 0 for what is no number.
 			const int idx = int( p );
 			const float frac = p - float( idx );
 			return memory[ idx ] + ( memory[ std::min( idx + 1, 127 ) ] - memory[ idx ] ) * frac;
@@ -3154,6 +3183,7 @@ private:
 	std::shared_ptr< OnCard > card, next;///< The model on screen, and the one on its way.
 	std::shared_ptr< OnCard > full, crowd, crowdNext;///< What card can be: the whole model, or the lighter one for many copies.
 	std::shared_future< std::shared_ptr< Model > > crowdJob;
+	double crowded = 0.0;///< When the lighter one was wanted last.
 	std::string comingPath, crowdName, crowdKey;
 	double lookAgain = 0.0;              ///< When to look for a missing file once more. 0 = nothing is missing.
 	float pose[ 3 ] = { 0, 0, 1 }, coming[ 3 ] = { 0, 0, 1 };///< Tilt, turn and size that suit them, for the built-in ones.
@@ -3191,7 +3221,8 @@ private:
 };
 
 /// The picture in Resolume's list. Without one Resolume takes its own, and that is empty: the model is still on its way then.
-const struct Thumbnail
+//Made once and never taken apart: the SDK keeps pointing at it, and may be asked for it while Resolume ends.
+struct Thumbnail
 {
 	std::unique_ptr< CFFGLThumbnailInfo > info;
 	Thumbnail()
@@ -3212,7 +3243,8 @@ const struct Thumbnail
 		}
 #endif
 	}
-} thumbnail;
+};
+const Thumbnail& thumbnail = *new Thumbnail;
 
 #undef PATH_ABOUT
 #define PATH_ABOUT "3Dster " PATH_VERSION ". Free, MIT licence"

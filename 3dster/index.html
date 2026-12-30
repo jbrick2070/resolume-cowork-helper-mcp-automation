@@ -137,14 +137,14 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
     <li><b>Open it and press Install everything.</b> <span>Windows warns? <b>More info</b>, then <b>Run anyway</b>. Mac: double-click <b>Install 3Dster</b>.</span></li>
     <li><b>Start Resolume.</b> Open the composition <b>3Dster Plus Pack</b>, or drag <b>3Dster</b> from Sources onto a clip.</li>
   </ol>
-  <p class="small need">The show needs Avenue 7.29, the plugin Avenue or Arena 7.4 or newer. Mac: macOS 11 or newer. <a href="#install">Help with installing</a></p>
+  <p class="small need">The show needs Avenue 7.29, the plugin Avenue or Arena 7.4 or newer. Mac: macOS 11 or newer. With only Resolume Arena the button says Install, and the show and APC40 profile are left out. <a href="#install">Help with installing</a></p>
 </div></header>
 
 <section class="lit" id="plus"><div class="wrap two">
   <div>
     <h2>3Dster Plus Pack</h2>
     <p>A whole show, ready to play: every shader and every model in 224 scenes that follow your music. You play it with the mouse; no controller needed.</p>
-    <p><b>With an Akai APC40 mkII</b> it is ready at once: the profile gives every button, knob and fader a job.</p>
+    <p><b>With an Akai APC40 mkII</b> every button, knob and fader has a job. Choose the profile once: Shortcuts, Edit MIDI.</p>
     <p class="small">It is in both installers, Windows and Mac: press <b>Install everything</b>. Needs Resolume Avenue 7.29. <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/tree/main/beta/3dster-plus-pack">All scenes and buttons</a></p>
   </div>
   <div class="frame"><img src="resolume.jpg" width="1440" height="810" alt="The 3Dster Plus Pack open in Resolume Avenue, with an astronaut in front of the moon"></div>
@@ -154,11 +154,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
   <h2>Help with installing</h2>
   <details><summary>Copy the files yourself</summary><div>
     <p><b>Windows:</b> download <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-win64.zip"><b>3Dster-1.3.0-win64.zip</b></a> (48 MB) and unpack it. Close Resolume. Press <b>Windows + R</b>, paste this line and press Enter. Your plugin folder opens:</p>
-    <div class="copy"><pre>shell:Personal\Resolume Avenue\Extra Effects</pre><button type="button">Copy</button></div>
+    <div class="copy"><pre>shell:Personal\Resolume Avenue\Extra Effects</pre><button type="button" aria-label="Copy the Windows folder line">Copy</button></div>
     <p>With Arena, write Resolume Arena. Copy <code>3Dster.dll</code> and <code>3DsterFX.dll</code> into that folder and start Resolume.</p>
     <p>With the Plus Pack: take <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-Plus-Pack-1.3.0-win64.zip"><b>3Dster-Plus-Pack-1.3.0-win64.zip</b></a> (54 MB) instead. <b>START HERE.txt</b> in it says where everything goes.</p>
     <p><b>Mac:</b> download <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-mac.zip"><b>3Dster-1.3.0-mac.zip</b></a> (49 MB) and unpack it. Close Resolume. In the Finder press <b>Shift + Command + G</b>, paste this line and press Return:</p>
-    <div class="copy"><pre>~/Documents/Resolume Avenue/Extra Effects</pre><button type="button">Copy</button></div>
+    <div class="copy"><pre>~/Documents/Resolume Avenue/Extra Effects</pre><button type="button" aria-label="Copy the Mac folder line">Copy</button></div>
     <p>With Arena, write Resolume Arena. Copy <code>3Dster.bundle</code> and <code>3DsterFX.bundle</code> into that folder and start Resolume.</p>
   </div></details>
 
@@ -169,14 +169,14 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
    Its SHA-256 must be 05c2615d94941818bf0b63f6d4e734e405ee26184bc791daaebe73118886a060. If it is not, stop.
 2. If Resolume is running, ask me to close it.
 3. Copy 3Dster.dll and 3DsterFX.dll from the zip into the folder "Extra Effects" in my Resolume Avenue folder in Documents (Resolume Arena if I use that). Documents may be inside OneDrive. Make "Extra Effects" if it is missing.
-4. Change nothing else. Then tell me how to find 3Dster in Resolume.</pre><button type="button">Copy the prompt</button></div>
+4. Change nothing else. Then tell me how to find 3Dster in Resolume.</pre><button type="button" aria-label="Copy the prompt for Windows">Copy the prompt</button></div>
     <p>On a Mac:</p>
     <div class="copy"><pre>Install the free Resolume plugin 3Dster on this Mac.
 1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-mac.zip
    Its SHA-256 must be ef01b5cc523bad967b957a3d41620640afcc5eb03c1d8fea43d3931d2a71bca9. If it is not, stop.
 2. If Resolume is running, ask me to close it.
 3. Unpack it with ditto and copy 3Dster.bundle and 3DsterFX.bundle into the folder "Extra Effects" in my Resolume Avenue folder in Documents (Resolume Arena if I use that). Make "Extra Effects" if it is missing.
-4. Change nothing else. Then tell me how to find 3Dster in Resolume.</pre><button type="button">Copy the prompt</button></div>
+4. Change nothing else. Then tell me how to find 3Dster in Resolume.</pre><button type="button" aria-label="Copy the prompt for the Mac">Copy the prompt</button></div>
   </div></details>
 
   <details><summary>Something is not working</summary><div><ul>
@@ -184,7 +184,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
     <li><b>The Mac installer says a folder is not allowed:</b> System Settings, Privacy &amp; Security, Files and Folders: allow <b>Install 3Dster</b> to use Documents, then open it again.</li>
     <li><b>Windows warns about the files:</b> they are not signed yet. The source code is open for everyone to read.</li>
     <li><b>It does not move:</b> look at Preferences, Audio, <b>External Audio FFT Input</b>, and set <b>Sound From</b>, in the fold <b>Sound</b>, to External. For music that plays in a clip, leave it at Composition.</li>
-    <li><b>You have an older version?</b> Just install over it. Your shows open as before.</li>
+    <li><b>You have an older version?</b> Just install over it. Your shows open as before. A Plus Pack show or preset that you changed is kept as "... (your copy)" (remove <code>.old</code> from the preset's name to use it again), or press <b>Only the plugin</b>.</li>
     <li><b>Still stuck?</b> <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/issues">Tell us</a> your Resolume version and your graphics card.</li>
   </ul></div></details>
 </div></section>
@@ -219,7 +219,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
 <section id="own"><div class="wrap two">
   <div>
     <h2>Your own 3D models</h2>
-    <p>Your logo, your mascot, a scan, a download. Drop the file onto <b>File</b> and it plays.</p>
+    <p>Your logo, your mascot, a scan, a download. Set <b>Model</b> to <b>My File</b>, drop the file onto <b>File</b> and it plays.</p>
     <ul class="types"><li>.glb</li><li>.gltf</li><li>.fbx</li><li>.obj</li><li>.stl</li><li>.svg</li></ul>
     <p>Turn it to chrome, pull it apart, make forty of it.</p>
     <p class="small">Recorded in Resolume. <code>.glb</code> is the safest choice. <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/blob/main/plugins/path/3DSTER.md#your-own-models">Tips for your files</a></p>
@@ -260,7 +260,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
     <li><b>On Windows:</b> the files are not signed yet, so Windows may show a blue warning. The checksum (SHA-256) of every file is on the <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases">release page</a>, and <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation">the source</a> is public.</li>
     <li><b>On the Mac:</b> the installer and both plugins are signed with the author's Apple Developer ID and checked by Apple (notarized).</li>
     <li><b>Who is responsible:</b> <a href="https://github.com/jbrick2070">jbrick2070</a> writes and reviews the code and approves every release by hand.</li>
-    <li><b>Privacy:</b> once a day 3Dster asks GitHub whether there is a newer version, and after an hour again if nobody answers. It sends its version number and nothing else; as with any web page, GitHub sees your internet address (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). Nothing is downloaded by itself. <b>Check: On</b> in the fold with the version number (on the Mac: <b>Updates</b>) switches it off for all your shows. Apart from this, 3Dster transfers no information to other networked systems.</li>
+    <li><b>Privacy:</b> once a day 3Dster asks GitHub whether there is a newer version, and after an hour again if nobody answers. It sends its version number and nothing else; as with any web page, GitHub sees your internet address (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>). Nothing is downloaded by itself. <b>Check: On</b> in the fold with the version number, under Drive, switches it off for all your shows. Apart from this, 3Dster transfers no information to other networked systems.</li>
     <li><b>Remove it:</b> open the installer again and press <b>Remove</b>. Copies it prepared of your own models and the note about updates stay in <code>%LOCALAPPDATA%\3Dster</code>, on the Mac in <code>~/Library/Caches/3Dster</code> and <code>~/Library/Application Support/3Dster</code>; you can delete those folders.</li>
   </ul>
 </div></section>
@@ -269,16 +269,18 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
   <nav aria-label="More"><a href="#download">Downloads</a><a href="#how">Quick start film</a><a href="#install">Install</a><a href="guide.html">Guide</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation">Source code</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/issues">Report a problem</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/blob/main/plugins/path/3DSTER.md#what-is-in-it">Credits</a></nav>
   <p>Free and open source under the MIT licence. The code, the shaders and some of the 3D models were made with the help of AI tools.</p>
   <p>Not an official Resolume plugin. Resolume and Akai are names of their owners. Five models come from NASA, which does not endorse this plugin.</p>
-  <p>Moving, bright pictures: 3Dster is made to stay under three large flashes a second, checked with our own meter.</p>
+  <p>Moving, bright pictures: 3Dster is made for at most three large flashes a second, checked with our own meter, not a certified one. Look at your own show before an audience.</p>
 </div></footer>
+
+<p id="said" role="status" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap"></p>
 
 <script>
 document.querySelectorAll('.copy button').forEach(function (b) {
   var word = b.textContent;
   b.addEventListener('click', function () {
     var pre = b.parentNode.querySelector('pre');
-    function done(t) { b.textContent = t; setTimeout(function () { b.textContent = word; }, 1800); }
-    function mark() { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Press Ctrl + C'); }
+    function done(t) { var said = document.getElementById('said'); b.textContent = t; said.textContent = t; setTimeout(function () { b.textContent = word; said.textContent = ''; }, 1800); }
+    function mark() { var r = document.createRange(); r.selectNodeContents(pre); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(/Mac/.test(navigator.platform) ? 'Press Cmd + C' : 'Press Ctrl + C'); }
     if (navigator.clipboard) navigator.clipboard.writeText(pre.textContent).then(function () { done('Copied'); }, mark); else mark();
   });
 });

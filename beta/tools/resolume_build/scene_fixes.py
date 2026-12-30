@@ -25,6 +25,7 @@ import json
 import os
 import sys
 
+from .preset_patch import PACKS
 from .graphics_pass import ROOT, RULES, TEXTS, bold, fx, low, mask, readable
 from . import typeset
 from .spectral_pass import ring_aura
@@ -786,7 +787,7 @@ def apply(slug, decks):
 
 
 def run(slug):
-    path = os.path.join(ROOT, "packs", slug, "decks.json")
+    path = os.path.join(PACKS, slug, "decks.json")
     raw = open(path, encoding="utf-8", newline="").read()
     data = json.loads(raw)
     apply(slug, data["decks"] if isinstance(data, dict) else data)

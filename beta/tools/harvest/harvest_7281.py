@@ -85,31 +85,71 @@ def alive():
         return False
 
 
+def complete(path):
+    """True if the composition on disk is whole: it parses and ends with the closing tag of its root."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+        return data.rstrip().endswith(b"</%s>" % ET.fromstring(data).tag.encode())
+    except (OSError, ET.ParseError):
+        return False
+
+
+def aside(path, end):
+    """Give a file a name of its own beside the old one, so that nothing is written over or deleted. Returns that name."""
+    new, n = "%s.%s" % (path, end), 1
+    while os.path.exists(new):
+        n += 1
+        new = "%s.%s%d" % (path, end, n)
+    os.replace(path, new)
+    return new
+
+
 def save_to(avc, timeout=240):
     url = "file:///" + urllib.parse.quote(avc.replace("\\", "/"))
     # The old file steps aside until the new one is on disk: Avenue can die in the middle of a save.
     kept = avc + ".previous"
     if os.path.exists(avc):
-        os.replace(avc, kept)
+        if complete(avc) or not complete(kept):
+            os.replace(avc, kept)
+        else:
+            aside(avc, "unfinished")   # half a file from an earlier try: .previous is the last good one
     try:
         req("POST", "/composition/save", url, timeout=timeout)
     except Exception as exc:
         print("  save call: %s" % exc)
     for _ in range(timeout):
-        if os.path.exists(avc) and os.path.getsize(avc) > 2000:
+        if complete(avc):
             time.sleep(1)
             if os.path.exists(kept):
                 os.remove(kept)
             return True
         time.sleep(1)
-    if os.path.exists(kept):
-        os.replace(kept, avc)
+    # No whole file in time. What came may still be good (a slow save, or a character that Python's reader refuses): it is kept.
+    try:
+        if os.path.exists(avc):
+            print("  the new file could not be checked and is kept as %s" % aside(avc, "unchecked"))
+        if os.path.exists(kept):
+            os.replace(kept, avc)
+    except OSError as exc:
+        print("  left as it is, the show from before is %s (%s)" % (kept, exc))
     return False
 
 
 def jdump(obj, name):
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=1)
+
+
+def require_no_clips():
+    """Harvesting puts sources over clips and clears them again, so the open composition must have none.
+    The REST API shows only the deck in view, so more than one deck is refused as well."""
+    comp = get("/composition")
+    clips = sum(1 for layer in comp["layers"] for c in layer["clips"]
+                if (c.get("connected") or {}).get("value") != "Empty")
+    if clips or len(comp.get("decks", [])) > 1:
+        raise SystemExit("the open composition has %d clips and %d decks: open a new, empty composition "
+                         "first. Nothing was changed." % (clips, len(comp.get("decks", []))))
 
 
 # ---------------------------------------------------------------- sources --
@@ -121,6 +161,7 @@ def harvest_sources():
         {"column_count": max(len(sources), 8), "layer_count": 3})
     time.sleep(0.5)
     src_json = {}
+    filled = []                          # the slots this run filled, the only ones it clears
     for i, s in enumerate(sources, start=1):
         uri = "source:///video/" + urllib.parse.quote(s["name"])
         try:
@@ -128,6 +169,7 @@ def harvest_sources():
         except Exception as exc:
             print("  OPEN FAILED %-26s %s" % (s["name"], exc))
             continue
+        filled.append(i)
         time.sleep(0.25)
         clip = get("/composition/layers/1/clips/%d" % i)
         src_json[s["name"]] = {"idstring": s["idstring"], "column": i,
@@ -139,7 +181,7 @@ def harvest_sources():
     jdump(src_json, "sources.json")
     ok = save_to(os.path.join(OUT, "sources.avc"))
     print("  saved sources.avc: %s" % ok)
-    for i in range(1, len(sources) + 1):
+    for i in filled:
         try:
             req("POST", "/composition/layers/1/clips/%d/clear" % i)
         except Exception:
@@ -156,6 +198,8 @@ def harvest_effects(batch_size, only=None, skip=()):
     effects.sort(key=lambda n: (n in SLOW_EFFECTS, n))
     done = set()
     for f in glob.glob(os.path.join(OUT, "effects_*.json")):
+        if not complete(f[:-5] + ".avc"):
+            continue                     # parse needs both files, so this batch is not harvested yet
         with open(f, encoding="utf-8") as fh:
             done.update(json.load(fh).keys())
     todo = [e for e in effects if e not in done]
@@ -253,7 +297,7 @@ def merge_json(shape, jparams):
 def parse_all():
     lib = {"sources": {}, "effects": {}}
     sj_path = os.path.join(OUT, "sources.json")
-    if os.path.exists(sj_path):
+    if os.path.exists(sj_path) and os.path.exists(os.path.join(OUT, "sources.avc")):
         with open(sj_path, encoding="utf-8") as f:
             src_json = json.load(f)
         root = ET.parse(os.path.join(OUT, "sources.avc")).getroot()
@@ -325,6 +369,16 @@ def parse_all():
                 "mixer": [m.get("name")
                           for m in wrap.findall("ChoosableMixer")],
                 "batch_file": os.path.basename(avc)}
+    path = os.path.join(OUT, "avenue_%s_library.json" % TAG)
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as f:
+            old = json.load(f)
+        lost = ["%s %s" % (kind[:-1], n) for kind in ("sources", "effects")
+                for n in sorted(set(old.get(kind, {})) - set(lib[kind]))]
+        if lost:
+            raise SystemExit("STOPPED, nothing written: the new library would lack %d entries that %s has (%s%s). "
+                             "Harvest them again, or move that file away if they are really gone."
+                             % (len(lost), os.path.basename(path), ", ".join(lost[:8]), ", ..." if len(lost) > 8 else ""))
     jdump(lib, "avenue_%s_library.json" % TAG)
     jdump(compact(lib), "dictionary_compact.json")
     print("library: %d sources, %d effects" % (len(lib["sources"]),
@@ -376,6 +430,8 @@ def main():
     if not alive():
         raise SystemExit("REST API on 8080 not answering")
     cmd = sys.argv[1] if len(sys.argv) > 1 else "parse"
+    if cmd in ("sources", "effects"):
+        require_no_clips()
     if cmd == "sources":
         harvest_sources()
     elif cmd == "effects":

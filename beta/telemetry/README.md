@@ -124,6 +124,9 @@ Rebuild cycle: edit `tools/telemetry_content.py` → `python build_telemetry.py`
 which gives the words their dark edge, makes the small ones bigger, and slows and dims the strobe
 cells. It needs Pillow and Windows.
 
+The builders write over the show and the preset; the old file is kept beside the new one as `.previous`. If you have
+changed either, work on a copy.
+
 The builds refuse to write unless the XML parses, IDs and MIDI keys are unique, the clip and
 generator counts hold, exactly one strobe cell exists per deck, **every one of the 149 surface
 addresses is mapped**, every duplicated path is a declared mirror, and the thirteen

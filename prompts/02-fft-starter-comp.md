@@ -20,12 +20,13 @@ Structure (bottom to top):
 8 columns named for an energy arc: Open, Groove, Build, Peak, Comedown,
 Deep, Art, Null. Then per column, load ONE native generative source into
 Pulse (all different: Lines, Rings, Spiral, Stroboscope, Tunnelines,
-Metaballs, Geometry Pattern Maker, Line Scape) and one slow generative
+Metaballs, Checkered, Line Scape) and one slow generative
 into Bed (Abstract Field / Gradient / Solid Color variants).
 
 FFT-wire every Pulse cell's clip opacity: audio-reactive animation,
 external FFT, band split bass 0-0.33 / mids 0.33-0.66 / highs 0.66-1.0.
-Peak column gets the Stroboscope on bass with a floor of 0; everything
+Peak column gets the Stroboscope on bass with a floor of 0 (set its
+Frequency to 0.35 or less and switch Fade on before it plays); everything
 else floors at 0.12 so cells never go fully dark. Fallback times: fast
 cells 100-400 ms, slow cells up to 1800 ms.
 

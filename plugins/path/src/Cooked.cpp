@@ -11,7 +11,7 @@ namespace fs = std::filesystem;
 
 namespace
 {
-const char kKind[ 8 ] = { 'P', 'a', 't', 'h', 'M', 'd', 'l', 'C' };///< Count it up when Model or its making changes.
+const char kKind[ 8 ] = { 'P', 'a', 't', 'h', 'M', 'd', 'l', 'D' };///< Count it up when Model or its making changes.
 const uintmax_t kMostKept = uintmax_t( 3 ) << 30;                   ///< Bytes in the folder. The oldest go first.
 
 /// One list of fields for both directions, so that writing and reading cannot drift apart.
@@ -216,6 +216,15 @@ bool Sound( const Model& m )
 		for( const Model::Track& t : d.tracks )
 			if( t.node < 0 || t.node >= nodes || t.times.empty() || t.what < 0 || t.what > 2 || t.form < 0 || t.form > 2 || t.values.size() < t.times.size() * ( t.what == 1 ? 4 : 3 ) * ( t.form == 2 ? 3 : 1 ) )
 				return false;
+		for( const Model::Track& t : d.tracks )//As ReadDances() judges them.
+		{
+			for( size_t i = 0; i < t.times.size(); ++i )
+				if( !std::isfinite( t.times[ i ] ) || ( i > 0 && t.times[ i ] < t.times[ i - 1 ] ) )
+					return false;
+			for( const float v : t.values )
+				if( !std::isfinite( v ) )
+					return false;
+		}
 	}
 	return !m.vertices.empty() && m.dots >= 0 && m.dotCount >= 0 && m.dots <= corners && m.dotCount <= corners - m.dots;
 }
@@ -264,7 +273,12 @@ std::shared_ptr< Model > LoadCooked( const std::string& name )
 			mark = ( mark ^ uint8_t( c ) ) * 1099511628211ull;
 		wchar_t number[ 32 ];
 		swprintf_s( number, L"-%016llx.ready", static_cast< unsigned long long >( mark ) );
-		ready = folder / ( ( IsInside( path ) ? L"built in" : Wide( from.stem() ).substr( 0, 60 ) ) + number );
+		std::wstring stem = Wide( from.stem() ).substr( 0, 60 );
+#ifdef _WIN32
+		if( !stem.empty() && stem.back() >= 0xD800 && stem.back() <= 0xDBFF )//Half an emoji is no name: u8string() would throw.
+			stem.pop_back();
+#endif
+		ready = folder / ( ( IsInside( path ) ? std::wstring( L"built in" ) : stem ) + number );
 		const std::vector< char > bytes = ReadFileBytes( ready.u8string() );
 		if( bytes.size() > sizeof( kKind ) && std::memcmp( bytes.data(), kKind, sizeof( kKind ) ) == 0 )
 		{

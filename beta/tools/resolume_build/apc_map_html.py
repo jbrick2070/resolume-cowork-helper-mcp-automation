@@ -107,6 +107,10 @@ def read_avc(path):
     info["name"] = _pname(root)
     mp = root.find("./Params/Param[@name='MidiShortcutPreset']")
     info["preset"] = mp.get("value") if mp is not None else None
+    if not info["preset"]:                                # a show that names none, to leave a person's own alone: the one beside it
+        beside = glob.glob(os.path.join(glob.escape(os.path.dirname(path)), "APC 40 MK II - *.xml"))
+        if len(beside) == 1:
+            info["preset"] = ET.parse(beside[0]).getroot().get("name")
     for p in root.findall("./Params[@name='Dashboard']/ParamRange"):
         m = re.match(r"Link (\d+)", p.get("name", ""))
         if m:
@@ -533,7 +537,9 @@ def run_dirs(avc_dir, preset_dir, out_dir):
            "solid #2a2e35}small,.d{color:#8d939c}table{border-collapse:collapse;"
            "width:100%}@media (prefers-color-scheme: light){body{background:"
            "#f4f2ee;color:#16181b}a{color:#b4570a}td{border-color:#d3cfc7}}"
-           "</style></head><body><h1>Composition maps</h1><p class='d'>%d "
+           "</style></head><body><h1>Composition maps</h1><p class='d'>"
+           "<b>This is an archive.</b> Some of these maps name controller presets that are no longer here. "
+           "The current maps are in <a href='../beta/APC40_MAPS.html'>beta/APC40_MAPS.html</a>.</p><p class='d'>%d "
            "compositions. Generated from the files; nothing talks to Resolume."
            "</p><table>"]
     idx[0] = idx[0].replace("%d ", str(len(rows)) + " ", 1)

@@ -25,7 +25,8 @@ feels alive instead of flickery.
   melody and voice live here.
 - Highs drive things that SPARKLE: thin lines, flicker reels, scapes.
 - One strobe per deck, on a narrowed bass band, gain +3, fallback 800,
-  opacity 0 to .35-.45: never more than three flashes a second. More than one strobe cell per deck is a mistake.
+  opacity 0 to .35-.45. Set the Stroboscope's Frequency to 0.35 or less (its default, 0.5, is too fast) and switch
+  Fade on: never more than three flashes a second. More than one strobe cell per deck is a mistake.
 - Within one deck's reactive row, never repeat a source; across decks,
   reuse freely and re-dress.
 

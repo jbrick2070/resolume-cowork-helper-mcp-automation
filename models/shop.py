@@ -14,6 +14,8 @@ takes the model apart along its parts.
 import bpy, bmesh, math, os, sys
 from mathutils import Vector, Matrix
 HERE = os.path.dirname(os.path.abspath(__file__))
+if not bpy.app.background:   # the next line empties the open scene. RuntimeError, not exit: that would close Blender
+    raise RuntimeError("shop.py empties the Blender scene, so it only runs in the background: blender -b --factory-startup -P models/<name>.py")
 bpy.ops.wm.read_factory_settings(use_empty=True)
 
 

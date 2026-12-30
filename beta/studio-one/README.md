@@ -62,9 +62,9 @@ layout is unchanged.
    and open `Studio One - War Of The Worlds 1938 FILM.avc`. Done.
 3. **Any other folder or a Mac:** extract both zips into one folder, then
    `python relink_film.py "<that folder>"` and open the `(relinked).avc` it writes. It reports any
-   missing clip.
-4. APC40 mkII: copy `APC 40 MK II - Studio One FILM.xml` to `Documents/Resolume Avenue/Shortcuts/MIDI`,
-   then pick it in the Shortcuts menu, Edit MIDI.
+   missing clip. It never writes over an existing `(relinked).avc`: a new run takes the next free name.
+4. APC40 mkII: before you start Resolume, copy `APC 40 MK II - Studio One FILM.xml` to
+   `Documents/Resolume Avenue/Shortcuts/MIDI` (with Arena: `Resolume Arena`), then pick it in the Shortcuts menu, Edit MIDI.
 
 The clips are not stored in the git repository itself, only on the release page.
 The FILM layer is built in the author's workspace; `add_film_layer.py` is kept as a record. To use your own

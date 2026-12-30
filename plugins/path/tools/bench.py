@@ -11,6 +11,7 @@ def r(n):
     t=open(n if os.path.isabs(n) else G+n,encoding="utf-8").read()
     return re.sub(r"[^\x00-\x7f]","-",re.sub(r"\bLast\b","Past",t)) if os.path.isabs(n) else t
 a=sys.argv; name=a[1]; out=a[2]
+if os.path.isfile(name) and (os.path.splitext(name)[1] or os.path.dirname(name)): name=os.path.abspath(name)   # a file of one's own, not a NAME
 def opt(k,d): return a[a.index(k)+1] if k in a else d
 N=int(opt("--frames","300")); W,H=map(int,opt("--size","1920x1080").split("x")); music=float(opt("--music","0.6")); t0=float(opt("--at","0")); strip=int(opt("--strip","1"))
 sets=dict(x.split("=") for x in opt("--set","").split(",") if x); high,rounds,fine=map(int,opt("--world","288:1:1").split(":"))

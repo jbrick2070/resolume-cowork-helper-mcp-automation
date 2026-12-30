@@ -113,23 +113,30 @@ def stats(frames, fps):
 
 
 def flash_rate(times, frames, step=0.10, area=0.25):
-    """Flashes a second, the way the guidelines count them: a flash is a pair of opposite luminance changes of a tenth or
-    more. This is the rate that at least a quarter of the frame reaches, counted pixel by pixel, so stripes that travel
-    or turn count like a picture that blinks. Also returns the fastest rate this capture could have seen."""
+    """Flashes in the worst second of the capture, the way the guidelines count them: a flash is a pair of opposite luminance changes of a tenth or
+    more. This is the number that at least a quarter of the frame reaches within one second, counted pixel by pixel, so
+    stripes that travel or turn count like a picture that blinks. Every one-second window is counted, by the times of the
+    pictures: a burst is not thinned out by the quiet around it. The rate over the whole capture counts too, where that is
+    higher: one second is too short to tell 3.4 flashes from three. Also returns the fastest rate this capture could have seen."""
     if len(frames) < 3 or times[-1] <= times[0]:
         return 0.0, 0.0
     stack = np.asarray(frames, dtype=np.float32)
     turn = stack[0].copy()                       # each pixel's last extreme
     way = np.zeros_like(turn)                    # the direction it has moved since
-    flips = np.zeros_like(turn)                  # and how often it has turned round
+    flips = [np.zeros(turn.shape, dtype=np.uint16)]      # and how often it has turned round, up to each picture
     for frame in stack[1:]:
         up, down = frame - turn > step, turn - frame > step
-        flips += (up & (way <= 0)) | (down & (way >= 0))
+        flips.append(flips[-1] + ((up & (way <= 0)) | (down & (way >= 0))))
         way = np.where(up, 1, np.where(down, -1, way))
         turn = np.where(way > 0, np.maximum(turn, frame), np.where(way < 0, np.minimum(turn, frame), turn))
         turn = np.where(up | down, frame, turn)
     seconds = times[-1] - times[0]
-    return round(float(np.quantile(flips, 1.0 - area, method="higher") / 2.0 / seconds), 1), round(float((len(frames) - 1) / seconds / 2.0), 1)
+    ends = np.searchsorted(times, np.asarray(times) + 1.0)          # the first picture outside each one's second
+    most = max(np.quantile(flips[end - 1] - flips[max(start - 1, 0)], 1.0 - area, method="higher")
+               for start, end in enumerate(ends))
+    # A flash is a whole pair: at three a second a window can also catch a seventh change, which is not a fourth flash.
+    whole = np.quantile(flips[-1], 1.0 - area, method="higher")
+    return max(float(most // 2), round(float(whole // 2 / seconds), 1)), round(float((len(frames) - 1) / seconds / 2.0), 1)
 
 
 def caption_box(hwnd, layer, settle=1.2, dark=False):
@@ -224,7 +231,7 @@ def run(avc, still, out, cells, rack, decks=None, captions=True, press=True, ove
     t0 = time.time()
     c = gallery.open_and_wait(path, timeout=900)
     if not c:
-        raise SystemExit("did not open")
+        raise SystemExit("did not open: nothing was changed")
     print("opened after %.0f s" % (time.time() - t0), flush=True)
     gallery.reveal(c)
     ask(rig.post, "/composition/disconnect-all")

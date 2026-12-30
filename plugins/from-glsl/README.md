@@ -7,7 +7,9 @@ python plugins/from-glsl/make.py beta/<pack> --prefix X --credit "who wrote it"
 ```
 
 Run it at the top of this repository. It reads `beta/<pack>/shaders/*.glsl` and writes `plugins/*.dll` and `plugins.json`
-beside `shaders/`; other files in that `plugins/` folder are deleted. Copy the DLLs into
+beside `shaders/`. In that `plugins/` folder it deletes only what is its own: the DLLs that `plugins.json` listed and that
+are not built any more (a shader was renamed or removed), and the linker's `.lib`, `.exp` and `.pdb` files beside the DLLs
+it knows. Folders and other files stay. Copy the DLLs into
 `Documents/Resolume Avenue/Extra Effects` and restart Avenue. The builder, `beta/tools/resolume_build`, finds `plugins.json`
 by itself, so the pack can use the shaders by name.
 

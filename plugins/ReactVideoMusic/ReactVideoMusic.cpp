@@ -42,7 +42,7 @@ uniform float Time;
 uniform float Level;
 uniform float Pattern;
 uniform float Chunk;
-uniform float Cycle;
+uniform float CycleStep;
 uniform float Solid;
 
 in vec2 uv;
@@ -73,7 +73,7 @@ void main()
 	vec2 qp = ( floor( uv * cells ) + 0.5 ) / cells;
 
 	//Stepped palette rotation - hard color jumps, like the original raster hardware.
-	float cycleStep = floor( Time * Cycle * 8.0 );
+	float cycleStep = CycleStep;
 	float level = clamp( Level, 0.0, 1.0 );
 	int mode = int( min( Pattern, 0.999 ) * 4.0 );
 	float litFrac = mix( 0.30, 1.0, clamp( Solid, 0.0, 1.0 ) );
@@ -146,7 +146,7 @@ void main()
 
 ReactVideoMusic::ReactVideoMusic() :
 	level( 0.5f ), pattern( 0.0f ), chunk( 0.4f ), cycle( 0.3f ), solid( 0.5f ),
-	lastHostTime( 0.0 ), localTime( 0.0 )
+	lastHostTime( -1.0 ), localTime( 0.0 )
 {
 	//This is a source plugin: no input textures.
 	SetMinInputs( 0 );
@@ -188,21 +188,58 @@ FFResult ReactVideoMusic::ProcessOpenGL( ProcessOpenGLStruct* pGL )
 {
 	//Advance the plugin clock: prefer host-provided time (SetTime), fall back to a 60 fps step.
 	double delta = hostTime - lastHostTime;
-	if( delta <= 0.0 || delta > 0.5 )
+	if( delta > 0.25 )//Resolume counts in thousandths of a second, other hosts in seconds.
+		delta *= 0.001;
+	if( !( lastHostTime >= 0.0 && delta > 0.0 && delta <= 0.25 ) )//The first picture, and a time that is not a number.
 		delta = 1.0 / 60.0;
 	localTime += delta;
-	lastHostTime = hostTime;
+	if( std::isfinite( hostTime ) )
+		lastHostTime = hostTime;
 	float shaderTime = static_cast< float >( fmod( localTime, 86400.0 ) );
 
 	//FFGL requires us to leave the context in a default state on return.
 	ScopedShaderBinding shaderBinding( shader.GetGLID() );
 
 	shader.Set( "Time", shaderTime );
-	shader.Set( "Level", level );
-	shader.Set( "Pattern", pattern );
-	shader.Set( "Chunk", chunk );
-	shader.Set( "Cycle", cycle );
-	shader.Set( "Solid", solid );
+	//The shapes open and close large areas at once, however often a knob is moved. So a large step of what is drawn is
+	//taken at once, up or down, but at most about six a second: three flashes. All knobs step at the same moments, so that
+	//two of them cannot take turns. No soft fall, because shrinking rings run past every place again and again. Small steps
+	//are followed softly. It starts at the knobs and comes to rest on them.
+	if( young )
+		drawn = level, drawnSolid = solid, drawnChunk = chunk, drawnPattern = pattern, young = false;
+	sinceStep += static_cast< float >( delta );
+	const bool due   = sinceStep > 0.17f;
+	const float ease = static_cast< float >( 1.0 - exp( -delta / 0.16 ) );
+	bool stepped     = false;
+	const auto follow = [ & ]( float& now, float to ) {
+		if( fabs( to - now ) <= 0.08f )
+			now += ( to - now ) * ease;
+		else if( due )
+			now = to, stepped = true;
+		if( fabs( to - now ) < 0.001f )
+			now = to;
+	};
+	follow( drawn, level );
+	follow( drawnSolid, solid );
+	//Pattern and Chunk lay out the whole picture anew, however near the knob is. So they wait longer: at most three times a
+	//second. Pattern is a switch: a move inside one of its four lines shows nothing.
+	sinceSwitch += static_cast< float >( delta );
+	const bool same = static_cast< int >( fmin( pattern, 0.999f ) * 4.0f ) == static_cast< int >( fmin( drawnPattern, 0.999f ) * 4.0f );
+	if( same )
+		drawnPattern = pattern;
+	if( due && sinceSwitch > 0.32f && ( !same || drawnChunk != chunk ) )
+		drawnPattern = pattern, drawnChunk = chunk, sinceSwitch = 0.0f, stepped = true;
+	if( stepped )
+		sinceStep = 0.0f;
+	//The colours are added up, so that a small move of Cycle late in the night does not jump through many of them. The
+	//palette has eight, and wrapping at eight shows nothing.
+	cycleAcc = fmod( cycleAcc + delta * cycle * 8.0, 8.0 );
+
+	shader.Set( "Level", drawn );
+	shader.Set( "Pattern", drawnPattern );
+	shader.Set( "Chunk", drawnChunk );
+	shader.Set( "CycleStep", static_cast< float >( floor( cycleAcc ) ) );
+	shader.Set( "Solid", drawnSolid );
 
 	quad.Draw();
 
@@ -223,6 +260,11 @@ FFResult ReactVideoMusic::DeInitGL()
 
 FFResult ReactVideoMusic::SetFloatParameter( unsigned int dwIndex, float value )
 {
+	//A value that is not a number would stay in what is added up over time, and in the drawn knobs, for good.
+	if( !std::isfinite( value ) )
+		return FF_FAIL;
+	value = ( value < 0.0f ) ? 0.0f : ( ( value > 1.0f ) ? 1.0f : value );
+
 	switch( dwIndex )
 	{
 	case PT_LEVEL:

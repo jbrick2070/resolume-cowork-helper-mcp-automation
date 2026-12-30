@@ -2,6 +2,9 @@
 The figure is our own order from Meshy (models/parts/buddha.glb, made small with slim.py)."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+part = os.path.join(os.path.dirname(os.path.abspath(__file__)), "parts", "buddha.glb")
+if not os.path.isfile(part):
+    raise RuntimeError("missing: %s (our own order from Meshy; it is not in the repository). Nothing was written." % part)
 from sets import *
 
 figure = bring(os.path.join(HERE, "parts", "buddha.glb"), "Buddha")

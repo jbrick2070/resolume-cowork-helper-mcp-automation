@@ -29,7 +29,7 @@ void main()
 	room *= 0.45 + 0.55 * smoothstep( -0.25, 0.15, who + 0.3 * p.y );
 	vec3 c = room * gap * frame * 0.95 + warm * slit * 0.5;
 	c += room * 0.07 * frame * ( 1.0 - gap ) * ( 1.0 - f );                      // the slat itself catches a little
-	float at = fract( T * 0.045 ) * 3.6 - 1.8, beam = exp( -8.0 * pow( p.x + 0.35 * p.y - at, 2.0 ) );
+	float at = fract( T * 0.045 ) * 3.6 - 1.8, off = p.x + 0.35 * p.y - at, beam = exp( -8.0 * off * off );
 	c += mix( warm, vec3( 1 ), 0.6 ) * beam * Sweep * 0.35 * frame * ( 1.0 - gap ) * smoothstep( 1.0, 0.2, f );
 	fragColor = opaque( c * mine );
 }

@@ -114,8 +114,8 @@ vec4 wingAnatomy(vec2 u, float layMode, float branches, float scale) {
         float r = length(q);
         float a = atan(q.y, q.x);
         // Sculpted twin-lobed butterfly silhouette (swept upper forewing + rounded lower hindwing)
-        float foreLobe = 0.82 * exp(-pow((a - 0.36) * 1.45, 2.0));
-        float hindLobe = 0.62 * exp(-pow((a + 0.68) * 1.55, 2.0));
+        float foreLobe = 0.82 * exp(-(a - 0.36) * (a - 0.36) * 1.45 * 1.45);
+        float hindLobe = 0.62 * exp(-(a + 0.68) * (a + 0.68) * 1.55 * 1.55);
         float maxR = max(foreLobe, hindLobe) + 0.015 * sin(a * 18.0);
         inWing = smoothstep(0.025, -0.025, r - maxR) * smoothstep(0.02, 0.06, body.x);
         arcDist = clamp(r / 0.82, 0.0, 1.0);
@@ -172,7 +172,7 @@ vec4 wingAnatomy(vec2 u, float layMode, float branches, float scale) {
         arcDist = u.x;
         // Inject hemolymph strictly inside vein channels (no blinding vertical bar on left!)
         float vLocal = smoothstep(0.012, -0.003, dVein);
-        root = vLocal * exp(-pow(u.x - 0.03, 2.0) * 520.0);
+        root = vLocal * exp(-(u.x - 0.03) * (u.x - 0.03) * 520.0);
     }
 
     float veinMask = smoothstep(0.009, -0.003, dVein * mix(1.0, 0.45, shut));   // the folds squeeze the veins: keep them as thick as before

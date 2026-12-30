@@ -1,7 +1,7 @@
 # build_lexicon.py - generate "Res React Lexicon.avc" from verified donor blocks.
 # NEW FILE ONLY. Reads donors read-only; never writes to any existing composition.
 # Byte-level latin-1 round trip; non-ASCII text is UTF-8 encoded then carried as latin-1.
-import re, sys, json
+import os, re, shutil, sys, json
 import xml.etree.ElementTree as ET
 
 OUT = 'Res React Lexicon.avc'
@@ -501,6 +501,22 @@ assert data.count('<Layer ') == 5
 assert data.count('<Column ') == 8
 assert data.count('BlockTextGenerator') == 40 * 2
 assert '�' not in data
+def keep_previous(path, new):
+    """Somebody may have edited the file: if it differs from what is about to be written, a copy stays beside it."""
+    if not os.path.isfile(path):
+        return
+    with open(path, 'rb') as f:
+        if f.read() == new:
+            return
+    kept, n = path + '.previous', 1
+    while os.path.exists(kept):
+        n += 1
+        kept = '%s.previous%d' % (path, n)
+    shutil.copy2(path, kept)
+    print('%s was different: kept as %s' % (path, kept))
+
+
+keep_previous(OUT, data.encode('latin-1'))
 open(OUT, 'w', encoding='latin-1', newline='').write(data)
 print('WROTE %s  %d bytes | clips=%d layers=%d columns=%d uniqueIds=%d'
       % (OUT, len(data.encode('latin-1')), data.count('<Clip '), data.count('<Layer '),

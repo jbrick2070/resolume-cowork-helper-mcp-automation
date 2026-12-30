@@ -66,8 +66,15 @@ protected:
 	{
 		SetLeft();
 		const float t = float( Drift( 0, 2.0 * ( speed < 0 ? 0.5 : P( speed ) ) ) );
+		//Drive moves and brightens the pictures: it is followed so that it cannot flash.
+		lit.To( P( 0 ), dt, 0.32f, true );
 		if( self::memory )
-			for( int n = StepsAt60() * self::steps; n > 0; --n )
+		{
+			//An empty memory is not to be shown: on a screen faster than 60 Hz the first picture may owe no step yet.
+			int n = StepsAt60() * self::steps;
+			if( count == 0 )
+				n = std::max( n, 1 );
+			for( ; n > 0; --n )
 			{
 				Into( state );
 				Set( step, state.width, state.height, t );
@@ -75,6 +82,7 @@ protected:
 				state.Swap();
 				++count;
 			}
+		}
 		ToHost();
 		Set( image, width, height, t );
 		Quad();
@@ -93,6 +101,7 @@ private:
 	void Set( ffglex::FFGLShader& shader, int w, int h, float t )
 	{
 		Use( shader, w, h, t );
+		shader.Set( "Drive", lit.now );
 		for( size_t i = 1; i < uniforms.size(); ++i )
 			shader.Set( uniforms[ i ].c_str(), P( int( i ) ) );
 		shader.Set( "Frame", count );
@@ -105,6 +114,7 @@ private:
 
 	ffglex::FFGLShader image, step;
 	Loop state;
+	Slow lit;
 	std::vector< std::string > uniforms;
 	int speed = -1, cue = -1, count = 0, year = 0;
 	double left = 0.0;

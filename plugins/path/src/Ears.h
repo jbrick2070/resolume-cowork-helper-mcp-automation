@@ -28,7 +28,7 @@ public:
 		const size_t n = spectrum.size();
 		if( n < 64 )
 			return;
-		const size_t low = n / 128, high = n / 11;//About 170 Hz and 2 kHz.
+		const size_t low = std::max< size_t >( 1, n / 128 ), high = n / 11;//About 170 Hz and 2 kHz.
 		const float now[ 3 ] = { mean( 0, low ), mean( low, high ), mean( high, n ) };
 		for( int b = 0; b < 3; ++b )
 			level[ b ] = follow[ b ].Of( now[ b ], dt );

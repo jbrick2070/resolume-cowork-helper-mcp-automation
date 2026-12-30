@@ -15,6 +15,7 @@ import subprocess
 import time
 import urllib.parse
 import urllib.request
+import xml.etree.ElementTree as ET
 
 BASE = "http://127.0.0.1:8080/api/v1"
 AVENUE_EXE = r"C:\Program Files\Resolume Avenue\Avenue.exe"
@@ -81,25 +82,54 @@ def composition_name():
         return None
 
 
+def complete(path):
+    """True if the composition on disk is whole: it parses and ends with the closing tag of its root."""
+    try:
+        with open(path, "rb") as f:
+            data = f.read()
+        return data.rstrip().endswith(b"</%s>" % ET.fromstring(data).tag.encode())
+    except (OSError, ET.ParseError):
+        return False
+
+
+def aside(path, end):
+    """Give a file a name of its own beside the old one, so that nothing is written over or deleted. Returns that name."""
+    new, n = "%s.%s" % (path, end), 1
+    while os.path.exists(new):
+        n += 1
+        new = "%s.%s%d" % (path, end, n)
+    os.replace(path, new)
+    return new
+
+
 def save_composition(path, timeout=240):
     """Save the open composition to `path`. Caller must have user consent."""
     # The old file steps aside until the new one is on disk: Avenue can die in the middle of a save.
     kept = path + ".previous"
     if os.path.exists(path):
-        os.replace(path, kept)
+        if complete(path) or not complete(kept):
+            os.replace(path, kept)
+        else:
+            aside(path, "unfinished")   # half a file from an earlier try: .previous is the last good one
     try:
         post("/composition/save", file_url(path), timeout=timeout)
     except Exception as exc:
         print("  save call: %s" % exc)
     for _ in range(timeout):
-        if os.path.exists(path) and os.path.getsize(path) > 2000:
+        if complete(path):
             time.sleep(1)
             if os.path.exists(kept):
                 os.remove(kept)
             return True
         time.sleep(1)
-    if os.path.exists(kept):
-        os.replace(kept, path)
+    # No whole file in time. What came may still be good (a slow save, or a character that Python's reader refuses): it is kept.
+    try:
+        if os.path.exists(path):
+            print("  the new file could not be checked and is kept as %s" % aside(path, "unchecked"))
+        if os.path.exists(kept):
+            os.replace(kept, path)
+    except OSError as exc:
+        print("  left as it is, the show from before is %s (%s)" % (kept, exc))
     return False
 
 

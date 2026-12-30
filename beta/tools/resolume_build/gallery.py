@@ -19,6 +19,7 @@ The words on both pages come from COMPS; the manifest only remembers the picture
 composition without a picture is listed all the same.
 """
 import argparse
+import html
 import json
 import os
 import re
@@ -29,10 +30,11 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from resolume_build import rig, screen               # noqa: E402
+from resolume_build.preset_patch import BETA           # noqa: E402
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageStat   # noqa: E402
 
-KIT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "react-kit")
+KIT = os.path.dirname(BETA)                            # the folder that holds beta/, in either layout
 
 # (slug, title, .avc relative to the kit, folder to link, one line). A link to a heading means the kit's README.md.
 COMPS = [
@@ -115,6 +117,31 @@ def avc_counts(path):
     return m.group(1), int(m.group(2)), int(m.group(3)), int(m.group(4))
 
 
+# The composition's name stands twice near the top of a file: in CompositionInfo and in its own Name parameter.
+NAME_AT = (rb'(<CompositionInfo name="[^"]*)(?=")',
+           rb'(</CompositionInfo>\s*<Params name="Params">\s*<Param name="Name" [^>]*?value="[^"]*)(?=")')
+
+
+def names_of(path):
+    with open(path, "rb") as f:
+        head = f.read(65536)
+    found = (re.search(p, head) for p in NAME_AT)
+    return {html.unescape(m.group(1).split(b'"')[-1].decode("utf-8", "replace")) for m in found if m}
+
+
+def tag_name(path, tag):
+    """Mark the name inside a temporary copy. Avenue reports that name, so the copy cannot be taken for the
+    user's own show, which has the same tabs, layers and columns."""
+    with open(path, "rb") as f:
+        data = f.read()
+    for p in NAME_AT:
+        data, n = re.subn(p, lambda m: m.group(1) + b" [%s]" % tag.encode(), data, count=1)
+        if not n:
+            raise SystemExit("cannot mark the copy %s as a copy: no composition name found, nothing opened" % path)
+    with open(path, "wb") as f:
+        f.write(data)
+
+
 def signature(c):
     return (c["name"]["value"], len(c["decks"]), len(c["layers"]), len(c["columns"]),
             c["layers"][0]["name"]["value"] if c["layers"] else "")
@@ -136,9 +163,11 @@ def open_and_wait(path, timeout=240, grace=45):
     The open call is made on a worker thread: Avenue sometimes loads the file at once and then keeps the
     HTTP request pending for minutes or for ever, so the answer is not what we wait for. We poll the
     composition instead and accept it when its ids or counts have changed. Re-opening the very same file
-    cannot be told apart that way, so that case is accepted after `grace` seconds."""
+    cannot be told apart that way, so that case is accepted after `grace` seconds. Whatever is accepted must
+    carry the file's name: if the open failed, the show that was open before is not taken for it."""
     import threading
-    name, nd, nl, nc = avc_counts(path)
+    _, nd, nl, nc = avc_counts(path)
+    names = names_of(path)
     try:
         c0 = rig.composition()
         before, before_ids = signature(c0), _ids(c0)
@@ -164,14 +193,17 @@ def open_and_wait(path, timeout=240, grace=45):
         except Exception:
             continue
         elapsed = time.time() - t0
-        counts_ok = (len(c["decks"]), len(c["layers"]), len(c["columns"])) == (nd, nl, nc)
+        counts_ok = ((len(c["decks"]), len(c["layers"]), len(c["columns"])) == (nd, nl, nc)
+                     and c["name"]["value"] in names)
         changed = signature(c) != before or _ids(c) != before_ids
         if counts_ok and changed and elapsed > 3:
             time.sleep(5)                                   # let the last clips and thumbnails settle
-            return rig.composition()
+            c = rig.composition()
+            return c if c["name"]["value"] in names else None
         if counts_ok and elapsed > 8 and (not worker.is_alive() or elapsed > grace):
             time.sleep(4)                                   # nothing changed: the same file, reopened in place
-            return rig.composition()
+            c = rig.composition()
+            return c if c["name"]["value"] in names else None
     return None
 
 
@@ -327,6 +359,7 @@ def shoot(slug, title, rel, folder, blurb, out_root):
     os.makedirs(tmp_dir, exist_ok=True)
     path = os.path.join(tmp_dir, os.path.basename(src))
     shutil.copy2(src, path)
+    tag_name(path, "gallery")
     entry = {"slug": slug, "title": title, "avc": rel, "folder": folder, "blurb": blurb}
     if not rig.ensure_running():
         entry["error"] = "Avenue not reachable"
@@ -336,7 +369,7 @@ def shoot(slug, title, rel, folder, blurb, out_root):
         entry["error"] = "did not open within the timeout"
         return entry
     entry.update(decks=len(c["decks"]), layers=len(c["layers"]), columns=len(c["columns"]),
-                 rest_name=c["name"]["value"], revealed_layers=reveal(c))
+                 rest_name=c["name"]["value"].replace(" [gallery]", ""), revealed_layers=reveal(c))
     time.sleep(1)
     frames = []
     for di in range(1, min(len(c["decks"]), MAX_DECKS) + 1):

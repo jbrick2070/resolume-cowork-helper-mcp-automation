@@ -103,7 +103,7 @@ vec3 place( vec2 p, int n, Look k )
 	{
 		vec2 a = abs( p );
 		bool sideways = a.x > a.y * 1.35;
-		float far = sideways ? a.x : a.y * 1.35, along = ( sideways ? p.y * 1.35 : p.x ) / far;
+		float far = max( sideways ? a.x : a.y * 1.35, 1e-4 ), along = ( sideways ? p.y * 1.35 : p.x ) / far;
 		if( far < 0.17 )
 			return sky( p, k ) * 1.6;
 		vec3 c = wall( vec2( along * 0.6, 0.55 / far ), vec2( 0.2, 0.36 ), vec2( 0.6, 0.62 ), 0.0, sideways ? sign( p.x ) + 8.0 : sign( p.y ) + 12.0, k );

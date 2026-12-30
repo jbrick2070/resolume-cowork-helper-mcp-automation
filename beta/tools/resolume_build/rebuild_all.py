@@ -18,6 +18,7 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 import xml.etree.ElementTree as ET
 from collections import Counter
 
@@ -28,6 +29,7 @@ from resolume_build import racks as RACKS          # noqa: E402
 from resolume_build import build_cli as CLI        # noqa: E402
 from resolume_build import docs as DOCS            # noqa: E402
 from resolume_build import spectral_pass as SP     # noqa: E402
+from resolume_build.preset_patch import PACKS      # noqa: E402  (packs/, or beta/ in the public repository)
 
 # slug -> (folder, avc glob, theme). Theme is the rack theme the pack was built with.
 # A pack that renames its layers has a build script of its own in its folder and is not listed here.
@@ -54,12 +56,12 @@ GUIDES = ("README.md", "BUILD_REPORT.txt", "manifest.json", "docs/DECKS.md", "do
 
 
 def recover(folder, avc_name):
-    avc = os.path.join(ROOT, "packs", folder, avc_name)
+    avc = os.path.join(PACKS, folder, avc_name)
     head = open(avc, encoding="utf-8").read(4000)
     uid = int(re.search(r'<Composition [^>]*uniqueId="(\d+)"', head).group(1))
     root = ET.parse(avc).getroot()
     ndecks = int(root.get("numDecks"))
-    preset = glob.glob(os.path.join(ROOT, "packs", folder, "APC 40 MK II - *.xml"))
+    preset = glob.glob(os.path.join(PACKS, folder, "APC 40 MK II - *.xml"))
     pid = None
     for p in sorted(preset, key=len):
         m = re.search(r'presetId="?(\d+)', open(p, encoding="utf-8").read(3000))
@@ -77,7 +79,7 @@ def recover(folder, avc_name):
 def build(slug, out_dir, decks_path=None, spectral=False):
     folder, avc_name, theme = SPEC[slug]
     rec = recover(folder, avc_name)
-    pdir = os.path.join(ROOT, "packs", folder)
+    pdir = os.path.join(PACKS, folder)
     bible = json.load(open(os.path.join(pdir, "bible.json"), encoding="utf-8"))
     decks = json.load(open(decks_path or os.path.join(pdir, "decks.json"), encoding="utf-8"))
     if isinstance(decks, dict) and "decks" in decks:
@@ -121,12 +123,15 @@ def main():
     unknown = [s for s in slugs if s not in SPEC]
     if unknown:
         ap.error("cannot rebuild %s; known packs: %s" % (", ".join(unknown), ", ".join(SPEC)))
+    os.makedirs(a.scratch, exist_ok=True)
+    scratch = tempfile.mkdtemp(prefix="rebuild_", dir=a.scratch)     # new each run: a pack's folder in --scratch is never deleted
+    print("building in", scratch)
     for slug in slugs:
-        out = os.path.join(a.scratch, slug)
+        out = os.path.join(scratch, slug)
         avc, preset, rep, counts, rec, blends, decks = build(slug, out, spectral=a.spectral)
         folder, avc_name, _ = SPEC[slug]
-        old_avc = os.path.join(ROOT, "packs", folder, avc_name)
-        old_xml = os.path.join(ROOT, "packs", folder, os.path.basename(preset))
+        old_avc = os.path.join(PACKS, folder, avc_name)
+        old_xml = os.path.join(PACKS, folder, os.path.basename(preset))
         print("%s: %s repairs=%s recovered=%s overrides=%s" % (slug, counts, rep.repairs, rec["id_base"], blends))
         da = diff(old_avc, avc)
         dx = diff(old_xml, preset) if os.path.exists(old_xml) else ["(no shipped preset)"]
@@ -136,10 +141,10 @@ def main():
         if a.write:
             shutil.copy2(avc, old_avc)          # not the preset: the shipped one carries later patches
             for f in GUIDES:
-                shutil.copy2(os.path.join(out, f), os.path.join(ROOT, "packs", folder, f))
+                shutil.copy2(os.path.join(out, f), os.path.join(PACKS, folder, f))
             print("  WROTE", old_avc, "and its guides")
             if a.spectral:
-                dj = os.path.join(ROOT, "packs", folder, "decks.json")
+                dj = os.path.join(PACKS, folder, "decks.json")
                 json.dump({"decks": decks}, open(dj, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 
 

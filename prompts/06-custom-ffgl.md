@@ -31,7 +31,8 @@ Build it:
 4. The effect itself: my idea is [YOUR VISUAL IDEA]. Keep the parameter
    count to 5-7, name them for a performer, and make ONE param the
    obvious FFT-link driver.
-5. Resolume only rescans Extra Effects at startup: deploy, then restart
+5. Ask me before you save a composition or close or restart Resolume.
+   Resolume only rescans Extra Effects at startup: deploy, then restart
    Resolume, then check the plugin appears in Sources with the right name
    and param count, then load it in a clip and confirm pixels move.
 

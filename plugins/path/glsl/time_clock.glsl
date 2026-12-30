@@ -158,7 +158,7 @@ void main()
 	else
 	{
 		int s = eve ? int( ceil( left ) ) : int( Now );
-		int h = s / 3600, m = s / 60 % 60, sec = s % 60;
+		int h = s / 3600, m = eve ? s / 60 : s / 60 % 60, sec = s % 60;//The last hour begins at 60:00, not at 00:00.
 		many = eve ? 5 : 8;
 		int v[ 8 ] = int[]( h / 10, h % 10, 10, m / 10, m % 10, 10, sec / 10, sec % 10 );
 		int per[ 8 ] = int[]( 36000, 3600, 60, 600, 60, 60, 10, 1 );

@@ -66,6 +66,6 @@ void main()
 	float fresnel = 0.78 + 0.22 * pow( 1.0 - clamp( n.z, 0.0, 1.0 ), 3.0 );
 	vec3 metal = room( r ) * fresnel * vec3( 0.96, 0.98, 1.0 );
 	metal *= 0.35 + 0.65 * smoothstep( 0.0, 0.07, z );//Close to the stone it mirrors the stone.
-	float w = fwidth( body );
+	float w = max( fwidth( body ), 1e-6 );//Between the drops body is 0 all round: two equal edges are anything.
 	fragColor = film( mix( stone, metal, smoothstep( 0.62 - w, 0.62 + w, body ) ) * ( 1.0 - 0.5 * rim * rim ) );
 }

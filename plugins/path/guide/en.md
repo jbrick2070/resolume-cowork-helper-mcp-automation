@@ -12,7 +12,7 @@
 
 1. Drag **3Dster** onto an empty clip. It turns by itself. Set **Sound From** (in the fold **Sound**) to **External** and it moves with your sound input. For music that plays in a clip of Resolume, leave it at **Composition**.
 2. Press **Next Scene**. Each of the 76 scenes sets look, light and motion together.
-3. Press **Next Model** for one of 38 models, or drag your own 3D file onto **File**.
+3. Press **Next Model** for one of 38 models, or set Model to **My File** and drag your own 3D file onto **File**.
 4. Press **Next Shader** for one of 163 moving pictures behind it. With **No Model** in the Model menu you see the shader alone.
 5. Choose the model **Robot** and the scene **Dance Floor**. It finds the beat and dances.
 
@@ -40,7 +40,7 @@ Most knobs are in folds, such as **Sound** and **Look**. Click a fold to open it
 
 ## Your own models
 
-- `.glb` is the safest choice: colours, pictures, bones and dances come along.
+- `.glb` is the safest choice: colours, pictures, bones and up to eight dances come along; shape keys (morph targets) do not.
 - `.gltf`, `.fbx` and `.obj` bring their colours too, when their pictures lie beside them. `.stl` is the shape alone.
 - Turn text and curves into a mesh before you export, and hide the studio floor.
 - A material whose name contains `screen` shows the clip or the shader.
@@ -51,7 +51,7 @@ Most knobs are in folds, such as **Sound** and **Look**. Click a fold to open it
 - Choose **Your Words** in the Model menu and type into **Text**. `|` starts a new line. **Font** takes the name of a font on your computer.
 - **Shader Letters** are the same words, filled with the shader, or with the clip in **3Dster FX**.
 - A star, a heart, a ring, a bolt, a block, an arrow and a hexagon stand at the end of the menu.
-- An `.svg` drawing on **File** becomes a solid shape. Turn its text into paths first.
+- With Model on **My File**, an `.svg` drawing on **File** becomes a solid shape. First turn its text into paths and expand its clones (`<use>`).
 
 ## New Year's Eve
 
@@ -63,9 +63,9 @@ The six shaders of the pack **Countdown** count down to midnight on New Year's E
 - **The first time:** a shader that has never run on this computer may hitch for a moment. Press once through your scenes before the show, and it runs smoothly from then on.
 - **3Dster FX** needs both files in the same folder.
 - **Another computer:** put your model files into a folder called `models` beside the two plugin files.
-- **Updates:** once a day 3Dster asks GitHub for a newer version. It sends only its version number. As with any page, GitHub also sees your internet address. Nothing is downloaded by itself. To switch it off, open **3Dster 1.3.1** and press **Check: On**.
+- **Updates:** once a day 3Dster asks GitHub for a newer version. It sends only its version number. As with any page, GitHub also sees your internet address. Nothing is downloaded by itself. To switch it off, open the fold with the version number, under **Drive**, and press **Check: On**.
 - **Removing it:** delete both files and the folder `%LOCALAPPDATA%\3Dster`.
-- **Flashes:** 3Dster is made to stay under three flashes a second over a quarter of the picture. We check this with our own meter, not with a certified one.
+- **Flashes:** 3Dster is made for at most three large flashes (over a quarter of the picture) a second. We check this with our own meter, not with a certified one. Look at your own show before an audience.
 
 ## In short
 

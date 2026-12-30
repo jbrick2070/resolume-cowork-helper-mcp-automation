@@ -54,7 +54,7 @@ if __name__ == "__main__":
         n += 1; ok += run(label, parts, kind)
     alive_shows = set()
     for k, t in sorted(G.items()):
-        if k in ("common", "world", "letters", "matter", "countdown", "signal", "model", "modelskin"): continue
+        if k in ("common", "world", "letters", "matter", "countdown", "signal", "model", "modelskin"): continue   # pieces of others; signal and model are checked below
         if k in ("world_sums_vertex", "modelvertex", "modelorb", "swarm_draw_vertex"):
             go(k, [F(k)], 0); continue
         if t.startswith("#version"): go(k, [F(k)]); continue
@@ -73,5 +73,9 @@ if __name__ == "__main__":
             go(k + (("+" + m[8:].strip()) if m else ""), parts)
     for i in range(15): go(f"signal Picture={i}", [F("common"), ("p", f"const int Picture = {i};\n"), F("signal")])
     if "signal_gaze" in G: go("signal_gaze+PAIRED", [("v", "#version 410 core\n#define PAIRED 1\n"), ("signal_gaze.glsl", G["signal_gaze"][G["signal_gaze"].index("\n"):])])
+    top = G["model"].index("\n") + 1      # model.glsl in the three variants PathModel.cpp builds (Variant), modelskin inside two
+    for name, opaque, skin, crack in (("plain", 0, 1, 1), ("opaque", 1, 0, 0), ("opaque+skin", 1, 1, 0)):
+        go("model " + name, [("model.glsl", G["model"][:top]), ("d", f"#define SOLID_OPAQUE {opaque}\n#define SOLID_SKIN {skin}\n#define SOLID_CRACK {crack}\n")]
+           + ([("modelskin.glsl", G["modelskin"] + "\n")] if skin else []) + [("model.glsl(after line 1)", G["model"][top:])])
     print(ok, "of", n, "accepted")
     sys.exit(ok != n)

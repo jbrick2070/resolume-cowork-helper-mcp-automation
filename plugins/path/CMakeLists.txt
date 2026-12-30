@@ -68,7 +68,7 @@ set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/built_in.rc PROPERTIES O
 
 set(SDK ${FFGL}/source/lib)
 file(GLOB SDK_FILES ${SDK}/ffgl/*.cpp ${SDK}/ffglex/FFGLShader.cpp ${SDK}/ffglex/FFGLScreenQuad.cpp ${SDK}/ffglex/FFGLScoped*.cpp ${SDK}/ffglex/FFGLUtilities.cpp)
-list(FILTER SDK_FILES EXCLUDE REGEX "/FFGL\\.cpp$") # src/Main.cpp takes it in and says why.
+list(FILTER SDK_FILES EXCLUDE REGEX "/FFGL(Log|Shader)?\\.cpp$") # src/Main.cpp takes them in and says why.
 list(APPEND SDK_FILES ${CMAKE_CURRENT_SOURCE_DIR}/src/Main.cpp)
 
 # What other people wrote: readers for .fbx and .obj, and for packed .glb files.
@@ -85,15 +85,20 @@ else()
 endif()
 
 add_executable(CameraTest EXCLUDE_FROM_ALL player/CameraTest.cpp)
-# Changes tabs faster than a hand can: TabTest FILE. Not built unless asked for.
-add_executable(TabTest EXCLUDE_FROM_ALL player/TabTest.cpp)
-target_include_directories(TabTest PRIVATE ${SDK})
-if(WIN32)
-	target_include_directories(TabTest PRIVATE ${GLEW}/include)
-	target_compile_definitions(TabTest PRIVATE GLEW_STATIC NOMINMAX _CRT_SECURE_NO_WARNINGS)
-else()
-	target_compile_definitions(TabTest PRIVATE GL_SILENCE_DEPRECATION)
-endif()
+# TabTest FILE changes tabs faster than a hand can. HandsTest FILE uses, draws and closes the same clips from many threads at once.
+# Not built unless asked for.
+foreach(TEST TabTest HandsTest)
+	add_executable(${TEST} EXCLUDE_FROM_ALL player/${TEST}.cpp)
+	target_include_directories(${TEST} PRIVATE ${SDK})
+	if(WIN32)
+		target_include_directories(${TEST} PRIVATE ${GLEW}/include)
+		target_compile_definitions(${TEST} PRIVATE GLEW_STATIC NOMINMAX _CRT_SECURE_NO_WARNINGS)
+		target_link_libraries(${TEST} PRIVATE ${GLEW}/lib/Release/x64/glew32s.lib opengl32)
+	else()
+		target_compile_definitions(${TEST} PRIVATE GL_SILENCE_DEPRECATION)
+		target_link_libraries(${TEST} PRIVATE "-framework OpenGL")
+	endif()
+endforeach()
 
 # On the Mac: 3Dster and its effect as bundles, and the tests. The other plugins and the player are for Windows.
 #   cmake -S . -B build-mac -DCMAKE_BUILD_TYPE=Release && cmake --build build-mac -j
@@ -185,7 +190,20 @@ foreach(PLUGIN Field Cells Escape Reaction Swarm Signal Model ModelFX Picture Ec
 	list(APPEND ALL Path${PLUGIN})
 endforeach()
 install(TARGETS ${ALL} RUNTIME DESTINATION bin LIBRARY DESTINATION bin)
-install(FILES looks.txt DESTINATION bin)
+# Somebody saves looks in looks.txt: one that is already there stays.
+install(CODE "get_filename_component(HOME \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/bin\" ABSOLUTE)
+if(NOT EXISTS \"\${HOME}/looks.txt\")
+	file(INSTALL \"${CMAKE_CURRENT_SOURCE_DIR}/looks.txt\" DESTINATION \"\${CMAKE_INSTALL_PREFIX}/bin\")
+endif()")
 # What the compositions show that is not inside the plugin.
-install(DIRECTORY ../../models/extra/ DESTINATION bin/models OPTIONAL FILES_MATCHING PATTERN "*.glb")
-install(DIRECTORY ../../schematics/out/ DESTINATION bin/pictures OPTIONAL FILES_MATCHING PATTERN "*.png" PATTERN "*.view.png" EXCLUDE)
+# The public repository has them in bin/ only.
+set(EXTRA ${CMAKE_CURRENT_SOURCE_DIR}/../../models/extra)
+if(NOT IS_DIRECTORY ${EXTRA})
+	set(EXTRA ${CMAKE_CURRENT_SOURCE_DIR}/bin/models)
+endif()
+set(PICTURES ${CMAKE_CURRENT_SOURCE_DIR}/../../schematics/out)
+if(NOT IS_DIRECTORY ${PICTURES})
+	set(PICTURES ${CMAKE_CURRENT_SOURCE_DIR}/bin/pictures)
+endif()
+install(DIRECTORY ${EXTRA}/ DESTINATION bin/models OPTIONAL FILES_MATCHING PATTERN "*.glb")
+install(DIRECTORY ${PICTURES}/ DESTINATION bin/pictures OPTIONAL FILES_MATCHING PATTERN "*.png" PATTERN "*.view.png" EXCLUDE)

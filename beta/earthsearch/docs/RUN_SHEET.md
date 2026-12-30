@@ -50,7 +50,7 @@ At the end of 27:10.708 both masters **loop** together and stay locked.
 | | |
 |---|---|
 | **PLAY** | START BOTH @ 00:00 |
-| **STOP** | STOP / RESET BOTH — ejects everything, both masters back to zero |
+| **STOP** | STOP / RESET BOTH — ejects everything, both masters back to zero (an APC40 mkII has no STOP button: click the composition's **X** in Resolume) |
 | **BANK LOCK** | **CLEAN / ALL FX OFF** — five effect banks, every overlay, the scope and the captions, all to zero. Playback untouched. |
 | **STOP ALL CLIPS** | clears the five overlay layers. Cannot reach a master. |
 | **RECORD** | BLACKOUT — reversible black, playback continues underneath |

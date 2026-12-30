@@ -1,5 +1,7 @@
 // The pictures that wait for midnight on New Year's Eve. The computer's clock says how long it still is; no year is ever named.
 uniform float Left, Now;                                   // seconds to the new year, below zero after it; seconds since midnight
+uniform float Minute;                                      // what is left of the minute before it: months ahead Left has no fraction
+uniform int Seconds;                                       // Left rounded up, exact: a year ahead the float cannot tell seconds apart
 const int COLON = 40, SPACE = -1;
 const float BOLD = 0.135;                                  // half as thick as a stroke, for a figure of height 1
 int say[ 20 ], n1 = 0, n2 = 0;                             // what stands on the two lines: say[ 0 ... ] and say[ 10 ... ]
@@ -13,8 +15,8 @@ void readClock()
 {
 	party = Left <= 0.0;
 	lastMinute = !party && Left <= 60.0;
-	tick = party ? fract( -Left ) : 1.0 - fract( Left );
-	int s = int( ceil( max( Left, 0.0 ) ) ), days = s / 86400, h = s / 3600 % 24, at = 0;
+	tick = party ? fract( -Left ) : 1.0 - fract( Minute );
+	int s = max( Seconds, 0 ), days = s / 86400, h = s / 3600 % 24, at = 0;
 	for( int i = 0; i < 20; ++i )
 		say[ i ] = SPACE;
 	if( party )

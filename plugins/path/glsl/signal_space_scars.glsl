@@ -93,7 +93,8 @@ void main(){
     float d=length(max(b,vec2(0)))+min(max(b.x,b.y),0.)-.055;
     float face=1.-smoothstep(-aa*.58,aa*.58,d);
     float edge=smoothstep(-.09,-.012,d);
-    vec2 n=normalize((q+vec2(.0001))*pow(abs(q)+.0001,vec2(5.)));
+    vec2 m=abs(q)+.0001;
+    vec2 n=normalize((q+vec2(.0001))*pow(m/max(m.x,m.y),vec2(5.))); // without the share, near the middle its length is too small for a float
     float metal=dot(n,vec2(-.42,.8));
     float light=.5+.5*cos(2.5*cos(bend)-u.y*6.+q.y*.84+tilt*4.+.32*sin(t*.9));
     float shine=pow(light,9.)+.25*pow(.5+.5*cos(bend*3.+.9*t),10.);

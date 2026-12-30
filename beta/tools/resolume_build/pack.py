@@ -21,6 +21,7 @@ from . import calm_strobes
 from . import clip_pictures
 from . import instrument as INST
 from . import library as LIB
+from . import preset_patch as PP
 
 LAYER_BLENDS = {1: "Add", 2: "Add", 3: "Screen", 4: "Add", 5: "Alpha",
                 6: "Overlay", 7: "Overlay", 8: "Add"}
@@ -228,7 +229,9 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
     blends = blends_of(bible, layer_blends)
     comp_name = bible["comp_name"]
     preset_name = "APC 40 MK II - %s" % bible["pack_name"]
-    comp = AVC.Composition(comp_name, midi_preset=preset_name,
+    # "selects_preset": false in the bible, for a show that goes to everybody: Avenue switches to the presets that a show names and stays
+    # there, so a show that names one takes a person's own control file away.
+    comp = AVC.Composition(comp_name, midi_preset=preset_name if bible.get("selects_preset", True) else "",
                            description=bible.get("tagline", ""),
                            id_base=id_base, bands=bands, lib=lib,
                            notes=notes)
@@ -422,10 +425,11 @@ def build_pack(bible, decks, rack, out_dir, slug, preset_id, id_base,
 
     xml = calm_strobes.patch(comp.build())         # the flash limits hold for every clip, layer and rack effect
     if bible.get("clip_pictures"):                  # opt-in: a picture for every clip of a plugin that has only one of its own
-        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        folder = [f for f in (os.path.join(root, home, bible["clip_pictures"]) for home in ("packs", "beta")) if os.path.isdir(f)]
-        if folder:
-            xml = clip_pictures.from_folder(xml, folder[0])
+        folder = os.path.join(PP.PACKS, bible["clip_pictures"])
+        if os.path.isdir(folder):
+            xml = clip_pictures.from_folder(xml, folder)
+        else:
+            rep.repair("clip pictures: no folder %s, the clips keep the plugin's picture" % folder)
     os.makedirs(out_dir, exist_ok=True)
     avc_path = os.path.join(out_dir, safe_name(comp_name) + ".avc")
     with open(avc_path, "w", encoding="utf-8", newline="") as f:

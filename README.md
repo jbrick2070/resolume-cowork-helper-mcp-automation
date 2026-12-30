@@ -15,6 +15,9 @@ Avenue and Arena 7.4 or newer, on Windows and on the Mac.
 
 1. Press the button for your computer (Windows 1.3.0, 46 MB; Mac 1.3.0, 59 MB) and close Resolume.
 2. Open the file and press **Install everything**. It finds your Resolume folder by itself.
+   - With only Resolume Arena the button says **Install**, and the show and APC40 profile are left out.
+   - A show or controller preset that you changed is kept as "... (your copy)" (remove `.old` from the preset's name to
+     use it again), or press **Only the plugin**.
    - **Windows:** the file is not signed yet, so you may see a blue warning: press **More info**, then **Run anyway**.
    - **Mac:** double-click **Install 3Dster** in the window that opens. If macOS asks, let it use your Documents folder:
      Resolume keeps its plugins there. For macOS 11 or newer, Apple silicon and Intel.
@@ -82,7 +85,7 @@ Install the free Resolume plugin 3Dster on this Mac.
 
 ![An own logo is loaded into 3Dster in Resolume, turns to chrome and blueprint, comes apart and becomes many](gallery/3dster/your-own-model.gif)
 
-Recorded in Resolume. Drop your logo, a scan or a download onto **File**: `.glb`, `.gltf`, `.fbx`,
+Recorded in Resolume. Set **Model** to **My File** and drop your logo, a scan or a download onto **File**: `.glb`, `.gltf`, `.fbx`,
 `.obj`, `.stl` or an `.svg` drawing. `.glb` is the safest choice. [Tips for your files](plugins/path/3DSTER.md#your-own-models)
 
 ### What it does
@@ -106,7 +109,7 @@ Recorded in Resolume. Drop your logo, a scan or a download onto **File**: `.glb`
 - **Who is responsible:** [jbrick2070](https://github.com/jbrick2070) writes and reviews the code and approves every release by hand.
 - **Privacy:** once a day 3Dster asks GitHub whether there is a newer version, and after an hour again if nobody answers. It sends its version number and nothing else;
   as with any web page, GitHub sees your internet address ([GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement)). Nothing is downloaded by itself. **Check: On** in the fold
-  with the version number (on the Mac: **Updates**) switches it off for all your shows. Apart from this, 3Dster transfers no information to other networked systems.
+  with the version number, under Drive, switches it off for all your shows. Apart from this, 3Dster transfers no information to other networked systems.
 - **Remove it:** open the installer again and press **Remove**. Copies it prepared of your own models and the note about updates stay in
   `%LOCALAPPDATA%\3Dster`, on the Mac in `~/Library/Caches/3Dster` and `~/Library/Application Support/3Dster`; you can delete those folders.
 
@@ -157,9 +160,10 @@ the [whole gallery](gallery/README.md).
 
 <!-- gallery:end -->
 
-Thirteen of the packs use this kit's own plugins. 3Dster and its Plus Pack run on Windows and on the
+Fourteen of the packs use this kit's own plugins. 3Dster and its Plus Pack run on Windows and on the
 Mac; the other plugins are DLL files for Windows only. Open House, The Night Shift, Ecdysis, Path Dependence and the 3Dster
-Plus Pack are mostly black without them; the other eight only lose their 3D models and schematics.
+Plus Pack are mostly black without them; EarthSearch leaves one pad empty; the other eight only lose their 3D models
+and schematics.
 [Install a pack from `beta/`](INSTALL.md#install-a-pack-from-beta) lists what
 each pack needs.
 
@@ -174,7 +178,7 @@ Four things, in Resolume's own terms:
 2. **Electric Zentropa.** A second on-screen APC40 mkII, made of animated
    video clips, with a controller preset for each of its two editions. The
    clips are not included: read [its section](#electric-zentropa) first.
-3. **Experimental performance instruments.** Twenty compositions under
+3. **Experimental performance instruments.** Twenty-one compositions under
    `beta/`, each with its own controller preset: from the first
    audio-reactive and Orbit sets to Open House, a New Year countdown. They
    are useful building material, but their controller pairings are not part
@@ -197,7 +201,7 @@ apc40mkii-kit/
                 two Electric Zentropa editions (their 270 clips are not included)
   controllers/  APC 40 MK II - Visual QA.xml - verified 203-shortcut preset
                 the Electric Zentropa presets
-  beta/         20 more compositions, each with its own preset
+  beta/         21 more compositions, each with its own preset
                 OPERATOR_STANDARD.md - the controls that most packs share
                 compositions/ controllers/ - Res React Live Gen and Orbit Gen
                 lexicon/ lexicon-ii/ testcard/ nisei/ telemetry/
@@ -208,7 +212,9 @@ apc40mkii-kit/
                     files in plugins/path/ (Windows only)
                 open-house/ night-shift/ ecdysis/ path-dependence/
                   - packs that need DLL files (Windows only)
-                earthsearch/ - needs two long films that are not included
+                3dster-plus-pack/ - the 3Dster show (Windows and Mac)
+                earthsearch/ - needs two long films that are not included,
+                  and React Pulsar for one pad
                 apc-colour-lab/ - try pad colors on an emulated APC40
                 streamdeck-animated-v3/ - working files of Electric Zentropa
                 tools/ - the scripts that build and check the packs

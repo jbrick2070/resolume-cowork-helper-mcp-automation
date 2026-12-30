@@ -29,7 +29,7 @@ PHASE 1 - DESIGN ON PAPER FIRST (no Resolume writes):
    generative source (no files), and for the reactive Pulse row an FFT
    spec per the recipe card - band by what the visual does (bass=pumps,
    mids=travels, highs=sparkles), one strobe max per deck on narrowed
-   bass with floor 0, everything else floored 0.12, fallbacks by feel
+   bass with floor 0 (Stroboscope Frequency 0.35 or less, Fade on), everything else floored 0.12, fallbacks by feel
    speed. No source repeats within a deck's Pulse row.
 4. Write a placard per scene: 2-3 dry sentences, real names, real dates,
    real numbers, a citation. If you cannot cite it, pick a scene you can.

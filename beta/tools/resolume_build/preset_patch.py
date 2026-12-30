@@ -430,14 +430,31 @@ PROFILES = {
 }
 
 
+def _windows_documents():
+    """Where Windows keeps Documents, wherever it was moved to (as plugins/path/installer/Setup.cpp asks); else None."""
+    if os.name != "nt":
+        return None
+    import ctypes
+    import uuid
+    documents = uuid.UUID("FDD39AD0-238F-46AF-ADB4-6C85480369C7").bytes_le                       # FOLDERID_Documents
+    path = ctypes.c_void_p()
+    failed = ctypes.windll.shell32.SHGetKnownFolderPath(documents, 0, None, ctypes.byref(path))
+    try:
+        return None if failed else ctypes.wstring_at(path)
+    finally:
+        ctypes.windll.ole32.CoTaskMemFree(path)
+
+
 def _resolume_dir(*parts):
-    """Avenue's folder: $RESOLUME_DIR, else Documents (or OneDrive's Documents) / Resolume Avenue."""
+    """Avenue's folder: $RESOLUME_DIR, else Resolume Avenue in Windows' Documents, OneDrive's or the home one."""
     home = os.path.expanduser("~")
-    for base in (os.environ.get("RESOLUME_DIR"), os.path.join(home, "OneDrive", "Documents", "Resolume Avenue"),
-                 os.path.join(home, "Documents", "Resolume Avenue")):
+    documents = _windows_documents()
+    usual = [os.path.join(d, "Resolume Avenue") for d in
+             (documents, os.path.join(home, "OneDrive", "Documents"), os.path.join(home, "Documents")) if d]
+    for base in [os.environ.get("RESOLUME_DIR")] + usual:
         if base and os.path.isdir(base):
             return os.path.join(base, *parts)
-    return os.path.join(home, "Documents", "Resolume Avenue", *parts)
+    return os.path.join(documents or os.path.join(home, "Documents"), "Resolume Avenue", *parts)
 
 
 MIDI = _resolume_dir("Shortcuts", "MIDI")
@@ -475,13 +492,16 @@ def patch_file(src, profile, opts, out_dir):
     PROFILES[profile](d, opts)
     new = d.result()
     n_after = len(Doc(new).sc)
-    os.makedirs(out_dir, exist_ok=True)
     dst = os.path.join(out_dir, os.path.basename(src))
+    if os.path.exists(dst) and os.path.samefile(src, dst):           # the input is never written over
+        raise SystemExit("--out is the folder of %s itself: name another folder" % src)
+    ids = re.findall(r'uniqueId="(\d+)"', new)
+    if len(ids) != len(set(ids)):
+        raise SystemExit("duplicate uniqueIds after patch, nothing written for %s" % src)
+    os.makedirs(out_dir, exist_ok=True)
     crlf = b"\r\n" in open(src, "rb").read()
     with open(dst, "w", encoding="utf-8", newline="\r\n" if crlf else "\n") as f:
         f.write(new)
-    ids = re.findall(r'uniqueId="(\d+)"', new)
-    assert len(ids) == len(set(ids)), "duplicate uniqueIds after patch"
     with open(dst[:-4] + ".changes.txt", "w", encoding="utf-8") as f:
         f.write("%s  (%s profile)\nshortcuts %d -> %d\n\n%s\n" % (os.path.basename(src), profile, n_before, n_after,
                                                                   "\n".join(d.log) or "nothing to change"))

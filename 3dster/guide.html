@@ -8,6 +8,7 @@ nav { position: sticky; top: 0; display: flex; flex-wrap: wrap; gap: 6px; paddin
 nav a { color: #fff; font-weight: 600; text-decoration: none; padding: 4px 12px; border-radius: 6px; border: 1px solid #555 }
 nav a[aria-current] { background: #ff9622; border-color: #ff9622; color: #101114 }
 nav a:focus-visible { outline: 3px solid #00c8d8; outline-offset: 2px }
+@media (max-width: 699px), (max-height: 499px) { nav { position: static } }
 article { scroll-margin-top: 200px; max-width: 812px; margin: 0 auto; padding: 24px 16px 64px }
 h1 { font-size: 34px; line-height: 1.2; margin: 12px 0 16px } h2 { font-size: 23px; margin: 36px 0 10px }
 li { margin: 6px 0 } ul, ol { padding-inline-start: 1.5em }
@@ -32,7 +33,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li>Drag <b>3Dster</b> onto an empty clip. It turns by itself. Set <b>Sound From</b> (in the fold <b>Sound</b>) to <b>External</b> and it moves with your sound input. For music that plays in a clip of Resolume, leave it at <b>Composition</b>.</li>
 <li>Press <b>Next Scene</b>. Each of the 76 scenes sets look, light and motion together.</li>
-<li>Press <b>Next Model</b> for one of 38 models, or drag your own 3D file onto <b>File</b>.</li>
+<li>Press <b>Next Model</b> for one of 38 models, or set Model to <b>My File</b> and drag your own 3D file onto <b>File</b>.</li>
 <li>Press <b>Next Shader</b> for one of 163 moving pictures behind it. With <b>No Model</b> in the Model menu you see the shader alone.</li>
 <li>Choose the model <b>Robot</b> and the scene <b>Dance Floor</b>. It finds the beat and dances.</li>
 </ol>
@@ -58,7 +59,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>Your own models</h2>
 <ul>
-<li><code dir="ltr">.glb</code> is the safest choice: colours, pictures, bones and dances come along.</li>
+<li><code dir="ltr">.glb</code> is the safest choice: colours, pictures, bones and up to eight dances come along; shape keys (morph targets) do not.</li>
 <li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> and <code dir="ltr">.obj</code> bring their colours too, when their pictures lie beside them. <code dir="ltr">.stl</code> is the shape alone.</li>
 <li>Turn text and curves into a mesh before you export, and hide the studio floor.</li>
 <li>A material whose name contains <code dir="ltr">screen</code> shows the clip or the shader.</li>
@@ -69,7 +70,7 @@ b { unicode-bidi: isolate }
 <li>Choose <b>Your Words</b> in the Model menu and type into <b>Text</b>. <code dir="ltr">|</code> starts a new line. <b>Font</b> takes the name of a font on your computer.</li>
 <li><b>Shader Letters</b> are the same words, filled with the shader, or with the clip in <b>3Dster FX</b>.</li>
 <li>A star, a heart, a ring, a bolt, a block, an arrow and a hexagon stand at the end of the menu.</li>
-<li>An <code dir="ltr">.svg</code> drawing on <b>File</b> becomes a solid shape. Turn its text into paths first.</li>
+<li>With Model on <b>My File</b>, an <code dir="ltr">.svg</code> drawing on <b>File</b> becomes a solid shape. First turn its text into paths and expand its clones (<code dir="ltr">&lt;use&gt;</code>).</li>
 </ul>
 <h2>New Year's Eve</h2>
 <p>The six shaders of the pack <b>Countdown</b> count down to midnight on New Year's Eve and then wish a happy new year. They use the clock of your computer: check that it is right.</p>
@@ -79,9 +80,9 @@ b { unicode-bidi: isolate }
 <li><b>The first time:</b> a shader that has never run on this computer may hitch for a moment. Press once through your scenes before the show, and it runs smoothly from then on.</li>
 <li><b>3Dster FX</b> needs both files in the same folder.</li>
 <li><b>Another computer:</b> put your model files into a folder called <code dir="ltr">models</code> beside the two plugin files.</li>
-<li><b>Updates:</b> once a day 3Dster asks GitHub for a newer version. It sends only its version number. As with any page, GitHub also sees your internet address. Nothing is downloaded by itself. To switch it off, open <b>3Dster 1.3.0</b> and press <b>Check: On</b>.</li>
+<li><b>Updates:</b> once a day 3Dster asks GitHub for a newer version. It sends only its version number. As with any page, GitHub also sees your internet address. Nothing is downloaded by itself. To switch it off, open the fold with the version number, under <b>Drive</b>, and press <b>Check: On</b>.</li>
 <li><b>Removing it:</b> delete both files and the folder <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
-<li><b>Flashes:</b> 3Dster is made to stay under three flashes a second over a quarter of the picture. We check this with our own meter, not with a certified one.</li>
+<li><b>Flashes:</b> 3Dster is made for at most three large flashes (over a quarter of the picture) a second. We check this with our own meter, not with a certified one. Look at your own show before an audience.</li>
 </ul>
 <h2>In short</h2>
 <p>3D models + shaders that play your music. Drop in your own file, or start with the 38 models inside. 163 shaders, 76 scenes, 11 looks, six figures that dance on the beat. Free and open source.</p>
@@ -100,7 +101,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li><b>3Dster</b> を空のクリップにドラッグします。モデルがひとりでに回ります。<b>Sound From</b>（<b>Sound</b> グループ内）を <b>External</b> にすると、音声入力の音に合わせて動きます。Resolumeのクリップで鳴らす音楽なら、<b>Composition</b> のままにしてください。</li>
 <li><b>Next Scene</b> を押します。76のシーンが、見た目・光・動きをまとめて切り替えます。</li>
-<li><b>Next Model</b> で38のモデルから選ぶか、自分の3Dファイルを <b>File</b> にドラッグします。</li>
+<li><b>Next Model</b> で38のモデルから選ぶか、Modelを <b>My File</b> にして自分の3Dファイルを <b>File</b> にドラッグします。</li>
 <li><b>Next Shader</b> で、背景に163の動く映像を出せます。Modelメニューで <b>No Model</b> を選ぶと、シェーダーだけが映ります。</li>
 <li>モデル <b>Robot</b> とシーン <b>Dance Floor</b> を選んでください。ビートを見つけて踊ります。</li>
 </ol>
@@ -126,7 +127,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>自分のモデル</h2>
 <ul>
-<li>いちばん確実なのは <code dir="ltr">.glb</code> です。色、画像、ボーン、踊りがすべて入ります。</li>
+<li>いちばん確実なのは <code dir="ltr">.glb</code> です。色、画像、ボーン、8個までの踊りが入ります。シェイプキー（モーフターゲット）は入りません。</li>
 <li><code dir="ltr">.gltf</code>、<code dir="ltr">.fbx</code>、<code dir="ltr">.obj</code> も、画像がとなりにあれば色つきで読めます。<code dir="ltr">.stl</code> は形だけです。</li>
 <li>書き出す前に、文字とカーブをメッシュに変換し、スタジオの床を隠してください。</li>
 <li>名前に <code dir="ltr">screen</code> を含むマテリアルには、クリップまたはシェーダーが映ります。</li>
@@ -137,7 +138,7 @@ b { unicode-bidi: isolate }
 <li>Modelメニューで <b>Your Words</b> を選び、<b>Text</b> に入力します。<code dir="ltr">|</code> で改行します。<b>Font</b> にはパソコンに入っているフォントの名前を書きます。</li>
 <li><b>Shader Letters</b> は同じ言葉をシェーダーで満たしたものです。<b>3Dster FX</b> ではクリップが入ります。</li>
 <li>星、ハート、輪、稲妻、ブロック、矢印、六角形はメニューの最後にあります。</li>
-<li><code dir="ltr">.svg</code> の図を <b>File</b> に入れると立体になります。中の文字は先にパスに変換してください。</li>
+<li>Modelが <b>My File</b> のとき、<code dir="ltr">.svg</code> の図を <b>File</b> に入れると立体になります。先に中の文字をパスに変換し、クローン（<code dir="ltr">&lt;use&gt;</code>）は展開してください。</li>
 </ul>
 <h2>大みそか</h2>
 <p><b>Countdown</b> パックの6つのシェーダーは、大みそかの午前0時まで秒読みし、そのあと新年を祝います。パソコンの時計を使うので、正しいか確かめてください。</p>
@@ -147,9 +148,9 @@ b { unicode-bidi: isolate }
 <li><b>初めて使うとき：</b> そのパソコンで初めて動くシェーダーは、一瞬引っかかることがあります。本番の前に、使うシーンをひと通り押しておいてください。そのあとは滑らかに動きます。</li>
 <li><b>3Dster FX</b> には、同じフォルダに両方のファイルが必要です。</li>
 <li><b>別のパソコンで使う：</b> モデルを、2つのプラグインファイルのとなりの <code dir="ltr">models</code> というフォルダに入れてください。</li>
-<li><b>更新：</b> 3Dsterは1日に1回、新しいバージョンがあるかGitHubに問い合わせます。送るのは自分のバージョン番号だけです。どのウェブページでも同じですが、GitHubにはインターネットアドレスも見えます。勝手にダウンロードされるものはありません。止めるには <b>3Dster 1.3.0</b> を開き、<b>Check: On</b> を押してください。</li>
+<li><b>更新：</b> 3Dsterは1日に1回、新しいバージョンがあるかGitHubに問い合わせます。送るのは自分のバージョン番号だけです。どのウェブページでも同じですが、GitHubにはインターネットアドレスも見えます。勝手にダウンロードされるものはありません。止めるには、<b>Drive</b> の下にあるバージョン番号のグループを開き、<b>Check: On</b> を押してください。</li>
 <li><b>削除：</b> 2つのファイルと、フォルダ <code dir="ltr">%LOCALAPPDATA%\3Dster</code> を消してください。</li>
-<li><b>点滅：</b> 3Dsterは、画面の4分の1で1秒に3回未満の点滅におさまるように作られています。確認には自作の測定器を使っており、認証されたものではありません。</li>
+<li><b>点滅：</b> 3Dsterは、大きな点滅（画面の4分の1を超えるもの）が1秒に3回以内になるように作られています。確認には自作の測定器を使っており、認証されたものではありません。お客さんに見せる前に、自分のショーを確かめてください。</li>
 </ul>
 <h2>ひとことで</h2>
 <p>音楽を奏でる3Dモデルとシェーダー。自分のファイルを入れても、内蔵の38モデルから始めてもOK。163のシェーダー、76のシーン、11の質感、ビートで踊る6体のキャラクター。無料のオープンソースです。</p>
@@ -168,7 +169,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li>把 <b>3Dster</b> 拖到一个空的 Clip 上。模型会自己转动。把 <b>Sound From</b>（在 <b>Sound</b> 栏中）设为 <b>External</b>，它就会跟着声音输入动起来。如果音乐在 Resolume 的 Clip 里播放，就保留 <b>Composition</b>。</li>
 <li>按 <b>Next Scene</b>。76 个场景会同时设定外观、灯光和动作。</li>
-<li>按 <b>Next Model</b> 从 38 个模型中选择，或把你自己的 3D 文件拖到 <b>File</b> 上。</li>
+<li>按 <b>Next Model</b> 从 38 个模型中选择，或把 Model 设为 <b>My File</b>，再把你自己的 3D 文件拖到 <b>File</b> 上。</li>
 <li>按 <b>Next Shader</b> 在背后放上 163 个动态画面之一。在 Model 菜单中选 <b>No Model</b>，就只显示着色器。</li>
 <li>选择模型 <b>Robot</b> 和场景 <b>Dance Floor</b>。它会找到节拍并跳起舞来。</li>
 </ol>
@@ -194,7 +195,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>你自己的模型</h2>
 <ul>
-<li><code dir="ltr">.glb</code> 最稳妥：颜色、贴图、骨骼和舞蹈都包含在内。</li>
+<li><code dir="ltr">.glb</code> 最稳妥：颜色、贴图、骨骼和最多八段舞蹈都包含在内；形态键（变形目标）不包含。</li>
 <li><code dir="ltr">.gltf</code>、<code dir="ltr">.fbx</code> 和 <code dir="ltr">.obj</code> 也能带上颜色，只要贴图放在旁边。<code dir="ltr">.stl</code> 只有形状。</li>
 <li>导出前请把文字和曲线转换成网格，并隐藏摄影棚的地面。</li>
 <li>名称中含有 <code dir="ltr">screen</code> 的材质会显示 Clip 或着色器。</li>
@@ -205,7 +206,7 @@ b { unicode-bidi: isolate }
 <li>在 Model 菜单中选择 <b>Your Words</b>，然后在 <b>Text</b> 中输入。<code dir="ltr">|</code> 表示换行。<b>Font</b> 填写你电脑上某个字体的名称。</li>
 <li><b>Shader Letters</b> 是同样的文字，里面填充着色器；在 <b>3Dster FX</b> 中填充的是 Clip。</li>
 <li>星形、心形、圆环、闪电、方块、箭头和六边形在菜单的最后。</li>
-<li>把 <code dir="ltr">.svg</code> 图形放到 <b>File</b> 上，它会变成立体形状。请先把其中的文字转换成路径。</li>
+<li>Model 为 <b>My File</b> 时，把 <code dir="ltr">.svg</code> 图形放到 <b>File</b> 上，它会变成立体形状。请先把其中的文字转换成路径，并展开克隆（<code dir="ltr">&lt;use&gt;</code>）。</li>
 </ul>
 <h2>跨年夜</h2>
 <p><b>Countdown</b> 包中的六个着色器会倒数到跨年夜零点，然后祝大家新年快乐。它们使用你电脑的时钟，请先确认时间准确。</p>
@@ -215,9 +216,9 @@ b { unicode-bidi: isolate }
 <li><b>第一次使用：</b> 从未在这台电脑上运行过的着色器可能会卡顿一下。演出前请把要用的场景都按一遍，之后就会流畅运行。</li>
 <li><b>3Dster FX</b> 需要两个文件放在同一个文件夹里。</li>
 <li><b>换一台电脑：</b> 把模型文件放进两个插件文件旁边名为 <code dir="ltr">models</code> 的文件夹。</li>
-<li><b>更新：</b> 3Dster 每天向 GitHub 询问一次是否有新版本。它只发送自己的版本号。和访问任何网页一样，GitHub 也会看到你的网络地址。不会自动下载任何东西。要关闭，请打开 <b>3Dster 1.3.0</b> 并按下 <b>Check: On</b>。</li>
+<li><b>更新：</b> 3Dster 每天向 GitHub 询问一次是否有新版本。它只发送自己的版本号。和访问任何网页一样，GitHub 也会看到你的网络地址。不会自动下载任何东西。要关闭，请打开 <b>Drive</b> 下面以版本号命名的栏，按下 <b>Check: On</b>。</li>
 <li><b>卸载：</b> 删除这两个文件和文件夹 <code dir="ltr">%LOCALAPPDATA%\3Dster</code>。</li>
-<li><b>闪烁：</b> 3Dster 的设计目标是在画面四分之一的范围内每秒闪烁少于三次。我们用自己的测量工具检查，并非经过认证的工具。</li>
+<li><b>闪烁：</b> 3Dster 按每秒最多三次大面积闪烁（超过画面四分之一）来设计。我们用自己的测量工具检查，并非经过认证的工具。面向观众演出前，请先看一遍自己的演出。</li>
 </ul>
 <h2>一句话介绍</h2>
 <p>随你的音乐起舞的 3D 模型和着色器。放入自己的文件，或从内置的 38 个模型开始。163 个着色器、76 个场景、11 种外观、六个踩着节拍跳舞的角色。免费且开源。</p>
@@ -236,7 +237,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li><b>3Dster</b>를 빈 클립으로 끌어다 놓으세요. 모델이 저절로 돕니다. <b>Sound From</b>(<b>Sound</b> 그룹 안)을 <b>External</b>로 바꾸면 소리 입력에 맞춰 움직입니다. Resolume의 클립에서 재생하는 음악이라면 <b>Composition</b>으로 그대로 두세요.</li>
 <li><b>Next Scene</b>을 누르세요. 76개의 장면이 모습, 조명, 움직임을 한꺼번에 바꿉니다.</li>
-<li><b>Next Model</b>을 눌러 38개 모델 중에서 고르거나, 자신의 3D 파일을 <b>File</b> 위로 끌어다 놓으세요.</li>
+<li><b>Next Model</b>을 눌러 38개 모델 중에서 고르거나, Model을 <b>My File</b>로 두고 자신의 3D 파일을 <b>File</b> 위로 끌어다 놓으세요.</li>
 <li><b>Next Shader</b>를 누르면 뒤에 163개의 움직이는 화면 중 하나가 나옵니다. Model 메뉴에서 <b>No Model</b>을 고르면 셰이더만 보입니다.</li>
 <li>모델 <b>Robot</b>과 장면 <b>Dance Floor</b>를 고르세요. 비트를 찾아 춤을 춥니다.</li>
 </ol>
@@ -262,7 +263,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>나만의 모델</h2>
 <ul>
-<li><code dir="ltr">.glb</code>가 가장 안전합니다. 색, 이미지, 뼈대, 춤이 모두 들어 있습니다.</li>
+<li><code dir="ltr">.glb</code>가 가장 안전합니다. 색, 이미지, 뼈대, 춤(최대 8개)이 들어갑니다. 셰이프 키(모프 타깃)는 들어가지 않습니다.</li>
 <li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code>, <code dir="ltr">.obj</code>도 이미지가 옆에 있으면 색까지 가져옵니다. <code dir="ltr">.stl</code>은 형태만 있습니다.</li>
 <li>내보내기 전에 글자와 곡선을 메시로 바꾸고 스튜디오 바닥은 숨기세요.</li>
 <li>이름에 <code dir="ltr">screen</code>이 들어간 재질에는 클립이나 셰이더가 나옵니다.</li>
@@ -273,7 +274,7 @@ b { unicode-bidi: isolate }
 <li>Model 메뉴에서 <b>Your Words</b>를 고르고 <b>Text</b>에 입력하세요. <code dir="ltr">|</code>는 줄을 바꿉니다. <b>Font</b>에는 컴퓨터에 있는 글꼴의 이름을 씁니다.</li>
 <li><b>Shader Letters</b>는 같은 글자를 셰이더로 채운 것입니다. <b>3Dster FX</b>에서는 클립으로 채웁니다.</li>
 <li>별, 하트, 고리, 번개, 블록, 화살표, 육각형은 메뉴 끝에 있습니다.</li>
-<li><code dir="ltr">.svg</code> 그림을 <b>File</b>에 놓으면 입체 도형이 됩니다. 그림 속 글자는 먼저 패스로 바꾸세요.</li>
+<li>Model이 <b>My File</b>일 때 <code dir="ltr">.svg</code> 그림을 <b>File</b>에 놓으면 입체 도형이 됩니다. 먼저 그림 속 글자는 패스로 바꾸고 복제본(<code dir="ltr">&lt;use&gt;</code>)은 풀어 주세요.</li>
 </ul>
 <h2>새해 전야</h2>
 <p><b>Countdown</b> 팩의 셰이더 여섯 개는 12월 31일 자정까지 카운트다운을 하고 새해 인사를 전합니다. 컴퓨터의 시계를 사용하므로 시간이 맞는지 확인하세요.</p>
@@ -283,9 +284,9 @@ b { unicode-bidi: isolate }
 <li><b>처음 쓸 때:</b> 이 컴퓨터에서 한 번도 돌아간 적이 없는 셰이더는 잠깐 끊길 수 있습니다. 공연 전에 쓸 장면을 한 번씩 눌러 두세요. 그다음부터는 부드럽게 움직입니다.</li>
 <li><b>3Dster FX</b>를 쓰려면 두 파일이 같은 폴더에 있어야 합니다.</li>
 <li><b>다른 컴퓨터:</b> 모델 파일을 두 플러그인 파일 옆의 <code dir="ltr">models</code> 폴더에 넣으세요.</li>
-<li><b>업데이트:</b> 3Dster는 하루에 한 번 GitHub에 새 버전이 있는지 묻습니다. 자신의 버전 번호만 보냅니다. 다른 웹페이지와 마찬가지로 GitHub는 인터넷 주소도 볼 수 있습니다. 저절로 내려받는 것은 없습니다. 끄려면 <b>3Dster 1.3.0</b>를 열고 <b>Check: On</b>을 누르세요.</li>
+<li><b>업데이트:</b> 3Dster는 하루에 한 번 GitHub에 새 버전이 있는지 묻습니다. 자신의 버전 번호만 보냅니다. 다른 웹페이지와 마찬가지로 GitHub는 인터넷 주소도 볼 수 있습니다. 저절로 내려받는 것은 없습니다. 끄려면 <b>Drive</b> 아래에 있는 버전 번호 그룹을 열고 <b>Check: On</b>을 누르세요.</li>
 <li><b>제거:</b> 두 파일과 <code dir="ltr">%LOCALAPPDATA%\3Dster</code> 폴더를 지우세요.</li>
-<li><b>깜빡임:</b> 3Dster는 화면의 4분의 1에서 1초에 세 번 미만으로 깜빡이도록 만들었습니다. 인증된 장비가 아닌 자체 측정기로 확인합니다.</li>
+<li><b>깜빡임:</b> 3Dster는 큰 깜빡임(화면의 4분의 1 넘게)이 1초에 최대 세 번이 되도록 만들었습니다. 인증된 장비가 아닌 자체 측정기로 확인합니다. 관객 앞에 서기 전에 자신의 쇼를 직접 확인하세요.</li>
 </ul>
 <h2>한마디로</h2>
 <p>음악을 연주하는 3D 모델 + 셰이더. 내 파일을 넣거나 들어 있는 38개 모델로 시작하세요. 셰이더 163개, 장면 76개, 모습 11가지, 비트에 맞춰 춤추는 캐릭터 여섯. 무료 오픈 소스입니다.</p>
@@ -304,7 +305,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li>Zieh <b>3Dster</b> auf einen leeren Clip. Es dreht sich von selbst. Stell <b>Sound From</b> (in der Gruppe <b>Sound</b>) auf <b>External</b>, dann bewegt es sich zu deinem Toneingang. Für Musik, die in einem Clip von Resolume läuft, lass es auf <b>Composition</b>.</li>
 <li>Drück <b>Next Scene</b>. Jede der 76 Szenen stellt Aussehen, Licht und Bewegung zusammen ein.</li>
-<li>Drück <b>Next Model</b> für eines von 38 Modellen, oder zieh deine eigene 3D-Datei auf <b>File</b>.</li>
+<li>Drück <b>Next Model</b> für eines von 38 Modellen, oder stell Model auf <b>My File</b> und zieh deine eigene 3D-Datei auf <b>File</b>.</li>
 <li>Drück <b>Next Shader</b> für eines von 163 bewegten Bildern dahinter. Mit <b>No Model</b> im Menü Model siehst du den Shader allein.</li>
 <li>Wähle das Modell <b>Robot</b> und die Szene <b>Dance Floor</b>. Er findet den Beat und tanzt.</li>
 </ol>
@@ -330,7 +331,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>Eigene Modelle</h2>
 <ul>
-<li><code dir="ltr">.glb</code> ist die sicherste Wahl: Farben, Bilder, Knochen und Tänze kommen mit.</li>
+<li><code dir="ltr">.glb</code> ist die sicherste Wahl: Farben, Bilder, Knochen und bis zu acht Tänze kommen mit, Shape Keys (Morph Targets) nicht.</li>
 <li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> und <code dir="ltr">.obj</code> bringen ihre Farben auch mit, wenn ihre Bilder daneben liegen. <code dir="ltr">.stl</code> ist nur die Form.</li>
 <li>Wandle Text und Kurven vor dem Export in ein Mesh um, und blende den Studioboden aus.</li>
 <li>Ein Material, dessen Name <code dir="ltr">screen</code> enthält, zeigt den Clip oder den Shader.</li>
@@ -341,7 +342,7 @@ b { unicode-bidi: isolate }
 <li>Wähle <b>Your Words</b> im Menü Model und tippe in <b>Text</b>. <code dir="ltr">|</code> beginnt eine neue Zeile. <b>Font</b> nimmt den Namen einer Schrift auf deinem Computer.</li>
 <li><b>Shader Letters</b> sind dieselben Wörter, gefüllt mit dem Shader, oder in <b>3Dster FX</b> mit dem Clip.</li>
 <li>Stern, Herz, Ring, Blitz, Block, Pfeil und Sechseck stehen am Ende des Menüs.</li>
-<li>Eine <code dir="ltr">.svg</code>-Zeichnung auf <b>File</b> wird zu einer festen Form. Wandle ihren Text vorher in Pfade um.</li>
+<li>Steht Model auf <b>My File</b>, wird eine <code dir="ltr">.svg</code>-Zeichnung auf <b>File</b> zu einer festen Form. Wandle vorher ihren Text in Pfade um und löse ihre Klone (<code dir="ltr">&lt;use&gt;</code>) auf.</li>
 </ul>
 <h2>Silvester</h2>
 <p>Die sechs Shader des Packs <b>Countdown</b> zählen bis Mitternacht an Silvester herunter und wünschen dann ein frohes neues Jahr. Sie nehmen die Uhr deines Computers: Prüfe, ob sie richtig geht.</p>
@@ -351,9 +352,9 @@ b { unicode-bidi: isolate }
 <li><b>Beim ersten Mal:</b> Ein Shader, der auf diesem Computer noch nie lief, kann einen Moment haken. Drück vor dem Auftritt einmal durch deine Szenen, danach läuft es flüssig.</li>
 <li><b>3Dster FX</b> braucht beide Dateien im selben Ordner.</li>
 <li><b>Anderer Computer:</b> Leg deine Modelle in einen Ordner namens <code dir="ltr">models</code> neben die beiden Plugin-Dateien.</li>
-<li><b>Updates:</b> Einmal am Tag fragt 3Dster bei GitHub nach einer neueren Version. Es sendet nur seine Versionsnummer. Wie bei jeder Webseite sieht GitHub auch deine Internetadresse. Nichts wird von selbst heruntergeladen. Zum Abschalten öffne <b>3Dster 1.3.0</b> und drück auf <b>Check: On</b>.</li>
+<li><b>Updates:</b> Einmal am Tag fragt 3Dster bei GitHub nach einer neueren Version. Es sendet nur seine Versionsnummer. Wie bei jeder Webseite sieht GitHub auch deine Internetadresse. Nichts wird von selbst heruntergeladen. Zum Abschalten öffne die Gruppe mit der Versionsnummer, unter <b>Drive</b>, und drück auf <b>Check: On</b>.</li>
 <li><b>Entfernen:</b> Lösche beide Dateien und den Ordner <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
-<li><b>Blitze:</b> 3Dster ist so gebaut, dass es unter drei Blitzen pro Sekunde auf einem Viertel des Bildes bleibt. Wir prüfen das mit einem eigenen Messgerät, nicht mit einem zertifizierten.</li>
+<li><b>Blitze:</b> 3Dster ist für höchstens drei große Blitze (über ein Viertel des Bildes) pro Sekunde gebaut. Wir prüfen das mit einem eigenen Messgerät, nicht mit einem zertifizierten. Sieh dir deine Show an, bevor du sie vor Publikum spielst.</li>
 </ul>
 <h2>Kurz gesagt</h2>
 <p>3D-Modelle + Shader, die deine Musik spielen. Zieh deine eigene Datei hinein oder fang mit den 38 Modellen an, die dabei sind. 163 Shader, 76 Szenen, 11 Looks, sechs Figuren, die auf den Beat tanzen. Kostenlos und Open Source.</p>
@@ -372,7 +373,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li>Faites glisser <b>3Dster</b> sur un clip vide. Il tourne tout seul. Réglez <b>Sound From</b> (dans le volet <b>Sound</b>) sur <b>External</b> et il bouge avec votre entrée audio. Pour une musique jouée dans un clip de Resolume, laissez <b>Composition</b>.</li>
 <li>Appuyez sur <b>Next Scene</b>. Chacune des 76 scènes règle ensemble l'aspect, la lumière et le mouvement.</li>
-<li>Appuyez sur <b>Next Model</b> pour l'un des 38 modèles, ou faites glisser votre propre fichier 3D sur <b>File</b>.</li>
+<li>Appuyez sur <b>Next Model</b> pour l'un des 38 modèles, ou réglez Model sur <b>My File</b> et faites glisser votre propre fichier 3D sur <b>File</b>.</li>
 <li>Appuyez sur <b>Next Shader</b> pour l'une des 163 images animées derrière lui. Avec <b>No Model</b> dans le menu Model, on voit le shader seul.</li>
 <li>Choisissez le modèle <b>Robot</b> et la scène <b>Dance Floor</b>. Il trouve le rythme et danse.</li>
 </ol>
@@ -398,7 +399,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>Vos propres modèles</h2>
 <ul>
-<li><code dir="ltr">.glb</code> est le choix le plus sûr : couleurs, images, squelette et danses sont inclus.</li>
+<li><code dir="ltr">.glb</code> est le choix le plus sûr : couleurs, images, squelette et jusqu'à huit danses sont inclus, mais pas les clés de forme (morph targets).</li>
 <li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> et <code dir="ltr">.obj</code> gardent aussi leurs couleurs si leurs images se trouvent à côté. <code dir="ltr">.stl</code> ne contient que la forme.</li>
 <li>Convertissez les textes et les courbes en maillage avant l'export, et masquez le sol du studio.</li>
 <li>Un matériau dont le nom contient <code dir="ltr">screen</code> montre le clip ou le shader.</li>
@@ -409,7 +410,7 @@ b { unicode-bidi: isolate }
 <li>Choisissez <b>Your Words</b> dans le menu Model et écrivez dans <b>Text</b>. <code dir="ltr">|</code> commence une nouvelle ligne. <b>Font</b> prend le nom d'une police de votre ordinateur.</li>
 <li><b>Shader Letters</b> montre les mêmes mots, remplis par le shader, ou par le clip dans <b>3Dster FX</b>.</li>
 <li>Une étoile, un cœur, un anneau, un éclair, un bloc, une flèche et un hexagone se trouvent à la fin du menu.</li>
-<li>Un dessin <code dir="ltr">.svg</code> déposé sur <b>File</b> devient une forme en volume. Convertissez d'abord son texte en tracés.</li>
+<li>Avec Model sur <b>My File</b>, un dessin <code dir="ltr">.svg</code> déposé sur <b>File</b> devient une forme en volume. Convertissez d'abord son texte en tracés et dissociez ses clones (<code dir="ltr">&lt;use&gt;</code>).</li>
 </ul>
 <h2>Le réveillon</h2>
 <p>Les six shaders du pack <b>Countdown</b> comptent jusqu'à minuit le 31 décembre, puis souhaitent la bonne année. Ils utilisent l'horloge de votre ordinateur : vérifiez qu'elle est à l'heure.</p>
@@ -419,9 +420,9 @@ b { unicode-bidi: isolate }
 <li><b>La première fois :</b> un shader qui n'a jamais tourné sur cet ordinateur peut accrocher un instant. Passez une fois vos scènes en revue avant le spectacle, et tout reste fluide ensuite.</li>
 <li><b>3Dster FX</b> a besoin des deux fichiers dans le même dossier.</li>
 <li><b>Autre ordinateur :</b> mettez vos modèles dans un dossier nommé <code dir="ltr">models</code> à côté des deux fichiers du plugin.</li>
-<li><b>Mises à jour :</b> une fois par jour, 3Dster demande à GitHub s'il existe une version plus récente. Il n'envoie que son numéro de version. Comme pour toute page web, GitHub voit aussi votre adresse internet. Rien n'est téléchargé tout seul. Pour l'arrêter, ouvrez <b>3Dster 1.3.0</b> et appuyez sur <b>Check: On</b>.</li>
+<li><b>Mises à jour :</b> une fois par jour, 3Dster demande à GitHub s'il existe une version plus récente. Il n'envoie que son numéro de version. Comme pour toute page web, GitHub voit aussi votre adresse internet. Rien n'est téléchargé tout seul. Pour l'arrêter, ouvrez le volet qui porte le numéro de version, sous <b>Drive</b>, et appuyez sur <b>Check: On</b>.</li>
 <li><b>Désinstaller :</b> supprimez les deux fichiers et le dossier <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
-<li><b>Flashs :</b> 3Dster est conçu pour rester sous trois flashs par seconde sur un quart de l'image. Nous le vérifions avec notre propre outil de mesure, qui n'est pas certifié.</li>
+<li><b>Flashs :</b> 3Dster est conçu pour au plus trois grands flashs (plus d'un quart de l'image) par seconde. Nous le vérifions avec notre propre outil de mesure, qui n'est pas certifié. Regardez votre propre spectacle avant de le montrer à un public.</li>
 </ul>
 <h2>En bref</h2>
 <p>Des modèles 3D + des shaders qui jouent votre musique. Déposez votre propre fichier ou commencez avec les 38 modèles inclus. 163 shaders, 76 scènes, 11 aspects, six personnages qui dansent en rythme. Gratuit et open source.</p>
@@ -440,7 +441,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li>Arrastra <b>3Dster</b> a un clip vacío. Gira por sí solo. Pon <b>Sound From</b> (en la sección <b>Sound</b>) en <b>External</b> y se moverá con tu entrada de sonido. Si la música suena en un clip de Resolume, déjalo en <b>Composition</b>.</li>
 <li>Pulsa <b>Next Scene</b>. Cada una de las 76 escenas ajusta a la vez el aspecto, la luz y el movimiento.</li>
-<li>Pulsa <b>Next Model</b> para ver uno de los 38 modelos, o arrastra tu propio archivo 3D a <b>File</b>.</li>
+<li>Pulsa <b>Next Model</b> para ver uno de los 38 modelos, o pon Model en <b>My File</b> y arrastra tu propio archivo 3D a <b>File</b>.</li>
 <li>Pulsa <b>Next Shader</b> para poner detrás una de las 163 imágenes en movimiento. Con <b>No Model</b> en el menú Model se ve solo el shader.</li>
 <li>Elige el modelo <b>Robot</b> y la escena <b>Dance Floor</b>. Encuentra el ritmo y baila.</li>
 </ol>
@@ -466,7 +467,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>Tus propios modelos</h2>
 <ul>
-<li><code dir="ltr">.glb</code> es la opción más segura: incluye colores, imágenes, huesos y bailes.</li>
+<li><code dir="ltr">.glb</code> es la opción más segura: incluye colores, imágenes, huesos y hasta ocho bailes, pero no las claves de forma (morph targets).</li>
 <li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> y <code dir="ltr">.obj</code> también traen sus colores si sus imágenes están al lado. <code dir="ltr">.stl</code> es solo la forma.</li>
 <li>Convierte los textos y las curvas en malla antes de exportar, y oculta el suelo del estudio.</li>
 <li>Un material cuyo nombre contiene <code dir="ltr">screen</code> muestra el clip o el shader.</li>
@@ -477,7 +478,7 @@ b { unicode-bidi: isolate }
 <li>Elige <b>Your Words</b> en el menú Model y escribe en <b>Text</b>. <code dir="ltr">|</code> empieza una línea nueva. <b>Font</b> acepta el nombre de una fuente de tu ordenador.</li>
 <li><b>Shader Letters</b> son las mismas palabras, rellenas con el shader, o con el clip en <b>3Dster FX</b>.</li>
 <li>Una estrella, un corazón, un anillo, un rayo, un bloque, una flecha y un hexágono están al final del menú.</li>
-<li>Un dibujo <code dir="ltr">.svg</code> en <b>File</b> se convierte en una forma sólida. Convierte antes su texto en trazados.</li>
+<li>Con Model en <b>My File</b>, un dibujo <code dir="ltr">.svg</code> en <b>File</b> se convierte en una forma sólida. Convierte antes su texto en trazados y desvincula sus clones (<code dir="ltr">&lt;use&gt;</code>).</li>
 </ul>
 <h2>Nochevieja</h2>
 <p>Los seis shaders del pack <b>Countdown</b> cuentan hasta la medianoche de Nochevieja y después desean un feliz año nuevo. Usan el reloj de tu ordenador: comprueba que esté en hora.</p>
@@ -487,9 +488,9 @@ b { unicode-bidi: isolate }
 <li><b>La primera vez:</b> un shader que nunca ha funcionado en este ordenador puede dar un tirón. Pasa una vez por tus escenas antes del show y después irá fluido.</li>
 <li><b>3Dster FX</b> necesita los dos archivos en la misma carpeta.</li>
 <li><b>Otro ordenador:</b> pon tus modelos en una carpeta llamada <code dir="ltr">models</code> junto a los dos archivos del plugin.</li>
-<li><b>Actualizaciones:</b> una vez al día, 3Dster pregunta a GitHub si hay una versión más nueva. Solo envía su número de versión. Como con cualquier página, GitHub también ve tu dirección de internet. Nada se descarga solo. Para desactivarlo, abre <b>3Dster 1.3.0</b> y pulsa <b>Check: On</b>.</li>
+<li><b>Actualizaciones:</b> una vez al día, 3Dster pregunta a GitHub si hay una versión más nueva. Solo envía su número de versión. Como con cualquier página, GitHub también ve tu dirección de internet. Nada se descarga solo. Para desactivarlo, abre la sección con el número de versión, debajo de <b>Drive</b>, y pulsa <b>Check: On</b>.</li>
 <li><b>Quitarlo:</b> borra los dos archivos y la carpeta <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
-<li><b>Destellos:</b> 3Dster está hecho para no llegar a tres destellos por segundo en un cuarto de la imagen. Lo comprobamos con nuestro propio medidor, que no está certificado.</li>
+<li><b>Destellos:</b> 3Dster está hecho para un máximo de tres destellos grandes (más de un cuarto de la imagen) por segundo. Lo comprobamos con nuestro propio medidor, que no está certificado. Mira tu propio show antes de ponerlo ante el público.</li>
 </ul>
 <h2>En pocas palabras</h2>
 <p>Modelos 3D + shaders que tocan tu música. Suelta tu propio archivo o empieza con los 38 modelos incluidos. 163 shaders, 76 escenas, 11 aspectos, seis personajes que bailan al ritmo. Gratis y de código abierto.</p>
@@ -508,7 +509,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li>Arraste <b>3Dster</b> para um clipe vazio. Ele gira sozinho. Ponha <b>Sound From</b> (na seção <b>Sound</b>) em <b>External</b> e ele se move com a sua entrada de som. Para música que toca num clipe do Resolume, deixe em <b>Composition</b>.</li>
 <li>Aperte <b>Next Scene</b>. Cada uma das 76 cenas ajusta visual, luz e movimento de uma vez.</li>
-<li>Aperte <b>Next Model</b> para ver um dos 38 modelos, ou arraste o seu próprio arquivo 3D para <b>File</b>.</li>
+<li>Aperte <b>Next Model</b> para ver um dos 38 modelos, ou ponha Model em <b>My File</b> e arraste o seu próprio arquivo 3D para <b>File</b>.</li>
 <li>Aperte <b>Next Shader</b> para pôr atrás uma das 163 imagens em movimento. Com <b>No Model</b> no menu Model, aparece só o shader.</li>
 <li>Escolha o modelo <b>Robot</b> e a cena <b>Dance Floor</b>. Ele encontra a batida e dança.</li>
 </ol>
@@ -534,7 +535,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>Seus próprios modelos</h2>
 <ul>
-<li><code dir="ltr">.glb</code> é a escolha mais segura: cores, imagens, ossos e danças vêm junto.</li>
+<li><code dir="ltr">.glb</code> é a escolha mais segura: cores, imagens, ossos e até oito danças vêm junto; as chaves de forma (morph targets) não.</li>
 <li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> e <code dir="ltr">.obj</code> também trazem as cores, se as imagens estiverem ao lado. <code dir="ltr">.stl</code> é só a forma.</li>
 <li>Converta textos e curvas em malha antes de exportar, e esconda o chão do estúdio.</li>
 <li>Um material cujo nome contém <code dir="ltr">screen</code> mostra o clipe ou o shader.</li>
@@ -545,7 +546,7 @@ b { unicode-bidi: isolate }
 <li>Escolha <b>Your Words</b> no menu Model e escreva em <b>Text</b>. <code dir="ltr">|</code> começa uma nova linha. <b>Font</b> recebe o nome de uma fonte do seu computador.</li>
 <li><b>Shader Letters</b> são as mesmas palavras, preenchidas com o shader, ou com o clipe no <b>3Dster FX</b>.</li>
 <li>Uma estrela, um coração, um anel, um raio, um bloco, uma seta e um hexágono ficam no fim do menu.</li>
-<li>Um desenho <code dir="ltr">.svg</code> em <b>File</b> vira uma forma sólida. Antes, converta o texto dele em curvas.</li>
+<li>Com Model em <b>My File</b>, um desenho <code dir="ltr">.svg</code> em <b>File</b> vira uma forma sólida. Antes, converta o texto dele em curvas e desvincule os clones (<code dir="ltr">&lt;use&gt;</code>).</li>
 </ul>
 <h2>Réveillon</h2>
 <p>Os seis shaders do pacote <b>Countdown</b> contam até a meia-noite do dia 31 de dezembro e depois desejam um feliz ano novo. Eles usam o relógio do seu computador: veja se está certo.</p>
@@ -555,9 +556,9 @@ b { unicode-bidi: isolate }
 <li><b>Na primeira vez:</b> um shader que nunca rodou neste computador pode engasgar por um instante. Passe uma vez pelas suas cenas antes do show, e depois tudo roda liso.</li>
 <li><b>3Dster FX</b> precisa dos dois arquivos na mesma pasta.</li>
 <li><b>Outro computador:</b> ponha os seus modelos numa pasta chamada <code dir="ltr">models</code> ao lado dos dois arquivos do plugin.</li>
-<li><b>Atualizações:</b> uma vez por dia, o 3Dster pergunta ao GitHub se há uma versão mais nova. Ele envia só o número da sua versão. Como em qualquer página, o GitHub também vê o seu endereço de internet. Nada é baixado sozinho. Para desligar, abra <b>3Dster 1.3.0</b> e aperte <b>Check: On</b>.</li>
+<li><b>Atualizações:</b> uma vez por dia, o 3Dster pergunta ao GitHub se há uma versão mais nova. Ele envia só o número da sua versão. Como em qualquer página, o GitHub também vê o seu endereço de internet. Nada é baixado sozinho. Para desligar, abra a seção com o número da versão, abaixo de <b>Drive</b>, e aperte <b>Check: On</b>.</li>
 <li><b>Remover:</b> apague os dois arquivos e a pasta <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
-<li><b>Flashes:</b> o 3Dster é feito para ficar abaixo de três flashes por segundo em um quarto da imagem. Verificamos isso com o nosso próprio medidor, que não é certificado.</li>
+<li><b>Flashes:</b> o 3Dster é feito para no máximo três flashes grandes (mais de um quarto da imagem) por segundo. Verificamos isso com o nosso próprio medidor, que não é certificado. Veja o seu próprio show antes de mostrá-lo ao público.</li>
 </ul>
 <h2>Em resumo</h2>
 <p>Modelos 3D + shaders que tocam a sua música. Solte o seu próprio arquivo ou comece com os 38 modelos incluídos. 163 shaders, 76 cenas, 11 visuais, seis personagens que dançam na batida. Grátis e de código aberto.</p>
@@ -576,7 +577,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li>Trascina <b>3Dster</b> su una clip vuota. Gira da solo. Imposta <b>Sound From</b> (nella sezione <b>Sound</b>) su <b>External</b> e si muove con il tuo ingresso audio. Per la musica che suona in una clip di Resolume, lascialo su <b>Composition</b>.</li>
 <li>Premi <b>Next Scene</b>. Ognuna delle 76 scene regola insieme aspetto, luce e movimento.</li>
-<li>Premi <b>Next Model</b> per uno dei 38 modelli, o trascina il tuo file 3D su <b>File</b>.</li>
+<li>Premi <b>Next Model</b> per uno dei 38 modelli, o metti Model su <b>My File</b> e trascina il tuo file 3D su <b>File</b>.</li>
 <li>Premi <b>Next Shader</b> per una delle 163 immagini in movimento sullo sfondo. Con <b>No Model</b> nel menu Model vedi solo lo shader.</li>
 <li>Scegli il modello <b>Robot</b> e la scena <b>Dance Floor</b>. Trova il ritmo e balla.</li>
 </ol>
@@ -602,7 +603,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>I tuoi modelli</h2>
 <ul>
-<li><code dir="ltr">.glb</code> è la scelta più sicura: colori, immagini, ossa e balli sono compresi.</li>
+<li><code dir="ltr">.glb</code> è la scelta più sicura: colori, immagini, ossa e fino a otto balli sono compresi; le shape key (morph target) no.</li>
 <li>Anche <code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> e <code dir="ltr">.obj</code> portano i colori, se le loro immagini sono lì accanto. <code dir="ltr">.stl</code> è solo la forma.</li>
 <li>Converti testi e curve in mesh prima di esportare, e nascondi il pavimento dello studio.</li>
 <li>Un materiale il cui nome contiene <code dir="ltr">screen</code> mostra la clip o lo shader.</li>
@@ -613,7 +614,7 @@ b { unicode-bidi: isolate }
 <li>Scegli <b>Your Words</b> nel menu Model e scrivi in <b>Text</b>. <code dir="ltr">|</code> inizia una nuova riga. <b>Font</b> prende il nome di un carattere del tuo computer.</li>
 <li><b>Shader Letters</b> sono le stesse parole, riempite con lo shader, o con la clip in <b>3Dster FX</b>.</li>
 <li>Una stella, un cuore, un anello, un fulmine, un blocco, una freccia e un esagono sono in fondo al menu.</li>
-<li>Un disegno <code dir="ltr">.svg</code> su <b>File</b> diventa una forma solida. Prima converti il suo testo in tracciati.</li>
+<li>Con Model su <b>My File</b>, un disegno <code dir="ltr">.svg</code> su <b>File</b> diventa una forma solida. Prima converti il suo testo in tracciati e scollega i suoi cloni (<code dir="ltr">&lt;use&gt;</code>).</li>
 </ul>
 <h2>Capodanno</h2>
 <p>I sei shader del pacchetto <b>Countdown</b> contano fino alla mezzanotte di San Silvestro e poi augurano buon anno. Usano l'orologio del computer: controlla che sia giusto.</p>
@@ -623,9 +624,9 @@ b { unicode-bidi: isolate }
 <li><b>La prima volta:</b> uno shader che non ha mai girato su questo computer può incepparsi per un attimo. Passa una volta tutte le tue scene prima dello show, poi resta fluido.</li>
 <li><b>3Dster FX</b> ha bisogno dei due file nella stessa cartella.</li>
 <li><b>Un altro computer:</b> metti i tuoi modelli in una cartella chiamata <code dir="ltr">models</code> accanto ai due file del plugin.</li>
-<li><b>Aggiornamenti:</b> una volta al giorno 3Dster chiede a GitHub se c'è una versione più nuova. Invia solo il suo numero di versione. Come per ogni pagina, GitHub vede anche il tuo indirizzo internet. Niente viene scaricato da solo. Per disattivare il controllo, apri <b>3Dster 1.3.0</b> e premi <b>Check: On</b>.</li>
+<li><b>Aggiornamenti:</b> una volta al giorno 3Dster chiede a GitHub se c'è una versione più nuova. Invia solo il suo numero di versione. Come per ogni pagina, GitHub vede anche il tuo indirizzo internet. Niente viene scaricato da solo. Per disattivare il controllo, apri la sezione con il numero di versione, sotto <b>Drive</b>, e premi <b>Check: On</b>.</li>
 <li><b>Rimuoverlo:</b> elimina i due file e la cartella <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
-<li><b>Lampi:</b> 3Dster è fatto per restare sotto i tre lampi al secondo su un quarto dell'immagine. Lo controlliamo con un nostro misuratore, non con uno certificato.</li>
+<li><b>Lampi:</b> 3Dster è fatto per al massimo tre grandi lampi (oltre un quarto dell'immagine) al secondo. Lo controlliamo con un nostro misuratore, non con uno certificato. Guarda il tuo show prima di portarlo davanti al pubblico.</li>
 </ul>
 <h2>In breve</h2>
 <p>Modelli 3D + shader che suonano la tua musica. Trascina il tuo file o comincia con i 38 modelli inclusi. 163 shader, 76 scene, 11 aspetti, sei personaggi che ballano a ritmo. Gratuito e open source.</p>
@@ -644,7 +645,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li>Sleep <b>3Dster</b> op een lege clip. Het draait vanzelf. Zet <b>Sound From</b> (in de groep <b>Sound</b>) op <b>External</b> en het beweegt mee met je geluidsingang. Voor muziek die in een clip van Resolume speelt, laat je het op <b>Composition</b> staan.</li>
 <li>Druk op <b>Next Scene</b>. Elk van de 76 scènes stelt uiterlijk, licht en beweging samen in.</li>
-<li>Druk op <b>Next Model</b> voor een van de 38 modellen, of sleep je eigen 3D-bestand op <b>File</b>.</li>
+<li>Druk op <b>Next Model</b> voor een van de 38 modellen, of zet Model op <b>My File</b> en sleep je eigen 3D-bestand op <b>File</b>.</li>
 <li>Druk op <b>Next Shader</b> voor een van de 163 bewegende beelden erachter. Met <b>No Model</b> in het menu Model zie je alleen de shader.</li>
 <li>Kies het model <b>Robot</b> en de scène <b>Dance Floor</b>. Hij vindt de beat en danst.</li>
 </ol>
@@ -670,7 +671,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>Je eigen modellen</h2>
 <ul>
-<li><code dir="ltr">.glb</code> is de veiligste keuze: kleuren, beelden, botten en dansen komen mee.</li>
+<li><code dir="ltr">.glb</code> is de veiligste keuze: kleuren, beelden, botten en tot acht dansen komen mee, shape keys (morph targets) niet.</li>
 <li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> en <code dir="ltr">.obj</code> brengen ook hun kleuren mee, als hun beelden ernaast staan. <code dir="ltr">.stl</code> is alleen de vorm.</li>
 <li>Zet tekst en curves om in een mesh voordat je exporteert, en verberg de studiovloer.</li>
 <li>Een materiaal met <code dir="ltr">screen</code> in de naam toont de clip of de shader.</li>
@@ -681,7 +682,7 @@ b { unicode-bidi: isolate }
 <li>Kies <b>Your Words</b> in het menu Model en typ in <b>Text</b>. <code dir="ltr">|</code> begint een nieuwe regel. <b>Font</b> neemt de naam van een lettertype op je computer.</li>
 <li><b>Shader Letters</b> zijn dezelfde woorden, gevuld met de shader, of met de clip in <b>3Dster FX</b>.</li>
 <li>Een ster, een hart, een ring, een bliksemschicht, een blok, een pijl en een zeshoek staan aan het eind van het menu.</li>
-<li>Een <code dir="ltr">.svg</code>-tekening op <b>File</b> wordt een massieve vorm. Zet de tekst erin eerst om in paden.</li>
+<li>Met Model op <b>My File</b> wordt een <code dir="ltr">.svg</code>-tekening op <b>File</b> een massieve vorm. Zet de tekst erin eerst om in paden en ontkoppel de klonen (<code dir="ltr">&lt;use&gt;</code>).</li>
 </ul>
 <h2>Oudejaarsavond</h2>
 <p>De zes shaders van het pack <b>Countdown</b> tellen af naar middernacht op oudejaarsavond en wensen daarna een gelukkig nieuwjaar. Ze gebruiken de klok van je computer: controleer of die goed staat.</p>
@@ -691,9 +692,9 @@ b { unicode-bidi: isolate }
 <li><b>De eerste keer:</b> een shader die nog nooit op deze computer heeft gedraaid, kan even haperen. Druk vóór de show één keer door je scènes heen, daarna loopt het soepel.</li>
 <li><b>3Dster FX</b> heeft beide bestanden in dezelfde map nodig.</li>
 <li><b>Andere computer:</b> zet je modellen in een map met de naam <code dir="ltr">models</code> naast de twee pluginbestanden.</li>
-<li><b>Updates:</b> één keer per dag vraagt 3Dster aan GitHub of er een nieuwere versie is. Het stuurt alleen zijn versienummer mee. Zoals bij elke webpagina ziet GitHub ook je internetadres. Er wordt niets vanzelf gedownload. Uitzetten: open <b>3Dster 1.3.0</b> en druk op <b>Check: On</b>.</li>
+<li><b>Updates:</b> één keer per dag vraagt 3Dster aan GitHub of er een nieuwere versie is. Het stuurt alleen zijn versienummer mee. Zoals bij elke webpagina ziet GitHub ook je internetadres. Er wordt niets vanzelf gedownload. Uitzetten: open de groep met het versienummer, onder <b>Drive</b>, en druk op <b>Check: On</b>.</li>
 <li><b>Verwijderen:</b> wis beide bestanden en de map <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
-<li><b>Flitsen:</b> 3Dster is gemaakt om onder drie flitsen per seconde op een kwart van het beeld te blijven. We controleren dat met een eigen meter, niet met een gecertificeerde.</li>
+<li><b>Flitsen:</b> 3Dster is gemaakt voor hoogstens drie grote flitsen (over meer dan een kwart van het beeld) per seconde. We controleren dat met een eigen meter, niet met een gecertificeerde. Bekijk je eigen show voordat je hem voor publiek speelt.</li>
 </ul>
 <h2>Kortom</h2>
 <p>3D-modellen + shaders die je muziek spelen. Sleep je eigen bestand erin of begin met de 38 modellen die erbij zitten. 163 shaders, 76 scènes, 11 looks, zes figuren die op de beat dansen. Gratis en open source.</p>
@@ -712,7 +713,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li><b>3Dster</b>'ı boş bir klibe sürükleyin. Kendiliğinden döner. <b>Sound From</b> (<b>Sound</b> bölümünde) ayarını <b>External</b> yapın, ses girişinizle birlikte hareket eder. Müzik bir Resolume klibinde çalıyorsa <b>Composition</b> olarak bırakın.</li>
 <li><b>Next Scene</b> düğmesine basın. 76 sahnenin her biri görünümü, ışığı ve hareketi birlikte ayarlar.</li>
-<li>38 modelden biri için <b>Next Model</b> düğmesine basın ya da kendi 3B dosyanızı <b>File</b> üzerine sürükleyin.</li>
+<li>38 modelden biri için <b>Next Model</b> düğmesine basın ya da Model ayarını <b>My File</b> yapıp kendi 3B dosyanızı <b>File</b> üzerine sürükleyin.</li>
 <li>Arkadaki 163 hareketli görüntüden biri için <b>Next Shader</b> düğmesine basın. Model menüsünde <b>No Model</b> seçilince yalnızca shader görünür.</li>
 <li><b>Robot</b> modelini ve <b>Dance Floor</b> sahnesini seçin. Ritmi bulur ve dans eder.</li>
 </ol>
@@ -738,7 +739,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>Kendi modelleriniz</h2>
 <ul>
-<li>En güvenli seçim <code dir="ltr">.glb</code>: renkler, resimler, kemikler ve danslar birlikte gelir.</li>
+<li>En güvenli seçim <code dir="ltr">.glb</code>: renkler, resimler, kemikler ve en çok sekiz dans birlikte gelir; şekil anahtarları (morph targets) gelmez.</li>
 <li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> ve <code dir="ltr">.obj</code> da, resimleri yanlarında duruyorsa renkleriyle gelir. <code dir="ltr">.stl</code> yalnızca biçimdir.</li>
 <li>Dışa aktarmadan önce yazıları ve eğrileri mesh'e çevirin ve stüdyo zeminini gizleyin.</li>
 <li>Adında <code dir="ltr">screen</code> geçen bir malzeme klibi ya da shader'ı gösterir.</li>
@@ -749,7 +750,7 @@ b { unicode-bidi: isolate }
 <li>Model menüsünden <b>Your Words</b> seçeneğini seçin ve <b>Text</b> alanına yazın. <code dir="ltr">|</code> yeni satır başlatır. <b>Font</b> bilgisayarınızdaki bir yazı tipinin adını alır.</li>
 <li><b>Shader Letters</b> aynı sözcüklerdir; içleri shader ile, <b>3Dster FX</b> içinde ise kliple dolar.</li>
 <li>Yıldız, kalp, halka, şimşek, blok, ok ve altıgen menünün sonundadır.</li>
-<li><b>File</b> üzerine bırakılan bir <code dir="ltr">.svg</code> çizimi katı bir şekle dönüşür. Önce içindeki yazıyı yollara çevirin.</li>
+<li>Model <b>My File</b> iken <b>File</b> üzerine bırakılan bir <code dir="ltr">.svg</code> çizimi katı bir şekle dönüşür. Önce içindeki yazıyı yollara çevirin ve klonlarını (<code dir="ltr">&lt;use&gt;</code>) çözün.</li>
 </ul>
 <h2>Yılbaşı gecesi</h2>
 <p><b>Countdown</b> paketindeki altı shader yılbaşı gecesi gece yarısına kadar geri sayar, sonra mutlu yıllar diler. Bilgisayarınızın saatini kullanırlar: doğru olduğundan emin olun.</p>
@@ -759,9 +760,9 @@ b { unicode-bidi: isolate }
 <li><b>İlk seferinde:</b> bu bilgisayarda hiç çalışmamış bir shader bir an takılabilir. Gösteriden önce sahnelerinizin hepsinden bir kez geçin, sonrasında akıcı çalışır.</li>
 <li><b>3Dster FX</b> için iki dosya da aynı klasörde olmalı.</li>
 <li><b>Başka bir bilgisayar:</b> modellerinizi iki eklenti dosyasının yanındaki <code dir="ltr">models</code> adlı klasöre koyun.</li>
-<li><b>Güncellemeler:</b> 3Dster günde bir kez GitHub'a daha yeni bir sürüm olup olmadığını sorar. Yalnızca kendi sürüm numarasını gönderir. Her web sayfasında olduğu gibi GitHub internet adresinizi de görür. Hiçbir şey kendiliğinden indirilmez. Kapatmak için <b>3Dster 1.3.0</b> bölümünü açın ve <b>Check: On</b> düğmesine basın.</li>
+<li><b>Güncellemeler:</b> 3Dster günde bir kez GitHub'a daha yeni bir sürüm olup olmadığını sorar. Yalnızca kendi sürüm numarasını gönderir. Her web sayfasında olduğu gibi GitHub internet adresinizi de görür. Hiçbir şey kendiliğinden indirilmez. Kapatmak için <b>Drive</b> altında sürüm numarasını taşıyan bölümü açın ve <b>Check: On</b> düğmesine basın.</li>
 <li><b>Kaldırma:</b> iki dosyayı ve <code dir="ltr">%LOCALAPPDATA%\3Dster</code> klasörünü silin.</li>
-<li><b>Yanıp sönme:</b> 3Dster, görüntünün dörtte birinde saniyede üç parlamanın altında kalacak şekilde yapılmıştır. Bunu sertifikalı bir aletle değil, kendi ölçerimizle denetliyoruz.</li>
+<li><b>Yanıp sönme:</b> 3Dster, saniyede en çok üç büyük parlama (görüntünün dörtte birinden geniş) olacak şekilde yapılmıştır. Bunu sertifikalı bir aletle değil, kendi ölçerimizle denetliyoruz. Seyirci önüne çıkmadan önce kendi gösterinizi izleyin.</li>
 </ul>
 <h2>Kısaca</h2>
 <p>Müziğinizi çalan 3B modeller + shader'lar. Kendi dosyanızı bırakın ya da içindeki 38 modelle başlayın. 163 shader, 76 sahne, 11 görünüm, ritimle dans eden altı figür. Ücretsiz ve açık kaynak.</p>
@@ -780,7 +781,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li>ลาก <b>3Dster</b> ไปวางบนคลิปว่าง โมเดลจะหมุนเอง ตั้ง <b>Sound From</b> (ในกลุ่ม <b>Sound</b>) เป็น <b>External</b> แล้วมันจะขยับตามช่องเสียงเข้าของคุณ ถ้าเพลงเล่นอยู่ในคลิปของ Resolume ให้คงไว้ที่ <b>Composition</b></li>
 <li>กด <b>Next Scene</b> ฉากทั้ง 76 แบบจะตั้งค่ารูปลักษณ์ แสง และการเคลื่อนไหวพร้อมกัน</li>
-<li>กด <b>Next Model</b> เพื่อเลือกจาก 38 โมเดล หรือลากไฟล์ 3 มิติของคุณเองไปวางบน <b>File</b></li>
+<li>กด <b>Next Model</b> เพื่อเลือกจาก 38 โมเดล หรือตั้ง Model เป็น <b>My File</b> แล้วลากไฟล์ 3 มิติของคุณเองไปวางบน <b>File</b></li>
 <li>กด <b>Next Shader</b> เพื่อใส่ภาพเคลื่อนไหวหนึ่งใน 163 แบบไว้ด้านหลัง ถ้าเลือก <b>No Model</b> ในเมนู Model จะเห็นเฉพาะเชดเดอร์</li>
 <li>เลือกโมเดล <b>Robot</b> และฉาก <b>Dance Floor</b> มันจะจับจังหวะแล้วเต้น</li>
 </ol>
@@ -806,7 +807,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>โมเดลของคุณเอง</h2>
 <ul>
-<li><code dir="ltr">.glb</code> ปลอดภัยที่สุด มีทั้งสี ภาพ กระดูก และท่าเต้นอยู่ในไฟล์เดียว</li>
+<li><code dir="ltr">.glb</code> ปลอดภัยที่สุด มีทั้งสี ภาพ กระดูก และท่าเต้นไม่เกินแปดท่าอยู่ในไฟล์เดียว แต่ไม่รวมเชปคีย์ (morph targets)</li>
 <li><code dir="ltr">.gltf</code>, <code dir="ltr">.fbx</code> และ <code dir="ltr">.obj</code> ก็มีสีมาด้วย ถ้าไฟล์ภาพวางอยู่ข้างกัน ส่วน <code dir="ltr">.stl</code> มีเฉพาะรูปทรง</li>
 <li>แปลงตัวอักษรและเส้นโค้งเป็นเมชก่อนส่งออก และซ่อนพื้นสตูดิโอ</li>
 <li>วัสดุที่มีคำว่า <code dir="ltr">screen</code> ในชื่อจะแสดงคลิปหรือเชดเดอร์</li>
@@ -817,7 +818,7 @@ b { unicode-bidi: isolate }
 <li>เลือก <b>Your Words</b> ในเมนู Model แล้วพิมพ์ลงใน <b>Text</b> ใช้ <code dir="ltr">|</code> เพื่อขึ้นบรรทัดใหม่ ส่วน <b>Font</b> ให้ใส่ชื่อแบบอักษรที่มีในคอมพิวเตอร์ของคุณ</li>
 <li><b>Shader Letters</b> คือข้อความเดียวกันที่เติมด้วยเชดเดอร์ หรือเติมด้วยคลิปใน <b>3Dster FX</b></li>
 <li>ดาว หัวใจ วงแหวน สายฟ้า บล็อก ลูกศร และหกเหลี่ยม อยู่ท้ายเมนู</li>
-<li>ภาพวาด <code dir="ltr">.svg</code> ที่ใส่ใน <b>File</b> จะกลายเป็นรูปทรงทึบ ให้แปลงข้อความในภาพเป็นเส้นพาธก่อน</li>
+<li>เมื่อ Model เป็น <b>My File</b> ภาพวาด <code dir="ltr">.svg</code> ที่ใส่ใน <b>File</b> จะกลายเป็นรูปทรงทึบ ให้แปลงข้อความในภาพเป็นเส้นพาธและแตกโคลน (<code dir="ltr">&lt;use&gt;</code>) ก่อน</li>
 </ul>
 <h2>คืนส่งท้ายปีเก่า</h2>
 <p>เชดเดอร์ทั้งหกในชุด <b>Countdown</b> นับถอยหลังสู่เที่ยงคืนของวันสิ้นปี แล้วอวยพรปีใหม่ โดยใช้นาฬิกาของคอมพิวเตอร์ จึงควรตรวจว่าเวลาถูกต้อง</p>
@@ -827,9 +828,9 @@ b { unicode-bidi: isolate }
 <li><b>ครั้งแรก:</b> เชดเดอร์ที่ยังไม่เคยทำงานบนคอมพิวเตอร์เครื่องนี้อาจสะดุดชั่วครู่ ก่อนโชว์ให้กดไล่ฉากที่จะใช้ให้ครบหนึ่งรอบ หลังจากนั้นจะลื่นไหล</li>
 <li><b>3Dster FX</b> ต้องมีไฟล์ทั้งสองอยู่ในโฟลเดอร์เดียวกัน</li>
 <li><b>ใช้กับคอมพิวเตอร์เครื่องอื่น:</b> ใส่ไฟล์โมเดลไว้ในโฟลเดอร์ชื่อ <code dir="ltr">models</code> ข้างไฟล์ปลั๊กอินทั้งสอง</li>
-<li><b>การอัปเดต:</b> 3Dster ถาม GitHub วันละครั้งว่ามีเวอร์ชันใหม่หรือไม่ โดยส่งเฉพาะหมายเลขเวอร์ชันของตัวเอง และเช่นเดียวกับเว็บเพจทั่วไป GitHub จะเห็นที่อยู่อินเทอร์เน็ตของคุณด้วย ไม่มีการดาวน์โหลดเอง หากต้องการปิด ให้เปิด <b>3Dster 1.3.0</b> แล้วกด <b>Check: On</b></li>
+<li><b>การอัปเดต:</b> 3Dster ถาม GitHub วันละครั้งว่ามีเวอร์ชันใหม่หรือไม่ โดยส่งเฉพาะหมายเลขเวอร์ชันของตัวเอง และเช่นเดียวกับเว็บเพจทั่วไป GitHub จะเห็นที่อยู่อินเทอร์เน็ตของคุณด้วย ไม่มีการดาวน์โหลดเอง หากต้องการปิด ให้เปิดกลุ่มที่เป็นหมายเลขเวอร์ชันใต้ <b>Drive</b> แล้วกด <b>Check: On</b></li>
 <li><b>การถอนออก:</b> ลบไฟล์ทั้งสองและโฟลเดอร์ <code dir="ltr">%LOCALAPPDATA%\3Dster</code></li>
-<li><b>แสงกะพริบ:</b> 3Dster ออกแบบให้กะพริบน้อยกว่าสามครั้งต่อวินาทีในพื้นที่หนึ่งในสี่ของภาพ เราตรวจด้วยเครื่องวัดของเราเอง ซึ่งไม่ได้ผ่านการรับรอง</li>
+<li><b>แสงกะพริบ:</b> 3Dster ออกแบบให้มีแสงวาบขนาดใหญ่ (เกินหนึ่งในสี่ของภาพ) ไม่เกินสามครั้งต่อวินาที เราตรวจด้วยเครื่องวัดของเราเอง ซึ่งไม่ได้ผ่านการรับรอง ก่อนแสดงต่อผู้ชม ให้ดูโชว์ของคุณเองก่อน</li>
 </ul>
 <h2>สรุปสั้น ๆ</h2>
 <p>โมเดล 3 มิติ + เชดเดอร์ที่เล่นไปกับเพลงของคุณ ใส่ไฟล์ของคุณเองหรือเริ่มจาก 38 โมเดลที่มีให้ เชดเดอร์ 163 แบบ ฉาก 76 ฉาก รูปลักษณ์ 11 แบบ และตัวละครหกตัวที่เต้นตามจังหวะ ใช้ฟรีและเป็นโอเพนซอร์ส</p>
@@ -848,7 +849,7 @@ b { unicode-bidi: isolate }
 <ol>
 <li>اسحب <b>3Dster</b> إلى مقطع فارغ. سيدور من تلقاء نفسه. اضبط <b>Sound From</b> (في قسم <b>Sound</b>) على <b>External</b> ليتحرك مع مدخل الصوت لديك. وإن كانت الموسيقى تُعزف في مقطع داخل Resolume فاتركه على <b>Composition</b>.</li>
 <li>اضغط <b>Next Scene</b>. كل مشهد من المشاهد الـ76 يضبط المظهر والضوء والحركة معًا.</li>
-<li>اضغط <b>Next Model</b> لاختيار أحد النماذج الـ38، أو اسحب ملفك الثلاثي الأبعاد إلى <b>File</b>.</li>
+<li>اضغط <b>Next Model</b> لاختيار أحد النماذج الـ38، أو اضبط Model على <b>My File</b> واسحب ملفك الثلاثي الأبعاد إلى <b>File</b>.</li>
 <li>اضغط <b>Next Shader</b> لوضع إحدى الصور المتحركة الـ163 في الخلفية. ومع <b>No Model</b> في قائمة Model يظهر الشيدر وحده.</li>
 <li>اختر النموذج <b>Robot</b> والمشهد <b>Dance Floor</b>. سيلتقط الإيقاع ويرقص.</li>
 </ol>
@@ -874,7 +875,7 @@ b { unicode-bidi: isolate }
 </table>
 <h2>نماذجك الخاصة</h2>
 <ul>
-<li><code dir="ltr">.glb</code> هو الخيار الأكثر أمانًا: الألوان والصور والعظام والرقصات كلها داخله.</li>
+<li><code dir="ltr">.glb</code> هو الخيار الأكثر أمانًا: الألوان والصور والعظام وحتى ثماني رقصات داخله، أما مفاتيح الشكل (morph targets) فلا.</li>
 <li>ملفات <code dir="ltr">.gltf</code> و<code dir="ltr">.fbx</code> و<code dir="ltr">.obj</code> تحمل ألوانها أيضًا إذا كانت صورها بجانبها. أما <code dir="ltr">.stl</code> فهو الشكل وحده.</li>
 <li>حوّل النصوص والمنحنيات إلى شبكة (mesh) قبل التصدير، وأخفِ أرضية الاستوديو.</li>
 <li>أي خامة يحتوي اسمها على <code dir="ltr">screen</code> تعرض المقطع أو الشيدر.</li>
@@ -885,7 +886,7 @@ b { unicode-bidi: isolate }
 <li>اختر <b>Your Words</b> من قائمة Model واكتب في <b>Text</b>. العلامة <code dir="ltr">|</code> تبدأ سطرًا جديدًا. وفي <b>Font</b> اكتب اسم خط موجود على حاسوبك.</li>
 <li><b>Shader Letters</b> هي الكلمات نفسها مملوءة بالشيدر، أو بالمقطع في <b>3Dster FX</b>.</li>
 <li>النجمة والقلب والحلقة والبرق والكتلة والسهم والشكل السداسي في آخر القائمة.</li>
-<li>رسم <code dir="ltr">.svg</code> على <b>File</b> يصبح شكلًا مجسّمًا. حوّل النص الذي فيه إلى مسارات أولًا.</li>
+<li>عندما يكون Model على <b>My File</b> يصبح رسم <code dir="ltr">.svg</code> على <b>File</b> شكلًا مجسّمًا. حوّل أولًا النص الذي فيه إلى مسارات وفكّ نُسخه المرتبطة (<code dir="ltr">&lt;use&gt;</code>).</li>
 </ul>
 <h2>ليلة رأس السنة</h2>
 <p>الشيدرات الستة في حزمة <b>Countdown</b> تعدّ تنازليًا حتى منتصف ليلة رأس السنة، ثم تهنئ بالعام الجديد. وهي تستخدم ساعة حاسوبك، فتأكد من أنها مضبوطة.</p>
@@ -895,9 +896,9 @@ b { unicode-bidi: isolate }
 <li><b>في المرة الأولى:</b> قد يتعثر للحظة شيدر لم يعمل من قبل على هذا الحاسوب. مرّ على مشاهدك مرة واحدة قبل العرض، وبعدها يعمل بسلاسة.</li>
 <li><b>3Dster FX</b> يحتاج إلى الملفين في المجلد نفسه.</li>
 <li><b>حاسوب آخر:</b> ضع ملفات نماذجك في مجلد اسمه <code dir="ltr">models</code> بجانب ملفي الإضافة.</li>
-<li><b>التحديثات:</b> يسأل 3Dster موقع GitHub مرة في اليوم عن وجود إصدار أحدث. ولا يرسل إلا رقم إصداره. وكما في أي صفحة ويب، يرى GitHub أيضًا عنوانك على الإنترنت. لا يُنزَّل شيء من تلقاء نفسه. لإيقافه، افتح <b>3Dster 1.3.0</b> واضغط <b>Check: On</b>.</li>
+<li><b>التحديثات:</b> يسأل 3Dster موقع GitHub مرة في اليوم عن وجود إصدار أحدث. ولا يرسل إلا رقم إصداره. وكما في أي صفحة ويب، يرى GitHub أيضًا عنوانك على الإنترنت. لا يُنزَّل شيء من تلقاء نفسه. لإيقافه، افتح القسم الذي يحمل رقم الإصدار، تحت <b>Drive</b>، واضغط <b>Check: On</b>.</li>
 <li><b>الإزالة:</b> احذف الملفين والمجلد <code dir="ltr">%LOCALAPPDATA%\3Dster</code>.</li>
-<li><b>الوميض:</b> صُمّم 3Dster ليبقى دون ثلاث ومضات في الثانية على ربع الصورة. نتحقق من ذلك بمقياسنا الخاص، وهو غير معتمد.</li>
+<li><b>الوميض:</b> صُمّم 3Dster على ألا تتجاوز الومضات الكبيرة (على أكثر من ربع الصورة) ثلاثًا في الثانية. نتحقق من ذلك بمقياسنا الخاص، وهو غير معتمد. شاهد عرضك بنفسك قبل تقديمه للجمهور.</li>
 </ul>
 <h2>باختصار</h2>
 <p>نماذج ثلاثية الأبعاد + شيدرات تعزف موسيقاك. ضع ملفك أو ابدأ بالنماذج الـ38 المرفقة. 163 شيدر، و76 مشهدًا، و11 مظهرًا، وست شخصيات ترقص على الإيقاع. مجاني ومفتوح المصدر.</p>
@@ -921,5 +922,49 @@ function show(id) {
 }
 addEventListener("hashchange", () => show(location.hash.slice(1)));
 show(location.hash.slice(1) || (navigator.languages || []).map(l => l.slice(0, 2)).find(l => pages.some(p => p.id === l)));
+</script>
+<style>
+#system { display: flex; gap: 6px; margin-inline-start: auto }
+#system button { font: inherit; font-weight: 600; color: #fff; background: none; padding: 4px 12px; border-radius: 6px; border: 1px solid #555; cursor: pointer }
+#system button[aria-pressed="true"] { background: #ff9622; border-color: #ff9622; color: #101114 }
+#system button:focus-visible { outline: 3px solid #00c8d8; outline-offset: 2px }
+</style>
+<script>
+if (location.protocol.startsWith("http")) {
+  const names = Object.entries({"Windows'ta": "macOS'te", "Windows": "macOS", "3Dster.dll": "3Dster.bundle", "3DsterFX.dll": "3DsterFX.bundle", "Documents\\Resolume Avenue\\Extra Effects": "Documents/Resolume Avenue/Extra Effects", "`%LOCALAPPDATA%\\3Dster`": "`~/Library/Caches/3Dster` + `~/Library/Application Support/3Dster`"}), texts = [], codes = [];
+  for (const article of pages) {
+    // A name in backticks is a whole <code> here, and what takes its place may be two of them.
+    for (const code of article.querySelectorAll("code")) {
+      const found = names.find(([a]) => a === "`" + code.textContent + "`");
+      if (found) codes.push([code, found[1].split("`").map((s, i) => {
+        if (!(i % 2)) return document.createTextNode(s);
+        const c = document.createElement("code"); c.dir = "ltr"; c.textContent = s; return c;
+      }).filter(n => n.textContent)]);
+    }
+    const walk = document.createTreeWalker(article, NodeFilter.SHOW_TEXT);
+    for (let node; (node = walk.nextNode());) {
+      let mac = node.data;
+      for (const [a, b] of names) if (a[0] !== "`") mac = mac.split(a).join(b);
+      if (mac !== node.data) texts.push([node, node.data, mac]);
+    }
+  }
+  const group = document.createElement("span");
+  group.id = "system"; group.setAttribute("role", "group"); group.setAttribute("aria-label", "Windows | Mac");
+  const buttons = ["Windows", "Mac"].map(name => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = name; b.onclick = () => use(name === "Mac");
+    group.append(b); return b;
+  });
+  function use(mac) {
+    for (const [node, windows, other] of texts) node.data = mac ? other : windows;
+    for (const [code, other] of codes) {
+      const [from, to] = mac ? [[code], other] : [other, [code]];
+      if (from[0].isConnected) { from[0].before(...to); from.forEach(n => n.remove()); }
+    }
+    buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === +mac)));
+  }
+  document.querySelector("nav").append(group);
+  use(/Mac|iPhone|iPad/.test(navigator.platform));
+}
 </script>
 </body></html>

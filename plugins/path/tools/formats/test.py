@@ -43,6 +43,9 @@ code, lines = read(SAMPLES)
 now = "\n".join(map(said, lines)) + "\n"
 expected = HERE / "expected.txt"
 if "--keep" in sys.argv:
+    if "--no-webp" in sys.argv or code != 0 or not SAMPLES or len(lines) != len(SAMPLES):   # a part of the list must not replace all of it
+        sys.exit("--keep refused, expected.txt is as it was: " + ("--no-webp leaves samples out" if "--no-webp" in sys.argv
+                 else "PathRead ended with %d after %d of %d samples" % (code, len(lines), len(SAMPLES))))
     expected.write_bytes(now.encode("utf-8"))
 old = "".join(line for line in expected.read_text(encoding="utf-8").splitlines(True) if not ("--no-webp" in sys.argv and "webp" in line.split(" | ")[0]))
 bad = code != 0 or now != old

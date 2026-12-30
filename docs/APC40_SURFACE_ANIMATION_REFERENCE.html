@@ -75,11 +75,12 @@ p.intro code{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#c
 .led.s1{background:rgba(60,208,90,.85);box-shadow:0 0 6px rgba(60,208,90,.5)}
 .led.s2{background:#3cd05a;box-shadow:0 0 8px rgba(60,208,90,.6);--lo:.7;--hi:1;animation:br 2s ease-in-out infinite}
 .lstate{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:#888;font-family:ui-monospace,Consolas,monospace}
+.stage:focus-visible{outline:3px solid #00c8d8;outline-offset:2px}
 </style>
 </head>
 <body>
 <h1>APC40 surface animation reference - restrained set (decided)</h1>
-<p class="intro">Interactive visual target for the V3/V4 clip refinement. Idle loops run live; click any control to fire its trigger/latch state. Source of truth for geometry, timing, palette, and the V3-vs-V4 tier split: <code>APC40_SURFACE_ANIMATION_CONCEPTS.md</code> (same folder). Note for V3 coders: the value readouts shown here on knob, faders, and crossfader ("&#8594; 107", "&#9608; 127", lit tick counts, tip segment) are V4 Wire-only elements - V3 static art must be value-agnostic per the roadmap section of the doc. Geometry constants shared by V3 art and V4 patches: 15 arc segments on 270&#176;, 11 fader ticks, 0.04u silhouette insets, state palette red #e83c2e / green #3cd05a / amber #f5aa22 / cyan #28c8dc / blue #5a78ff; chassis #b51d35 never inside a control.</p>
+<p class="intro">Interactive visual target for the V3/V4 clip refinement. Idle loops run live; click any control, or focus it and press Enter or Space, to fire its trigger/latch state. Source of truth for geometry, timing, palette, and the V3-vs-V4 tier split: <code>APC40_SURFACE_ANIMATION_CONCEPTS.md</code> (same folder). Note for V3 coders: the value readouts shown here on knob, faders, and crossfader ("&#8594; 107", "&#9608; 127", lit tick counts, tip segment) are V4 Wire-only elements - V3 static art must be value-agnostic per the roadmap section of the doc. Geometry constants shared by V3 art and V4 patches: 15 arc segments on 270&#176;, 11 fader ticks, 0.04u silhouette insets, state palette red #e83c2e / green #3cd05a / amber #f5aa22 / cyan #28c8dc / blue #5a78ff; chassis #b51d35 never inside a control.</p>
 <div class="apcgrid">
 <div class="cell"><div class="stage" id="s1"><div class="pad"><div class="glow"></div><div class="leg">G1-5<em class="mono">N0/C1</em></div></div></div><div class="cap"><b>1 &#183; Clip pad - Ember Bed</b>breathing 6s &#183; click = play latch (2s breath)</div></div>
 <div class="cell"><div class="stage" id="s2"><div class="bar scene"><div class="core"></div><span style="position:relative">SCENE1</span><em class="mono" style="position:relative">N82/C1</em></div></div><div class="cap"><b>2 &#183; Scene launch - Soft Core</b>5s core breath &#183; click = widen bloom</div></div>
@@ -111,6 +112,15 @@ fire('s6','.fad','on',1000);fire('s7','.xf','fire',1000);fire('s8','.knob','on',
 fire('s10','.tri','fire',320);latch('s11','.tr','on');
 var led=document.querySelector('.led'),ls=document.querySelector('.lstate'),st=0,names=['OFF','ON','ACTIVE'];
 document.getElementById('s12').addEventListener('click',function(){st=(st+1)%3;led.className='led'+(st===1?' s1':st===2?' s2':'');ls.textContent=names[st];});
+document.querySelectorAll('.stage').forEach(function(s){
+s.setAttribute('role','button');s.tabIndex=0;
+var name=s.parentNode.querySelector('.cap b').textContent;
+var latched={s1:'.pad.on',s4:'.sel.on',s5:'.tbtn.on',s11:'.tr.on',s12:'.led:not([class="led"])'}[s.id];
+function tell(){s.setAttribute('aria-label',name+(s.id==='s12'?': '+ls.textContent:''));if(latched)s.setAttribute('aria-pressed',String(!!s.querySelector(latched)));}
+tell();
+s.addEventListener('click',function(){setTimeout(tell,150);});
+s.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();if(!e.repeat)s.click();});
+});
 </script>
 </body>
 </html>

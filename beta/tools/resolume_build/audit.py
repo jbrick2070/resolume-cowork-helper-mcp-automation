@@ -105,11 +105,7 @@ def peak(name, params, pname, items):
     spec, el = items[slug(name)].params.get(pname), params.get(pname)
     if el is None:
         return abs(fnum(spec.default, 0.0)) if spec else 0.0
-    reach = [fnum(el.get("value"), 0.0)]
-    if any(k.tag.startswith("PhaseSource") and k.tag != "PhaseSourceStatic" for k in el):
-        sweep = el.find("ValueRange")
-        reach += [fnum(sweep.get(end), 0.0) for end in ("min", "max")] if sweep is not None else [spec.max if spec else 1.0]
-    return max(map(abs, reach))
+    return calm_strobes.reach(el, spec.max if spec else 1.0)
 
 
 def over_caps(where, name, params, items):
@@ -400,6 +396,10 @@ def audit_comp(avc, preset=None, quiet_pass=True):
     if beside and midi_name and not preset:
         own = os.path.join(os.path.dirname(avc), midi_name + ".xml") in beside
         R.add("PASS" if own else "FAIL", "selects its own preset", midi_name)
+    if beside and not midi_name:                          # "selects_preset": false in the bible
+        R.add("PASS", "leaves a person's own preset alone", "")
+        if not pre and len(beside) == 1:
+            pre = beside[0]
     if midi_name and not pre:
         R.add("WARN", "selected preset exists", "%s is not installed or next to the composition" % midi_name)
     if pre:

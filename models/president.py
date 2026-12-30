@@ -2,6 +2,9 @@
 The suit is our own order from Meshy (models/parts/president.glb, made small with slim.py); its head is taken off here."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+part = os.path.join(os.path.dirname(os.path.abspath(__file__)), "parts", "president.glb")
+if not os.path.isfile(part):
+    raise RuntimeError("missing: %s (our own order from Meshy; it is not in the repository). Nothing was written." % part)
 from sets import *
 import numpy as np
 

@@ -27,7 +27,8 @@ public:
 
 	static const std::vector< std::string >& Titles()
 	{
-		static const std::vector< std::string > all = { "Magnet", "Video Wall", "Record Cutter", "Feedback", "Composite", "Afterglow", "Patch Bay", "Schematic", "Video Tape", "Core Memory", "Satellites", "Talking Head", "Lens", "Genlock", "Channels",
+		//Never taken apart: when Resolume ends, a thread may still be reading.
+		static const auto& all = *new std::vector< std::string >{ "Magnet", "Video Wall", "Record Cutter", "Feedback", "Composite", "Afterglow", "Patch Bay", "Schematic", "Video Tape", "Core Memory", "Satellites", "Talking Head", "Lens", "Genlock", "Channels",
 			"Needle", "Head Drum", "Electron Eye", "Eight Windows", "Wipe", "Summing Amp", "Oscillator", "Ladder Filter",
 			"Nerve", "Walking Motor", "Leaf Pores", "First Tide", "Water Sense", "Squid Skin", "Spiral Aloe", "Comb Jelly",
 			"Breathing Tree", "Wing Scales", "Hawk Moth", "Night Flower",
@@ -249,10 +250,11 @@ protected:
 		const int picture = shown;
 		const float t = Since( 0, 0.25 + 1.5 * P( SPEED ) ), travel = Since( 1, 0.3 + 1.2 * drive );
 		const NewYear clock( dt );
-		if( const Living* l = Alive( picture ) )
-			Live( *l, ears, t, steps );
+		//Without room for a picture's world nothing new is drawn, and what was there stays: its shaders divide by its size.
+		const Living* living = Alive( picture );
+		const bool there = !living || Live( *living, ears, t, steps );
 		//A camera that films its own screen adds up picture after picture: it takes as many as a sixtieth of a second each.
-		for( int i = picture == 3 ? steps : 1; i > 0; --i )
+		for( int i = !there ? 0 : picture == 3 ? steps : 1; i > 0; --i )
 		{
 			Into( past );
 			Use( machine, past.width, past.height, t );
@@ -272,7 +274,9 @@ protected:
 			machine.Set( "Travel", travel );
 			machine.Set( "Now", float( clock.now ) );
 			machine.Set( "Left", float( clock.left ) );
+			machine.Set( "Minute", float( std::fmod( std::max( clock.left, 0.0 ), 60.0 ) ) );
 			machine.Set( "Year", clock.year );
+			machine.Set( "Seconds", int( std::ceil( clock.left ) ) );
 			machine.Set( "Keep", float( std::exp( -9.0 * dt ) ) );
 			machine.Set( "KeepLong", float( std::exp( -dt / 1.6 ) ) );
 			Quad();
@@ -330,22 +334,6 @@ private:
 	/// The time a picture has been running, faster and slower with a knob. It starts again after hours: a float has no more places.
 	float Since( int slot, double rate ) { return float( std::fmod( Drift( slot, rate ) - start[ slot ], 8192.0 ) ); }
 
-	/// Light that follows a knob: up at once, but not more often than some three times a second, and down softly.
-	struct Slow
-	{
-		float now = 0.0f, since = 1.0f;
-		void To( float to, double dt )
-		{
-			since += float( dt );
-			if( to > now + 0.08f && since > 0.40f )
-				since = 0.0f;
-			if( since < 0.07f )
-				now += std::max( to - now, 0.0f ) * float( 1.0 - std::exp( -dt / 0.02 ) );
-			else
-				now += std::min( to - now, 0.0f ) * float( 1.0 - std::exp( -dt / 0.16 ) );
-		}
-	};
-
 	void Listen( const Ears& ears, float loud )
 	{
 		slow.To( P( DRIVE ), dt );
@@ -373,12 +361,13 @@ private:
 	}
 
 	/// The world takes its steps. A new one is grown before anybody has time to wait for it, but not all in one frame.
-	void Live( const Living& l, const Ears& ears, float t, int steps )
+	/// False when the card has no room for the world.
+	bool Live( const Living& l, const Ears& ears, float t, int steps )
 	{
 		const int high = l.high ? l.high : height, wide = l.wide ? l.wide : l.high ? std::min( std::max( l.fine * high * width / std::max( 1, height ), 64 ) & ~1, 2048 ) : width;
 		const bool alone = std::strncmp( l.rules, "#version", 8 ) == 0;
 		if( ( world.width != wide || world.height != high ) && !world.Create( wide, high, alone, l.high && !l.wide && !alone, l.nearest ) )
-			return;
+			return false;
 		if( world.round == 0 )
 			young = l.young;
 		int todo = std::max( steps, world.round == 0 ? 1 : 0 ) * l.rounds;//A new one is never shown empty.
@@ -415,6 +404,7 @@ private:
 				world.AddUp();
 			}
 		}
+		return true;
 	}
 	void ShowWorld( const Shader& shader )
 	{

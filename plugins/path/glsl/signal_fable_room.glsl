@@ -85,7 +85,7 @@ float noise( vec2 p )
 }
 
 // ---------------------------------------------------------------- shapes (distances; negative inside)
-float sdLine( vec2 p, vec2 a, vec2 b ) { vec2 d = b - a; return length( p - a - d * clamp( dot( p - a, d ) / dot( d, d ), 0.0, 1.0 ) ); }
+float sdLine( vec2 p, vec2 a, vec2 b ) { vec2 d = b - a; return length( p - a - d * clamp( dot( p - a, d ) / max( dot( d, d ), 1e-12 ), 0.0, 1.0 ) ); }
 float sdBox( vec2 p, vec2 reach, float round ) { vec2 q = abs( p ) - reach + round; return length( max( q, 0.0 ) ) + min( max( q.x, q.y ), 0.0 ) - round; }
 float sdOval( vec2 p, vec2 r ) { return ( length( p / r ) - 1.0 ) * min( r.x, r.y ); }
 float fill( float d, float pixel ) { return clamp( 0.5 - d / pixel, 0.0, 1.0 ); }

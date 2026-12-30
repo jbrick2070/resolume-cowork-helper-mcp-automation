@@ -10,6 +10,7 @@
 #include <cstring>
 #include <limits>
 #include <map>
+#include <memory>
 #include <numeric>
 #include <set>
 #include <tuple>
@@ -208,6 +209,7 @@ struct FromUfbx
 	std::map< const ufbx_texture*, std::vector< char > > read;
 	std::map< const ufbx_material*, int > painted;
 	size_t corners = 0;
+	bool tooLarge = false;///< Something was left out for being over kMostCorners.
 
 	static const ufbx_texture* File( const ufbx_material_map& map )
 	{
@@ -372,8 +374,14 @@ struct FromUfbx
 		std::vector< uint32_t > three( mesh.max_face_triangles * 3 );
 		for( const ufbx_mesh_part& part : mesh.material_parts )
 		{
-			if( part.num_triangles == 0 || part.num_triangles > ( kMostCorners - corners ) / 3 )
+			if( part.num_triangles == 0 )
 				continue;
+			//A file with a part left out is refused: what remains could be a button or a hat.
+			if( tooLarge || part.num_triangles > ( kMostCorners - corners ) / 3 )
+			{
+				tooLarge = true;
+				continue;
+			}
 			corners += part.num_triangles * 3;
 			const ufbx_material* paint = part.index < node.materials.count ? node.materials.data[ part.index ] : part.index < mesh.materials.count ? mesh.materials.data[ part.index ] : nullptr;
 			const ufbx_texture* picture = paint ? File( paint->pbr.base_color ) : nullptr;
@@ -586,6 +594,11 @@ std::vector< char > FromFbxOrObj( const std::string& path, const std::vector< ch
 	}
 	FromUfbx from{ *scene, path };
 	std::vector< char > all = from.All();
+	if( from.tooLarge )
+	{
+		error = "has more than 20 million triangles";
+		return {};
+	}
 	if( from.meshCount == 0 && scene->nurbs_surfaces.count + scene->nurbs_curves.count + scene->line_curves.count )
 	{
 		error = "holds only curves: turn them into a mesh in your 3D program first";
@@ -984,7 +997,6 @@ std::vector< char > PictureOf( const std::string& model, const std::string& name
 	const cgltf_options plain = {};
 	if( cgltf_load_buffer_base64( &plain, size, name.c_str() + from, &bytes ) != cgltf_result_success )
 		return {};
-	const std::vector< char > out( static_cast< char* >( bytes ), static_cast< char* >( bytes ) + size );
-	std::free( bytes );
-	return out;
+	const std::unique_ptr< void, void ( * )( void* ) > held( bytes, std::free );
+	return std::vector< char >( static_cast< char* >( bytes ), static_cast< char* >( bytes ) + size );
 }

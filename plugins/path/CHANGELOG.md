@@ -5,8 +5,19 @@ end of their menus.
 
 ## 1.3.1
 
-- Fixed: Resolume could crash when you changed tabs quickly in a show with many 3Dster clips.
-- Nothing else changed. Shows and knobs stay as they are.
+- Fixed: Resolume could crash when you changed tabs quickly in a show with many 3Dster clips
+- Fixed: Resolume could crash when Copies changed while a Camera was on and every spin stood in the middle
+- **Moves a little differently:** Ring and Swarm no longer jump after a full turn. Points and sparks are spread evenly over the whole model, also with
+  many Copies
+- Fixed: a damaged model file could crash Resolume. It is refused with a message now, or shown without the damaged part
+- **Your own models:** a file that could not be read is read again when you pick it again, but not over and over. Hidden shapes of an `.svg` stay hidden.
+  An `.fbx` or `.obj` file with more than 20 million triangles is refused with a message, not shown with a part missing. A long file name with an emoji works
+- **The Plus Pack no longer switches your control file.** Opening the show leaves the MIDI, keyboard and OSC shortcuts you use as they are. With an
+  APC40 mkII, choose its profile once: Shortcuts, Edit MIDI
+- The countdown to New Year's Eve shows the right second, also a year ahead
+- **Update check:** if the answer cannot be read, it asks again after an hour, not the next day
+- **Installers:** when a step fails, everything is put back as it was. If something cannot be put back or removed, the installer says where it is
+- Shows open as before: knobs, menus and their names are the same
 
 ## 1.3.0
 

@@ -20,6 +20,10 @@ protected:
 		const float t = float( Drift( 0, 2.5 * P( SPEED ) * P( SPEED ) ) );
 		ToHost();
 		Use( cells, width, height, t );
+		//Drive lights cells all over the picture: it is followed so that it cannot flash. 3Dster's hits come a third of a
+		//second apart or more and all get through.
+		lit.To( P( DRIVE ), dt, 0.32f, true );
+		cells.Set( "Drive", lit.now );
 		cells.Set( "Scale", 1.6f * std::pow( 14.0f, P( SCALE ) ) );
 		cells.Set( "Jitter", P( JITTER ) );
 		cells.Set( "Edge", P( EDGE ) );
@@ -32,6 +36,7 @@ protected:
 
 private:
 	Shader cells;
+	Slow lit;
 };
 
 PATH_PLUGIN( PathCells, "PCEL", "Path Cells", FF_SOURCE, "Voronoi cells with borders, rings and veins" )

@@ -46,7 +46,8 @@ bool Window::Open( const wchar_t* title, int width, int height, bool visible, WN
 		return false;
 	glewInit();
 	glGetError();
-	wglSwapIntervalEXT( 1 );
+	if( wglSwapIntervalEXT )//Not every driver has it.
+		wglSwapIntervalEXT( 1 );
 	if( visible )
 		ShowWindow( handle, SW_SHOW );
 	return true;

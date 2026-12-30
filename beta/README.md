@@ -35,7 +35,7 @@ the changes.
 ## Packs in one line
 
 These five draw most of their picture with plugins from this repository. Copy the DLL files first, as each README
-says. They are 64-bit Windows files; the repository has no Mac version.
+says. They are 64-bit Windows files; on a Mac only 3Dster and 3Dster FX work (use their installer).
 
 - [`open-house/`](open-house) is **Open House**, a New Year countdown. In the last minute sixty lit windows go dark
   one by one, by the computer's clock; at midnight the whole block opens its shutters.

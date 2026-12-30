@@ -11,6 +11,8 @@ Quick guide: [English](guide/en.md), [日本語](guide/ja.md), [中文](guide/zh
 [Français](guide/fr.md), [Español](guide/es.md), [Português](guide/pt.md), [Italiano](guide/it.md), [Nederlands](guide/nl.md),
 [Türkçe](guide/tr.md), [ไทย](guide/th.md), [العربية](guide/ar.md)
 
+On a Mac the two files are called `3Dster.bundle` and `3DsterFX.bundle`; the [guide on the web page](https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/guide.html) shows the names for your computer.
+
 ## Install
 
 Download the installer [**for Windows**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-setup.exe) (version 1.3.0, 46 MB) or [**for the Mac**](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-mac.dmg) (version 1.3.0, 59 MB, macOS 11 or newer), close Resolume and open it. It finds your Resolume folder by itself.
@@ -23,7 +25,8 @@ Close Resolume. Copy both files into `Documents/Resolume Avenue/Extra Effects` (
 
 - If `Extra Effects` is missing, create it. `Documents` may be inside your OneDrive folder.
 - **Another computer:** put your own model files into a folder called `models` beside the two plugin files there. A show that
-  does not find a model at its old place looks for the same name in that folder.
+  does not find a model at its old place looks for the same name in that folder, then among the built-in models: a missing
+  `robot.obj` is replaced by the built-in Robot. Give your files names of their own.
 - **Removing it:** close Resolume and delete the two files, and the folder `%LOCALAPPDATA%\3Dster` (Mac: `~/Library/Caches/3Dster` and `~/Library/Application Support/3Dster`).
 
 ## The first minute
@@ -31,7 +34,8 @@ Close Resolume. Copy both files into `Documents/Resolume Avenue/Extra Effects` (
 1. Drag **3Dster** onto an empty clip. A microphone appears and turns by itself. In the fold **Sound**, set **Sound From** to **External** and it moves
    with your sound input. For music that plays in a clip of Resolume, leave it at **Composition**.
 2. Press **Next Scene** a few times. Each of the 76 scenes sets the look, the light and the motion together.
-3. Press **Next Model**, or drag your own 3D file (`.glb`, `.fbx`, `.obj`, `.stl`) or `.svg` drawing onto **File**.
+3. Press **Next Model**, or set **Model** to **My File** and drag your own 3D file (`.glb`, `.fbx`, `.obj`, `.stl`) or `.svg`
+   drawing onto **File**.
 4. Press **Next Shader** to put one of the 163 shaders behind it. Choose **No Model** and the shader has the picture to itself.
 5. Choose the model **Robot** and the scene **Dance Floor**. It finds the beat of your music by itself and dances on it.
 
@@ -157,22 +161,23 @@ any other keeps its own time, and the music pushes it.
 
 ## Your own models
 
-Your logo, your mascot, a scan, a download: drag the file onto **File**, or pick it there. It turns, jumps and lights up with the
+Your logo, your mascot, a scan, a download: set **Model** to **My File**, then drag the file onto **File**, or pick it there. It turns, jumps and lights up with the
 music by itself. Then choose a **Look**, and try Explode, Shards, Copies and Echo.
 
 | file | what comes along |
 |---|---|
-| `.glb` | everything: colours, pictures, bones, dances. **The safest choice.** Draco and meshopt compression are fine |
+| `.glb` | colours, pictures, bones, dances (at most eight; no shape keys, also called morph targets). **The safest choice.** Draco and meshopt compression are fine |
 | `.gltf` | the same, as long as its other files lie beside it |
-| `.fbx` | colours, pictures, bones, dances. Files from before 2006 are not read |
-| `.obj` | colours and pictures. The `.mtl` and the pictures must lie beside it, or in a folder called `textures`, `tex`, `maps` or `images` |
+| `.fbx` | colours, pictures, bones, dances (at most eight; no shape keys). Files from before 2006 are not read |
+| `.obj` | colours and pictures. The `.mtl` and the pictures must lie beside it, or in a folder called `textures`, `tex`, `maps` or `images` (beside it or one folder up) |
 | `.stl` | the shape alone, in white. Good for logos: choose Gold, Chrome or a Skin |
 | `.svg` | a drawing, made into a solid shape |
 
-- Text and curves have to be turned into a mesh before you export them. In an `.svg` turn the text into paths.
+- Text and curves have to be turned into a mesh before you export them. In an `.svg` turn the text into paths, and expand (unlink) clones and symbols (`<use>`): they are not drawn.
 - Pictures of a model can be PNG, JPEG, TGA or PSD, and WebP or TIFF where Windows can read them (on the Mac always). KTX2 is not read.
 - A scene fills the picture with everything in it: hide or delete a studio floor before you export.
-- 3Dster only looks for pictures beside the model, never at a path written in the file.
+- 3Dster looks for pictures beside the model, in `<model name>.fbm`, and in `textures`, `tex`, `maps` or `images` (also one
+  folder up). A path written in the file counts only if it leads further down from the model's folder.
 - Files with a million triangles work. They are thinned to about 250,000 while they load, on a thread of their own, and the
   result is kept in `%LOCALAPPDATA%\3Dster\ready`, on the Mac in `~/Library/Caches/3Dster/ready` (3 GB at most), so the next time is quick. You can delete that folder at any time.
 - Saved the model again? Pick the file again and the new version comes in, while the clip plays.
@@ -216,8 +221,9 @@ If GitHub does not answer, 3Dster asks again after an hour.
 
 ## Flashes
 
-3Dster is made to stay under three flashes a second over a quarter of the picture, however its knobs are linked. We check
-this with our own meter, not with a certified one, and glittering detail does not count there. Other effects on the same clip can still flash.
+3Dster is made for at most three large flashes (over a quarter of the picture) a second. We check this with our own meter,
+not a certified one: it tries a number of ways of linking the knobs, not every one, and glittering detail does not count
+there. Look at your own show before an audience. Other effects on the same clip can still flash.
 
 ## Questions and faults
 

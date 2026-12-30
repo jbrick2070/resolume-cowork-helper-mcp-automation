@@ -14,7 +14,7 @@
 #
 # The build asserts that EVERY included term in TERMS_SOURCE.txt appears on the
 # grid, whole or as a verbatim cut. No PNG thumbnails - true text generators only.
-import re, sys, io
+import os, re, shutil, sys, io
 import xml.etree.ElementTree as ET
 from lexicon2_content import DECKS, COLUMNS, GRID
 
@@ -578,9 +578,26 @@ assert data.count('<DeckInfo ') == 5
 assert data.count('<Column ') == 40
 assert data.count('BlockTextGenerator') == 200 * 2
 assert u('�') not in data
+def keep_previous(path, new):
+    """Somebody may have edited the file: if it differs from what is about to be written, a copy stays beside it."""
+    if not os.path.isfile(path):
+        return
+    with open(path, 'rb') as f:
+        if f.read() == new:
+            return
+    kept, n = path + '.previous', 1
+    while os.path.exists(kept):
+        n += 1
+        kept = '%s.previous%d' % (path, n)
+    shutil.copy2(path, kept)
+    print('%s was different: kept as %s' % (path, kept))
+
+
+keep_previous(OUT, data.encode('latin-1'))
 open(OUT, 'w', encoding='latin-1', newline='').write(data)
 
-with io.open('_grid_manifest.tsv', 'w', encoding='utf-8', newline='\n') as fh:
+DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'docs')
+with io.open(os.path.join(DOCS, '_grid_manifest.tsv'), 'w', encoding='utf-8', newline='\n') as fh:
     fh.write('deckIndex\tdeck\tlayerIndex\trow\tcolumnIndex\tcolumn\tsize\tposY\tlines\tsrc\ttext\n')
     for di, deck, li, nm, c, cn, text, src, size, y, nl in manifest:
         fh.write('%d\t%s\t%d\t%s\t%d\t%s\t%.4f\t%.1f\t%d\t%s\t%s\n'

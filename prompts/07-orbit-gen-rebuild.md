@@ -29,7 +29,7 @@ others and rename):
    nearest native equivalent, and note the substitution.
 3. FFT-wire each Pulse cell's listed param: external FFT, the manifest's
    band / gain / fallback / floor exactly. Strobes floor at 0, everything
-   else at 0.12.
+   else at 0.12. Set every Stroboscope's Frequency to 0.35 or less and switch Fade on.
 4. Bed/Structure cells marked user_slot get the gen_fallback source for
    now; Body row stays dark until its owner feeds it (prompt 05).
 5. Pixel-verify one column per deck (trigger, snapshot, describe), then

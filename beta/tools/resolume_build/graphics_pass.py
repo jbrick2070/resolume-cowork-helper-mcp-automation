@@ -19,6 +19,8 @@ import json
 import os
 import sys
 
+from .preset_patch import PACKS       # packs/, or beta/ in the public repository
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLEAR = "#00000000"
 DIM, MID, PEAK = 0.045, 0.13, 0.26              # relative luminance of the pattern's light colour
@@ -347,7 +349,7 @@ PLAN = {
 
 
 def run(slug):
-    folder = os.path.join(ROOT, "packs", slug)
+    folder = os.path.join(PACKS, slug)
     bible = json.load(open(os.path.join(folder, "bible.json"), encoding="utf-8"))
     path = os.path.join(folder, "decks.json")
     raw = open(path, encoding="utf-8", newline="").read()

@@ -12,7 +12,7 @@
 
 1. Arrastra **3Dster** a un clip vacío. Gira por sí solo. Pon **Sound From** (en la sección **Sound**) en **External** y se moverá con tu entrada de sonido. Si la música suena en un clip de Resolume, déjalo en **Composition**.
 2. Pulsa **Next Scene**. Cada una de las 76 escenas ajusta a la vez el aspecto, la luz y el movimiento.
-3. Pulsa **Next Model** para ver uno de los 38 modelos, o arrastra tu propio archivo 3D a **File**.
+3. Pulsa **Next Model** para ver uno de los 38 modelos, o pon Model en **My File** y arrastra tu propio archivo 3D a **File**.
 4. Pulsa **Next Shader** para poner detrás una de las 163 imágenes en movimiento. Con **No Model** en el menú Model se ve solo el shader.
 5. Elige el modelo **Robot** y la escena **Dance Floor**. Encuentra el ritmo y baila.
 
@@ -40,7 +40,7 @@ La mayoría de los controles están en secciones plegables, como **Sound** y **L
 
 ## Tus propios modelos
 
-- `.glb` es la opción más segura: incluye colores, imágenes, huesos y bailes.
+- `.glb` es la opción más segura: incluye colores, imágenes, huesos y hasta ocho bailes, pero no las claves de forma (morph targets).
 - `.gltf`, `.fbx` y `.obj` también traen sus colores si sus imágenes están al lado. `.stl` es solo la forma.
 - Convierte los textos y las curvas en malla antes de exportar, y oculta el suelo del estudio.
 - Un material cuyo nombre contiene `screen` muestra el clip o el shader.
@@ -51,7 +51,7 @@ La mayoría de los controles están en secciones plegables, como **Sound** y **L
 - Elige **Your Words** en el menú Model y escribe en **Text**. `|` empieza una línea nueva. **Font** acepta el nombre de una fuente de tu ordenador.
 - **Shader Letters** son las mismas palabras, rellenas con el shader, o con el clip en **3Dster FX**.
 - Una estrella, un corazón, un anillo, un rayo, un bloque, una flecha y un hexágono están al final del menú.
-- Un dibujo `.svg` en **File** se convierte en una forma sólida. Convierte antes su texto en trazados.
+- Con Model en **My File**, un dibujo `.svg` en **File** se convierte en una forma sólida. Convierte antes su texto en trazados y desvincula sus clones (`<use>`).
 
 ## Nochevieja
 
@@ -63,9 +63,9 @@ Los seis shaders del pack **Countdown** cuentan hasta la medianoche de Nocheviej
 - **La primera vez:** un shader que nunca ha funcionado en este ordenador puede dar un tirón. Pasa una vez por tus escenas antes del show y después irá fluido.
 - **3Dster FX** necesita los dos archivos en la misma carpeta.
 - **Otro ordenador:** pon tus modelos en una carpeta llamada `models` junto a los dos archivos del plugin.
-- **Actualizaciones:** una vez al día, 3Dster pregunta a GitHub si hay una versión más nueva. Solo envía su número de versión. Como con cualquier página, GitHub también ve tu dirección de internet. Nada se descarga solo. Para desactivarlo, abre **3Dster 1.3.1** y pulsa **Check: On**.
+- **Actualizaciones:** una vez al día, 3Dster pregunta a GitHub si hay una versión más nueva. Solo envía su número de versión. Como con cualquier página, GitHub también ve tu dirección de internet. Nada se descarga solo. Para desactivarlo, abre la sección con el número de versión, debajo de **Drive**, y pulsa **Check: On**.
 - **Quitarlo:** borra los dos archivos y la carpeta `%LOCALAPPDATA%\3Dster`.
-- **Destellos:** 3Dster está hecho para no llegar a tres destellos por segundo en un cuarto de la imagen. Lo comprobamos con nuestro propio medidor, que no está certificado.
+- **Destellos:** 3Dster está hecho para un máximo de tres destellos grandes (más de un cuarto de la imagen) por segundo. Lo comprobamos con nuestro propio medidor, que no está certificado. Mira tu propio show antes de ponerlo ante el público.
 
 ## En pocas palabras
 

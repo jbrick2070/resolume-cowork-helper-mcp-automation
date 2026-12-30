@@ -18,7 +18,7 @@
 # the same action appears under two fingers that is deliberate and listed in
 # MIRRORS below; validation enforces that every duplicated path is declared
 # there and nowhere else.
-import os, re
+import os, re, shutil
 import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -493,6 +493,22 @@ for label, kind, num, tail, relative in STANDARD:
     if relative:
         assert 'behaviour="16392"' in blocks[0], 'operator standard: %s must be relative' % label
 
+def keep_previous(path, new):
+    """Somebody may have edited the file: if it differs from what is about to be written, a copy stays beside it."""
+    if not os.path.isfile(path):
+        return
+    with open(path, 'rb') as f:
+        if f.read() == new:
+            return
+    kept, n = path + '.previous', 1
+    while os.path.exists(kept):
+        n += 1
+        kept = '%s.previous%d' % (path, n)
+    shutil.copy2(path, kept)
+    print('%s was different: kept as %s' % (path, kept))
+
+
+keep_previous(OUT, doc.encode('utf-8'))
 open(OUT, 'w', encoding='utf-8', newline='').write(doc)
 with open(CMAP, 'w', encoding='utf-8', newline='\n') as fh:
     fh.write('control\tkind\tnum\tchannel\taction\n')

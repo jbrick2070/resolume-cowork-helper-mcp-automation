@@ -33,4 +33,10 @@ private:
 
 	double lastHostTime;//!< hostTime value seen on the previous frame.
 	double localTime;   //!< Accumulated plugin clock in seconds.
+	float drawn = 0.0f;    //!< The level that is drawn: it follows level seldom enough not to flash.
+	float drawnSolid = 0.0f, drawnChunk = 0.0f, drawnPattern = 0.0f;//!< The same for Solid, Chunk and Pattern.
+	float sinceStep = 1.0f;//!< Seconds since one of them last took a large step.
+	float sinceSwitch = 1.0f;//!< Seconds since Pattern or Chunk last laid the picture out anew.
+	double cycleAcc = 0.0; //!< How far the palette has turned, 0-8 colours.
+	bool young = true;     //!< Nothing has been drawn yet.
 };

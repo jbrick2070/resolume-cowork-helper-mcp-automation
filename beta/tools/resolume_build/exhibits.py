@@ -27,8 +27,9 @@ from concurrent.futures import ThreadPoolExecutor
 
 from . import typeset
 from .graphics_pass import ROOT, fx, low
+from .preset_patch import BETA, IN_KIT, PACKS
 
-SIZES = os.path.join(ROOT, "models", "sizes.json")
+SIZES = os.path.join(os.path.dirname(BETA) if IN_KIT else ROOT, "models", "sizes.json")
 W, H = 1920.0, 1080.0
 MOST, LEAST = 0.62, 0.17                        # Size of a model; 0.5 is 82 % of the picture's height
 CAPTION = 0.72                                  # Size of a caption that shares the picture with a drawing: capitals 6 % of the height
@@ -404,7 +405,7 @@ def apply(slug, decks):
         return
     with open(SIZES, encoding="utf-8") as f:
         sizes = json.load(f)
-    with open(os.path.join(ROOT, "packs", slug, "bible.json"), encoding="utf-8") as f:
+    with open(os.path.join(PACKS, slug, "bible.json"), encoding="utf-8") as f:
         bible = json.load(f)
     for key, show in SHOW[slug].items():
         deck, column = map(int, key.split(":"))
@@ -422,6 +423,8 @@ def measure(slugs):
 
     from PIL import Image
     import numpy as np
+    if IN_KIT:
+        sys.exit("This needs the model files of the workshop. models/sizes.json has what it measured.")
     tool = os.path.join(ROOT, "plugins", "path", "build", "bin", "Release", "PathPlayer.exe")
     folder = tempfile.mkdtemp(prefix="sizes")
     models = {f: os.path.join(ROOT, "models", d, f) for d in ("out", "meshy") for f in os.listdir(os.path.join(ROOT, "models", d)) if f.endswith(".glb")}

@@ -3,7 +3,9 @@
 #ifndef _WIN32
 #include "Mac.h"
 #endif
+#include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <memory>
 #include <random>
 #include <string>
@@ -20,6 +22,9 @@ public:
 	FFResult InitGL( const FFGLViewportStruct* vp ) override;
 	FFResult DeInitGL() override;
 	FFResult ProcessOpenGL( ProcessOpenGLStruct* gl ) override;
+	FFResult SetTime( double time ) override;
+	/// False while the shaders are not ready, or one did not compile: a source has drawn nothing then.
+	bool Drawing() const { return settled && !broken; }
 	/// For a plugin that draws inside another one, which has already put the host's state aside.
 	FFResult DrawHosted( ProcessOpenGLStruct* gl, int w, int h, double time );
 	FFResult SetFloatParameter( unsigned int index, float value ) override;
@@ -91,11 +96,36 @@ protected:
 	virtual int TextureUnits() const { return 8; }///< Highest number of texture units Draw() touches.
 
 	float P( int index ) const { return params[ index ].value; }
+
+	/// Light that follows a knob: up at once, but not more often than some three times a second, and down softly.
+	/// apart is the shortest time between two rises. With exact it starts at the knob and comes to rest on it, so a knob
+	/// that stands still looks as it did without this.
+	struct Slow
+	{
+		float now = 0.0f, since = 1.0f;
+		bool young = true;
+		void To( float to, double dt, float apart = 0.40f, bool exact = false )
+		{
+			if( exact && young )
+				now = to;
+			young = false;
+			since += float( dt );
+			if( to > now + 0.08f && since > apart )
+				since = 0.0f;
+			if( since < 0.07f )
+				now += std::max( to - now, 0.0f ) * float( 1.0 - std::exp( -dt / 0.02 ) );
+			else if( to < now || ( exact && to - now <= 0.08f ) )//A small step up is no flash, and has to get there.
+				now += ( to - now ) * float( 1.0 - std::exp( -dt / 0.16 ) );
+			if( exact && std::fabs( to - now ) < 0.001f )
+				now = to;
+		}
+	};
 	void Turn( int index, float value );        ///< The plugin turns a knob itself and tells Resolume, which then shows it.
 	double Drift( int slot, double rate );      ///< Integrates rate over time, so moving a speed knob never jumps.
 	float Random() { return std::uniform_real_distribution< float >( 0.0f, 1.0f )( rng ); }
 	int StepsAt60();                            ///< Whole 60 Hz steps owed this frame, at most 4.
 
+	void Leaving();                             ///< First of all in every DeInitGL(): no other clip tidies up in here from now on.
 	bool AtHome() const;                        ///< False when called from another GL context than InitGL was.
 	bool PreAllocate( const FFGLViewportStruct* vp );///< Allocate targets at InitGL time so frame 0 has no allocation spike.
 	bool Build( ffglex::FFGLShader& shader, const char* fragment );
@@ -138,6 +168,7 @@ private:
 	std::vector< Param > params;
 	std::chrono::steady_clock::time_point drawn;
 	void* home = nullptr;                       ///< The GL context this instance was made in.
+	bool going = false;                         ///< It is being closed.
 	int palette = -1;
 	bool settled = false, broken = false;       ///< broken: a shader did not compile.
 	double drift[ 6 ] = {};

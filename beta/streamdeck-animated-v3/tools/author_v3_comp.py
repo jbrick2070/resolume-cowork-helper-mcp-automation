@@ -136,6 +136,15 @@ def main():
     dend = text2.index("</Deck>")
     text2 = text2[:dend] + "".join(clip_frags) + text2[dend:]
 
+    # --- the counts in the headers must say what is now there, the composition's and those of deck 0
+    total = r.findall("Layer")
+    total = len(total) + len(specs)
+    for head in ("<Composition ", "<Deck "):
+        a = text2.index(head)
+        b = text2.index(">", a)
+        tag = re.sub(r'\b(numLayers|numLayersWithContent)="\d+"', lambda m: f'{m[1]}="{total}"', text2[a:b])
+        text2 = text2[:a] + tag + text2[b:]
+
     # --- rename composition (title bar + identity), like inject_apc40_v2
     name_match = re.search(r'<CompositionInfo name="([^"]*)"', text2)
     old_name = name_match.group(1)
@@ -173,6 +182,8 @@ def main():
     import json
     print(json.dumps(report, indent=1))
     assert nlayers == 148 + args.layers, nlayers
+    said = [e.get("numLayers") for e in (cr, cr.find(".//Deck"))]
+    assert said == [str(nlayers)] * 2, (said, nlayers)
     assert nclips == 148 + args.layers, nclips
     assert kept == len(orig_texts), (kept, len(orig_texts))
     print("OK")

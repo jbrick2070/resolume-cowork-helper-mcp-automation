@@ -90,6 +90,7 @@ vec3 oklab_to_srgb( vec3 c )
 
 vec3 srgb_to_oklab( vec3 c )
 {
+	c = max( c, 0.0 );
 	c = mix( c / 12.92, pow( ( c + 0.055 ) / 1.055, vec3( 2.4 ) ), step( 0.04045, c ) );
 	vec3 k = pow( vec3( 0.4122214708 * c.r + 0.5363325363 * c.g + 0.0514459929 * c.b,
 						0.2119034982 * c.r + 0.6806995451 * c.g + 0.1073969566 * c.b,
@@ -137,10 +138,10 @@ vec4 opaque( vec3 c )
 float line_to( vec2 p, vec2 a, vec2 b )
 {
 	vec2 d = b - a;
-	return length( p - a - d * clamp( dot( p - a, d ) / dot( d, d ), 0.0, 1.0 ) );
+	return length( p - a - d * clamp( dot( p - a, d ) / max( dot( d, d ), 1e-12 ), 0.0, 1.0 ) );
 }
 
-// Part of a circle, from angle a over `sweep` turns of TAU, counter-clockwise.
+// Part of a circle, from angle a over `sweep` radians, counter-clockwise.
 float arc_to( vec2 p, vec2 c, float r, float a, float sweep )
 {
 	p -= c;
@@ -196,6 +197,7 @@ float glyph( vec2 p, int c )
 float number( vec2 p, int n, int count )
 {
 	float d = 1e3;
+	n = max( n, 0 );                                  // % of a negative number is anything
 	p.x -= 0.5 * 0.78 * float( count - 1 );
 	for( int i = 0; i < count; ++i, n /= 10, p.x += 0.78 )
 		if( abs( p.x ) < 1.6 )

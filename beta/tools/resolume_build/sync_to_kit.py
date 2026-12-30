@@ -28,6 +28,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KIT = os.path.join(ROOT, "react-kit", "beta")
 PRIVATE = os.path.join(ROOT, "resolume_build", "private_packs.txt")      # one folder name a line; the list is not published either
 RECORDS = ("design.py", "add_film_layer.py")
+BRAND = ("release.py", "guide.py", "pluspack.py", "menus.json", "install.html", "1_cover.jpg", "2_looks.jpg", "3Dster.thumbnail", "3DsterFX.thumbnail")
 RECORD = b'raise SystemExit("Kept here as a record of how this pack was made. It is not meant to be run from this repository.")\n'
 
 
@@ -105,9 +106,12 @@ def main():
 
 
 def sync_plugins():
-    """plugins/path as it is, after `cmake --install`. The .glb files stay here: users find them in bin/, and inside 3Dster.dll."""
+    """plugins/path as it is, after `cmake --install`, the models that go into 3Dster.dll, and of brand/ what the downloads are made from."""
     n, top = 0, os.path.dirname(KIT)
-    for folder, wanted in (("plugins/path", None), ("models", (".py",)), ("schematics", (".py",))):
+    for f in ["plugins/path/brand/" + f for f in BRAND] + ["models/built_in/" + f for f in os.listdir(os.path.join(ROOT, "models", "built_in")) if f.endswith((".glb", ".md"))]:
+        copy(os.path.join(ROOT, f), os.path.join(top, f))
+        n += 1
+    for folder, wanted in (("plugins/path", None), ("models", (".py", "sizes.json")), ("schematics", (".py",))):
         src, dst = os.path.join(ROOT, folder), os.path.join(top, folder)
         for path, dirs, files in os.walk(src):
             dirs[:] = [d for d in dirs if d not in ("build", "__pycache__", "brand") and (wanted is None or path != src)]
