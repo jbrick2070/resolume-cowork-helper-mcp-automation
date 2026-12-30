@@ -1,19 +1,19 @@
 # apc40mkii-kit
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-setup.exe"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster 1.3.0: free, for Resolume on Windows" width="560"></a>
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.1/3Dster-1.3.1-setup.exe"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster 1.3.1: free, for Resolume on Windows" width="560"></a>
 
-**Windows: version 1.3.0**, plugin + Plus Pack, 46 MB
+**Windows: version 1.3.1**, plugin + Plus Pack, 46 MB
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-mac.dmg"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-mac.png" alt="Install 3Dster 1.3.0: free, for Resolume on the Mac" width="560"></a>
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.1/3Dster-1.3.1-mac.dmg"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-mac.png" alt="Install 3Dster 1.3.1: free, for Resolume on the Mac" width="560"></a>
 
-**Mac: version 1.3.0**, plugin + Plus Pack, 59 MB
+**Mac: version 1.3.1**, plugin + Plus Pack, 59 MB
 
 **3Dster: drop in any 3D model and it plays along with your music.** For Resolume
 Avenue and Arena 7.4 or newer, on Windows and on the Mac.
 
 ### [See the film and the pictures on the 3Dster page](https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/)
 
-1. Press the button for your computer (Windows 1.3.0, 46 MB; Mac 1.3.0, 59 MB) and close Resolume.
+1. Press the button for your computer (Windows 1.3.1, 46 MB; Mac 1.3.1, 59 MB) and close Resolume.
 2. Open the file and press **Install everything**. It finds your Resolume folder by itself.
    - With only Resolume Arena the button says **Install**, and the show and APC40 profile are left out.
    - A show or controller preset that you changed is kept as "... (your copy)" (remove `.old` from the preset's name to
@@ -29,7 +29,7 @@ you also get the profile, with a job for every button. The show needs Avenue 7.2
 
 <details><summary>Copy the files yourself instead</summary>
 
-**Windows:** download [3Dster-1.3.0-win64.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-win64.zip) and unpack it. Close Resolume. Press
+**Windows:** download [3Dster-1.3.1-win64.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.1/3Dster-1.3.1-win64.zip) and unpack it. Close Resolume. Press
 **Windows + R**, paste this line and press Enter. Your plugin folder opens:
 
 ```
@@ -39,7 +39,7 @@ shell:Personal\Resolume Avenue\Extra Effects
 Copy `3Dster.dll` and `3DsterFX.dll` into it. With Arena, write `Resolume Arena` in that line. Folder not
 found? Open `shell:Personal\Resolume Avenue` and make a folder called `Extra Effects`.
 
-**Mac:** download [3Dster-1.3.0-mac.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-mac.zip) and unpack it. Close Resolume. In the Finder press
+**Mac:** download [3Dster-1.3.1-mac.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.1/3Dster-1.3.1-mac.zip) and unpack it. Close Resolume. In the Finder press
 **Shift + Command + G**, paste this line and press Return:
 
 ```
@@ -49,7 +49,7 @@ found? Open `shell:Personal\Resolume Avenue` and make a folder called `Extra Eff
 Copy `3Dster.bundle` and `3DsterFX.bundle` into it. With Arena, write `Resolume Arena` in that line. Folder not found? Open
 `~/Documents/Resolume Avenue` and make a folder called `Extra Effects`.
 
-For Windows the Plus Pack has [its own download](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-Plus-Pack-1.3.0-win64.zip); `START HERE.txt` in it says where the
+For Windows the Plus Pack has [its own download](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.1/3Dster-Plus-Pack-1.3.1-win64.zip); `START HERE.txt` in it says where the
 three folders go. On the Mac, use the installer.
 
 </details>
@@ -60,8 +60,8 @@ If your AI assistant can work with the files on your computer, paste this. On Wi
 
 ```
 Install the free Resolume plugin 3Dster on this Windows PC.
-1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-win64.zip
-   Its SHA-256 must be 05c2615d94941818bf0b63f6d4e734e405ee26184bc791daaebe73118886a060. If it is not, stop.
+1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.1/3Dster-1.3.1-win64.zip
+   Its SHA-256 must be b2a4bde369fd911dfb9a64e46a53e840251397920c4ba5a32ec6c74b8576eab7. If it is not, stop.
 2. If Resolume is running, ask me to close it.
 3. Copy 3Dster.dll and 3DsterFX.dll from the zip into the folder "Extra Effects" in my Resolume Avenue
    folder in Documents (Resolume Arena if I use that). Documents may be inside OneDrive.
@@ -73,8 +73,8 @@ On a Mac:
 
 ```
 Install the free Resolume plugin 3Dster on this Mac.
-1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-mac.zip
-   Its SHA-256 must be ef01b5cc523bad967b957a3d41620640afcc5eb03c1d8fea43d3931d2a71bca9. If it is not, stop.
+1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.1/3Dster-1.3.1-mac.zip
+   Its SHA-256 must be 081701edc1aa594d17d2c436b0a2c860a10da727a86358bd445694c22582d14e. If it is not, stop.
 2. If Resolume is running, ask me to close it.
 3. Unpack it with ditto and copy 3Dster.bundle and 3DsterFX.bundle into the folder "Extra Effects" in my
    Resolume Avenue folder in Documents (Resolume Arena if I use that). Make "Extra Effects" if it is missing.
