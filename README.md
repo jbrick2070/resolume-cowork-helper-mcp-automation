@@ -99,12 +99,9 @@ Recorded in Resolume. Drop your logo, a scan or a download onto **File**: `.glb`
 - **Two plugins**: 3Dster is a source, 3Dster FX puts the model in front of any clip.
 - **Free and open source** (MIT), made with the help of AI tools. [Guide in 13 languages](plugins/path/3DSTER.md)
 
-### Code signing policy
+### Safety and privacy
 
-3Dster is applying for free code signing provided by [SignPath.io](https://about.signpath.io), certificate by
-[SignPath Foundation](https://signpath.org). Until that is in place, the Windows files are not signed.
-
-- **What is signed:** only `3Dster.dll`, `3DsterFX.dll` and the installer, [built by GitHub](.github/workflows/3dster-windows.yml) from this repository.
+- **On Windows:** the files are not signed yet, so Windows may show a blue warning. The checksum (SHA-256) of every file is on the [release page](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases), and the source is in this repository.
 - **On the Mac:** the installer and both plugins are signed with the author's Apple Developer ID and checked by Apple (notarized).
 - **Who is responsible:** [jbrick2070](https://github.com/jbrick2070) writes and reviews the code and approves every release by hand.
 - **Privacy:** once a day 3Dster asks GitHub whether there is a newer version, and after an hour again if nobody answers. It sends its version number and nothing else;
