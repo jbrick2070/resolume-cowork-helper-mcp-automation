@@ -117,6 +117,7 @@ def main():
         run("cmake", "-S", PLUGIN, "-B", BUILD, "-DCMAKE_BUILD_TYPE=Release", "-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64")
         run("cmake", "--build", BUILD, "-j", "6")
         same_menus()
+        run(sys.executable, os.path.join(PLUGIN, "tools", "card.py"), *[os.path.join(BUILD, "bin", n + ".bundle", "Contents", "MacOS", n) for n in ("3Dster", "3DsterFX")])
     shutil.rmtree(WORK, ignore_errors=True)
     os.makedirs(OUT, exist_ok=True)
 

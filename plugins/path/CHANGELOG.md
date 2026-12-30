@@ -3,6 +3,11 @@
 A show made with one version opens in every later one: names of knobs stay, and new shaders, models and scenes only ever come at the
 end of their menus.
 
+## 1.3.2
+
+- A program that only reads the plugin file, like the upload page of a plugin shop, now finds its name and ID in it
+- Nothing else is new. Shows, knobs, menus and pictures are those of 1.3.1
+
 ## 1.3.1
 
 - Fixed: Resolume could crash when you changed tabs quickly in a show with many 3Dster clips

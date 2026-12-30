@@ -6,7 +6,7 @@ project(Path CXX)
 if(WIN32)
 	enable_language(RC)
 endif()
-set(DSTER_VERSION 1.3.1) # Of 3Dster. The zip takes it from here, too.
+set(DSTER_VERSION 1.3.2) # Of 3Dster. The zip takes it from here, too.
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
