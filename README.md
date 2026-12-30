@@ -1,8 +1,8 @@
 # apc40mkii-kit
 
-<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-setup.exe"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster 1.2.1: free, for Resolume on Windows" width="560"></a>
+<a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-setup.exe"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install.png" alt="Install 3Dster 1.3.0: free, for Resolume on Windows" width="560"></a>
 
-**Windows: version 1.2.1**, 46 MB
+**Windows: version 1.3.0**, 46 MB
 
 <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-mac.dmg"><img src="https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/gallery/3dster/install-mac.png" alt="Install 3Dster 1.2.1: free, for Resolume on the Mac" width="560"></a>
 
@@ -13,7 +13,7 @@ Avenue and Arena 7.4 or newer, on Windows and on the Mac.
 
 ### [See the film and the pictures on the 3Dster page](https://jbrick2070.github.io/resolume-cowork-helper-mcp-automation/3dster/)
 
-1. Press the button for your computer (Windows 1.2.1, 46 MB; Mac 1.2.1, 59 MB) and close Resolume.
+1. Press the button for your computer (Windows 1.3.0, 46 MB; Mac 1.2.1, 59 MB) and close Resolume.
 2. Open the file and press **Install**. It finds your Resolume folder by itself.
    - **Windows:** the file is not signed yet, so you may see a blue warning: press **More info**, then **Run anyway**.
    - **Mac:** double-click **Install 3Dster** in the window that opens. If macOS asks, let it use your Documents folder:
@@ -26,7 +26,7 @@ The pack needs Avenue 7.29.
 
 <details><summary>Copy the files yourself instead</summary>
 
-**Windows:** download [3Dster-1.2.1-win64.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-win64.zip) and unpack it. Close Resolume. Press
+**Windows:** download [3Dster-1.3.0-win64.zip](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-win64.zip) and unpack it. Close Resolume. Press
 **Windows + R**, paste this line and press Enter. Your plugin folder opens:
 
 ```
@@ -46,7 +46,7 @@ found? Open `shell:Personal\Resolume Avenue` and make a folder called `Extra Eff
 Copy `3Dster.bundle` and `3DsterFX.bundle` into it. With Arena, write `Resolume Arena` in that line. Folder not found? Open
 `~/Documents/Resolume Avenue` and make a folder called `Extra Effects`.
 
-For Windows the Plus Pack has [its own download](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-Plus-Pack-1.2.1-win64.zip); `START HERE.txt` in it says where the
+For Windows the Plus Pack has [its own download](https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-Plus-Pack-1.3.0-win64.zip); `START HERE.txt` in it says where the
 three folders go. On the Mac, tick the box in the installer.
 
 </details>
@@ -57,8 +57,8 @@ If your AI assistant can work with the files on your computer, paste this. On Wi
 
 ```
 Install the free Resolume plugin 3Dster on this Windows PC.
-1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-win64.zip
-   Its SHA-256 must be 3b2482987707db17ef04f93320b3cbe9fd25a261fcabad69cd0fef3bbdfd242e. If it is not, stop.
+1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-win64.zip
+   Its SHA-256 must be 05c2615d94941818bf0b63f6d4e734e405ee26184bc791daaebe73118886a060. If it is not, stop.
 2. If Resolume is running, ask me to close it.
 3. Copy 3Dster.dll and 3DsterFX.dll from the zip into the folder "Extra Effects" in my Resolume Avenue
    folder in Documents (Resolume Arena if I use that). Documents may be inside OneDrive.
@@ -88,8 +88,9 @@ Recorded in Resolume. Drop your logo, a scan or a download onto **File**: `.glb`
 ### What it does
 
 - **Follows the music by itself**: bass, mids, highs or everything.
-- **Desktop Audio** (new in 1.2.0, Windows): moves to whatever your computer is playing, in any program.
-- **Random** (new in 1.2.0, on the Mac with its next version): another model, shader, look, color and shape with one press, and back again.
+- **Camera** (new in 1.3.0, on the Mac soon): moves around your model with the music, comes close, flies past or cuts on the beat.
+- **Desktop Audio** (Windows): moves to whatever your computer is playing, in any program.
+- **Random**: another model, shader, look, color and shape with one press, and back again.
 - **Inside:** [38 models](gallery/3dster/models.jpg), [163 shaders](gallery/3dster/shaders.jpg) and 76 scenes that set
   everything with one press. The shaders also play without a model.
 - **Solid words and shapes:** choose **Your Words** and type: it becomes a 3D model, in any font on your computer.

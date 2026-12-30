@@ -35,30 +35,36 @@ h3 { font-size: 23px }
 p { margin: 0 0 16px }
 .lead { font-size: clamp(19px, 2.1vw, 23px); max-width: 40em; margin-bottom: 34px }
 
-.hero { padding: 0; overflow: hidden }
-.hero .wrap { display: grid; grid-template-columns: 1.55fr 1fr; align-items: center; gap: 24px; min-height: min(760px, 92vh) }
-.hero h1 img { width: min(620px, 100%); margin-left: -8px }
-.hero .say { font-size: clamp(30px, 4.6vw, 52px); font-weight: 800; line-height: 1.12; margin: 6px 0 18px; text-wrap: balance }
-.hero .art img { width: auto; max-width: 100%; max-height: min(760px, 92vh); margin: 0 auto }
+.hero { padding: 0 }
+.hero .wrap { display: grid; grid-template: "name watch" auto "get watch" auto "quick watch" auto "need watch" auto / minmax(0, 1fr) minmax(0, 1.12fr); column-gap: 44px; align-content: center; align-items: center; min-height: min(720px, 100vh); padding: 22px 0 }
+.hero .wrap > * { min-width: 0 }
+.name { grid-area: name } .watch { grid-area: watch } .get { grid-area: get } .quick { grid-area: quick } .need { grid-area: need }
+.hero h1 img { width: min(330px, 70%); margin-left: -5px }
+.hero .say { font-size: clamp(25px, 2.75vw, 36px); font-weight: 800; line-height: 1.12; margin: 2px 0 6px; text-wrap: balance }
+.hero .name p:last-child { margin: 0 }
+.watch .small { margin: 10px 0 0 }
+.quick { list-style: none; counter-reset: n; margin: 0 0 12px; padding: 0; display: grid; gap: 9px; font-size: 17px; line-height: 1.4 }
+.quick li { counter-increment: n; position: relative; padding-left: 44px; min-height: 32px; padding-top: 4px }
+.quick li::before { content: counter(n); position: absolute; left: 0; top: 0; width: 31px; height: 31px; border-radius: 50%; background: var(--orange); color: #000; font-weight: 800; display: grid; place-items: center }
+.quick span { font-size: 16px; color: #c9c9d2 } .quick span b { color: #fff }
+.hero .need { margin: 0; font-size: 15px; line-height: 1.5 }
+.help { padding: 34px 0 38px } .help h2 { font-size: 26px; margin-bottom: 6px } .help details { margin-top: 10px } .help summary { padding: 13px 20px; font-size: 18px }
+.news { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px }
+.news .frame { aspect-ratio: 16 / 9 } .news img, .news video { height: 100%; object-fit: cover }
+.news h3 { font-size: 19px; margin: 14px 0 6px } .news p { font-size: 16px; line-height: 1.5; margin: 0; color: #dcdce3 }
+#new { padding: clamp(40px, 5vw, 60px) 0 } #new h2 { font-size: clamp(26px, 3.4vw, 36px) }
 .buttons { display: flex; flex-wrap: wrap; gap: 14px; margin: 26px 0 16px }
 .b { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; padding: 12px 26px; border-radius: 14px; border: 3px solid var(--orange); font-weight: 800; font-size: 20px; line-height: 1.2; text-decoration: none; color: #fff; background: #000 }
 .b.main { background: var(--orange); color: #000 }
 .b:hover { background: #fff; border-color: #fff; color: #000 }
 .b svg { width: 26px; height: 26px; flex: none }
 .b small { display: block; font-size: 16px; font-weight: 700; margin-top: 3px }
-.get { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); gap: 14px; margin: 24px 0 18px; max-width: 700px }
-.get .b { padding: 14px 18px }
-.hero .wrap > div { min-width: 0 }
-.hero .get ~ p { margin-bottom: 10px; max-width: 640px }
+.get { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0 16px }
+.get .b { padding: 10px 16px; font-size: 18px } .get .b i { font-style: normal } .get .b small { font-size: 15px }
 .small { font-size: 16px; color: #c9c9d2 }
 
 .frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000 }
 
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 0 0 24px; padding: 0; list-style: none }
-.steps li { background: #000; border: 1px solid var(--line); border-radius: 16px; padding: 26px; min-width: 0 }
-.steps b.n { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--orange); color: #000; font-size: 26px; font-weight: 800; margin-bottom: 16px }
-.steps h3 { margin-bottom: 10px }
-.steps p:last-child { margin-bottom: 0 }
 code { font: 600 .94em Consolas, "Cascadia Mono", Menlo, monospace; overflow-wrap: anywhere }
 .copy { position: relative; background: #000; border: 1px solid #55555f; border-radius: 12px; padding: 14px 16px; margin: 0 0 14px }
 .copy pre { margin: 0; font: 600 15px/1.55 Consolas, "Cascadia Mono", Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere }
@@ -86,91 +92,60 @@ footer { border-top: 1px solid var(--line); padding: 44px 0 60px; font-size: 16p
 footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px; font-weight: 700; font-size: 18px }
 
 @media (max-width: 900px) {
-  .hero .wrap { grid-template-columns: 1fr; min-height: 0; padding: 28px 0 0; gap: 0 }
-  .hero .art { height: 380px; overflow: hidden }
-  .hero .art img { max-height: none; width: 310px }
-  .steps, .two, .does { grid-template-columns: 1fr }
+  .hero .wrap { display: block; min-height: 0; padding: 12px 0 26px }
+  .hero h1 img { width: 170px } .hero .say { font-size: clamp(20px, 5.6vw, 34px); margin: 0 0 2px } .hero .name p:last-child { font-size: 15px; line-height: 1.4; margin-bottom: 10px }
+  .watch .small { font-size: 14px; margin: 6px 0 0 } .get { margin: 12px 0 } .quick { gap: 7px; font-size: 16px } .quick span { font-size: 14.5px }
+  .news { grid-template-columns: 1fr }
+  .two, .does { grid-template-columns: 1fr }
   .nums { grid-template-columns: repeat(3, 1fr) }
   .wall > *, .wall > .half { grid-column: span 3 }
   .wall > .wide { grid-column: 1 / -1 }
 }
-@media (max-width: 480px) { .buttons .b { width: 100%; justify-content: center } }
+@media (max-width: 480px) { .get .b { padding: 8px 10px; gap: 8px; font-size: 17px; min-height: 56px } .get .b i { display: none } .get .b small { font-size: 13px } .buttons .b { width: 100%; justify-content: center } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } }
 </style>
 </head>
 <body>
 
 <header class="hero"><div class="wrap">
-  <div>
+  <div class="name">
     <h1><img src="logo.jpg" width="1116" height="264" alt="3Dster"></h1>
     <p class="say">3D models that play your music</p>
-    <p>Drop in any 3D model and it moves with your music.<br>A free plugin for Resolume Avenue and Arena.</p>
-    <div class="get" id="download">
-      <a class="b main" href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M3 17v4h18v-4"/></svg><span>Download for Windows<small>Version 1.2.1</small><small>Plugin + Plus Pack, 46 MB</small></span></a>
-      <a class="b main" href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-mac.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M3 17v4h18v-4"/></svg><span>Download for Mac<small>Version 1.2.1</small><small>Plugin + Plus Pack, 59 MB</small></span></a>
-    </div>
-    <p><b>Tick the Plus Pack box</b> in the installer to get the ready-made APC40 mkII show too. It is off at first.</p>
-    <p class="small">Free and open source. The plugin needs Resolume 7.4 or newer, the Plus Pack Avenue 7.29. Mac: Apple silicon and Intel, macOS 11 or newer. <a href="#install">How to install</a></p>
+    <p>A free plugin for Resolume Avenue and Arena.</p>
   </div>
-  <div class="art"><img src="hero.jpg" width="700" height="1044" alt="An astronaut waves in front of an old television. A line of light runs through both: left of it they are finished, right of it glowing wireframe"></div>
+  <div class="watch" id="how">
+    <div class="frame"><video src="how-to.mp4" poster="how-to.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Quick start film: install, first clip, scenes, models, shaders, own logo, dance and effect"></video></div>
+    <p class="small"><b>Quick start in 99 seconds.</b> More in the <a href="guide.html">guide in 13 languages</a>.</p>
+  </div>
+  <div class="get" id="download">
+    <a class="b main" href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M3 17v4h18v-4"/></svg><span><i>Download for </i>Windows<small>Version 1.3.0, 46 MB</small></span></a>
+    <a class="b main" href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-mac.dmg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11M7 10l5 5 5-5M3 17v4h18v-4"/></svg><span><i>Download for </i>Mac<small>Version 1.2.1, 59 MB</small></span></a>
+  </div>
+  <ol class="quick" id="steps">
+    <li><b>Download</b> and close Resolume.</li>
+    <li><b>Open it and press Install.</b> <span>Windows warns? <b>More info</b>, then <b>Run anyway</b>. Mac: double-click <b>Install 3Dster</b>.</span></li>
+    <li><b>Start Resolume</b> and drag <b>3Dster</b> from Sources onto an empty clip.</li>
+  </ol>
+  <p class="small need">With an Akai APC40 mkII, tick <b>Plus Pack</b> in the installer. Resolume 7.4 or newer, for the Plus Pack Avenue 7.29. Mac: macOS 11 or newer. <a href="#install">Help with installing</a></p>
 </div></header>
 
-<section id="new"><div class="wrap">
-  <h2>New in 1.2</h2>
-  <p class="lead">One press on <b>Random</b> gives you another model, shader, look, color and shape. <b>Random Back</b> brings the last one back, and the <b>Keep</b> switches hold what you like.</p>
-  <div class="frame"><img src="random.jpg" width="1536" height="648" loading="lazy" alt="Twelve pictures, each from one press on Random: hands over water, a globe, a figure with televisions, a radio dish, a record in a sand garden, a mixer, rovers and more"></div>
-  <p class="lead" style="margin-top:28px"><b>Desktop Audio</b> (Windows): 3Dster moves to whatever your computer is playing, in any program. Open the fold <b>Sound</b> and switch it on. The sound is only measured, never recorded or sent.</p>
-  <p class="small">1.2.1 also shows its version in the panel, right under <b>Drive</b>.</p>
-</div></section>
-
-<section id="song"><div class="wrap">
-  <h2>New in 1.1.0</h2>
-  <p class="lead">Every object turns on its own axis, and your words, shapes and .svg drawings become solid 3D. A song shows it, stop by stop, in under six minutes.</p>
-  <div class="frame"><video src="song.mp4" poster="song.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Music film: a song about 3Dster 1.1.0. Objects turn on their own axis, words become solid, and a round line with thirty stops names each feature"></video></div>
-</div></section>
-
-<section id="film" class="lit"><div class="wrap">
-  <h2>See it play</h2>
-  <p class="lead">33 seconds, drawn by the plugin itself. Press the speaker for sound.</p>
-  <div class="frame"><video src="film.mp4" poster="film.jpg" width="1280" height="720" controls muted loop playsinline preload="none" data-play aria-label="Short film: own logo, models, shaders, scenes and dancers, all moving to house music"></video></div>
-</div></section>
-
-<section id="story"><div class="wrap">
-  <h2>The story of 3Dster</h2>
-  <p class="lead">33 minutes with chapters. Two AI voices talk about the plugin, the science in its shaders and how it was made. 3Dster draws every picture.</p>
-  <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/b4tr0RL_wtc" title="Film: the story of 3Dster" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;aspect-ratio:16/9;border:0"></iframe></div>
-</div></section>
-
-<section id="install"><div class="wrap">
-  <h2>Install it in three steps</h2>
-  <ol class="steps">
-    <li><b class="n" aria-hidden="true">1</b><h3>Download</h3>
-      <p><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-setup.exe"><b>3Dster-1.2.1-setup.exe</b></a> for Windows (version 1.2.1, 46 MB) or <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-mac.dmg"><b>3Dster-1.2.1-mac.dmg</b></a> for the Mac (version 1.2.1, 59 MB). Close Resolume.</p></li>
-    <li><b class="n" aria-hidden="true">2</b><h3>Open it</h3>
-      <p>It finds your Resolume folder by itself. Want the Plus Pack? Tick its box. Press <b>Install</b>.</p>
-      <p class="small"><b>Windows:</b> the file is not signed yet, so you may see a blue warning. Press <b>More info</b>, then <b>Run anyway</b>.</p>
-      <p class="small"><b>Mac:</b> double-click <b>Install 3Dster</b> in the window that opens. If macOS asks, let it use your Documents folder: Resolume keeps its plugins there.</p></li>
-    <li><b class="n" aria-hidden="true">3</b><h3>Play</h3>
-      <p>Start Resolume and drag <b>3Dster</b> from Sources onto an empty clip.</p>
-      <p>Music from your sound input? Open the fold <b>Sound</b> and set <b>Sound From</b> to <b>External</b>.</p>
-      <p>Music from another program on this computer? On Windows, switch on <b>Desktop Audio</b> in the same fold.</p></li>
-  </ol>
-
-  <details><summary>Prefer to copy the files yourself?</summary><div>
-    <p><b>Windows:</b> download <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-win64.zip"><b>3Dster-1.2.1-win64.zip</b></a> (48 MB) and unpack it. Close Resolume. Press <b>Windows + R</b>, paste this line and press Enter. Your plugin folder opens:</p>
+<section id="install" class="lit help"><div class="wrap">
+  <h2>Help with installing</h2>
+  <details><summary>Copy the files yourself</summary><div>
+    <p><b>Windows:</b> download <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-win64.zip"><b>3Dster-1.3.0-win64.zip</b></a> (48 MB) and unpack it. Close Resolume. Press <b>Windows + R</b>, paste this line and press Enter. Your plugin folder opens:</p>
     <div class="copy"><pre>shell:Personal\Resolume Avenue\Extra Effects</pre><button type="button">Copy</button></div>
     <p>With Arena, write Resolume Arena. Copy <code>3Dster.dll</code> and <code>3DsterFX.dll</code> into that folder and start Resolume.</p>
-    <p>With the Plus Pack: take <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-Plus-Pack-1.2.1-win64.zip"><b>3Dster-Plus-Pack-1.2.1-win64.zip</b></a> (54 MB) instead. <b>START HERE.txt</b> in it says where everything goes.</p>
+    <p>With the Plus Pack: take <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-Plus-Pack-1.3.0-win64.zip"><b>3Dster-Plus-Pack-1.3.0-win64.zip</b></a> (54 MB) instead. <b>START HERE.txt</b> in it says where everything goes.</p>
     <p><b>Mac:</b> download <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-mac.zip"><b>3Dster-1.2.1-mac.zip</b></a> (49 MB) and unpack it. Close Resolume. In the Finder press <b>Shift + Command + G</b>, paste this line and press Return:</p>
     <div class="copy"><pre>~/Documents/Resolume Avenue/Extra Effects</pre><button type="button">Copy</button></div>
     <p>With Arena, write Resolume Arena. Copy <code>3Dster.bundle</code> and <code>3DsterFX.bundle</code> into that folder and start Resolume.</p>
   </div></details>
 
-  <details open><summary>Or ask your AI to do it</summary><div>
+  <details><summary>Let your AI install it</summary><div>
     <p>If your AI assistant can work with the files on your computer, paste this. On Windows:</p>
     <div class="copy"><pre>Install the free Resolume plugin 3Dster on this Windows PC.
-1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.2.1/3Dster-1.2.1-win64.zip
-   Its SHA-256 must be 3b2482987707db17ef04f93320b3cbe9fd25a261fcabad69cd0fef3bbdfd242e. If it is not, stop.
+1. Download https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/releases/download/3dster-1.3.0/3Dster-1.3.0-win64.zip
+   Its SHA-256 must be 05c2615d94941818bf0b63f6d4e734e405ee26184bc791daaebe73118886a060. If it is not, stop.
 2. If Resolume is running, ask me to close it.
 3. Copy 3Dster.dll and 3DsterFX.dll from the zip into the folder "Extra Effects" in my Resolume Avenue folder in Documents (Resolume Arena if I use that). Documents may be inside OneDrive. Make "Extra Effects" if it is missing.
 4. Change nothing else. Then tell me how to find 3Dster in Resolume.</pre><button type="button">Copy the prompt</button></div>
@@ -183,14 +158,41 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
 4. Change nothing else. Then tell me how to find 3Dster in Resolume.</pre><button type="button">Copy the prompt</button></div>
   </div></details>
 
-  <details><summary>Something not working?</summary><div><ul>
+  <details><summary>Something is not working</summary><div><ul>
     <li><b>Windows cannot find the folder:</b> open <code>shell:Personal\Resolume Avenue</code> and make a folder called <code>Extra Effects</code> there.</li>
     <li><b>The Mac installer says a folder is not allowed:</b> System Settings, Privacy &amp; Security, Files and Folders: allow <b>Install 3Dster</b> to use Documents, then open it again.</li>
     <li><b>Windows warns about the files:</b> they are not signed yet. The source code is open for everyone to read.</li>
     <li><b>It does not move:</b> look at Preferences, Audio, <b>External Audio FFT Input</b>, and set <b>Sound From</b>, in the fold <b>Sound</b>, to External. For music that plays in a clip, leave it at Composition.</li>
-    <li><b>You had 1.0.0?</b> Just install over it. Your shows open as before.</li>
+    <li><b>You have an older version?</b> Just install over it. Your shows open as before.</li>
     <li><b>Still stuck?</b> <a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/issues">Tell us</a> your Resolume version and your graphics card.</li>
   </ul></div></details>
+</div></section>
+
+<section id="new"><div class="wrap">
+  <h2>What is new</h2>
+  <div class="news">
+    <div><div class="frame"><img src="camera.jpg" width="960" height="540" loading="lazy" alt="One dancing robot, seen from close by, from further away and from the side"></div>
+      <h3>1.3 Camera</h3>
+      <p>A camera that moves with your music: around the model, close up, past it, or cutting on the beat. <b>Director</b> mixes them all. Find it in the fold <b>View</b>. For Windows now, for the Mac soon.</p></div>
+    <div><div class="frame"><img src="random.jpg" width="1536" height="648" loading="lazy" alt="Twelve pictures, each from one press on Random: hands over water, a globe, a figure with televisions, a radio dish, a record in a sand garden, a mixer, rovers and more"></div>
+      <h3>1.2 Random and Desktop Audio</h3>
+      <p>One press for another model, shader and look; <b>Keep</b> holds what you like. On Windows it can follow any sound your computer plays.</p></div>
+    <div><div class="frame"><video src="song.mp4" poster="song.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Music film: a song about 3Dster 1.1.0. Objects turn on their own axis, words become solid, and a round line with thirty stops names each feature"></video></div>
+      <h3>1.1 Turning objects, solid words</h3>
+      <p>Objects turn on their own axis. Words, shapes and .svg drawings become solid 3D. The film is a song about it.</p></div>
+  </div>
+</div></section>
+
+<section id="film" class="lit"><div class="wrap">
+  <h2>See it play</h2>
+  <p class="lead">33 seconds, drawn by the plugin itself. Press the speaker for sound.</p>
+  <div class="frame"><video src="film.mp4" poster="film.jpg" width="1280" height="720" controls muted loop playsinline preload="none" data-play aria-label="Short film: own logo, models, shaders, scenes and dancers, all moving to house music"></video></div>
+</div></section>
+
+<section id="story"><div class="wrap">
+  <h2>The story of 3Dster</h2>
+  <p class="lead">33 minutes with chapters. Two AI voices talk about the plugin, the science in its shaders and how it was made. 3Dster draws every picture.</p>
+  <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/b4tr0RL_wtc" title="Film: the story of 3Dster" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" style="display:block;width:100%;aspect-ratio:16/9;border:0"></iframe></div>
 </div></section>
 
 <section class="lit" id="own"><div class="wrap two">
@@ -242,13 +244,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
   <p class="small">Needs Resolume Avenue 7.29. It is in both installers, Windows and Mac: tick its box.</p>
 </div></section>
 
-<section id="how"><div class="wrap">
-  <h2>How to play it</h2>
-  <p class="lead">A minute and a half, filmed in Resolume: from the install to your own logo and the dancers.</p>
-  <div class="frame"><video src="how-to.mp4" poster="how-to.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="How-to film: install, first clip, scenes, models, shaders, own logo, dance and effect"></video></div>
-  <div class="buttons"><a class="b" href="guide.html">Read the guide in 13 languages</a></div>
-</div></section>
-
 <section id="signing"><div class="wrap">
   <h2>Code signing policy</h2>
   <p class="lead">3Dster is applying for free code signing provided by <a href="https://about.signpath.io">SignPath.io</a>, certificate by <a href="https://signpath.org">SignPath Foundation</a>. Until that is in place, the Windows files are not signed.</p>
@@ -262,7 +257,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-bottom: 20px
 </div></section>
 
 <footer><div class="wrap">
-  <nav aria-label="More"><a href="#download">Downloads</a><a href="#install">Install</a><a href="guide.html">Guide</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation">Source code</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/issues">Report a problem</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/blob/main/plugins/path/3DSTER.md#what-is-in-it">Credits</a></nav>
+  <nav aria-label="More"><a href="#download">Downloads</a><a href="#how">Quick start film</a><a href="#install">Install</a><a href="guide.html">Guide</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation">Source code</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/issues">Report a problem</a><a href="https://github.com/jbrick2070/resolume-cowork-helper-mcp-automation/blob/main/plugins/path/3DSTER.md#what-is-in-it">Credits</a></nav>
   <p>Free and open source under the MIT licence. The code, the shaders and some of the 3D models were made with the help of AI tools.</p>
   <p>Not an official Resolume plugin. Resolume and Akai are names of their owners. Five models come from NASA, which does not endorse this plugin.</p>
   <p>Moving, bright pictures: 3Dster is made to stay under three large flashes a second, checked with our own meter.</p>
